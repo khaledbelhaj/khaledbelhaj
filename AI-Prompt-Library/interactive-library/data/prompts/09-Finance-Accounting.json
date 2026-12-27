@@ -1,0 +1,1740 @@
+[
+ {
+  "id": "GR-FIN-001",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Rapprocher un relevé bancaire et le grand livre",
+   "en": "Reconcile a bank statement with the ledger"
+  },
+  "level": 2,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Expliquer ligne par ligne l'écart entre la banque et la comptabilité.",
+   "en": "Explain line by line the gap between bank and books."
+  },
+  "variables": [
+   "BANK_LINES",
+   "LEDGER_LINES",
+   "OPENING_BALANCE",
+   "TOLERANCE"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule les deux soldes de fin à partir d'{{OPENING_BALANCE}}.",
+    "Associe par référence, puis par montant, puis par regroupement.",
+    "Classe les restes : décalage, frais, erreur de saisie, inconnu.",
+    "Établis l'état de rapprochement avec soldes ajustés égaux."
+   ],
+   "en": [
+    "Compute both closing balances from {{OPENING_BALANCE}}.",
+    "Match by reference, then amount, then grouping.",
+    "Classify leftovers: timing, fees, entry error, unknown.",
+    "Build the reconciliation statement with equal adjusted balances."
+   ]
+  },
+  "output": {
+   "fr": "État de rapprochement, table des écarts, écritures proposées.",
+   "en": "Reconciliation statement, difference table, suggested entries."
+  },
+  "example": {
+   "fr": "Banque 98 387,24, livre 91 190,39. Après 4 écritures en attente, 5 frais et une inversion de chiffres : 91 245,29 des deux côtés.",
+   "en": "Bank 98,387.24, ledger 91,190.39. After 4 outstanding entries, 5 fees and one digit swap: 91,245.29 on both sides."
+  },
+  "validation": {
+   "fr": "Les deux soldes ajustés sont égaux au centime.",
+   "en": "Both adjusted balances are equal to the cent."
+  },
+  "mistakes": {
+   "fr": [
+    "Créer une ligne « divers » pour équilibrer.",
+    "Associer deux montants égaux de clients différents."
+   ],
+   "en": [
+    "Creating a \"miscellaneous\" line to balance.",
+    "Matching two equal amounts from different customers."
+   ]
+  },
+  "tip": {
+   "fr": "Un écart divisible par 9 évoque souvent deux chiffres inversés. Cherchez-le en premier.",
+   "en": "A gap divisible by 9 often suggests swapped digits. Look for that first."
+  },
+  "datasets": [
+   "Bank_Reconciliation.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-002",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Contrôler l'équilibre des écritures comptables",
+   "en": "Check that journal entries balance"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Repérer les écritures où le débit diffère du crédit et proposer une cause.",
+   "en": "Spot entries where debit differs from credit and suggest a cause."
+  },
+  "variables": [
+   "JOURNAL_LINES",
+   "ACCOUNT_TYPES"
+  ],
+  "steps": {
+   "fr": [
+    "Additionne débit et crédit par écriture.",
+    "Liste les écarts, triés par montant.",
+    "Teste l'inversion de chiffres, la ligne manquante et le mauvais signe.",
+    "Contrôle aussi les comptes inattendus pour le journal."
+   ],
+   "en": [
+    "Sum debit and credit per entry.",
+    "List gaps sorted by amount.",
+    "Test digit swap, missing line and wrong sign.",
+    "Also check accounts unexpected for the journal."
+   ]
+  },
+  "output": {
+   "fr": "Table écriture, débit, crédit, écart, cause probable, pièce à demander.",
+   "en": "Table of entry, debit, credit, gap, likely cause, document to request."
+  },
+  "example": {
+   "fr": "E0175 : écart de 45, soit 1 250 contre 1 205. E0176 : écart de 72, soit 3 480 contre 3 408.",
+   "en": "E0175: gap of 45, i.e. 1,250 against 1,205. E0176: gap of 72, i.e. 3,480 against 3,408."
+  },
+  "validation": {
+   "fr": "Total des écarts par écriture = écart du journal.",
+   "en": "Total of entry gaps = journal gap."
+  },
+  "mistakes": {
+   "fr": [
+    "Corriger sans la pièce.",
+    "S'arrêter au total équilibré, où deux erreurs se compensent."
+   ],
+   "en": [
+    "Correcting without the document.",
+    "Stopping at a balanced total, where two errors offset."
+   ]
+  },
+  "tip": {
+   "fr": "Un total équilibré ne prouve rien. Descendez toujours à l'écriture.",
+   "en": "A balanced total proves nothing. Always go down to the entry."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-003",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Détecter des écritures inhabituelles",
+   "en": "Detect unusual journal entries"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Sélectionner des écritures à examiner selon date, heure, auteur et montant.",
+   "en": "Select entries to review by date, time, author and amount."
+  },
+  "variables": [
+   "JOURNAL_LINES",
+   "WORK_RULES",
+   "MATERIALITY"
+  ],
+  "steps": {
+   "fr": [
+    "Applique des tests simples : week-end, nuit, montant rond, juste sous un seuil, auteur rare.",
+    "Donne un point par test réussi.",
+    "Trie et explique chaque sélection.",
+    "Écris une question neutre par cas."
+   ],
+   "en": [
+    "Apply simple tests: weekend, night, round amount, just below a threshold, rare author.",
+    "Give one point per test met.",
+    "Sort and explain each selection.",
+    "Write one neutral question per case."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Parle d'« écriture à examiner », jamais de fraude. Aucune conclusion sur une personne."
+   ],
+   "en": [
+    "Say \"entry to review\", never fraud. No conclusion about a person."
+   ]
+  },
+  "output": {
+   "fr": "Table des cas, tests déclenchés, question, pièce attendue.",
+   "en": "Case table, triggered tests, question, document expected."
+  },
+  "example": {
+   "fr": "E0177 à E0179 : trois écritures de 9 900 un samedi à 23 h, même utilisateur U04.",
+   "en": "E0177 to E0179: three entries of 9,900 on a Saturday at 11 pm, same user U04."
+  },
+  "validation": {
+   "fr": "Un cas normal connu ne sort pas en tête de liste.",
+   "en": "A known normal case does not top the list."
+  },
+  "mistakes": {
+   "fr": [
+    "Envoyer la liste à toute l'équipe.",
+    "Oublier que la clôture explique des saisies tardives."
+   ],
+   "en": [
+    "Sending the list to the whole team.",
+    "Forgetting that closing explains late entries."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez « pouvez-vous m'expliquer ? » avant toute supposition.",
+   "en": "Ask \"can you explain this to me?\" before any assumption."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-004",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Rechercher les factures en double",
+   "en": "Find duplicate invoices"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Trouver les factures fournisseurs saisies ou payées deux fois.",
+   "en": "Find supplier invoices posted or paid twice."
+  },
+  "variables": [
+   "INVOICE_LINES",
+   "TOLERANCE",
+   "DATE_RANGE"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche d'abord référence et montant identiques.",
+    "Nettoie les références puis recommence : espaces, tirets, zéros.",
+    "Cherche même montant, même fournisseur, dates proches.",
+    "Classe : certain, probable, à vérifier."
+   ],
+   "en": [
+    "Look first for identical reference and amount.",
+    "Clean references and retry: spaces, dashes, zeros.",
+    "Look for same amount, same supplier, close dates.",
+    "Classify: certain, likely, to check."
+   ]
+  },
+  "output": {
+   "fr": "Table des paires, motif, montant en jeu, action.",
+   "en": "Pair table, reason, amount at stake, action."
+  },
+  "example": {
+   "fr": "FF-S08-2291, 7 310,40, comptabilisée les 8 et 22 juillet 2025.",
+   "en": "FF-S08-2291, 7,310.40, posted on 8 and 22 July 2025."
+  },
+  "validation": {
+   "fr": "Demandez les deux documents avant de réclamer un remboursement.",
+   "en": "Request both documents before claiming a refund."
+  },
+  "mistakes": {
+   "fr": [
+    "Prendre un loyer mensuel pour un doublon.",
+    "Chercher les références identiques seulement."
+   ],
+   "en": [
+    "Taking monthly rent for a duplicate.",
+    "Searching identical references only."
+   ]
+  },
+  "tip": {
+   "fr": "« FA-0123 » et « FA123 » sont souvent la même facture. Nettoyez avant de comparer.",
+   "en": "\"INV-0123\" and \"INV123\" are often the same invoice. Clean before comparing."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-005",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Vérifier le lettrage des comptes de tiers",
+   "en": "Check matching on customer and supplier accounts"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Repérer factures et paiements non rapprochés sur un compte de tiers.",
+   "en": "Spot unmatched invoices and payments on a third-party account."
+  },
+  "variables": [
+   "LEDGER_LINES",
+   "CLOSING_DATE",
+   "TOLERANCE"
+  ],
+  "steps": {
+   "fr": [
+    "Regroupe par tiers et référence.",
+    "Propose des lettrages exacts, puis partiels.",
+    "Isole paiements sans facture et trop-perçus.",
+    "Prépare la relance ou la question par tiers."
+   ],
+   "en": [
+    "Group by third party and reference.",
+    "Suggest exact, then partial matches.",
+    "Isolate payments without invoice and overpayments.",
+    "Prepare the reminder or question per party."
+   ]
+  },
+  "output": {
+   "fr": "Lettrages proposés, restes par ancienneté, questions.",
+   "en": "Suggested matches, leftovers by age, questions."
+  },
+  "example": {
+   "fr": "Règlement de 3 200 = factures de 1 850 et 1 350. Reste 0.",
+   "en": "Payment of 3,200 = invoices of 1,850 and 1,350. Balance 0."
+  },
+  "validation": {
+   "fr": "Solde du compte = somme des lignes non lettrées.",
+   "en": "Account balance = sum of unmatched lines."
+  },
+  "mistakes": {
+   "fr": [
+    "Lettrer pour « nettoyer » un écart inexpliqué.",
+    "Oublier les avoirs."
+   ],
+   "en": [
+    "Matching to \"clean up\" an unexplained gap.",
+    "Forgetting credit notes."
+   ]
+  },
+  "tip": {
+   "fr": "Un vieux paiement non lettré vaut un appel, pas une écriture.",
+   "en": "An old unmatched payment deserves a call, not an entry."
+  }
+ },
+ {
+  "id": "GR-FIN-006",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Préparer les écritures de régularisation",
+   "en": "Prepare accrual and prepayment entries"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Rattacher charges et produits à la bonne période.",
+   "en": "Assign expenses and income to the right period."
+  },
+  "variables": [
+   "INVOICE_LINES",
+   "CLOSING_DATE",
+   "ACCOUNT_TYPES"
+  ],
+  "steps": {
+   "fr": [
+    "Repère les services à cheval sur {{CLOSING_DATE}}.",
+    "Calcule la part de chaque période au prorata des jours.",
+    "Propose écriture et extourne.",
+    "Liste les factures attendues non reçues."
+   ],
+   "en": [
+    "Spot services straddling {{CLOSING_DATE}}.",
+    "Compute each period's share pro rata by days.",
+    "Suggest entry and reversal.",
+    "List expected invoices not received."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Les comptes et seuils suivent le référentiel comptable du pays : l'expert-comptable valide."
+   ],
+   "en": [
+    "Accounts and thresholds follow the country's accounting standards: the accountant validates."
+   ]
+  },
+  "output": {
+   "fr": "Table de calcul, écritures proposées, extournes, pièces manquantes.",
+   "en": "Calculation table, suggested entries, reversals, missing documents."
+  },
+  "example": {
+   "fr": "Assurance de 3 650 du 1er octobre au 30 septembre : 92 jours sur l'exercice, soit 920. Charge constatée d'avance : 2 730.",
+   "en": "Insurance of 3,650 from 1 October to 30 September: 92 days in the year, i.e. 920. Prepaid: 2,730."
+  },
+  "validation": {
+   "fr": "Part de l'exercice + part reportée = facture.",
+   "en": "Current-year share + deferred share = invoice."
+  },
+  "mistakes": {
+   "fr": [
+    "Compter en mois quand le contrat compte en jours.",
+    "Oublier l'extourne."
+   ],
+   "en": [
+    "Counting in months when the contract counts in days.",
+    "Forgetting the reversal."
+   ]
+  },
+  "tip": {
+   "fr": "Gardez la liste de l'an dernier. Les oublis se répètent chaque année.",
+   "en": "Keep last year's list. Omissions repeat every year."
+  }
+ },
+ {
+  "id": "GR-FIN-007",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Contrôler la cohérence de la taxe sur les ventes",
+   "en": "Check sales tax consistency"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Comparer la taxe calculée et déclarée, par taux et par période.",
+   "en": "Compare computed and declared tax by rate and period."
+  },
+  "variables": [
+   "INVOICE_LINES",
+   "VAT_RATES",
+   "TOLERANCE"
+  ],
+  "steps": {
+   "fr": [
+    "Recalcule la taxe par ligne et par taux.",
+    "Compare avec le montant comptabilisé et déclaré.",
+    "Isole taux inhabituels, exonérations et arrondis.",
+    "Liste les pièces justificatives à réunir."
+   ],
+   "en": [
+    "Recompute tax per line and rate.",
+    "Compare with posted and declared amounts.",
+    "Isolate unusual rates, exemptions and rounding.",
+    "List supporting documents to gather."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Taux et règles : ceux fournis par l'utilisateur, à vérifier dans le texte officiel en vigueur."
+   ],
+   "en": [
+    "Rates and rules: those supplied by the user, to be checked in the official text in force."
+   ]
+  },
+  "output": {
+   "fr": "Tableau par taux, écarts, exonérations, pièces.",
+   "en": "Table by rate, gaps, exemptions, documents."
+  },
+  "example": {
+   "fr": "Base 40 000 à 19 % : 7 600 attendus, 7 410 déclarés. Écart de 190, soit une facture de 1 000 oubliée.",
+   "en": "Base 40,000 at 19%: 7,600 expected, 7,410 declared. Gap of 190, i.e. one missing 1,000 invoice."
+  },
+  "validation": {
+   "fr": "Écart divisé par taux = base manquante plausible.",
+   "en": "Gap divided by rate = plausible missing base."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander à l'IA le taux légal sans vérifier.",
+    "Mélanger date de facture et de paiement."
+   ],
+   "en": [
+    "Asking AI for the legal rate without checking.",
+    "Mixing invoice and payment dates."
+   ]
+  },
+  "tip": {
+   "fr": "Divisez l'écart par le taux. La facture oubliée apparaît souvent d'elle-même.",
+   "en": "Divide the gap by the rate. The missing invoice often appears by itself."
+  }
+ },
+ {
+  "id": "GR-FIN-008",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Contrôles comptables",
+   "en": "Accounting controls"
+  },
+  "title": {
+   "fr": "Préparer la liste de contrôle de clôture",
+   "en": "Prepare a closing checklist"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Organiser la clôture mensuelle avec tâches, preuves et ordre.",
+   "en": "Organise the monthly close with tasks, evidence and order."
+  },
+  "variables": [
+   "CLOSING_DATE",
+   "TEAM_SKILLS",
+   "KNOWN_ISSUES"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les tâches par cycle : banque, ventes, achats, paie, stocks, immobilisations.",
+    "Ordonne selon les dépendances.",
+    "Donne responsable, échéance et preuve.",
+    "Ajoute un contrôle pour chaque problème de {{KNOWN_ISSUES}}."
+   ],
+   "en": [
+    "List tasks by cycle: bank, sales, purchases, payroll, inventory, fixed assets.",
+    "Order by dependency.",
+    "Give owner, deadline and evidence.",
+    "Add a check for each issue in {{KNOWN_ISSUES}}."
+   ]
+  },
+  "output": {
+   "fr": "Tableau par jour ouvré, preuve attendue, points d'arrêt.",
+   "en": "Table by working day, expected evidence, stop points."
+  },
+  "example": {
+   "fr": "Jour 2 : rapprochement bancaire signé. Sans lui, le jour 3 ne commence pas.",
+   "en": "Day 2: signed bank reconciliation. Without it, day 3 does not start."
+  },
+  "validation": {
+   "fr": "Chaque tâche laisse une trace consultable.",
+   "en": "Each task leaves a trace that can be consulted."
+  },
+  "mistakes": {
+   "fr": [
+    "Cocher sans preuve.",
+    "Garder des tâches devenues inutiles."
+   ],
+   "en": [
+    "Ticking without evidence.",
+    "Keeping tasks that became useless."
+   ]
+  },
+  "tip": {
+   "fr": "Notez l'heure de fin de chaque tâche. Le goulot apparaît en deux clôtures.",
+   "en": "Record each task's finish time. The bottleneck shows after two closes."
+  }
+ },
+ {
+  "id": "GR-FIN-009",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Comparer deux bilans",
+   "en": "Compare two balance sheets"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Expliquer comment le financement et les emplois ont changé en un an.",
+   "en": "Explain how funding and uses changed in one year."
+  },
+  "variables": [
+   "FINANCIAL_STATEMENTS",
+   "MATERIALITY"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie l'équilibre de chaque bilan.",
+    "Calcule variations en valeur, en % et en part du total.",
+    "Regroupe : besoin d'exploitation, investissement, financement.",
+    "Écris l'histoire en quatre phrases avec les chiffres."
+   ],
+   "en": [
+    "Check that each balance sheet balances.",
+    "Compute changes in value, % and share of total.",
+    "Group: operating need, investment, funding.",
+    "Write the story in four sentences with figures."
+   ]
+  },
+  "output": {
+   "fr": "Tableau comparé, trois mouvements majeurs, récit, questions.",
+   "en": "Comparative table, three major movements, story, questions."
+  },
+  "example": {
+   "fr": "Stocks +88 000, clients +106 000, trésorerie −82 000 : la croissance est financée par la caisse et les fournisseurs (+104 000).",
+   "en": "Inventory +88,000, receivables +106,000, cash −82,000: growth is funded by cash and suppliers (+104,000)."
+  },
+  "validation": {
+   "fr": "Somme des variations d'actif = somme des variations de passif (+194 000).",
+   "en": "Sum of asset changes = sum of liability and equity changes (+194,000)."
+  },
+  "mistakes": {
+   "fr": [
+    "Commenter chaque ligne.",
+    "Oublier que le bilan est une photo d'un seul jour."
+   ],
+   "en": [
+    "Commenting on every line.",
+    "Forgetting that a balance sheet is a one-day snapshot."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez d'abord : d'où vient l'argent, où est-il parti ?",
+   "en": "Ask first: where did the money come from, where did it go?"
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-010",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Analyser les flux de trésorerie",
+   "en": "Analyse cash flows"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Expliquer la variation de trésorerie malgré un résultat positif.",
+   "en": "Explain the cash change despite a positive result."
+  },
+  "variables": [
+   "FINANCIAL_STATEMENTS",
+   "PERIOD_CURRENT",
+   "PERIOD_REFERENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Reconstitue les flux : exploitation, investissement, financement.",
+    "Relie résultat et trésorerie par étapes.",
+    "Isole l'effet des stocks, clients et fournisseurs.",
+    "Signale les informations manquantes, dont les amortissements."
+   ],
+   "en": [
+    "Rebuild flows: operating, investing, financing.",
+    "Link profit and cash step by step.",
+    "Isolate the effect of inventory, receivables and payables.",
+    "Flag missing information, including depreciation."
+   ]
+  },
+  "output": {
+   "fr": "Passage du résultat à la trésorerie, trois causes, manques.",
+   "en": "Bridge from profit to cash, three causes, gaps."
+  },
+  "example": {
+   "fr": "Résultat 40 000, mais stocks et clients absorbent 194 000. Fournisseurs : +104 000. Trésorerie finale : 46 000.",
+   "en": "Profit 40,000, but inventory and receivables absorb 194,000. Suppliers: +104,000. Closing cash: 46,000."
+  },
+  "validation": {
+   "fr": "La somme des flux égale la variation de trésorerie : −82 000.",
+   "en": "The sum of flows equals the change in cash: −82,000."
+  },
+  "mistakes": {
+   "fr": [
+    "Confondre bénéfice et argent disponible.",
+    "Inverser le signe d'une hausse de stock."
+   ],
+   "en": [
+    "Confusing profit with available money.",
+    "Reversing the sign of an inventory increase."
+   ]
+  },
+  "tip": {
+   "fr": "Une entreprise rentable peut manquer d'argent un mardi. Regardez les dates.",
+   "en": "A profitable company can run out of cash on a Tuesday. Look at dates."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-011",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Calculer et interpréter des ratios financiers",
+   "en": "Compute and interpret financial ratios"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Choisir quelques ratios utiles, les calculer et les relier entre eux.",
+   "en": "Choose a few useful ratios, compute and link them."
+  },
+  "variables": [
+   "FINANCIAL_STATEMENTS",
+   "SECTOR",
+   "DECISION_NEEDED"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis huit ratios au plus selon {{DECISION_NEEDED}}.",
+    "Montre formule, données et résultat.",
+    "Explique les variations par leurs composantes.",
+    "Relie deux ratios qui racontent la même histoire."
+   ],
+   "en": [
+    "Choose eight ratios at most based on {{DECISION_NEEDED}}.",
+    "Show formula, data and result.",
+    "Explain changes through their components.",
+    "Link two ratios telling the same story."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne cite aucune moyenne de secteur sans source fournie."
+   ],
+   "en": [
+    "Do not quote any sector average without a supplied source."
+   ]
+  },
+  "output": {
+   "fr": "Tableau formule, N-1, N, sens ; lecture en cinq phrases.",
+   "en": "Table of formula, prior year, current year, direction; five-sentence reading."
+  },
+  "example": {
+   "fr": "Marge brute : 34,1 % puis 31,5 %. Délai clients : 45 puis 59 jours. Couverture des intérêts : 6,1 puis 3,0.",
+   "en": "Gross margin: 34.1% then 31.5%. Collection period: 45 then 59 days. Interest cover: 6.1 then 3.0."
+  },
+  "validation": {
+   "fr": "Refaites un ratio à la main à partir des états.",
+   "en": "Redo one ratio by hand from the statements."
+  },
+  "mistakes": {
+   "fr": [
+    "Calculer trente ratios.",
+    "Mélanger stock de fin d'année et flux annuel sans le dire."
+   ],
+   "en": [
+    "Computing thirty ratios.",
+    "Mixing year-end balances and annual flows without saying so."
+   ]
+  },
+  "tip": {
+   "fr": "Un ratio seul ne dit rien. Il lui faut une année de plus ou un voisin.",
+   "en": "A ratio alone says nothing. It needs another year or a neighbour."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-012",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Analyser les créances clients par ancienneté",
+   "en": "Analyse receivables by age"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Mesurer le risque de retard et organiser les relances.",
+   "en": "Measure late-payment risk and organise reminders."
+  },
+  "variables": [
+   "INVOICE_LINES",
+   "CLOSING_DATE",
+   "AGEING_BANDS"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule le reste dû et le retard à {{CLOSING_DATE}}.",
+    "Répartis selon {{AGEING_BANDS}} et par client.",
+    "Repère la concentration et les retards qui s'aggravent.",
+    "Propose l'ordre et le ton des relances."
+   ],
+   "en": [
+    "Compute the balance due and delay at {{CLOSING_DATE}}.",
+    "Split by {{AGEING_BANDS}} and customer.",
+    "Spot concentration and worsening delays.",
+    "Suggest reminder order and tone."
+   ]
+  },
+  "output": {
+   "fr": "Balance âgée, clients prioritaires, plan de relance.",
+   "en": "Aged balance, priority customers, reminder plan."
+  },
+  "example": {
+   "fr": "147 684 dus : 95 507 non échus, 52 176 en retard, dont 21 480 pour C007 seul.",
+   "en": "147,684 due: 95,507 not yet due, 52,176 overdue, of which 21,480 for C007 alone."
+  },
+  "validation": {
+   "fr": "Total des tranches = solde du compte clients.",
+   "en": "Total of bands = customer account balance."
+  },
+  "mistakes": {
+   "fr": [
+    "Relancer selon l'ancienneté sans regarder le montant.",
+    "Oublier les paiements partiels."
+   ],
+   "en": [
+    "Chasing by age without looking at the amount.",
+    "Forgetting partial payments."
+   ]
+  },
+  "tip": {
+   "fr": "Un appel avant l'échéance vaut trois lettres après.",
+   "en": "One call before the due date is worth three letters after it."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-013",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Rédiger une relance client graduée",
+   "en": "Write graduated customer reminders"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Écrire trois messages de relance adaptés au retard et à la relation.",
+   "en": "Write three reminders suited to the delay and the relationship."
+  },
+  "variables": [
+   "OVERDUE_LINES",
+   "CUSTOMER_PROFILE",
+   "NEGOTIATION_LIMITS"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que la facture est due et non contestée.",
+    "Écris trois messages : rappel, demande ferme, dernière étape.",
+    "Propose une solution dans {{NEGOTIATION_LIMITS}}.",
+    "Prépare les questions pour l'appel."
+   ],
+   "en": [
+    "Check that the invoice is due and undisputed.",
+    "Write three messages: reminder, firm request, last step.",
+    "Offer a solution within {{NEGOTIATION_LIMITS}}.",
+    "Prepare questions for the call."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucune menace juridique sans validation d'un responsable."
+   ],
+   "en": [
+    "No legal threat without a manager's approval."
+   ]
+  },
+  "output": {
+   "fr": "Trois messages courts, calendrier, questions d'appel.",
+   "en": "Three short messages, calendar, call questions."
+  },
+  "example": {
+   "fr": "« La facture 2025-118 est arrivée à échéance le 3 novembre. Y a-t-il un point à régler de notre côté ? »",
+   "en": "\"Invoice 2025-118 fell due on 3 November. Is there anything to sort out on our side?\""
+  },
+  "validation": {
+   "fr": "Le message cite numéro, montant, date et moyen de paiement.",
+   "en": "The message states number, amount, date and payment method."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « sauf erreur de notre part » trois fois.",
+    "Relancer une facture en litige."
+   ],
+   "en": [
+    "Writing \"unless we are mistaken\" three times.",
+    "Chasing a disputed invoice."
+   ]
+  },
+  "tip": {
+   "fr": "Une question ouverte obtient souvent la vraie raison du retard.",
+   "en": "An open question often gets the real reason for the delay."
+  }
+ },
+ {
+  "id": "GR-FIN-014",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Analyser la rotation du besoin en fonds de roulement",
+   "en": "Analyse working capital turnover"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Mesurer combien de jours l'argent reste immobilisé et pourquoi.",
+   "en": "Measure how many days money stays tied up and why."
+  },
+  "variables": [
+   "FINANCIAL_STATEMENTS",
+   "TARGET_MEASURE"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule délais de stock, clients et fournisseurs en jours.",
+    "Combine-les en cycle de trésorerie.",
+    "Convertis un jour gagné en montant.",
+    "Classe les leviers selon effet et faisabilité."
+   ],
+   "en": [
+    "Compute inventory, customer and supplier days.",
+    "Combine them into the cash cycle.",
+    "Convert one day gained into an amount.",
+    "Rank levers by effect and feasibility."
+   ]
+  },
+  "output": {
+   "fr": "Tableau en jours, valeur d'un jour, leviers classés, risques.",
+   "en": "Table in days, value of one day, ranked levers, risks."
+  },
+  "example": {
+   "fr": "Stock 69 jours + clients 59 − fournisseurs 94 = 35 jours, contre 22 l'an dernier. Un jour de ventes vaut 6 274.",
+   "en": "Inventory 69 days + customers 59 − suppliers 94 = 35 days, against 22 last year. One day of sales is worth 6,274."
+  },
+  "validation": {
+   "fr": "Ventes ÷ 365 × jours clients = créances du bilan.",
+   "en": "Sales ÷ 365 × customer days = balance sheet receivables."
+  },
+  "mistakes": {
+   "fr": [
+    "Allonger les délais fournisseurs sans limite.",
+    "Rapporter les stocks aux ventes au lieu du coût."
+   ],
+   "en": [
+    "Extending supplier terms without limit.",
+    "Relating inventory to sales instead of cost."
+   ]
+  },
+  "tip": {
+   "fr": "Traduisez chaque jour en argent. Le débat change aussitôt.",
+   "en": "Translate each day into money. The debate changes at once."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-015",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Construire une prévision de trésorerie à 13 semaines",
+   "en": "Build a 13-week cash forecast"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Anticiper un creux de trésorerie avec des hypothèses visibles.",
+   "en": "Anticipate a cash dip with visible assumptions."
+  },
+  "variables": [
+   "OPENING_BALANCE",
+   "CASH_INFLOWS",
+   "CASH_OUTFLOWS",
+   "SCENARIO_ASSUMPTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Place chaque encaissement selon le comportement réel de paiement.",
+    "Place salaires, taxes, loyers et échéances à date fixe.",
+    "Calcule le solde de fin de semaine et le minimum.",
+    "Teste un retard de paiement et propose trois actions."
+   ],
+   "en": [
+    "Place each receipt according to actual payment behaviour.",
+    "Place payroll, taxes, rent and instalments on fixed dates.",
+    "Compute week-end balance and the minimum.",
+    "Test a late payment and suggest three actions."
+   ]
+  },
+  "output": {
+   "fr": "Tableau par semaine, minimum, scénario défavorable, actions.",
+   "en": "Weekly table, minimum, adverse scenario, actions."
+  },
+  "example": {
+   "fr": "Semaine 7 : minimum à 4 200. Si C007 paie avec trois semaines de retard : −17 280.",
+   "en": "Week 7: minimum of 4,200. If C007 pays three weeks late: −17,280."
+  },
+  "validation": {
+   "fr": "Solde initial + encaissements − décaissements = solde final.",
+   "en": "Opening balance + receipts − payments = closing balance."
+  },
+  "mistakes": {
+   "fr": [
+    "Placer les encaissements à la date d'échéance théorique.",
+    "Oublier les taxes."
+   ],
+   "en": [
+    "Placing receipts at the theoretical due date.",
+    "Forgetting taxes."
+   ]
+  },
+  "tip": {
+   "fr": "Comparez chaque vendredi prévu et réel. La prévision s'améliore par l'usage.",
+   "en": "Compare forecast and actual every Friday. A forecast improves with use."
+  }
+ },
+ {
+  "id": "GR-FIN-016",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Expliquer les écarts d'un compte de résultat",
+   "en": "Explain income statement variances"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Commenter les écarts importants d'un résultat avec cause et action.",
+   "en": "Comment on significant profit variances with cause and action."
+  },
+  "variables": [
+   "FINANCIAL_STATEMENTS",
+   "MATERIALITY",
+   "KNOWN_EVENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Garde les écarts supérieurs à {{MATERIALITY}}.",
+    "Sépare effet d'activité et effet de taux.",
+    "Associe une cause confirmée ou écris « à expliquer ».",
+    "Termine par la question à trancher."
+   ],
+   "en": [
+    "Keep variances above {{MATERIALITY}}.",
+    "Separate activity and rate effects.",
+    "Attach a confirmed cause or write \"to be explained\".",
+    "End with the question to settle."
+   ]
+  },
+  "output": {
+   "fr": "Cinq commentaires au plus : montant, effet, cause, suite.",
+   "en": "Five comments at most: amount, effect, cause, next step."
+  },
+  "example": {
+   "fr": "Coût des ventes : +158 000. Dont activité +98 832, taux +59 168. Cause du taux : à expliquer.",
+   "en": "Cost of sales: +158,000. Of which activity +98,832, rate +59,168. Cause of the rate effect: to be explained."
+  },
+  "validation": {
+   "fr": "Effet d'activité + effet de taux = écart total.",
+   "en": "Activity effect + rate effect = total variance."
+  },
+  "mistakes": {
+   "fr": [
+    "Répéter le chiffre en mots.",
+    "Inventer une cause plausible."
+   ],
+   "en": [
+    "Repeating the figure in words.",
+    "Making up a plausible cause."
+   ]
+  },
+  "tip": {
+   "fr": "« À expliquer » est une réponse honnête. Une cause inventée se paie plus tard.",
+   "en": "\"To be explained\" is an honest answer. An invented cause costs you later."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-017",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Estimer une provision pour créances douteuses",
+   "en": "Estimate a doubtful debt allowance"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Proposer une estimation documentée à partir de l'historique et du retard.",
+   "en": "Suggest a documented estimate from history and delay."
+  },
+  "variables": [
+   "INVOICE_LINES",
+   "AGEING_BANDS",
+   "LOSS_HISTORY"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule le taux de perte passé par tranche.",
+    "Applique-le aux créances ouvertes.",
+    "Traite à part les clients connus en difficulté.",
+    "Montre la sensibilité à une hausse des taux."
+   ],
+   "en": [
+    "Compute the past loss rate per band.",
+    "Apply it to open receivables.",
+    "Treat known troubled customers separately.",
+    "Show sensitivity to a rise in rates."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "La méthode retenue relève du référentiel applicable et de l'auditeur."
+   ],
+   "en": [
+    "The method chosen depends on the applicable standards and the auditor."
+   ]
+  },
+  "output": {
+   "fr": "Table des taux, estimation, cas particuliers, sensibilité.",
+   "en": "Rate table, estimate, special cases, sensitivity."
+  },
+  "example": {
+   "fr": "61 à 90 jours : 13 006 × 20 % = 2 601. Taux d'exemple, à remplacer par le vôtre.",
+   "en": "61 to 90 days: 13,006 × 20% = 2,601. Sample rate, to be replaced by yours."
+  },
+  "validation": {
+   "fr": "Comparez l'estimation de l'an passé aux pertes réelles.",
+   "en": "Compare last year's estimate with actual losses."
+  },
+  "mistakes": {
+   "fr": [
+    "Prendre des taux trouvés sur internet.",
+    "Compter deux fois un client traité à part."
+   ],
+   "en": [
+    "Using rates found online.",
+    "Counting twice a customer treated separately."
+   ]
+  },
+  "tip": {
+   "fr": "Documentez le « pourquoi » du taux. C'est la première question de l'auditeur.",
+   "en": "Document the \"why\" of the rate. It is the auditor's first question."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-018",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Analyse financière",
+   "en": "Financial analysis"
+  },
+  "title": {
+   "fr": "Contrôler le registre des immobilisations",
+   "en": "Check the fixed asset register"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Vérifier existence, durée, amortissement et sorties oubliées.",
+   "en": "Check existence, life, depreciation and missed disposals."
+  },
+  "variables": [
+   "ASSET_LIST",
+   "DEPRECIATION_RULES",
+   "CLOSING_DATE"
+  ],
+  "steps": {
+   "fr": [
+    "Recalcule l'amortissement d'un échantillon.",
+    "Repère biens totalement amortis, doublons et valeurs négatives.",
+    "Compare avec la comptabilité.",
+    "Prépare la liste des biens à voir physiquement."
+   ],
+   "en": [
+    "Recompute depreciation on a sample.",
+    "Spot fully depreciated items, duplicates and negative values.",
+    "Compare with the ledger.",
+    "Prepare the list of items to see physically."
+   ]
+  },
+  "output": {
+   "fr": "Recalculs, anomalies, écart comptable, liste d'inventaire.",
+   "en": "Recomputations, anomalies, ledger gap, physical list."
+  },
+  "example": {
+   "fr": "Véhicule de 24 000 sur 5 ans, acquis le 1er juillet : 2 400 la première année, pas 4 800.",
+   "en": "Vehicle of 24,000 over 5 years, acquired on 1 July: 2,400 in the first year, not 4,800."
+  },
+  "validation": {
+   "fr": "Valeur brute − amortissements = valeur nette comptable.",
+   "en": "Gross value − depreciation = net book value."
+  },
+  "mistakes": {
+   "fr": [
+    "Garder à l'actif un matériel jeté.",
+    "Oublier le prorata."
+   ],
+   "en": [
+    "Keeping scrapped equipment as an asset.",
+    "Forgetting the pro rata."
+   ]
+  },
+  "tip": {
+   "fr": "Allez voir cinq biens au hasard. Le registre et la réalité divergent vite.",
+   "en": "Go and see five random items. Register and reality soon diverge."
+  }
+ },
+ {
+  "id": "GR-FIN-019",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Restitution et préparation",
+   "en": "Reporting and preparation"
+  },
+  "title": {
+   "fr": "Produire un rapport financier mensuel",
+   "en": "Produce a monthly financial report"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Construire un rapport court, stable et lié aux décisions.",
+   "en": "Build a short, stable, decision-oriented report."
+  },
+  "variables": [
+   "TRIAL_BALANCE",
+   "BUDGET_DATA",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis les sections que {{TARGET_AUDIENCE}} utilise vraiment.",
+    "Calcule résultat, trésorerie, écarts et tendance.",
+    "Écris un message par page.",
+    "Ajoute les limites : estimations, données manquantes."
+   ],
+   "en": [
+    "Choose the sections {{TARGET_AUDIENCE}} really uses.",
+    "Compute profit, cash, variances and trend.",
+    "Write one message per page.",
+    "Add limits: estimates, missing data."
+   ]
+  },
+  "output": {
+   "fr": "Plan de quatre pages, tableaux, messages, limites.",
+   "en": "Four-page outline, tables, messages, limits."
+  },
+  "example": {
+   "fr": "Page 1 : « Le résultat baisse de moitié, la marge brute explique l'essentiel. »",
+   "en": "Page 1: \"Profit is halved, mostly because of gross margin.\""
+  },
+  "validation": {
+   "fr": "Tous les totaux viennent de la même balance.",
+   "en": "All totals come from the same trial balance."
+  },
+  "mistakes": {
+   "fr": [
+    "Changer la présentation chaque mois.",
+    "Envoyer vingt pages « pour information »."
+   ],
+   "en": [
+    "Changing the layout every month.",
+    "Sending twenty pages \"for information\"."
+   ]
+  },
+  "tip": {
+   "fr": "Supprimez une page et attendez. Si personne ne la réclame, elle était morte.",
+   "en": "Remove a page and wait. If nobody asks for it, it was dead."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-020",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Restitution et préparation",
+   "en": "Reporting and preparation"
+  },
+  "title": {
+   "fr": "Préparer un dossier pour l'auditeur",
+   "en": "Prepare a file for the auditor"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Réunir preuves et explications avant les demandes de l'auditeur.",
+   "en": "Gather evidence and explanations before the auditor asks."
+  },
+  "variables": [
+   "TRIAL_BALANCE",
+   "MATERIALITY",
+   "KNOWN_ISSUES"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les comptes significatifs et leur variation.",
+    "Associe chaque solde à une justification.",
+    "Prépare une note par jugement ou estimation.",
+    "Signale les points faibles soi-même."
+   ],
+   "en": [
+    "List significant accounts and their change.",
+    "Match each balance with support.",
+    "Prepare a note per judgement or estimate.",
+    "Flag weak points yourself."
+   ]
+  },
+  "output": {
+   "fr": "Table compte, justificatif, responsable, état ; notes ; points faibles.",
+   "en": "Table of account, support, owner, status; notes; weak points."
+  },
+  "example": {
+   "fr": "Clients 371 000 : balance âgée, 10 confirmations, note sur C007.",
+   "en": "Receivables 371,000: aged balance, 10 confirmations, note on C007."
+  },
+  "validation": {
+   "fr": "Une personne extérieure retrouve chaque pièce en deux minutes.",
+   "en": "An outsider finds each document in two minutes."
+  },
+  "mistakes": {
+   "fr": [
+    "Attendre la liste de l'auditeur.",
+    "Cacher une erreur connue."
+   ],
+   "en": [
+    "Waiting for the auditor's list.",
+    "Hiding a known error."
+   ]
+  },
+  "tip": {
+   "fr": "Annoncez vos trois faiblesses en premier. Le reste de la mission change de ton.",
+   "en": "Announce your three weaknesses first. The rest of the audit changes tone."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-FIN-021",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Restitution et préparation",
+   "en": "Reporting and preparation"
+  },
+  "title": {
+   "fr": "Évaluer un investissement",
+   "en": "Evaluate an investment"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Comparer un investissement à d'autres avec valeur actuelle et risque.",
+   "en": "Compare an investment with others using present value and risk."
+  },
+  "variables": [
+   "CASH_FLOWS",
+   "DISCOUNT_RATE",
+   "SCENARIO_ASSUMPTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que les flux sont différentiels et après impôt.",
+    "Calcule valeur actuelle nette, taux de rendement et délai de retour.",
+    "Teste les deux hypothèses les plus sensibles.",
+    "Donne la condition qui rend le projet neutre."
+   ],
+   "en": [
+    "Check that flows are incremental and after tax.",
+    "Compute net present value, rate of return and payback.",
+    "Test the two most sensitive assumptions.",
+    "Give the condition that makes the project neutral."
+   ]
+  },
+  "output": {
+   "fr": "Calcul détaillé, sensibilité, condition neutre, avis prudent.",
+   "en": "Detailed calculation, sensitivity, break-even condition, careful opinion."
+  },
+  "example": {
+   "fr": "−50 000 puis 15 000 par an pendant 5 ans à 8 % : valeur actuelle nette de 9 891. Neutre à 12 523 par an.",
+   "en": "−50,000 then 15,000 a year for 5 years at 8%: net present value of 9,891. Neutral at 12,523 a year."
+  },
+  "validation": {
+   "fr": "Refaites la valeur actuelle dans Excel avec le premier flux hors formule.",
+   "en": "Redo the present value in Excel with the first flow outside the formula."
+  },
+  "mistakes": {
+   "fr": [
+    "Placer l'année 0 dans la fonction VAN.",
+    "Oublier l'entretien annuel."
+   ],
+   "en": [
+    "Putting year 0 inside the NPV function.",
+    "Forgetting annual maintenance."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez toujours : « et si nous ne faisons rien ? ». C'est aussi une option chiffrable.",
+   "en": "Always ask: \"what if we do nothing?\" It is an option you can price too."
+  }
+ },
+ {
+  "id": "GR-FIN-022",
+  "category": "09-Finance-Accounting",
+  "collection": "business",
+  "topic": {
+   "fr": "Restitution et préparation",
+   "en": "Reporting and preparation"
+  },
+  "title": {
+   "fr": "Expliquer un état financier à un non-financier",
+   "en": "Explain a financial statement to a non-financial person"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "accountant",
+   "cfo",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Rendre un compte de résultat ou un bilan clair pour un responsable opérationnel.",
+   "en": "Make an income statement or balance sheet clear to an operations manager."
+  },
+  "variables": [
+   "FINANCIAL_STATEMENTS",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis cinq lignes liées au travail du lecteur.",
+    "Explique chacune avec un exemple de son service.",
+    "Montre comment ses décisions déplacent ces lignes.",
+    "Termine par deux questions utiles à poser."
+   ],
+   "en": [
+    "Choose five lines linked to the reader's work.",
+    "Explain each with an example from their department.",
+    "Show how their decisions move these lines.",
+    "End with two useful questions to ask."
+   ]
+  },
+  "output": {
+   "fr": "Fiche d'une page, sans jargon non expliqué.",
+   "en": "One-page sheet without unexplained jargon."
+  },
+  "example": {
+   "fr": "« Stocks : 298 000. C'est de l'argent posé sur vos étagères, 88 000 de plus que l'an dernier. »",
+   "en": "\"Inventory: 298,000. It is money sitting on your shelves, 88,000 more than last year.\""
+  },
+  "validation": {
+   "fr": "Le lecteur explique la fiche à un collègue.",
+   "en": "The reader explains the sheet to a colleague."
+  },
+  "mistakes": {
+   "fr": [
+    "Commencer par le total du bilan.",
+    "Simplifier jusqu'à confondre vente et encaissement."
+   ],
+   "en": [
+    "Starting with the balance sheet total.",
+    "Simplifying until sale and receipt are confused."
+   ]
+  },
+  "tip": {
+   "fr": "Partez de leur métier, pas de votre plan de comptes.",
+   "en": "Start from their job, not from your chart of accounts."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ }
+]

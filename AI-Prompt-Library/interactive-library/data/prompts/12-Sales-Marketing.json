@@ -1,0 +1,792 @@
+[
+ {
+  "id": "GR-SAL-001",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Ventes",
+   "en": "Sales"
+  },
+  "title": {
+   "fr": "Rédiger une proposition commerciale convaincante",
+   "en": "Write a convincing sales proposal"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Construire une offre centrée sur le problème du client, sans promesse intenable.",
+   "en": "Build an offer centred on the customer's problem, without unkeepable promises."
+  },
+  "variables": [
+   "CUSTOMER_NEED",
+   "OFFER_DESCRIPTION",
+   "PROOF_POINTS",
+   "PRICING_ELEMENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule le besoin avec les mots du client.",
+    "Relie chaque élément de l'offre à un besoin exprimé.",
+    "Appuie chaque bénéfice sur {{PROOF_POINTS}}.",
+    "Présente prix, périmètre, exclusions et prochaine étape."
+   ],
+   "en": [
+    "Restate the need in the customer's words.",
+    "Link each offer element to a stated need.",
+    "Support each benefit with {{PROOF_POINTS}}.",
+    "Present price, scope, exclusions and next step."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne crée ni référence client, ni résultat chiffré."
+   ],
+   "en": [
+    "Do not make up any customer reference or quantified result."
+   ]
+  },
+  "output": {
+   "fr": "Proposition de deux pages, tableau besoin et réponse, points à confirmer.",
+   "en": "Two-page proposal, need-answer table, points to confirm."
+  },
+  "example": {
+   "fr": "Besoin : « nous attendons les chiffres dix jours ». Réponse : rapport actualisé chaque nuit. Exclusion : reprise de l'historique avant 2023.",
+   "en": "Need: \"we wait ten days for the figures\". Answer: report refreshed nightly. Exclusion: history before 2023."
+  },
+  "validation": {
+   "fr": "Le client retrouve ses propres mots dans la première page.",
+   "en": "Customers find their own words on the first page."
+  },
+  "mistakes": {
+   "fr": [
+    "Commencer par l'histoire de votre entreprise.",
+    "Oublier ce qui n'est pas inclus."
+   ],
+   "en": [
+    "Starting with your company's history.",
+    "Forgetting what is not included."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez les exclusions noir sur blanc. Elles évitent la dispute du troisième mois.",
+   "en": "Write exclusions in plain sight. They prevent the third-month dispute."
+  }
+ },
+ {
+  "id": "GR-SAL-002",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Ventes",
+   "en": "Sales"
+  },
+  "title": {
+   "fr": "Préparer un rendez-vous client",
+   "en": "Prepare a customer meeting"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Arriver avec les bonnes questions et une étape suivante en tête.",
+   "en": "Arrive with the right questions and a next step in mind."
+  },
+  "variables": [
+   "CUSTOMER_PROFILE",
+   "MEETING_DESCRIPTION",
+   "OFFER_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Résume ce que l'on sait et ce que l'on suppose sur le client.",
+    "Écris six questions ouvertes.",
+    "Prépare une réponse aux trois objections probables.",
+    "Propose l'engagement à obtenir en fin de rendez-vous."
+   ],
+   "en": [
+    "Summarise what is known and assumed about the customer.",
+    "Write six open questions.",
+    "Prepare an answer to the three likely objections.",
+    "Suggest the commitment to obtain at the end."
+   ]
+  },
+  "output": {
+   "fr": "Fiche d'une page à relire dix minutes avant.",
+   "en": "One-page sheet to reread ten minutes before."
+  },
+  "example": {
+   "fr": "Question : « Que se passe-t-il chez vous quand un stock tombe à zéro ? »",
+   "en": "Question: \"What happens in your company when a stock hits zero?\""
+  },
+  "validation": {
+   "fr": "Les suppositions sont marquées comme telles.",
+   "en": "Assumptions are marked as such."
+  },
+  "mistakes": {
+   "fr": [
+    "Préparer un discours plutôt que des questions.",
+    "Partir sans date de suite."
+   ],
+   "en": [
+    "Preparing a speech rather than questions.",
+    "Leaving without a follow-up date."
+   ]
+  },
+  "tip": {
+   "fr": "Comptez votre temps de parole. Au-delà de la moitié, vous présentez au lieu de comprendre.",
+   "en": "Count your speaking time. Beyond half, you are presenting instead of understanding."
+  }
+ },
+ {
+  "id": "GR-SAL-003",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Ventes",
+   "en": "Sales"
+  },
+  "title": {
+   "fr": "Analyser un portefeuille d'opportunités",
+   "en": "Analyse a sales pipeline"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Estimer un portefeuille réaliste et repérer les affaires qui dorment.",
+   "en": "Estimate a realistic pipeline and spot sleeping deals."
+  },
+  "variables": [
+   "PIPELINE_DATA",
+   "STAGE_DEFINITIONS",
+   "TIME_HORIZON"
+  ],
+  "steps": {
+   "fr": [
+    "Contrôle les dates dépassées et les affaires sans activité.",
+    "Calcule le portefeuille brut et pondéré.",
+    "Compare l'âge des affaires au délai habituel.",
+    "Propose cinq actions prioritaires."
+   ],
+   "en": [
+    "Check overdue dates and inactive deals.",
+    "Compute gross and weighted pipeline.",
+    "Compare deal age with the usual cycle.",
+    "Suggest five priority actions."
+   ]
+  },
+  "output": {
+   "fr": "Tableau par étape, affaires à risque, prévision en fourchette, actions.",
+   "en": "Table by stage, deals at risk, range forecast, actions."
+  },
+  "example": {
+   "fr": "1,2 M brut, 430 k pondéré, dont 180 k sans contact depuis 60 jours : prévision prudente 250 k.",
+   "en": "1.2M gross, 430k weighted, of which 180k without contact for 60 days: cautious forecast 250k."
+  },
+  "validation": {
+   "fr": "Comparez les probabilités utilisées au taux de réussite réel.",
+   "en": "Compare the probabilities used with the actual win rate."
+  },
+  "mistakes": {
+   "fr": [
+    "Garder une affaire « presque gagnée » depuis un an.",
+    "Confondre pondéré et certain."
+   ],
+   "en": [
+    "Keeping a deal \"almost won\" for a year.",
+    "Mistaking weighted for certain."
+   ]
+  },
+  "tip": {
+   "fr": "Fermez les affaires mortes. Le portefeuille baisse, la prévision s'améliore.",
+   "en": "Close dead deals. The pipeline falls, the forecast improves."
+  }
+ },
+ {
+  "id": "GR-SAL-004",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Ventes",
+   "en": "Sales"
+  },
+  "title": {
+   "fr": "Détecter les clients qui risquent de partir",
+   "en": "Detect customers at risk of leaving"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Lister les clients dont le rythme d'achat change, avec une action.",
+   "en": "List customers whose buying rhythm changes, with an action."
+  },
+  "variables": [
+   "SALES_DATA",
+   "INACTIVITY_RULE"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule pour chaque client l'intervalle habituel entre commandes.",
+    "Compare avec le délai depuis la dernière.",
+    "Classe par valeur annuelle menacée.",
+    "Prépare une question ouverte pour l'appel."
+   ],
+   "en": [
+    "Compute each customer's usual gap between orders.",
+    "Compare with time since the last one.",
+    "Rank by annual value at risk.",
+    "Prepare an open question for the call."
+   ]
+  },
+  "output": {
+   "fr": "Liste triée, raison du signal, question, limite de la méthode.",
+   "en": "Sorted list, reason for the signal, question, method limit."
+  },
+  "example": {
+   "fr": "Client C044 : une commande tous les 37 jours en moyenne, silence de 238 jours, environ 21 000 par an.",
+   "en": "Customer C044: one order every 37 days on average, silent for 238 days, about 21,000 a year."
+  },
+  "validation": {
+   "fr": "Vérifiez que les retours et doublons sont exclus.",
+   "en": "Check that returns and duplicates are excluded."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser 90 jours pour tous.",
+    "Appeler en disant « vous n'achetez plus »."
+   ],
+   "en": [
+    "Using 90 days for everyone.",
+    "Calling to say \"you no longer buy\"."
+   ]
+  },
+  "tip": {
+   "fr": "Un client régulier qui s'arrête une fois mérite un appel, pas une enquête.",
+   "en": "A regular customer who stops once deserves a call, not a survey."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SAL-005",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Ventes",
+   "en": "Sales"
+  },
+  "title": {
+   "fr": "Trouver des ventes complémentaires pertinentes",
+   "en": "Find relevant cross-sales"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Proposer à un client un produit utile à partir d'achats comparables.",
+   "en": "Offer a customer a useful product based on comparable purchases."
+  },
+  "variables": [
+   "SALES_DATA",
+   "PRODUCT_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Repère les produits achetés ensemble par des clients comparables.",
+    "Mesure la fréquence et le nombre de clients concernés.",
+    "Écarte les associations évidentes ou trop rares.",
+    "Écris une phrase d'approche utile au client."
+   ],
+   "en": [
+    "Spot products bought together by comparable customers.",
+    "Measure frequency and number of customers.",
+    "Drop obvious or too rare associations.",
+    "Write an approach useful to the customer."
+   ]
+  },
+  "output": {
+   "fr": "Table client, produit suggéré, preuve, phrase, prudence.",
+   "en": "Table of customer, suggested product, evidence, sentence, caution."
+  },
+  "example": {
+   "fr": "12 des 19 premiers clients ont acheté P06 et P23 au second semestre 2025. C007 et C009 n'ont acheté que P06.",
+   "en": "12 of the top 19 customers bought P06 and P23 in the second half of 2025. C007 and C009 bought only P06."
+  },
+  "validation": {
+   "fr": "L'association repose sur au moins dix clients.",
+   "en": "The association rests on at least ten customers."
+  },
+  "mistakes": {
+   "fr": [
+    "Proposer un produit déjà acheté.",
+    "Tirer une règle de deux clients."
+   ],
+   "en": [
+    "Offering a product already bought.",
+    "Drawing a rule from two customers."
+   ]
+  },
+  "tip": {
+   "fr": "La question à poser : « ce produit lui serait-il vraiment utile ? » Sinon, n'appelez pas.",
+   "en": "The question to ask: \"would this product really help them?\" If not, do not call."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SAL-006",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Ventes",
+   "en": "Sales"
+  },
+  "title": {
+   "fr": "Répondre aux objections sur le prix",
+   "en": "Answer price objections"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Répondre avec calme et valeur, sans céder de remise par réflexe.",
+   "en": "Answer calmly with value, without a reflex discount."
+  },
+  "variables": [
+   "OBJECTION_TEXT",
+   "OFFER_DESCRIPTION",
+   "PROOF_POINTS",
+   "NEGOTIATION_LIMITS"
+  ],
+  "steps": {
+   "fr": [
+    "Identifie la vraie objection : budget, valeur, concurrence ou moment.",
+    "Pose une question avant de répondre.",
+    "Propose un échange plutôt qu'une remise.",
+    "Indique quand se retirer."
+   ],
+   "en": [
+    "Identify the real objection: budget, value, competition or timing.",
+    "Ask a question before answering.",
+    "Offer a trade rather than a discount.",
+    "State when to walk away."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Respecte {{NEGOTIATION_LIMITS}} et ne propose rien au-delà."
+   ],
+   "en": [
+    "Respect {{NEGOTIATION_LIMITS}} and offer nothing beyond."
+   ]
+  },
+  "output": {
+   "fr": "Trois réponses courtes, échange possible, limite.",
+   "en": "Three short answers, possible trade, limit."
+  },
+  "example": {
+   "fr": "« Par rapport à quoi ? » puis « Nous pouvons réduire le périmètre au premier site ».",
+   "en": "\"Compared with what?\" then \"We can reduce the scope to the first site\"."
+  },
+  "validation": {
+   "fr": "Chaque concession a une contrepartie.",
+   "en": "Each concession has something in return."
+  },
+  "mistakes": {
+   "fr": [
+    "Baisser le prix avant d'avoir compris.",
+    "Critiquer le concurrent."
+   ],
+   "en": [
+    "Cutting the price before understanding.",
+    "Criticising the competitor."
+   ]
+  },
+  "tip": {
+   "fr": "Une remise accordée tout de suite dit que le premier prix n'était pas sérieux.",
+   "en": "An immediate discount says the first price was not serious."
+  }
+ },
+ {
+  "id": "GR-SAL-007",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Marketing et communication",
+   "en": "Marketing and communication"
+  },
+  "title": {
+   "fr": "Écrire une publication LinkedIn utile",
+   "en": "Write a useful LinkedIn post"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Partager une idée concrète avec votre voix, sans formules creuses.",
+   "en": "Share a concrete idea in your own voice, without hollow phrases."
+  },
+  "variables": [
+   "MAIN_IDEA",
+   "REAL_EXPERIENCE",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Trouve l'idée unique et la phrase qui l'ouvre.",
+    "Raconte à partir de {{REAL_EXPERIENCE}}, rien d'autre.",
+    "Donne un conseil applicable le jour même.",
+    "Propose trois ouvertures et une question sincère."
+   ],
+   "en": [
+    "Find the single idea and its opening sentence.",
+    "Tell it from {{REAL_EXPERIENCE}}, nothing else.",
+    "Give advice usable the same day.",
+    "Suggest three openings and one sincere question."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'invente ni anecdote, ni chiffre, ni témoignage."
+   ],
+   "en": [
+    "Do not make up any anecdote, figure or testimonial."
+   ]
+  },
+  "output": {
+   "fr": "Publication de 150 mots au plus, trois ouvertures, version courte.",
+   "en": "Post of 150 words at most, three openings, short version."
+  },
+  "example": {
+   "fr": "Ouverture : « Le rapport était juste. Personne ne l'ouvrait. »",
+   "en": "Opening: \"The report was correct. Nobody opened it.\""
+  },
+  "validation": {
+   "fr": "Lisez-la à voix haute : la diriez-vous ainsi ?",
+   "en": "Read it aloud: would you say it that way?"
+  },
+  "mistakes": {
+   "fr": [
+    "Cinq mots-dièse et dix émojis.",
+    "Finir par « Et vous, qu'en pensez-vous ? » sans raison."
+   ],
+   "en": [
+    "Five hashtags and ten emojis.",
+    "Ending with \"What about you?\" for no reason."
+   ]
+  },
+  "tip": {
+   "fr": "Supprimez la première phrase. Souvent, le texte commence mieux à la deuxième.",
+   "en": "Delete the first sentence. The text often starts better at the second."
+  }
+ },
+ {
+  "id": "GR-SAL-008",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Marketing et communication",
+   "en": "Marketing and communication"
+  },
+  "title": {
+   "fr": "Construire un plan de contenu sur un mois",
+   "en": "Build a one-month content plan"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Planifier des contenus réguliers liés à une expertise réelle.",
+   "en": "Plan regular content linked to genuine expertise."
+  },
+  "variables": [
+   "EXPERTISE_AREAS",
+   "TARGET_AUDIENCE",
+   "AVAILABLE_TIME"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les questions réelles que pose {{TARGET_AUDIENCE}}.",
+    "Croise-les avec {{EXPERTISE_AREAS}}.",
+    "Répartis en formats variés selon {{AVAILABLE_TIME}}.",
+    "Prévois la réutilisation de chaque contenu."
+   ],
+   "en": [
+    "List real questions asked by {{TARGET_AUDIENCE}}.",
+    "Cross them with {{EXPERTISE_AREAS}}.",
+    "Spread across formats within {{AVAILABLE_TIME}}.",
+    "Plan reuse of each piece."
+   ]
+  },
+  "output": {
+   "fr": "Calendrier : date, question, format, message, réutilisation, durée.",
+   "en": "Calendar: date, question, format, message, reuse, time."
+  },
+  "example": {
+   "fr": "Semaine 1 : « Pourquoi mon total est-il faux ? » Court article, puis trois captures commentées.",
+   "en": "Week 1: \"Why is my total wrong?\" Short article, then three annotated screenshots."
+  },
+  "validation": {
+   "fr": "Chaque sujet répond à une question vraiment posée.",
+   "en": "Each topic answers a question really asked."
+  },
+  "mistakes": {
+   "fr": [
+    "Prévoir trente publications et tenir quatre jours.",
+    "Ne parler que de soi."
+   ],
+   "en": [
+    "Planning thirty posts and lasting four days.",
+    "Talking only about yourself."
+   ]
+  },
+  "tip": {
+   "fr": "Deux contenus par semaine pendant six mois valent mieux qu'un mois héroïque.",
+   "en": "Two pieces a week for six months beat one heroic month."
+  }
+ },
+ {
+  "id": "GR-SAL-009",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Marketing et communication",
+   "en": "Marketing and communication"
+  },
+  "title": {
+   "fr": "Clarifier son positionnement professionnel",
+   "en": "Clarify your professional positioning"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Formuler en une phrase ce que l'on fait, pour qui et avec quelle preuve.",
+   "en": "State in one sentence what you do, for whom and with what evidence."
+  },
+  "variables": [
+   "PROFESSIONAL_BACKGROUND",
+   "PROOF_POINTS",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Relève les problèmes résolus plusieurs fois.",
+    "Identifie ce qui distingue la personne, avec une preuve.",
+    "Écris trois formulations simples.",
+    "Décline la meilleure en titre, résumé et présentation orale."
+   ],
+   "en": [
+    "List problems solved repeatedly.",
+    "Identify what sets the person apart with evidence.",
+    "Write three simple wordings.",
+    "Turn the best into headline, summary and spoken pitch."
+   ]
+  },
+  "output": {
+   "fr": "Trois phrases, version retenue, trois déclinaisons, preuves manquantes.",
+   "en": "Three sentences, chosen version, three variants, missing evidence."
+  },
+  "example": {
+   "fr": "« J'aide les équipes finance à obtenir leur rapport mensuel le deuxième jour ouvré. »",
+   "en": "\"I help finance teams get their monthly report on the second working day.\""
+  },
+  "validation": {
+   "fr": "Une personne extérieure au métier comprend.",
+   "en": "Someone outside the field understands."
+  },
+  "mistakes": {
+   "fr": [
+    "Aligner « passionné, dynamique, expert ».",
+    "Vouloir parler à tout le monde."
+   ],
+   "en": [
+    "Stringing \"passionate, dynamic, expert\".",
+    "Trying to speak to everyone."
+   ]
+  },
+  "tip": {
+   "fr": "Si un concurrent peut signer la même phrase, elle ne vous décrit pas.",
+   "en": "If a competitor could sign the same sentence, it does not describe you."
+  }
+ },
+ {
+  "id": "GR-SAL-010",
+  "category": "12-Sales-Marketing",
+  "collection": "genai",
+  "topic": {
+   "fr": "Marketing et communication",
+   "en": "Marketing and communication"
+  },
+  "title": {
+   "fr": "Évaluer les résultats d'une campagne",
+   "en": "Assess a campaign's results"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "sales",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Juger une campagne sur sa contribution réelle, pas sur les clics.",
+   "en": "Judge a campaign on real contribution, not on clicks."
+  },
+  "variables": [
+   "CAMPAIGN_DATA",
+   "CAMPAIGN_GOAL",
+   "COST_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Relie dépenses, contacts, ventes et marge.",
+    "Calcule coût par contact utile et par client gagné.",
+    "Compare avec une période ou un groupe sans campagne.",
+    "Conclus : poursuivre, corriger, arrêter."
+   ],
+   "en": [
+    "Link spending, leads, sales and margin.",
+    "Compute cost per useful lead and per customer won.",
+    "Compare with a period or group without the campaign.",
+    "Conclude: continue, fix, stop."
+   ]
+  },
+  "output": {
+   "fr": "Entonnoir, coûts, comparaison, décision, limites.",
+   "en": "Funnel, costs, comparison, decision, limits."
+  },
+  "example": {
+   "fr": "5 000 dépensés, 20 clients gagnés, marge 4 200 la première année : utile seulement si les clients restent.",
+   "en": "5,000 spent, 20 customers won, 4,200 margin in the first year: worthwhile only if they stay."
+  },
+  "validation": {
+   "fr": "Les ventes attribuées auraient-elles eu lieu sans campagne ?",
+   "en": "Would the attributed sales have happened without the campaign?"
+  },
+  "mistakes": {
+   "fr": [
+    "Célébrer les impressions.",
+    "Oublier le temps passé dans les coûts."
+   ],
+   "en": [
+    "Celebrating impressions.",
+    "Forgetting time spent in costs."
+   ]
+  },
+  "tip": {
+   "fr": "Décidez du seuil d'arrêt avant le lancement. Après, on trouve toujours une excuse.",
+   "en": "Set the stop threshold before launch. Afterwards there is always an excuse."
+  }
+ }
+]

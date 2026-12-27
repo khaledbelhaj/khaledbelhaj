@@ -1,0 +1,959 @@
+[
+ {
+  "id": "GR-DAT-001",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Explorer et comprendre",
+   "en": "Explore and understand"
+  },
+  "title": {
+   "fr": "Explorer un jeu de données inconnu",
+   "en": "Explore an unknown dataset"
+  },
+  "level": 1,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Comprendre la structure, la qualité et le potentiel d'un fichier avant toute analyse.",
+   "en": "Understand a file's structure, quality and potential before any analysis."
+  },
+  "variables": [
+   "DATA_DESCRIPTION",
+   "SAMPLE_ROWS"
+  ],
+  "steps": {
+   "fr": [
+    "Dis ce que représente une ligne et comment le vérifier.",
+    "Décris chaque colonne : type, vides, valeurs distinctes, étendue.",
+    "Liste les anomalies visibles et leur gravité.",
+    "Propose cinq questions auxquelles ces données peuvent répondre, et deux auxquelles elles ne peuvent pas."
+   ],
+   "en": [
+    "Say what a row represents and how to check it.",
+    "Describe each column: type, blanks, distinct values, range.",
+    "List visible anomalies and their severity.",
+    "Suggest five questions this data can answer and two it cannot."
+   ]
+  },
+  "output": {
+   "fr": "Fiche du jeu, dictionnaire, anomalies, questions.",
+   "en": "Dataset sheet, dictionary, anomalies, questions."
+  },
+  "example": {
+   "fr": "Une ligne = une commande. 12 numéros répétés. Ne peut pas répondre : pourquoi un client n'achète plus.",
+   "en": "One row = one order. 12 repeated numbers. Cannot answer: why a customer stopped buying."
+  },
+  "validation": {
+   "fr": "Le nombre de lignes et un total connu concordent.",
+   "en": "Row count and a known total match."
+  },
+  "mistakes": {
+   "fr": [
+    "Faire un graphique avant d'avoir compté les lignes.",
+    "Croire le nom d'une colonne."
+   ],
+   "en": [
+    "Charting before counting rows.",
+    "Trusting a column name."
+   ]
+  },
+  "tip": {
+   "fr": "Lisez vingt lignes au hasard à l'œil nu. Aucun outil ne remplace cela.",
+   "en": "Read twenty random rows with your own eyes. No tool replaces that."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAT-002",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Explorer et comprendre",
+   "en": "Explore and understand"
+  },
+  "title": {
+   "fr": "Traiter les valeurs manquantes avec méthode",
+   "en": "Handle missing values methodically"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Choisir pour chaque colonne entre laisser vide, exclure ou estimer.",
+   "en": "Choose for each column between leaving blank, excluding or estimating."
+  },
+  "variables": [
+   "COLUMN_PROFILE",
+   "BUSINESS_QUESTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche si l'absence est aléatoire ou liée à un groupe.",
+    "Compare les effets de chaque traitement sur le résultat.",
+    "Recommande un choix par colonne.",
+    "Garde un indicateur des valeurs complétées."
+   ],
+   "en": [
+    "Look for whether absence is random or linked to a group.",
+    "Compare each treatment's effect on the result.",
+    "Recommend a choice per column.",
+    "Keep a flag for filled values."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne remplace jamais un vide par zéro sans justification métier."
+   ],
+   "en": [
+    "Never replace a blank with zero without a business reason."
+   ]
+  },
+  "output": {
+   "fr": "Table colonne, cause probable, traitement, effet, réserve.",
+   "en": "Table of column, likely cause, treatment, effect, caveat."
+  },
+  "example": {
+   "fr": "Septembre vide pour un seul service : fichier non reçu, pas une dépense nulle.",
+   "en": "September blank for a single department: file not received, not zero spending."
+  },
+  "validation": {
+   "fr": "Refaites le calcul avec un autre traitement : la conclusion tient-elle ?",
+   "en": "Redo the calculation with another treatment: does the conclusion hold?"
+  },
+  "mistakes": {
+   "fr": [
+    "Tout remplacer par la moyenne.",
+    "Supprimer les lignes et ne pas le dire."
+   ],
+   "en": [
+    "Replacing everything by the average.",
+    "Deleting rows and not saying so."
+   ]
+  },
+  "tip": {
+   "fr": "La question n'est pas « combien », mais « pourquoi manque-t-il ? ».",
+   "en": "The question is not \"how many\" but \"why is it missing?\"."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAT-003",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Explorer et comprendre",
+   "en": "Explore and understand"
+  },
+  "title": {
+   "fr": "Repérer des valeurs aberrantes et les interpréter",
+   "en": "Spot outliers and interpret them"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Distinguer erreur de saisie, cas rare et signal important.",
+   "en": "Tell entry errors, rare cases and important signals apart."
+  },
+  "variables": [
+   "DATA_COLUMN",
+   "DATA_DESCRIPTION",
+   "BUSINESS_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis une méthode adaptée à la forme de la distribution.",
+    "Compare au sein du même groupe, pas au total.",
+    "Classe chaque cas : erreur probable, rare mais vrai, à examiner.",
+    "Indique l'effet de leur retrait sur la conclusion."
+   ],
+   "en": [
+    "Choose a method suited to the shape of the distribution.",
+    "Compare within the same group, not overall.",
+    "Classify each case: likely error, rare but true, to review.",
+    "State the effect of removing them on the conclusion."
+   ]
+  },
+  "output": {
+   "fr": "Méthode, cas classés, effet du retrait, questions à poser.",
+   "en": "Method, classified cases, removal effect, questions to ask."
+  },
+  "example": {
+   "fr": "Un prix de 184,30 au lieu d'environ 320 dans 21 commandes, toutes sur P11 : pas une faute de frappe, une remise sous le coût (204,80).",
+   "en": "A price of 184.30 instead of about 320 on 21 orders, all for P11: not a typo, a discount below cost (204.80)."
+  },
+  "validation": {
+   "fr": "Retournez au document d'origine pour trois cas.",
+   "en": "Go back to the source document for three cases."
+  },
+  "mistakes": {
+   "fr": [
+    "Supprimer tout ce qui dépasse trois écarts types.",
+    "Chercher les valeurs hautes et oublier les basses."
+   ],
+   "en": [
+    "Deleting everything beyond three standard deviations.",
+    "Looking for high values and forgetting low ones."
+   ]
+  },
+  "tip": {
+   "fr": "La valeur étrange est souvent la plus intéressante du fichier.",
+   "en": "The odd value is often the most interesting one in the file."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAT-004",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Explorer et comprendre",
+   "en": "Explore and understand"
+  },
+  "title": {
+   "fr": "Décomposer une évolution par contribution",
+   "en": "Break down a change by contribution"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Expliquer d'où vient une hausse ou une baisse globale.",
+   "en": "Explain where an overall rise or fall comes from."
+  },
+  "variables": [
+   "DATA_DESCRIPTION",
+   "PERIOD_CURRENT",
+   "PERIOD_REFERENCE",
+   "ANALYSIS_DIMENSION"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule la contribution de chaque élément en points de croissance.",
+    "Vérifie que la somme égale l'évolution totale.",
+    "Distingue effet de volume, de prix et de mélange si possible.",
+    "Formule trois phrases, de la plus à la moins importante."
+   ],
+   "en": [
+    "Compute each item's contribution in growth points.",
+    "Check that the sum equals total change.",
+    "Separate volume, price and mix effects if possible.",
+    "Write three sentences, from most to least important."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des contributions, contrôle, trois phrases.",
+   "en": "Contribution table, check, three sentences."
+  },
+  "example": {
+   "fr": "+12,2 % : Sud +6,5 points, Export +4,4, Centre +2,4, Nord −1,2. Somme : 12,2 après arrondi.",
+   "en": "+12.2%: South +6.5 points, Export +4.4, Centre +2.4, North −1.2. Sum: 12.2 after rounding."
+  },
+  "validation": {
+   "fr": "La somme des contributions égale l'évolution.",
+   "en": "The sum of contributions equals the change."
+  },
+  "mistakes": {
+   "fr": [
+    "Citer le plus fort pourcentage d'un très petit élément.",
+    "Faire la moyenne des évolutions."
+   ],
+   "en": [
+    "Quoting the highest percentage of a tiny item.",
+    "Averaging the changes."
+   ]
+  },
+  "tip": {
+   "fr": "Parlez en points de contribution. Les pourcentages isolés trompent.",
+   "en": "Speak in contribution points. Isolated percentages mislead."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAT-005",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Explorer et comprendre",
+   "en": "Explore and understand"
+  },
+  "title": {
+   "fr": "Vérifier une corrélation avant d'en parler",
+   "en": "Check a correlation before mentioning it"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Éviter de présenter une coïncidence comme une cause.",
+   "en": "Avoid presenting a coincidence as a cause."
+  },
+  "variables": [
+   "CLAIM",
+   "DATA_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Regarde la forme du nuage de points, pas seulement le coefficient.",
+    "Cherche une troisième variable et un effet de tendance commune.",
+    "Teste la relation par sous-groupe et par période.",
+    "Propose l'expérience ou la donnée qui trancherait."
+   ],
+   "en": [
+    "Look at the scatter shape, not only the coefficient.",
+    "Look for a third variable and a shared trend.",
+    "Test the relation by subgroup and period.",
+    "Suggest the experiment or data that would settle it."
+   ]
+  },
+  "output": {
+   "fr": "Verdict, explications rivales, formulation honnête, test décisif.",
+   "en": "Verdict, rival explanations, honest wording, deciding test."
+  },
+  "example": {
+   "fr": "« Les clients formés achètent plus » : ils étaient peut-être déjà plus gros avant la formation.",
+   "en": "\"Trained customers buy more\": they may already have been bigger before training."
+  },
+  "validation": {
+   "fr": "La relation tient-elle dans chaque sous-groupe ?",
+   "en": "Does the relation hold in each subgroup?"
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « grâce à » au lieu de « en même temps que ».",
+    "Tester quarante paires et garder la plus belle."
+   ],
+   "en": [
+    "Writing \"thanks to\" instead of \"at the same time as\".",
+    "Testing forty pairs and keeping the best."
+   ]
+  },
+  "tip": {
+   "fr": "Remplacez « cause » par « accompagne » et relisez. Souvent, la phrase devient juste.",
+   "en": "Replace \"causes\" with \"goes with\" and reread. Often the sentence becomes true."
+  }
+ },
+ {
+  "id": "GR-DAT-006",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Explorer et comprendre",
+   "en": "Explore and understand"
+  },
+  "title": {
+   "fr": "Concevoir un test avant et après honnête",
+   "en": "Design an honest before-and-after test"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Mesurer l'effet d'une action avec un groupe de comparaison.",
+   "en": "Measure an action's effect with a comparison group."
+  },
+  "variables": [
+   "ACTION_DESCRIPTION",
+   "TARGET_MEASURE",
+   "AVAILABLE_DATA"
+  ],
+  "steps": {
+   "fr": [
+    "Écris l'hypothèse et le seuil utile avant de regarder les données.",
+    "Choisis un groupe comparable non touché par l'action.",
+    "Calcule la différence des différences.",
+    "Liste ce qui a changé en même temps."
+   ],
+   "en": [
+    "Write the hypothesis and useful threshold before looking at data.",
+    "Choose a comparable group untouched by the action.",
+    "Compute the difference in differences.",
+    "List what else changed at the same time."
+   ]
+  },
+  "output": {
+   "fr": "Protocole, calcul, limites, règle de décision.",
+   "en": "Protocol, calculation, limits, decision rule."
+  },
+  "example": {
+   "fr": "Agence formée : −12 minutes. Agence comparable : −7. Effet attribuable : environ −5 minutes.",
+   "en": "Trained branch: −12 minutes. Comparable branch: −7. Attributable effect: about −5 minutes."
+  },
+  "validation": {
+   "fr": "Les deux groupes évoluaient de la même façon avant l'action.",
+   "en": "Both groups moved the same way before the action."
+  },
+  "mistakes": {
+   "fr": [
+    "Comparer avant et après sans témoin.",
+    "Choisir la période qui arrange."
+   ],
+   "en": [
+    "Comparing before and after without a control.",
+    "Choosing the convenient period."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez à l'avance ce qui vous ferait dire « cela n'a pas marché ».",
+   "en": "Write in advance what would make you say \"it did not work\"."
+  }
+ },
+ {
+  "id": "GR-DAT-007",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyses avancées",
+   "en": "Advanced analyses"
+  },
+  "title": {
+   "fr": "Segmenter des clients de façon utile",
+   "en": "Segment customers usefully"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Créer des groupes qui entraînent des actions différentes.",
+   "en": "Create groups that lead to different actions."
+  },
+  "variables": [
+   "DATA_DESCRIPTION",
+   "SEGMENT_PURPOSE"
+  ],
+  "steps": {
+   "fr": [
+    "Pars de l'action prévue, pas de l'algorithme.",
+    "Propose d'abord une règle simple : récence, fréquence, montant.",
+    "Compare avec un regroupement statistique et juge le gain.",
+    "Décris chaque groupe et l'action associée."
+   ],
+   "en": [
+    "Start from the planned action, not the algorithm.",
+    "Suggest a simple rule first: recency, frequency, amount.",
+    "Compare with statistical clustering and judge the gain.",
+    "Describe each group and its action."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'utilise aucune donnée sensible (santé, origine, opinions) pour créer un groupe."
+   ],
+   "en": [
+    "Do not use any sensitive data (health, origin, opinions) to create a group."
+   ]
+  },
+  "output": {
+   "fr": "Règle, taille et valeur des groupes, action, stabilité.",
+   "en": "Rule, size and value of groups, action, stability."
+  },
+  "example": {
+   "fr": "Groupe « gros et silencieux » : C044, C032 et C028, au-dessus de la médiane et sans commande depuis 90 jours. Appel cette semaine.",
+   "en": "\"Large and silent\" group: C044, C032 and C028, above the median and without an order for 90 days. Call this week."
+  },
+  "validation": {
+   "fr": "La majorité des clients garde son groupe d'un trimestre à l'autre.",
+   "en": "Most customers keep their group from one quarter to the next."
+  },
+  "mistakes": {
+   "fr": [
+    "Créer sept groupes et une seule campagne.",
+    "Donner un nom flatteur à un groupe mal défini."
+   ],
+   "en": [
+    "Creating seven groups and one campaign.",
+    "Giving a flattering name to an ill-defined group."
+   ]
+  },
+  "tip": {
+   "fr": "Si deux groupes reçoivent la même action, c'est un seul groupe.",
+   "en": "If two groups get the same action, they are one group."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAT-008",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyses avancées",
+   "en": "Advanced analyses"
+  },
+  "title": {
+   "fr": "Prévoir une série mensuelle et mesurer l'erreur",
+   "en": "Forecast a monthly series and measure the error"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Produire une prévision comparée à une méthode simple.",
+   "en": "Produce a forecast compared with a simple method."
+  },
+  "variables": [
+   "MONTHLY_SERIES",
+   "FORECAST_HORIZON",
+   "KNOWN_EVENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Trace la série et repère ruptures et saisonnalité.",
+    "Crée la référence naïve : même mois de l'an dernier.",
+    "Teste une méthode plus riche sur des mois cachés.",
+    "Donne l'erreur, une fourchette et les limites."
+   ],
+   "en": [
+    "Plot the series and spot breaks and seasonality.",
+    "Create the naive baseline: same month last year.",
+    "Test a richer method on hidden months.",
+    "Give the error, a range and limits."
+   ]
+  },
+  "output": {
+   "fr": "Référence, comparaison d'erreurs, prévision avec fourchette, réserves.",
+   "en": "Baseline, error comparison, forecast with range, caveats."
+  },
+  "example": {
+   "fr": "Naïf : erreur moyenne 9 %. Méthode saisonnière : 7 %. L'écart est faible, garder la plus simple.",
+   "en": "Naive: 9% average error. Seasonal method: 7%. Small gap, keep the simplest."
+  },
+  "validation": {
+   "fr": "L'erreur est mesurée sur des mois jamais utilisés.",
+   "en": "The error is measured on months never used."
+  },
+  "mistakes": {
+   "fr": [
+    "Annoncer un chiffre sans fourchette.",
+    "Prévoir douze mois avec quatorze mois d'historique."
+   ],
+   "en": [
+    "Announcing a figure without a range.",
+    "Forecasting twelve months from fourteen months of history."
+   ]
+  },
+  "tip": {
+   "fr": "Battez d'abord la méthode naïve. Beaucoup de modèles n'y arrivent pas.",
+   "en": "Beat the naive method first. Many models fail to."
+  }
+ },
+ {
+  "id": "GR-DAT-009",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyses avancées",
+   "en": "Advanced analyses"
+  },
+  "title": {
+   "fr": "Analyser des commentaires libres",
+   "en": "Analyse free-text comments"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Transformer des avis en thèmes comptés, avec citations fidèles.",
+   "en": "Turn comments into counted themes with faithful quotations."
+  },
+  "variables": [
+   "COMMENT_LIST",
+   "ANALYSIS_GOAL"
+  ],
+  "steps": {
+   "fr": [
+    "Lis un échantillon et propose huit thèmes au plus, avec définition.",
+    "Classe chaque commentaire, plusieurs thèmes possibles.",
+    "Compte et cite deux exemples par thème.",
+    "Liste les inclassables et les propos ironiques."
+   ],
+   "en": [
+    "Read a sample and suggest at most eight themes with definitions.",
+    "Classify each comment, several themes allowed.",
+    "Count and quote two examples per theme.",
+    "List unclassifiable and ironic comments."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Retire noms, téléphones et adresses avant l'analyse."
+   ],
+   "en": [
+    "Remove names, phone numbers and addresses before analysis."
+   ]
+  },
+  "output": {
+   "fr": "Table des thèmes, comptes, citations, inclassables.",
+   "en": "Theme table, counts, quotations, unclassified."
+  },
+  "example": {
+   "fr": "« Super, encore trois jours d'attente » : ironie, thème délai, ton négatif.",
+   "en": "\"Great, three more days of waiting\": irony, delay theme, negative tone."
+  },
+  "validation": {
+   "fr": "Une personne reclasse 30 commentaires : mesurez l'accord.",
+   "en": "A person reclassifies 30 comments: measure agreement."
+  },
+  "mistakes": {
+   "fr": [
+    "Résumer sans compter.",
+    "Laisser l'IA fabriquer une citation « typique »."
+   ],
+   "en": [
+    "Summarising without counting.",
+    "Letting AI craft a \"typical\" quotation."
+   ]
+  },
+  "tip": {
+   "fr": "Recherchez chaque citation dans le fichier. Si elle n'y est pas mot pour mot, écartez-la.",
+   "en": "Search for each quotation in the file. If it is not there word for word, drop it."
+  }
+ },
+ {
+  "id": "GR-DAT-010",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyses avancées",
+   "en": "Advanced analyses"
+  },
+  "title": {
+   "fr": "Analyser les résultats d'un questionnaire",
+   "en": "Analyse survey results"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Tirer des conclusions prudentes d'une enquête.",
+   "en": "Draw careful conclusions from a survey."
+  },
+  "variables": [
+   "SURVEY_DATA",
+   "RESPONSE_RATE",
+   "BUSINESS_QUESTIONS",
+   "THRESHOLD"
+  ],
+  "steps": {
+   "fr": [
+    "Évalue qui a répondu et qui manque.",
+    "Présente la répartition des réponses, pas seulement la moyenne.",
+    "Compare les groupes assez grands seulement.",
+    "Sépare ce qui est démontré et ce qui est suggéré."
+   ],
+   "en": [
+    "Assess who answered and who is missing.",
+    "Show the distribution of answers, not just the average.",
+    "Compare only large enough groups.",
+    "Separate what is shown from what is suggested."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne publie aucun groupe de moins de {{THRESHOLD}} répondants."
+   ],
+   "en": [
+    "Do not publish any group with fewer than {{THRESHOLD}} respondents."
+   ]
+  },
+  "output": {
+   "fr": "Participation, répartition, comparaisons permises, conclusions graduées.",
+   "en": "Participation, distribution, allowed comparisons, graded conclusions."
+  },
+  "example": {
+   "fr": "Moyenne de 3,4 sur 5 : une moitié très satisfaite, l'autre très mécontente. La moyenne ne décrit personne.",
+   "en": "Average 3.4 out of 5: half very satisfied, half very unhappy. The average describes nobody."
+  },
+  "validation": {
+   "fr": "Le nombre de répondants figure à côté de chaque résultat.",
+   "en": "The number of respondents appears beside each result."
+  },
+  "mistakes": {
+   "fr": [
+    "Conclure pour tous avec 18 % de réponses.",
+    "Comparer un groupe de 6 à un groupe de 200."
+   ],
+   "en": [
+    "Concluding for everyone with an 18% response rate.",
+    "Comparing a group of 6 with one of 200."
+   ]
+  },
+  "tip": {
+   "fr": "Montrez les non-réponses. Le silence est un résultat.",
+   "en": "Show non-responses. Silence is a result."
+  }
+ },
+ {
+  "id": "GR-DAT-011",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyses avancées",
+   "en": "Advanced analyses"
+  },
+  "title": {
+   "fr": "Rédiger une conclusion d'analyse défendable",
+   "en": "Write a defensible analysis conclusion"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Transformer des résultats en message clair, avec preuves et limites.",
+   "en": "Turn results into a clear message with evidence and limits."
+  },
+  "variables": [
+   "ANALYSIS_RESULTS",
+   "TARGET_AUDIENCE",
+   "DECISION_NEEDED"
+  ],
+  "steps": {
+   "fr": [
+    "Écris la réponse en une phrase.",
+    "Appuie-la avec trois faits chiffrés au plus.",
+    "Ajoute la meilleure objection et ta réponse.",
+    "Termine par l'action et le niveau de confiance."
+   ],
+   "en": [
+    "Write the answer in one sentence.",
+    "Support it with three quantified facts at most.",
+    "Add the best objection and your answer.",
+    "End with the action and confidence level."
+   ]
+  },
+  "output": {
+   "fr": "Message de 120 mots, tableau des preuves, limites.",
+   "en": "120-word message, evidence table, limits."
+  },
+  "example": {
+   "fr": "« Remplacer le transporteur C dans le Sud : 9 % de livraisons à l'heure contre 96 % pour A. Confiance élevée. »",
+   "en": "\"Replace carrier C in the South: 9% on-time deliveries against 96% for A. High confidence.\""
+  },
+  "validation": {
+   "fr": "Chaque chiffre du message existe dans l'analyse.",
+   "en": "Every figure in the message exists in the analysis."
+  },
+  "mistakes": {
+   "fr": [
+    "Commencer par la méthode.",
+    "Cacher la limite dans une note."
+   ],
+   "en": [
+    "Starting with the method.",
+    "Hiding the limit in a footnote."
+   ]
+  },
+  "tip": {
+   "fr": "Donnez votre niveau de confiance. On vous croira davantage la fois suivante.",
+   "en": "State your confidence level. People will trust you more next time."
+  },
+  "datasets": [
+   "Logistics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAT-012",
+  "category": "08-Data-Analysis",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyses avancées",
+   "en": "Advanced analyses"
+  },
+  "title": {
+   "fr": "Relire l'analyse d'une autre personne",
+   "en": "Review someone else's analysis"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Contrôler une analyse avant diffusion, sur le fond et la forme.",
+   "en": "Check an analysis before release, on substance and form."
+  },
+  "variables": [
+   "ANALYSIS_DOCUMENT",
+   "DATA_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Refais les deux calculs les plus importants.",
+    "Contrôle périmètre, période, filtres et exclusions.",
+    "Cherche une explication rivale au résultat principal.",
+    "Classe les remarques : bloquante, souhaitable, détail."
+   ],
+   "en": [
+    "Redo the two most important calculations.",
+    "Check scope, period, filters and exclusions.",
+    "Look for a rival explanation for the main result.",
+    "Rank comments: blocking, desirable, detail."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Critique le travail, jamais la personne."
+   ],
+   "en": [
+    "Criticise the work, never the person."
+   ]
+  },
+  "output": {
+   "fr": "Avis en une ligne, remarques classées avec preuve, recalculs.",
+   "en": "One-line opinion, ranked comments with evidence, recomputations."
+  },
+  "example": {
+   "fr": "Bloquante : les retours sont comptés comme des ventes nulles, ce qui gonfle le nombre de commandes.",
+   "en": "Blocking: returns are counted as zero sales, inflating the number of orders."
+  },
+  "validation": {
+   "fr": "Une seconde personne arrive aux mêmes remarques bloquantes.",
+   "en": "A second person reaches the same blocking comments."
+  },
+  "mistakes": {
+   "fr": [
+    "Corriger les virgules et manquer le total faux.",
+    "Relire sans accéder aux données."
+   ],
+   "en": [
+    "Fixing commas and missing the wrong total.",
+    "Reviewing without access to the data."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par le chiffre du titre. Refaites-le vous-même.",
+   "en": "Start with the figure in the title. Redo it yourself."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ }
+]

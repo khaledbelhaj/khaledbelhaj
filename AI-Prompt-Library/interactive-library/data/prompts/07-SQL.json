@@ -1032,10 +1032,7 @@
   "tip": {
    "fr": "Regardez d'abord les étapes sautées. Elles coûtent plus que les étapes lentes.",
    "en": "Look at skipped steps first. They cost more than slow ones."
-  },
-  "datasets": [
-   "Procurement.xlsx"
-  ]
+  }
  },
  {
   "id": "GR-SQL-014",

@@ -1,0 +1,1385 @@
+[
+ {
+  "id": "GR-CTL-001",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Budget et écarts",
+   "en": "Budget and variances"
+  },
+  "title": {
+   "fr": "Construire un budget à partir d'hypothèses",
+   "en": "Build a budget from assumptions"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Bâtir un budget explicable, relié à l'activité et non à l'année passée.",
+   "en": "Build an explainable budget tied to activity, not to last year."
+  },
+  "variables": [
+   "ACTIVITY_DRIVERS",
+   "COST_STRUCTURE",
+   "SCENARIO_ASSUMPTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis pour chaque charge le facteur qui la fait varier.",
+    "Sépare fixe, variable et par palier.",
+    "Calcule mois par mois avec saisonnalité.",
+    "Liste les hypothèses avec responsable et source."
+   ],
+   "en": [
+    "Choose for each cost the driver that moves it.",
+    "Separate fixed, variable and stepped.",
+    "Compute month by month with seasonality.",
+    "List assumptions with owner and source."
+   ]
+  },
+  "output": {
+   "fr": "Table des facteurs, budget mensuel, registre d'hypothèses.",
+   "en": "Driver table, monthly budget, assumption register."
+  },
+  "example": {
+   "fr": "Emballage : 0,42 par colis × 8 500 colis = 3 570 en mars.",
+   "en": "Packaging: 0.42 per parcel × 8,500 parcels = 3,570 in March."
+  },
+  "validation": {
+   "fr": "Doublez l'activité : seules les charges variables doublent.",
+   "en": "Double the activity: only variable costs double."
+  },
+  "mistakes": {
+   "fr": [
+    "Appliquer +3 % partout.",
+    "Répartir chaque charge en douzièmes."
+   ],
+   "en": [
+    "Applying +3% everywhere.",
+    "Spreading every cost in twelfths."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez « qu'est-ce qui fait bouger cette ligne ? » Sans réponse, le budget est un vœu.",
+   "en": "Ask \"what makes this line move?\" Without an answer, the budget is a wish."
+  }
+ },
+ {
+  "id": "GR-CTL-002",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Budget et écarts",
+   "en": "Budget and variances"
+  },
+  "title": {
+   "fr": "Analyser les écarts entre budget et réalisé",
+   "en": "Analyse budget versus actual variances"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Trouver les écarts qui comptent, même cachés sous un total rassurant.",
+   "en": "Find variances that matter, even hidden under a reassuring total."
+  },
+  "variables": [
+   "BUDGET_DATA",
+   "ACTUAL_DATA",
+   "MATERIALITY"
+  ],
+  "steps": {
+   "fr": [
+    "Contrôle d'abord les données : mois manquants, noms, signes.",
+    "Calcule écarts en valeur et en pourcentage au niveau fin.",
+    "Cherche les écarts qui se compensent.",
+    "Classe : à expliquer, à corriger, à surveiller."
+   ],
+   "en": [
+    "Check data first: missing months, names, signs.",
+    "Compute variances in value and percentage at detailed level.",
+    "Look for offsetting variances.",
+    "Classify: explain, correct, watch."
+   ]
+  },
+  "output": {
+   "fr": "Défauts de données, dix écarts majeurs, compensations, questions.",
+   "en": "Data defects, ten main variances, offsets, questions."
+  },
+  "example": {
+   "fr": "Total −2,5 % : rassurant. En détail : publicité +22 311, formation −39 240.",
+   "en": "Total −2.5%: reassuring. In detail: advertising +22,311, training −39,240."
+  },
+  "validation": {
+   "fr": "Somme des écarts de détail = écart total.",
+   "en": "Sum of detailed variances = total variance."
+  },
+  "mistakes": {
+   "fr": [
+    "Commenter le total seul.",
+    "Lire une absence de données comme une économie."
+   ],
+   "en": [
+    "Commenting on the total alone.",
+    "Reading missing data as a saving."
+   ]
+  },
+  "tip": {
+   "fr": "Méfiez-vous d'un total parfait. Deux erreurs de sens contraire font un beau zéro.",
+   "en": "Beware of a perfect total. Two opposite errors make a lovely zero."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-003",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Budget et écarts",
+   "en": "Budget and variances"
+  },
+  "title": {
+   "fr": "Décomposer un écart en prix, volume et mix",
+   "en": "Split a variance into price, volume and mix"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Séparer ce qui vient des quantités, des prix et de la composition des ventes.",
+   "en": "Separate what comes from quantities, prices and sales composition."
+  },
+  "variables": [
+   "SALES_DATA",
+   "PERIOD_CURRENT",
+   "PERIOD_REFERENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Définis les formules des trois effets et leur ordre.",
+    "Calcule par produit puis totalise.",
+    "Traite les produits nouveaux et arrêtés à part.",
+    "Traduis chaque effet en phrase pour les ventes."
+   ],
+   "en": [
+    "Define the formulas of the three effects and their order.",
+    "Compute by product then total.",
+    "Treat new and discontinued products separately.",
+    "Translate each effect into a sentence for sales."
+   ]
+  },
+  "output": {
+   "fr": "Formules, tableau, contrôle, trois phrases.",
+   "en": "Formulas, table, check, three sentences."
+  },
+  "example": {
+   "fr": "2025 contre 2024 : volume +306 914, prix +61 640, mix −19 629. Total : +348 925.",
+   "en": "2025 against 2024: volume +306,914, price +61,640, mix −19,629. Total: +348,925."
+  },
+  "validation": {
+   "fr": "Prix + volume + mix = écart total, au centime.",
+   "en": "Price + volume + mix = total variance, to the cent."
+  },
+  "mistakes": {
+   "fr": [
+    "Oublier d'annoncer la formule choisie.",
+    "Garder les commandes en double."
+   ],
+   "en": [
+    "Not stating the formula used.",
+    "Keeping duplicate orders."
+   ]
+  },
+  "tip": {
+   "fr": "Il existe plusieurs formules valables. Choisissez-en une et gardez-la toujours.",
+   "en": "Several valid formulas exist. Choose one and always keep it."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-004",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Budget et écarts",
+   "en": "Budget and variances"
+  },
+  "title": {
+   "fr": "Mettre à jour une prévision de fin d'année",
+   "en": "Update a year-end forecast"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Estimer l'atterrissage avec réalisé, tendance et événements connus.",
+   "en": "Estimate year-end with actuals, trend and known events."
+  },
+  "variables": [
+   "ACTUAL_DATA",
+   "BUDGET_DATA",
+   "KNOWN_EVENTS",
+   "LAST_DATA_DATE"
+  ],
+  "steps": {
+   "fr": [
+    "Sépare réalisé et reste à faire.",
+    "Compare trois méthodes : budget restant, rythme récent, saison passée.",
+    "Ajoute {{KNOWN_EVENTS}} un par un, chiffrés.",
+    "Donne fourchette et principales hypothèses."
+   ],
+   "en": [
+    "Separate actuals and remaining period.",
+    "Compare three methods: remaining budget, recent pace, last season.",
+    "Add {{KNOWN_EVENTS}} one by one, quantified.",
+    "Give a range and main assumptions."
+   ]
+  },
+  "output": {
+   "fr": "Trois méthodes, atterrissage, fourchette, passage depuis la prévision précédente.",
+   "en": "Three methods, year-end figure, range, bridge from last forecast."
+  },
+  "example": {
+   "fr": "Budget restant 412, rythme récent 438, saison 445. Retenu : 440, entre 425 et 450.",
+   "en": "Remaining budget 412, recent pace 438, season 445. Kept: 440, between 425 and 450."
+  },
+  "validation": {
+   "fr": "Le passage entre ancienne et nouvelle prévision tombe juste.",
+   "en": "The bridge between old and new forecast adds up."
+  },
+  "mistakes": {
+   "fr": [
+    "Multiplier six mois par deux.",
+    "Cacher l'ancienne prévision."
+   ],
+   "en": [
+    "Multiplying six months by two.",
+    "Hiding the previous forecast."
+   ]
+  },
+  "tip": {
+   "fr": "Gardez toutes vos prévisions passées. Leur erreur est votre meilleur professeur.",
+   "en": "Keep all past forecasts. Their error is your best teacher."
+  }
+ },
+ {
+  "id": "GR-CTL-005",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Budget et écarts",
+   "en": "Budget and variances"
+  },
+  "title": {
+   "fr": "Écrire un commentaire de gestion utile",
+   "en": "Write a useful management comment"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Transformer un tableau d'écarts en texte qui aide à agir.",
+   "en": "Turn a variance table into text that helps act."
+  },
+  "variables": [
+   "VARIANCE_TABLE",
+   "TARGET_AUDIENCE",
+   "KNOWN_EVENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Commence par la conclusion.",
+    "Écris par écart : quoi, combien, pourquoi, et alors.",
+    "Distingue ponctuel et durable.",
+    "Nomme une action avec responsable et date."
+   ],
+   "en": [
+    "Start with the conclusion.",
+    "Write per variance: what, how much, why, so what.",
+    "Separate one-off from lasting.",
+    "Name one action with owner and date."
+   ]
+  },
+  "output": {
+   "fr": "120 mots au plus, trois écarts, une action.",
+   "en": "120 words at most, three variances, one action."
+  },
+  "example": {
+   "fr": "« Publicité : +22 311, durable. Le contrat dépasse le budget chaque mois. Renégocier avant le 15 mars. »",
+   "en": "\"Advertising: +22,311, lasting. The contract exceeds budget every month. Renegotiate before 15 March.\""
+  },
+  "validation": {
+   "fr": "Retirez les chiffres : le texte dit-il encore quelque chose ?",
+   "en": "Remove the figures: does the text still say something?"
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « écart dû à une hausse des dépenses ».",
+    "Commenter douze lignes."
+   ],
+   "en": [
+    "Writing \"variance due to higher spending\".",
+    "Commenting on twelve lines."
+   ]
+  },
+  "tip": {
+   "fr": "Si votre phrase peut servir le mois prochain sans changement, effacez-la.",
+   "en": "If your sentence would work unchanged next month, delete it."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-006",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Budget et écarts",
+   "en": "Budget and variances"
+  },
+  "title": {
+   "fr": "Préparer un dialogue budgétaire",
+   "en": "Prepare a budget discussion"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Arriver à une réunion budgétaire avec questions, marges et compromis.",
+   "en": "Arrive at a budget meeting with questions, room and trade-offs."
+  },
+  "variables": [
+   "BUDGET_REQUEST",
+   "ACTUAL_DATA",
+   "AVAILABLE_BUDGET"
+  ],
+  "steps": {
+   "fr": [
+    "Compare demande, réalisé et activité.",
+    "Classe : obligatoire, utile, confort.",
+    "Prépare trois questions ouvertes par ligne importante.",
+    "Propose deux scénarios avec conséquences."
+   ],
+   "en": [
+    "Compare request, actuals and activity.",
+    "Sort: mandatory, useful, comfort.",
+    "Prepare three open questions per important line.",
+    "Offer two scenarios with consequences."
+   ]
+  },
+  "output": {
+   "fr": "Fiche par poste, questions, scénarios, limites.",
+   "en": "Sheet per item, questions, scenarios, limits."
+  },
+  "example": {
+   "fr": "« Que se passe-t-il si nous finançons la moitié ? Que livrez-vous alors ? »",
+   "en": "\"What happens if we fund half? What do you deliver then?\""
+  },
+  "validation": {
+   "fr": "Le responsable reconnaît ses chiffres d'activité.",
+   "en": "The manager recognises their activity figures."
+  },
+  "mistakes": {
+   "fr": [
+    "Couper 10 % partout.",
+    "Arriver sans connaître l'activité du service."
+   ],
+   "en": [
+    "Cutting 10% everywhere.",
+    "Arriving without knowing the department's activity."
+   ]
+  },
+  "tip": {
+   "fr": "Négociez des résultats, pas des lignes.",
+   "en": "Negotiate results, not lines."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-007",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Coûts et rentabilité",
+   "en": "Costs and profitability"
+  },
+  "title": {
+   "fr": "Analyser la rentabilité par produit",
+   "en": "Analyse profitability by product"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Trouver ce qui gagne et perd de l'argent, avec la règle d'affectation visible.",
+   "en": "Find what makes and loses money, with a visible allocation rule."
+  },
+  "variables": [
+   "SALES_DATA",
+   "SHARED_COSTS",
+   "ALLOCATION_KEYS"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule la marge sur coût direct.",
+    "Ajoute les coûts partagés selon {{ALLOCATION_KEYS}}, séparément.",
+    "Repère les ventes sous le coût.",
+    "Distingue arrêter, corriger le prix, garder."
+   ],
+   "en": [
+    "Compute margin on direct cost.",
+    "Add shared costs using {{ALLOCATION_KEYS}}, separately.",
+    "Spot sales below cost.",
+    "Distinguish stop, reprice, keep."
+   ]
+  },
+  "output": {
+   "fr": "Tableau à deux niveaux de marge, produits à traiter, effet d'un arrêt.",
+   "en": "Table with two margin levels, products to act on, effect of stopping."
+  },
+  "example": {
+   "fr": "P11 : 21 commandes sous le coût depuis octobre 2025, −4 055,04. Corriger le prix, ne pas arrêter.",
+   "en": "P11: 21 orders below cost since October 2025, −4,055.04. Fix the price, do not stop."
+  },
+  "validation": {
+   "fr": "Somme des marges = marge totale de l'entreprise.",
+   "en": "Sum of margins = company's total margin."
+  },
+  "mistakes": {
+   "fr": [
+    "Arrêter un produit qui couvrait des coûts fixes.",
+    "Présenter une clé de répartition comme une vérité."
+   ],
+   "en": [
+    "Stopping a product that covered fixed costs.",
+    "Presenting an allocation key as truth."
+   ]
+  },
+  "tip": {
+   "fr": "Regardez la marge directe avant toute répartition. C'est la seule qui se discute sur des faits.",
+   "en": "Look at direct margin before any allocation. It is the only one debated on facts."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-008",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Coûts et rentabilité",
+   "en": "Costs and profitability"
+  },
+  "title": {
+   "fr": "Répartir des coûts partagés équitablement",
+   "en": "Allocate shared costs fairly"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Choisir une clé de répartition compréhensible et mesurer son effet.",
+   "en": "Choose an understandable allocation key and measure its effect."
+  },
+  "variables": [
+   "SHARED_COSTS",
+   "ALLOCATION_KEYS",
+   "DEPARTMENT_NEEDS"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche ce qui cause réellement chaque coût.",
+    "Compare deux clés sur les mêmes montants.",
+    "Montre qui gagne et qui perd selon la clé.",
+    "Propose règle, fréquence et exception."
+   ],
+   "en": [
+    "Look for what really causes each cost.",
+    "Compare two keys on the same amounts.",
+    "Show who gains and loses with each key.",
+    "Suggest rule, frequency and exception."
+   ]
+  },
+  "output": {
+   "fr": "Comparaison des clés, effet par service, règle écrite.",
+   "en": "Key comparison, effect by department, written rule."
+  },
+  "example": {
+   "fr": "Informatique 372 000 : par effectif, Production paie 35 % ; par poste équipé, 14 %.",
+   "en": "IT 372,000: by headcount, Production pays 35%; by equipped workstation, 14%."
+  },
+  "validation": {
+   "fr": "Montant réparti = montant à répartir.",
+   "en": "Allocated amount = amount to allocate."
+  },
+  "mistakes": {
+   "fr": [
+    "Changer de clé chaque année.",
+    "Répartir ce que personne ne peut influencer."
+   ],
+   "en": [
+    "Changing key every year.",
+    "Allocating what nobody can influence."
+   ]
+  },
+  "tip": {
+   "fr": "Une clé un peu fausse mais stable vaut mieux qu'une clé parfaite et contestée.",
+   "en": "A slightly wrong but stable key beats a perfect, disputed one."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-009",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Coûts et rentabilité",
+   "en": "Costs and profitability"
+  },
+  "title": {
+   "fr": "Calculer un seuil de rentabilité",
+   "en": "Compute a break-even point"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Déterminer l'activité minimale et la marge de sécurité.",
+   "en": "Determine minimum activity and the safety margin."
+  },
+  "variables": [
+   "COST_STRUCTURE",
+   "PRICE_ASSUMPTIONS",
+   "SALES_DATA"
+  ],
+  "steps": {
+   "fr": [
+    "Sépare coûts fixes et variables, avec justification.",
+    "Calcule la marge unitaire et le seuil.",
+    "Compare avec l'activité réelle : marge de sécurité.",
+    "Montre l'effet d'un prix ou d'un coût modifié de 5 %."
+   ],
+   "en": [
+    "Separate fixed and variable costs with reasons.",
+    "Compute unit margin and break-even.",
+    "Compare with real activity: safety margin.",
+    "Show the effect of a 5% change in price or cost."
+   ]
+  },
+  "output": {
+   "fr": "Calcul, marge de sécurité, sensibilité.",
+   "en": "Calculation, safety margin, sensitivity."
+  },
+  "example": {
+   "fr": "Fixes 60 000, prix 40, variable 25 : 4 000 unités. Prix −5 % : 4 616 unités.",
+   "en": "Fixed 60,000, price 40, variable 25: 4,000 units. Price −5%: 4,616 units."
+  },
+  "validation": {
+   "fr": "Au seuil calculé, le résultat est nul.",
+   "en": "At the computed threshold, profit is zero."
+  },
+  "mistakes": {
+   "fr": [
+    "Classer un salaire en coût variable par habitude.",
+    "Oublier le changement de palier."
+   ],
+   "en": [
+    "Classing a salary as variable by habit.",
+    "Forgetting the step change."
+   ]
+  },
+  "tip": {
+   "fr": "Traduisez le seuil en date : « nous gagnons de l'argent à partir du 8 septembre ».",
+   "en": "Translate the threshold into a date: \"we make money from 8 September\"."
+  }
+ },
+ {
+  "id": "GR-CTL-010",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Coûts et rentabilité",
+   "en": "Costs and profitability"
+  },
+  "title": {
+   "fr": "Analyser les coûts d'un centre de responsabilité",
+   "en": "Analyse a cost centre"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Comprendre un centre de coûts : niveau, évolution, facteur et marge d'action.",
+   "en": "Understand a cost centre: level, trend, driver and room to act."
+  },
+  "variables": [
+   "ACTUAL_DATA",
+   "BUDGET_DATA",
+   "ACTIVITY_DRIVERS"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les charges : subies, engagées, décidées.",
+    "Rapporte le coût à l'activité.",
+    "Sépare effet de volume et d'efficacité.",
+    "Propose trois actions dans le pouvoir du responsable."
+   ],
+   "en": [
+    "Sort costs: imposed, committed, chosen.",
+    "Relate cost to activity.",
+    "Separate volume and efficiency effects.",
+    "Suggest three actions within the manager's power."
+   ]
+  },
+  "output": {
+   "fr": "Fiche du centre, coût unitaire, effets, actions.",
+   "en": "Centre sheet, unit cost, effects, actions."
+  },
+  "example": {
+   "fr": "Marketing : 398 103 pour 375 600 prévus (+6,0 %). La publicité explique presque tout.",
+   "en": "Marketing: 398,103 against 375,600 planned (+6.0%). Advertising explains almost all of it."
+  },
+  "validation": {
+   "fr": "Total des charges du centre = comptabilité.",
+   "en": "Total centre costs = accounting."
+  },
+  "mistakes": {
+   "fr": [
+    "Juger un responsable sur un coût imposé.",
+    "Oublier que l'activité a changé."
+   ],
+   "en": [
+    "Judging a manager on an imposed cost.",
+    "Forgetting that activity changed."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez au responsable ce qu'il peut changer seul. Le reste est une autre discussion.",
+   "en": "Ask managers what they can change alone. The rest is another discussion."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-011",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Coûts et rentabilité",
+   "en": "Costs and profitability"
+  },
+  "title": {
+   "fr": "Chiffrer un coût complet par activité",
+   "en": "Work out full cost by activity"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Estimer le coût réel d'un service à partir des activités qu'il consomme.",
+   "en": "Estimate a service's real cost from the activities it uses."
+  },
+  "variables": [
+   "PROCESS_STEPS",
+   "COST_STRUCTURE",
+   "DATA_VOLUME"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les activités et leur facteur de déclenchement.",
+    "Attribue les ressources aux activités avec un temps estimé.",
+    "Calcule le coût par déclenchement.",
+    "Compare deux cas : simple et compliqué."
+   ],
+   "en": [
+    "List activities and their trigger.",
+    "Assign resources to activities with estimated time.",
+    "Compute cost per trigger.",
+    "Compare two cases: simple and complicated."
+   ]
+  },
+  "output": {
+   "fr": "Table activité, facteur, volume, coût unitaire ; deux cas.",
+   "en": "Table of activity, driver, volume, unit cost; two cases."
+  },
+  "example": {
+   "fr": "Traiter une commande coûte 14, quelle que soit sa taille. Une commande de 30 perd de l'argent.",
+   "en": "Processing an order costs 14 whatever its size. A 30 order loses money."
+  },
+  "validation": {
+   "fr": "Total attribué = ressources du service.",
+   "en": "Total assigned = department resources."
+  },
+  "mistakes": {
+   "fr": [
+    "Mesurer cinquante activités.",
+    "Demander les temps sans observer."
+   ],
+   "en": [
+    "Measuring fifty activities.",
+    "Asking for times without observing."
+   ]
+  },
+  "tip": {
+   "fr": "Huit activités suffisent pour changer une décision.",
+   "en": "Eight activities are enough to change a decision."
+  }
+ },
+ {
+  "id": "GR-CTL-012",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Coûts et rentabilité",
+   "en": "Costs and profitability"
+  },
+  "title": {
+   "fr": "Choisir entre faire et faire faire",
+   "en": "Choose between make and buy"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Comparer production interne et achat avec les seuls coûts qui changent.",
+   "en": "Compare in-house and outsourced using only costs that change."
+  },
+  "variables": [
+   "COST_STRUCTURE",
+   "OFFER_TABLE",
+   "DATA_VOLUME"
+  ],
+  "steps": {
+   "fr": [
+    "Garde les coûts qui disparaissent vraiment.",
+    "Ajoute coûts de transition, contrôle et dépendance.",
+    "Calcule le volume qui rend les options égales.",
+    "Évalue qualité, délai et retour en arrière."
+   ],
+   "en": [
+    "Keep only costs that really disappear.",
+    "Add transition, control and dependency costs.",
+    "Compute the volume making options equal.",
+    "Assess quality, lead time and reversibility."
+   ]
+  },
+  "output": {
+   "fr": "Comparaison différentielle, volume d'équilibre, risques, avis.",
+   "en": "Differential comparison, break-even volume, risks, opinion."
+  },
+  "example": {
+   "fr": "Interne : 9 variable + 24 000 évitable. Achat : 13. Égalité à 6 000 unités.",
+   "en": "In-house: 9 variable + 24,000 avoidable. Purchase: 13. Equal at 6,000 units."
+  },
+  "validation": {
+   "fr": "Les frais généraux qui restent sont exclus des deux côtés.",
+   "en": "Remaining overheads are excluded on both sides."
+  },
+  "mistakes": {
+   "fr": [
+    "Compter le loyer comme une économie.",
+    "Oublier le temps de suivi du prestataire."
+   ],
+   "en": [
+    "Counting rent as a saving.",
+    "Forgetting supplier follow-up time."
+   ]
+  },
+  "tip": {
+   "fr": "La question clé : « quelle facture ne recevrons-nous plus ? ».",
+   "en": "The key question: \"which invoice will we no longer receive?\"."
+  }
+ },
+ {
+  "id": "GR-CTL-013",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Pilotage et scénarios",
+   "en": "Steering and scenarios"
+  },
+  "title": {
+   "fr": "Concevoir un tableau de bord de gestion",
+   "en": "Design a management dashboard"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Choisir peu d'indicateurs, reliés aux décisions du responsable.",
+   "en": "Choose few indicators linked to the manager's decisions."
+  },
+  "variables": [
+   "DECISION_LIST",
+   "AVAILABLE_KPIS",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Pars des décisions, pas des données.",
+    "Associe un indicateur de résultat et un d'alerte.",
+    "Définis calcul, cible, seuil, responsable.",
+    "Supprime ce qui ne déclenche rien."
+   ],
+   "en": [
+    "Start from decisions, not data.",
+    "Match one result and one leading indicator.",
+    "Define calculation, target, threshold, owner.",
+    "Remove whatever triggers nothing."
+   ]
+  },
+  "output": {
+   "fr": "Huit indicateurs au plus, fiche de définition, maquette, rythme.",
+   "en": "Eight indicators at most, definition sheet, mock-up, rhythm."
+  },
+  "example": {
+   "fr": "Décision : embaucher ou non. Résultat : délai de réponse. Alerte : demandes en attente par personne.",
+   "en": "Decision: hire or not. Result: response time. Leading: pending requests per person."
+  },
+  "validation": {
+   "fr": "Pour chaque indicateur : « s'il passe au rouge, que fait-on ? ».",
+   "en": "For each indicator: \"if it turns red, what do we do?\"."
+  },
+  "mistakes": {
+   "fr": [
+    "Afficher tout ce qui est mesurable.",
+    "Copier les indicateurs d'une autre entreprise."
+   ],
+   "en": [
+    "Showing everything measurable.",
+    "Copying another company's indicators."
+   ]
+  },
+  "tip": {
+   "fr": "Un indicateur sans action associée est une décoration.",
+   "en": "An indicator without an action is decoration."
+  }
+ },
+ {
+  "id": "GR-CTL-014",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Pilotage et scénarios",
+   "en": "Steering and scenarios"
+  },
+  "title": {
+   "fr": "Comparer trois scénarios économiques",
+   "en": "Compare three business scenarios"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Tester un plan contre trois avenirs cohérents, pas trois pourcentages.",
+   "en": "Test a plan against three consistent futures, not three percentages."
+  },
+  "variables": [
+   "BASE_CASE",
+   "SCENARIO_ASSUMPTIONS",
+   "DECISION_NEEDED"
+  ],
+  "steps": {
+   "fr": [
+    "Raconte chaque scénario en trois phrases.",
+    "Traduis en hypothèses liées entre elles.",
+    "Calcule résultat et trésorerie.",
+    "Repère ce qui reste bon dans les trois et le signal de bascule."
+   ],
+   "en": [
+    "Tell each scenario in three sentences.",
+    "Translate into linked assumptions.",
+    "Compute profit and cash.",
+    "Find what stays good in all three and the switching signal."
+   ]
+  },
+  "output": {
+   "fr": "Récits, hypothèses, résultats, décision robuste, signaux.",
+   "en": "Stories, assumptions, results, robust decision, signals."
+  },
+  "example": {
+   "fr": "« Prix de l'énergie +30 % » touche aussi le transport, les délais et la demande.",
+   "en": "\"Energy price +30%\" also affects freight, lead times and demand."
+  },
+  "validation": {
+   "fr": "Chaque hypothèse a une raison dans le récit.",
+   "en": "Each assumption has a reason in the story."
+  },
+  "mistakes": {
+   "fr": [
+    "Prendre le central ± 10 %.",
+    "Donner une probabilité inventée."
+   ],
+   "en": [
+    "Taking the central case ±10%.",
+    "Giving a made-up probability."
+   ]
+  },
+  "tip": {
+   "fr": "Cherchez la décision qui ne ruine dans aucun cas. Elle vaut mieux que la plus rentable.",
+   "en": "Look for the decision that ruins you in no case. It beats the most profitable one."
+  }
+ },
+ {
+  "id": "GR-CTL-015",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Pilotage et scénarios",
+   "en": "Steering and scenarios"
+  },
+  "title": {
+   "fr": "Mener une analyse de sensibilité",
+   "en": "Run a sensitivity analysis"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Trouver l'hypothèse qui fait vraiment bouger le résultat.",
+   "en": "Find the assumption that really moves the result."
+  },
+  "variables": [
+   "BASE_CASE",
+   "PRICE_ASSUMPTIONS",
+   "COST_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Fais varier chaque hypothèse seule, dans une plage réaliste.",
+    "Classe-les par effet sur le résultat.",
+    "Combine les deux plus fortes.",
+    "Donne la valeur limite de chacune."
+   ],
+   "en": [
+    "Vary each assumption alone within a realistic range.",
+    "Rank them by effect on the result.",
+    "Combine the two strongest.",
+    "Give each one's limit value."
+   ]
+  },
+  "output": {
+   "fr": "Tableau classé, croisement à deux entrées, valeurs limites.",
+   "en": "Ranked table, two-way grid, limit values."
+  },
+  "example": {
+   "fr": "Prix −2 % : résultat −18 000. Loyer +10 % : −1 200. Travaillez le prix.",
+   "en": "Price −2%: result −18,000. Rent +10%: −1,200. Work on price."
+  },
+  "validation": {
+   "fr": "À variation nulle, on retrouve le cas de base.",
+   "en": "With zero variation, the base case is found again."
+  },
+  "mistakes": {
+   "fr": [
+    "Appliquer ±10 % à tout, même au loyer signé.",
+    "Oublier que deux hypothèses bougent ensemble."
+   ],
+   "en": [
+    "Applying ±10% to everything, even a signed lease.",
+    "Forgetting that two assumptions move together."
+   ]
+  },
+  "tip": {
+   "fr": "Utilisez une plage réelle par hypothèse. Un loyer ne varie pas comme un prix de matière.",
+   "en": "Use a real range per assumption. Rent does not vary like a raw material price."
+  }
+ },
+ {
+  "id": "GR-CTL-016",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Pilotage et scénarios",
+   "en": "Steering and scenarios"
+  },
+  "title": {
+   "fr": "Fixer un prix de cession interne",
+   "en": "Set a transfer price"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Proposer un prix entre services qui n'encourage pas de mauvaise décision.",
+   "en": "Suggest a price between departments that does not encourage bad decisions."
+  },
+  "variables": [
+   "COST_STRUCTURE",
+   "MARKET_FACTS",
+   "DEPARTMENT_NEEDS"
+  ],
+  "steps": {
+   "fr": [
+    "Décris ce que chaque service est tenté de faire.",
+    "Compare coût variable, coût complet, prix de marché, négocié.",
+    "Teste chaque méthode sur une décision réelle.",
+    "Propose règle, révision et arbitrage."
+   ],
+   "en": [
+    "Describe what each department is tempted to do.",
+    "Compare variable cost, full cost, market price, negotiated.",
+    "Test each method on a real decision.",
+    "Suggest rule, review and arbitration."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Entre pays ou sociétés distinctes, un fiscaliste doit valider."
+   ],
+   "en": [
+    "Between countries or separate companies, a tax specialist must validate."
+   ]
+  },
+  "output": {
+   "fr": "Comparaison, décision test, règle, points fiscaux.",
+   "en": "Comparison, test decision, rule, tax points."
+  },
+  "example": {
+   "fr": "Au coût complet de 18, le service achète dehors à 16, alors que le coût variable interne est de 11.",
+   "en": "At full cost of 18, the department buys outside at 16, while internal variable cost is 11."
+  },
+  "validation": {
+   "fr": "La somme des résultats des services = résultat de l'entreprise.",
+   "en": "Sum of departmental results = company result."
+  },
+  "mistakes": {
+   "fr": [
+    "Récompenser l'inefficacité en refacturant tout le coût réel.",
+    "Passer plus de temps à négocier qu'à travailler."
+   ],
+   "en": [
+    "Rewarding inefficiency by recharging all actual cost.",
+    "Spending more time negotiating than working."
+   ]
+  },
+  "tip": {
+   "fr": "Refacturez au coût standard, jamais au coût réel. Les écarts restent chez celui qui les crée.",
+   "en": "Recharge at standard cost, not actual. Variances stay with whoever creates them."
+  }
+ },
+ {
+  "id": "GR-CTL-017",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Pilotage et scénarios",
+   "en": "Steering and scenarios"
+  },
+  "title": {
+   "fr": "Suivre un plan d'économies",
+   "en": "Track a savings plan"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Vérifier que des économies annoncées existent vraiment dans les comptes.",
+   "en": "Check that announced savings really exist in the accounts."
+  },
+  "variables": [
+   "SAVINGS_LIST",
+   "ACTUAL_DATA",
+   "PERIOD_REFERENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Définis la référence et ce qui compte comme économie.",
+    "Sépare baisse de prix, d'activité et report.",
+    "Rapproche chaque action d'une ligne comptable.",
+    "Classe : réalisée, partielle, invisible."
+   ],
+   "en": [
+    "Define the baseline and what counts as saving.",
+    "Separate price cut, lower activity and postponement.",
+    "Link each action to an accounting line.",
+    "Classify: achieved, partial, invisible."
+   ]
+  },
+  "output": {
+   "fr": "Table action, annoncé, constaté, preuve, statut.",
+   "en": "Table of action, announced, observed, evidence, status."
+  },
+  "example": {
+   "fr": "Formation : −39 240. C'est un report, pas une économie : le besoin reste.",
+   "en": "Training: −39,240. It is a postponement, not a saving: the need remains."
+  },
+  "validation": {
+   "fr": "Le total constaté se retrouve dans le résultat.",
+   "en": "The observed total appears in the result."
+  },
+  "mistakes": {
+   "fr": [
+    "Compter deux fois une économie dans deux services.",
+    "Appeler économie une embauche retardée."
+   ],
+   "en": [
+    "Counting a saving twice in two departments.",
+    "Calling a delayed hire a saving."
+   ]
+  },
+  "tip": {
+   "fr": "Une économie qui ne se voit pas dans les comptes est une opinion.",
+   "en": "A saving that does not show in the accounts is an opinion."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-CTL-018",
+  "category": "10-Management-Control",
+  "collection": "business",
+  "topic": {
+   "fr": "Pilotage et scénarios",
+   "en": "Steering and scenarios"
+  },
+  "title": {
+   "fr": "Construire un système d'alerte précoce",
+   "en": "Build an early warning system"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "controller",
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Détecter une dérive avant la clôture du mois.",
+   "en": "Detect a drift before month-end."
+  },
+  "variables": [
+   "AVAILABLE_KPIS",
+   "THRESHOLD_TABLE",
+   "DECISION_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche les signaux qui précèdent le résultat.",
+    "Fixe un seuil à partir de l'historique.",
+    "Teste combien de fausses alertes auraient sonné.",
+    "Associe chaque alerte à un responsable et une action."
+   ],
+   "en": [
+    "Look for signals that precede the result.",
+    "Set a threshold from history.",
+    "Test how many false alarms would have rung.",
+    "Attach an owner and an action to each alert."
+   ]
+  },
+  "output": {
+   "fr": "Table signal, seuil, essai sur l'historique, action.",
+   "en": "Table of signal, threshold, back-test, action."
+  },
+  "example": {
+   "fr": "Commandes hebdomadaires sous 80 % de la moyenne deux semaines de suite : 3 alertes en deux ans, 2 justifiées.",
+   "en": "Weekly orders below 80% of average two weeks running: 3 alerts in two years, 2 justified."
+  },
+  "validation": {
+   "fr": "L'essai porte sur des mois non utilisés pour fixer le seuil.",
+   "en": "The back-test covers months not used to set the threshold."
+  },
+  "mistakes": {
+   "fr": [
+    "Créer quarante alertes.",
+    "Fixer un seuil rond sans historique."
+   ],
+   "en": [
+    "Creating forty alerts.",
+    "Setting a round threshold without history."
+   ]
+  },
+  "tip": {
+   "fr": "Trois alertes prises au sérieux valent mieux que quarante ignorées.",
+   "en": "Three alerts taken seriously beat forty ignored ones."
+  }
+ }
+]

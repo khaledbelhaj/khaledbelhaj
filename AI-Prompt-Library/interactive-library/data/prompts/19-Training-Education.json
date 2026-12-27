@@ -1,0 +1,954 @@
+[
+ {
+  "id": "GR-TRN-001",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Concevoir une formation",
+   "en": "Design training"
+  },
+  "title": {
+   "fr": "Écrire des objectifs pédagogiques mesurables",
+   "en": "Write measurable learning objectives"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Transformer un thème de formation en compétences observables.",
+   "en": "Turn a training theme into observable skills."
+  },
+  "variables": [
+   "TRAINING_TOPIC",
+   "LEARNER_PROFILE",
+   "TRAINING_DURATION"
+  ],
+  "steps": {
+   "fr": [
+    "Demande ce que les participants devront faire au travail.",
+    "Écris quatre objectifs avec un verbe observable.",
+    "Précise conditions et niveau attendu.",
+    "Associe la preuve de réussite."
+   ],
+   "en": [
+    "Ask what participants must do at work.",
+    "Write four objectives with an observable verb.",
+    "State conditions and expected level.",
+    "Attach the evidence of success."
+   ]
+  },
+  "output": {
+   "fr": "Tableau objectif, condition, niveau, preuve.",
+   "en": "Table of objective, condition, level, evidence."
+  },
+  "example": {
+   "fr": "« Construire un tableau croisé des ventes par mois en dix minutes, à partir d'un fichier inconnu. »",
+   "en": "\"Build a pivot table of sales by month in ten minutes from an unknown file.\""
+  },
+  "validation": {
+   "fr": "On peut dire oui ou non à chaque objectif après observation.",
+   "en": "You can answer yes or no to each objective after observation."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « connaître » ou « être sensibilisé ».",
+    "Fixer dix objectifs pour une journée."
+   ],
+   "en": [
+    "Writing \"know\" or \"be aware of\".",
+    "Setting ten objectives for one day."
+   ]
+  },
+  "tip": {
+   "fr": "Imaginez que vous filmez le participant. Que voit-on à l'écran ?",
+   "en": "Imagine filming the participant. What is on the screen?"
+  }
+ },
+ {
+  "id": "GR-TRN-002",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Concevoir une formation",
+   "en": "Design training"
+  },
+  "title": {
+   "fr": "Construire le programme d'une journée de formation",
+   "en": "Build a one-day training programme"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Équilibrer apports, pratique et contrôle sur une journée réaliste.",
+   "en": "Balance input, practice and checks over a realistic day."
+  },
+  "variables": [
+   "TRAINING_TOPIC",
+   "LEARNER_PROFILE",
+   "LEARNING_OBJECTIVES",
+   "TRAINING_DURATION"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les notions selon leur dépendance.",
+    "Alterne apport court et pratique sur données.",
+    "Prévois une marge et une activité de secours.",
+    "Indique ce qui sera coupé en cas de retard."
+   ],
+   "en": [
+    "Order concepts by dependency.",
+    "Alternate short input and practice on data.",
+    "Plan slack and a backup activity.",
+    "State what is cut if you run late."
+   ]
+  },
+  "output": {
+   "fr": "Tableau horaire, activité, support, contrôle, plan de repli.",
+   "en": "Timetable, activity, material, check, fallback plan."
+  },
+  "example": {
+   "fr": "9 h 45, 35 minutes : chacun nettoie 12 lignes fausses, puis compare avec un voisin.",
+   "en": "9:45, 35 minutes: each person cleans 12 wrong rows, then compares with a neighbour."
+  },
+  "validation": {
+   "fr": "La pratique occupe au moins la moitié du temps.",
+   "en": "Practice takes at least half the time."
+  },
+  "mistakes": {
+   "fr": [
+    "Remplir chaque minute.",
+    "Garder la pratique pour la fin."
+   ],
+   "en": [
+    "Filling every minute.",
+    "Leaving practice to the end."
+   ]
+  },
+  "tip": {
+   "fr": "Décidez la veille de ce que vous sacrifierez. Le jour même, il est trop tard.",
+   "en": "Decide the day before what you will sacrifice. On the day it is too late."
+  }
+ },
+ {
+  "id": "GR-TRN-003",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Concevoir une formation",
+   "en": "Design training"
+  },
+  "title": {
+   "fr": "Créer un exercice avec données et corrigé",
+   "en": "Create an exercise with data and answers"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Produire un cas pratique complet qui entraîne une compétence précise.",
+   "en": "Produce a full practical case training a specific skill."
+  },
+  "variables": [
+   "TRAINING_TOPIC",
+   "LEARNING_OBJECTIVES",
+   "LEARNER_PROFILE",
+   "DATA_VOLUME"
+  ],
+  "steps": {
+   "fr": [
+    "Invente une situation de travail plausible.",
+    "Crée des données fictives avec deux pièges utiles.",
+    "Rédige énoncé, indices progressifs et corrigé calculé.",
+    "Prévois une suite pour les plus rapides."
+   ],
+   "en": [
+    "Create a plausible work situation.",
+    "Create fictitious data with two useful traps.",
+    "Write the brief, gradual hints and computed answers.",
+    "Plan an extension for fast learners."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Recalcule chaque résultat du corrigé avant de le donner."
+   ],
+   "en": [
+    "Recompute each result in the answer key before giving it."
+   ]
+  },
+  "output": {
+   "fr": "Énoncé, données, trois indices, corrigé, extension.",
+   "en": "Brief, data, three hints, answers, extension."
+  },
+  "example": {
+   "fr": "Piège : deux factures avec le même numéro. La réponse juste est 7 480, pas 8 230.",
+   "en": "Trap: two invoices with the same number. The right answer is 7,480, not 8,230."
+  },
+  "validation": {
+   "fr": "Faites l'exercice vous-même sans regarder le corrigé.",
+   "en": "Do the exercise yourself without looking at the answers."
+  },
+  "mistakes": {
+   "fr": [
+    "Donner des données trop propres.",
+    "Publier un corrigé jamais vérifié."
+   ],
+   "en": [
+    "Providing data that is too clean.",
+    "Releasing unverified answers."
+   ]
+  },
+  "tip": {
+   "fr": "L'indice doit débloquer, pas répondre. Écrivez-le comme une question.",
+   "en": "A hint should unblock, not answer. Write it as a question."
+  }
+ },
+ {
+  "id": "GR-TRN-004",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Concevoir une formation",
+   "en": "Design training"
+  },
+  "title": {
+   "fr": "Créer un quiz qui mesure la compréhension",
+   "en": "Create a quiz that measures understanding"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Écrire des questions qui distinguent comprendre et reconnaître.",
+   "en": "Write questions that tell understanding from recognition."
+  },
+  "variables": [
+   "TRAINING_TOPIC",
+   "LEARNING_OBJECTIVES",
+   "LEARNER_PROFILE",
+   "QUESTION_COUNT"
+  ],
+  "steps": {
+   "fr": [
+    "Relie chaque question à un objectif.",
+    "Écris une situation, pas une définition.",
+    "Fais de chaque mauvaise réponse une erreur réelle.",
+    "Explique pourquoi chaque choix est juste ou faux."
+   ],
+   "en": [
+    "Link each question to an objective.",
+    "Write a situation, not a definition.",
+    "Make each wrong answer a real mistake.",
+    "Explain why each choice is right or wrong."
+   ]
+  },
+  "output": {
+   "fr": "Questions, choix, bonne réponse, explication, objectif.",
+   "en": "Questions, choices, correct answer, explanation, objective."
+  },
+  "example": {
+   "fr": "« Le total du tableau ne correspond pas à la somme des lignes. Que vérifiez-vous d'abord ? »",
+   "en": "\"The table total does not match the sum of rows. What do you check first?\""
+  },
+  "validation": {
+   "fr": "Un expert répond à toutes, un débutant à moins de la moitié.",
+   "en": "An expert answers all, a beginner fewer than half."
+  },
+  "mistakes": {
+   "fr": [
+    "Mettre « toutes les réponses ».",
+    "Rendre la bonne réponse plus longue."
+   ],
+   "en": [
+    "Using \"all of the above\".",
+    "Making the right answer longer."
+   ]
+  },
+  "tip": {
+   "fr": "Récoltez vos mauvaises réponses pendant les cours : ce sont les vraies.",
+   "en": "Collect wrong answers during classes: those are the real ones."
+  }
+ },
+ {
+  "id": "GR-TRN-005",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Concevoir une formation",
+   "en": "Design training"
+  },
+  "title": {
+   "fr": "Expliquer une notion difficile de trois façons",
+   "en": "Explain a hard concept in three ways"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Disposer d'une image, d'un exemple chiffré et d'une définition pour un même concept.",
+   "en": "Have an image, a worked example and a definition for one concept."
+  },
+  "variables": [
+   "CONCEPT",
+   "LEARNER_PROFILE"
+  ],
+  "steps": {
+   "fr": [
+    "Identifie l'idée fausse la plus courante.",
+    "Donne une comparaison avec la vie quotidienne et sa limite.",
+    "Construis un exemple avec cinq lignes de données.",
+    "Écris la définition exacte et une question de contrôle."
+   ],
+   "en": [
+    "Identify the most common misconception.",
+    "Give an everyday comparison and its limit.",
+    "Build an example with five data rows.",
+    "Write the exact definition and a check question."
+   ]
+  },
+  "output": {
+   "fr": "Idée fausse, image, exemple, définition, question.",
+   "en": "Misconception, image, example, definition, question."
+  },
+  "example": {
+   "fr": "Contexte de filtre : le même serveur additionne, mais on change la liste des tables qu'il voit.",
+   "en": "Filter context: the same waiter adds up, but we change the list of tables they can see."
+  },
+  "validation": {
+   "fr": "Le participant prédit le résultat avant de le voir.",
+   "en": "The participant predicts the result before seeing it."
+  },
+  "mistakes": {
+   "fr": [
+    "Répéter la même explication plus fort.",
+    "Oublier de dire où l'image s'arrête."
+   ],
+   "en": [
+    "Repeating the same explanation louder.",
+    "Forgetting to say where the image stops."
+   ]
+  },
+  "tip": {
+   "fr": "Faites prédire avant de montrer. La surprise enseigne mieux que l'exposé.",
+   "en": "Make learners predict before showing. Surprise teaches better than a lecture."
+  }
+ },
+ {
+  "id": "GR-TRN-006",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Concevoir une formation",
+   "en": "Design training"
+  },
+  "title": {
+   "fr": "Adapter une formation à un groupe hétérogène",
+   "en": "Adapt training to a mixed group"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Faire progresser débutants et avancés dans la même salle.",
+   "en": "Help beginners and advanced learners progress in the same room."
+  },
+  "variables": [
+   "LEARNING_OBJECTIVES",
+   "LEARNER_PROFILE",
+   "TRAINING_DURATION"
+  ],
+  "steps": {
+   "fr": [
+    "Écris le socle que tous doivent atteindre.",
+    "Crée trois versions du même exercice sur les mêmes données.",
+    "Organise l'entraide sans épuiser les avancés.",
+    "Prévois un repère toutes les 30 minutes."
+   ],
+   "en": [
+    "Write the core everyone must reach.",
+    "Create three versions of the same exercise on the same data.",
+    "Organise peer help without exhausting advanced learners.",
+    "Plan a checkpoint every 30 minutes."
+   ]
+  },
+  "output": {
+   "fr": "Socle, exercice à trois niveaux, organisation, repères.",
+   "en": "Core, three-level exercise, organisation, checkpoints."
+  },
+  "example": {
+   "fr": "Même fichier : le débutant additionne, l'intermédiaire filtre, l'avancé explique un écart.",
+   "en": "Same file: the beginner adds, the intermediate filters, the advanced explains a gap."
+  },
+  "validation": {
+   "fr": "Tous peuvent participer à la correction commune.",
+   "en": "Everyone can join the shared correction."
+  },
+  "mistakes": {
+   "fr": [
+    "Suivre le rythme du plus rapide.",
+    "Donner aux avancés « plus de la même chose »."
+   ],
+   "en": [
+    "Following the fastest pace.",
+    "Giving advanced learners \"more of the same\"."
+   ]
+  },
+  "tip": {
+   "fr": "Un court test avant la session vous dit tout. Cinq questions suffisent.",
+   "en": "A short test before the session tells you a lot. Five questions are enough."
+  }
+ },
+ {
+  "id": "GR-TRN-007",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Animer, évaluer, accompagner",
+   "en": "Run, assess, support"
+  },
+  "title": {
+   "fr": "Simuler un entretien ou une situation difficile",
+   "en": "Simulate an interview or difficult situation"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "S'entraîner avec une IA qui joue un rôle, puis recevoir un retour.",
+   "en": "Practise with AI playing a role, then receive feedback."
+  },
+  "variables": [
+   "SIMULATION_ROLE",
+   "SIMULATION_GOAL",
+   "LEARNER_PROFILE"
+  ],
+  "steps": {
+   "fr": [
+    "Joue {{SIMULATION_ROLE}} de façon réaliste, une réplique à la fois.",
+    "Attends ma réponse avant de continuer.",
+    "Augmente la difficulté progressivement.",
+    "Au mot STOP, sors du rôle et donne trois retours précis."
+   ],
+   "en": [
+    "Play {{SIMULATION_ROLE}} realistically, one line at a time.",
+    "Wait for my answer before continuing.",
+    "Raise the difficulty gradually.",
+    "At the word STOP, leave the role and give three precise comments."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Reste respectueux et arrête la simulation dès le mot STOP."
+   ],
+   "en": [
+    "Stay respectful and stop the simulation at the word STOP."
+   ]
+  },
+  "output": {
+   "fr": "Dialogue tour par tour, puis retour : réussi, à améliorer, phrase à réessayer.",
+   "en": "Turn-by-turn dialogue, then feedback: worked, improve, sentence to retry."
+  },
+  "example": {
+   "fr": "Rôle : client qui conteste une facture. « Je ne paierai pas, votre collègue m'avait promis autre chose. »",
+   "en": "Role: customer disputing an invoice. \"I will not pay, your colleague promised me something else.\""
+  },
+  "validation": {
+   "fr": "Rejouez la même scène : la deuxième est meilleure.",
+   "en": "Replay the same scene: the second is better."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander le scénario complet d'un coup.",
+    "Prendre le retour de l'IA pour un jugement de votre valeur."
+   ],
+   "en": [
+    "Asking for the whole script at once.",
+    "Taking AI feedback as a judgement of your worth."
+   ]
+  },
+  "tip": {
+   "fr": "Dites vos réponses à voix haute avant de les taper. L'oral est le vrai exercice.",
+   "en": "Say your answers aloud before typing them. Speaking is the real exercise."
+  }
+ },
+ {
+  "id": "GR-TRN-008",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Animer, évaluer, accompagner",
+   "en": "Run, assess, support"
+  },
+  "title": {
+   "fr": "Améliorer un CV avec honnêteté",
+   "en": "Improve a CV honestly"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Rendre visible une expérience réelle pour un poste donné.",
+   "en": "Make real experience visible for a given job."
+  },
+  "variables": [
+   "CV_TEXT",
+   "JOB_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Compare les exigences du poste et les preuves du CV.",
+    "Réécris les expériences : action, contexte, résultat réel.",
+    "Signale les manques sans les cacher.",
+    "Propose l'ordre et ce qu'il faut supprimer."
+   ],
+   "en": [
+    "Compare job requirements with evidence in the CV.",
+    "Rewrite experiences: action, context, real result.",
+    "Flag gaps without hiding them.",
+    "Suggest the order and what to remove."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'ajoute aucune compétence, date ou chiffre absent du CV."
+   ],
+   "en": [
+    "Do not add any skill, date or figure missing from the CV."
+   ]
+  },
+  "output": {
+   "fr": "Table exigence et preuve, texte amélioré, questions, manques.",
+   "en": "Requirement-evidence table, improved text, questions, gaps."
+  },
+  "example": {
+   "fr": "« Chargé des rapports » devient « Produit 12 rapports mensuels pour 4 directeurs », si le chiffre est vrai.",
+   "en": "\"In charge of reports\" becomes \"Produced 12 monthly reports for 4 directors\", if the figure is true."
+  },
+  "validation": {
+   "fr": "Vous pouvez raconter chaque ligne pendant deux minutes.",
+   "en": "You can talk about each line for two minutes."
+  },
+  "mistakes": {
+   "fr": [
+    "Copier les mots de l'annonce sans preuve.",
+    "Laisser adresse et date de naissance dans l'outil d'IA."
+   ],
+   "en": [
+    "Copying the job advert's words without evidence.",
+    "Leaving address and birth date in the AI tool."
+   ]
+  },
+  "tip": {
+   "fr": "Retirez vos coordonnées avant de coller le CV. Remettez-les à la fin.",
+   "en": "Remove your contact details before pasting the CV. Put them back at the end."
+  }
+ },
+ {
+  "id": "GR-TRN-009",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Animer, évaluer, accompagner",
+   "en": "Run, assess, support"
+  },
+  "title": {
+   "fr": "Préparer un entretien d'embauche",
+   "en": "Prepare for a job interview"
+  },
+  "level": 1,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Construire des réponses fondées sur des expériences réelles.",
+   "en": "Build answers based on real experiences."
+  },
+  "variables": [
+   "JOB_DESCRIPTION",
+   "REAL_EXPERIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Déduis les cinq questions les plus probables.",
+    "Associe à chacune une expérience réelle : situation, action, résultat, leçon.",
+    "Prépare une réponse honnête sur le point faible.",
+    "Écris trois questions à poser."
+   ],
+   "en": [
+    "Infer the five most likely questions.",
+    "Match each with a real experience: situation, action, result, lesson.",
+    "Prepare an honest answer about the weak point.",
+    "Write three questions to ask."
+   ]
+  },
+  "output": {
+   "fr": "Fiches de réponse courtes, point faible, questions, entraînement.",
+   "en": "Short answer cards, weak point, questions, practice."
+  },
+  "example": {
+   "fr": "« Je n'ai pas encore utilisé cet outil. J'ai appris le précédent en trois semaines, voici comment. »",
+   "en": "\"I have not used this tool yet. I learned the previous one in three weeks, here is how.\""
+  },
+  "validation": {
+   "fr": "Chaque réponse tient en 90 secondes à l'oral.",
+   "en": "Each answer fits in 90 spoken seconds."
+  },
+  "mistakes": {
+   "fr": [
+    "Apprendre par cœur.",
+    "Inventer une réussite."
+   ],
+   "en": [
+    "Learning by heart.",
+    "Inventing a success."
+   ]
+  },
+  "tip": {
+   "fr": "Préparez surtout l'échec que vous raconterez. C'est la question la plus révélatrice.",
+   "en": "Prepare above all the failure you will tell. It is the most revealing question."
+  }
+ },
+ {
+  "id": "GR-TRN-010",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Animer, évaluer, accompagner",
+   "en": "Run, assess, support"
+  },
+  "title": {
+   "fr": "Construire un parcours d'apprentissage personnel",
+   "en": "Build a personal learning path"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Planifier l'acquisition d'une compétence avec des preuves de progrès.",
+   "en": "Plan the acquisition of a skill with evidence of progress."
+  },
+  "variables": [
+   "LEARNING_GOAL",
+   "SKILL_LEVEL",
+   "AVAILABLE_TIME"
+  ],
+  "steps": {
+   "fr": [
+    "Évalue le point de départ avec cinq questions pratiques.",
+    "Découpe en étapes qui finissent par une réalisation.",
+    "Prévois révisions espacées et exercices.",
+    "Fixe un signal pour ralentir ou accélérer."
+   ],
+   "en": [
+    "Assess the starting point with five practical questions.",
+    "Split into steps ending with something built.",
+    "Plan spaced reviews and exercises.",
+    "Set a signal to slow down or speed up."
+   ]
+  },
+  "output": {
+   "fr": "Test de départ, plan par semaine, réalisations, révisions.",
+   "en": "Starting test, weekly plan, achievements, reviews."
+  },
+  "example": {
+   "fr": "Semaine 3 : reproduire un rapport existant sans regarder la solution.",
+   "en": "Week 3: rebuild an existing report without looking at the solution."
+  },
+  "validation": {
+   "fr": "Une réalisation montrable existe chaque semaine.",
+   "en": "Something showable exists each week."
+  },
+  "mistakes": {
+   "fr": [
+    "Empiler les vidéos.",
+    "Prévoir deux heures par jour, tous les jours."
+   ],
+   "en": [
+    "Stacking up videos.",
+    "Planning two hours a day, every day."
+   ]
+  },
+  "tip": {
+   "fr": "Construisez quelque chose de petit et de vrai dès la première semaine.",
+   "en": "Build something small and real in the first week."
+  }
+ },
+ {
+  "id": "GR-TRN-011",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Animer, évaluer, accompagner",
+   "en": "Run, assess, support"
+  },
+  "title": {
+   "fr": "Corriger un travail avec un retour utile",
+   "en": "Mark work with useful feedback"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Donner un retour précis, juste et qui aide à progresser.",
+   "en": "Give precise, fair feedback that helps progress."
+  },
+  "variables": [
+   "LEARNER_WORK",
+   "EVALUATION_CRITERIA",
+   "LEARNING_OBJECTIVES"
+  ],
+  "steps": {
+   "fr": [
+    "Évalue chaque critère avec une preuve tirée du travail.",
+    "Distingue erreur de compréhension et étourderie.",
+    "Écris un point réussi, un point à corriger, un prochain pas.",
+    "Propose un exercice court ciblé."
+   ],
+   "en": [
+    "Assess each criterion with evidence from the work.",
+    "Tell misunderstanding from slip.",
+    "Write one success, one fix, one next step.",
+    "Suggest a short targeted exercise."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "La note finale appartient au formateur : tu proposes, tu ne décides pas."
+   ],
+   "en": [
+    "The final mark belongs to the trainer: you suggest, you do not decide."
+   ]
+  },
+  "output": {
+   "fr": "Tableau critère, preuve, avis ; retour de 100 mots ; exercice.",
+   "en": "Table of criterion, evidence, opinion; 100-word feedback; exercise."
+  },
+  "example": {
+   "fr": "« Votre filtre est juste. Le total l'ignore, car la mesure utilise ALL. Essayez ALLSELECTED. »",
+   "en": "\"Your filter is right. The total ignores it because the measure uses ALL. Try ALLSELECTED.\""
+  },
+  "validation": {
+   "fr": "Le participant sait quoi faire dans les dix minutes.",
+   "en": "The participant knows what to do in the next ten minutes."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « bon travail, continuez ».",
+    "Coller le nom de l'apprenant dans l'outil."
+   ],
+   "en": [
+    "Writing \"good work, keep going\".",
+    "Pasting the learner's name into the tool."
+   ]
+  },
+  "tip": {
+   "fr": "Un seul point à corriger à la fois. Le reste attendra la prochaine version.",
+   "en": "One thing to fix at a time. The rest can wait for the next version."
+  }
+ },
+ {
+  "id": "GR-TRN-012",
+  "category": "19-Training-Education",
+  "collection": "genai",
+  "topic": {
+   "fr": "Animer, évaluer, accompagner",
+   "en": "Run, assess, support"
+  },
+  "title": {
+   "fr": "Mesurer l'effet réel d'une formation",
+   "en": "Measure the real effect of training"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "trainer",
+   "hr",
+   "public"
+  ],
+  "objective": {
+   "fr": "Savoir si la formation a changé les pratiques, pas seulement plu.",
+   "en": "Know whether training changed practices, not only pleased."
+  },
+  "variables": [
+   "LEARNING_OBJECTIVES",
+   "TRAINING_DATA",
+   "AVAILABLE_KPIS"
+  ],
+  "steps": {
+   "fr": [
+    "Sépare satisfaction, acquis, usage au travail et résultat.",
+    "Choisis une mesure simple par niveau.",
+    "Prévois mesure avant, juste après et à 60 jours.",
+    "Dis ce qui ne peut pas être attribué à la formation."
+   ],
+   "en": [
+    "Separate satisfaction, learning, use at work and result.",
+    "Choose one simple measure per level.",
+    "Plan measures before, right after and at 60 days.",
+    "Say what cannot be credited to training."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Présente des résultats de groupe, jamais individuels, sans accord."
+   ],
+   "en": [
+    "Show group results, never individual ones, without consent."
+   ]
+  },
+  "output": {
+   "fr": "Plan de mesure, questionnaires courts, lecture prudente.",
+   "en": "Measurement plan, short questionnaires, careful reading."
+  },
+  "example": {
+   "fr": "Satisfaction 4,6 sur 5. À 60 jours, 5 participants sur 12 utilisent la méthode : revoir le suivi.",
+   "en": "Satisfaction 4.6 out of 5. At 60 days, 5 of 12 participants use the method: rethink follow-up."
+  },
+  "validation": {
+   "fr": "La mesure à 60 jours est dans l'agenda avant la formation.",
+   "en": "The 60-day measure is in the calendar before training."
+  },
+  "mistakes": {
+   "fr": [
+    "S'arrêter à la feuille de satisfaction.",
+    "Annoncer un retour financier non démontré."
+   ],
+   "en": [
+    "Stopping at the satisfaction sheet.",
+    "Announcing an unproven financial return."
+   ]
+  },
+  "tip": {
+   "fr": "Appelez trois participants deux mois après. Vous apprendrez plus que de tout questionnaire.",
+   "en": "Call three participants two months later. You will learn more than from any survey."
+  }
+ }
+]

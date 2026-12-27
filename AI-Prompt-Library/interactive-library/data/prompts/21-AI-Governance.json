@@ -1,0 +1,657 @@
+[
+ {
+  "id": "GR-GOV-001",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Règles et confidentialité",
+   "en": "Rules and confidentiality"
+  },
+  "title": {
+   "fr": "Vérifier un document avant de le partager avec une IA",
+   "en": "Check a document before sharing it with AI"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Décider si un document peut être partagé, après nettoyage, ou pas du tout.",
+   "en": "Decide whether a document can be shared, after cleaning, or not at all."
+  },
+  "variables": [
+   "DOCUMENT_DESCRIPTION",
+   "SHARING_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Demande une description du document, pas le document lui-même.",
+    "Classe les données : personnelles, contractuelles, stratégiques, publiques.",
+    "Compare avec {{SHARING_RULES}}.",
+    "Propose : partager, nettoyer, remplacer par un exemple, s'abstenir."
+   ],
+   "en": [
+    "Ask for a description of the document, not the document itself.",
+    "Classify data: personal, contractual, strategic, public.",
+    "Compare with {{SHARING_RULES}}.",
+    "Suggest: share, clean, replace with an example, refrain."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "En cas de doute, la réponse est « ne pas partager » jusqu'à validation."
+   ],
+   "en": [
+    "When in doubt, the answer is \"do not share\" until approved."
+   ]
+  },
+  "output": {
+   "fr": "Décision, raisons, éléments à retirer, personne à consulter.",
+   "en": "Decision, reasons, items to remove, person to consult."
+  },
+  "example": {
+   "fr": "Fichier de paie : ne pas partager. Alternative : dix lignes fictives avec les mêmes colonnes.",
+   "en": "Payroll file: do not share. Alternative: ten fictitious rows with the same columns."
+  },
+  "validation": {
+   "fr": "Cherchez aussi dans les commentaires, onglets masqués et propriétés du fichier.",
+   "en": "Also look in comments, hidden sheets and file properties."
+  },
+  "mistakes": {
+   "fr": [
+    "Coller le document pour demander s'il est confidentiel.",
+    "Retirer les noms et laisser les matricules."
+   ],
+   "en": [
+    "Pasting the document to ask whether it is confidential.",
+    "Removing names and leaving employee numbers."
+   ]
+  },
+  "tip": {
+   "fr": "La question « puis-je le partager ? » se pose avant de coller, pas après.",
+   "en": "\"Can I share it?\" is asked before pasting, not after."
+  }
+ },
+ {
+  "id": "GR-GOV-002",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Règles et confidentialité",
+   "en": "Rules and confidentiality"
+  },
+  "title": {
+   "fr": "Anonymiser un jeu de données",
+   "en": "Anonymise a dataset"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Retirer ou transformer ce qui identifie des personnes, en gardant l'utilité.",
+   "en": "Remove or transform what identifies people while keeping usefulness."
+  },
+  "variables": [
+   "COLUMN_LIST",
+   "ANALYSIS_GOAL"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les colonnes : identifiant direct, indirect, sensible, neutre.",
+    "Cherche les combinaisons qui identifient quelqu'un.",
+    "Propose par colonne : supprimer, regrouper, remplacer, décaler.",
+    "Évalue ce qui reste identifiable."
+   ],
+   "en": [
+    "Classify columns: direct identifier, indirect, sensitive, neutral.",
+    "Look for combinations identifying someone.",
+    "Suggest per column: delete, group, replace, shift.",
+    "Assess what remains identifiable."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Distingue anonymisation et simple pseudonymisation, encore réversible."
+   ],
+   "en": [
+    "Distinguish anonymisation from mere pseudonymisation, still reversible."
+   ]
+  },
+  "output": {
+   "fr": "Table colonne, risque, traitement ; combinaisons ; risque restant.",
+   "en": "Table of column, risk, treatment; combinations; residual risk."
+  },
+  "example": {
+   "fr": "Service + âge + ville : une seule personne de 61 ans à la logistique de Sfax. Regrouper les âges.",
+   "en": "Department + age + city: a single 61-year-old in logistics in Sfax. Group ages."
+  },
+  "validation": {
+   "fr": "Aucune combinaison ne concerne moins de cinq personnes.",
+   "en": "No combination covers fewer than five people."
+  },
+  "mistakes": {
+   "fr": [
+    "Croire qu'un code remplace l'anonymat.",
+    "Garder la table de correspondance à côté."
+   ],
+   "en": [
+    "Believing a code equals anonymity.",
+    "Keeping the lookup table next to it."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez à un collègue de reconnaître quelqu'un. S'il réussit, recommencez.",
+   "en": "Ask a colleague to recognise someone. If they succeed, start again."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-GOV-003",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Règles et confidentialité",
+   "en": "Rules and confidentiality"
+  },
+  "title": {
+   "fr": "Rédiger une charte d'usage de l'IA",
+   "en": "Write an AI usage policy"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Écrire des règles courtes, compréhensibles et applicables.",
+   "en": "Write short, understandable, applicable rules."
+  },
+  "variables": [
+   "ORGANIZATION_CONTEXT",
+   "APPROVED_TOOLS",
+   "SENSITIVE_FIELDS"
+  ],
+  "steps": {
+   "fr": [
+    "Décris trois niveaux : autorisé, avec accord, interdit.",
+    "Donne deux exemples du quotidien par niveau.",
+    "Précise qui répond aux questions et sous quel délai.",
+    "Ajoute la règle de relecture humaine."
+   ],
+   "en": [
+    "Describe three levels: allowed, with approval, forbidden.",
+    "Give two everyday examples per level.",
+    "State who answers questions and how fast.",
+    "Add the human review rule."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Signale les points à faire valider par le service juridique et le responsable des données."
+   ],
+   "en": [
+    "Flag points to be approved by legal and the data protection officer."
+   ]
+  },
+  "output": {
+   "fr": "Charte d'une page, exemples, questions fréquentes, points à valider.",
+   "en": "One-page policy, examples, FAQ, points to approve."
+  },
+  "example": {
+   "fr": "Interdit : coller un contrat client dans un outil non approuvé. Autorisé : reformuler un e-mail sans donnée client.",
+   "en": "Forbidden: pasting a customer contract into an unapproved tool. Allowed: rewording an e-mail without customer data."
+  },
+  "validation": {
+   "fr": "Un nouvel arrivant classe correctement cinq situations.",
+   "en": "A newcomer correctly sorts five situations."
+  },
+  "mistakes": {
+   "fr": [
+    "Tout interdire : l'usage devient caché.",
+    "Écrire douze pages."
+   ],
+   "en": [
+    "Banning everything: use goes underground.",
+    "Writing twelve pages."
+   ]
+  },
+  "tip": {
+   "fr": "Donnez un outil autorisé avec la charte. Sinon, elle sera contournée le jour même.",
+   "en": "Provide an approved tool with the policy. Otherwise it will be bypassed."
+  }
+ },
+ {
+  "id": "GR-GOV-004",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Règles et confidentialité",
+   "en": "Rules and confidentiality"
+  },
+  "title": {
+   "fr": "Évaluer les risques d'un cas d'usage d'IA",
+   "en": "Assess the risks of an AI use case"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Décider si un usage est acceptable et avec quels garde-fous.",
+   "en": "Decide whether a use is acceptable and with which guardrails."
+  },
+  "variables": [
+   "USE_CASE_DESCRIPTION",
+   "AFFECTED_PEOPLE",
+   "SECTOR"
+  ],
+  "steps": {
+   "fr": [
+    "Décris ce que l'IA fait et qui subit une erreur.",
+    "Évalue gravité, fréquence et possibilité de détecter l'erreur.",
+    "Examine données, biais, sécurité, dépendance et recours.",
+    "Propose garde-fous et décision : oui, sous conditions, non."
+   ],
+   "en": [
+    "Describe what AI does and who suffers from an error.",
+    "Assess severity, frequency and ability to detect the error.",
+    "Examine data, bias, security, dependency and appeal.",
+    "Suggest guardrails and decision: yes, with conditions, no."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Rappelle de vérifier le cadre légal en vigueur dans le pays, avec un juriste."
+   ],
+   "en": [
+    "Remind to check the law in force in the country with a lawyer."
+   ]
+  },
+  "output": {
+   "fr": "Fiche de risque, garde-fous, décision, points juridiques.",
+   "en": "Risk sheet, guardrails, decision, legal points."
+  },
+  "example": {
+   "fr": "Tri de CV : effet fort sur des personnes, erreur difficile à voir. Décision : pas de tri automatique.",
+   "en": "CV sorting: strong effect on people, error hard to see. Decision: no automatic sorting."
+  },
+  "validation": {
+   "fr": "Une personne touchée par l'erreur a relu la fiche.",
+   "en": "Someone affected by an error has reviewed the sheet."
+  },
+  "mistakes": {
+   "fr": [
+    "Évaluer la technique et oublier les personnes.",
+    "Décider sans prévoir de recours."
+   ],
+   "en": [
+    "Assessing the technology and forgetting people.",
+    "Deciding without an appeal process."
+   ]
+  },
+  "tip": {
+   "fr": "Posez une seule question d'abord : « qui paie quand l'IA se trompe ? ».",
+   "en": "Ask one question first: \"who pays when AI is wrong?\"."
+  }
+ },
+ {
+  "id": "GR-GOV-005",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Contrôle et pilotage",
+   "en": "Control and steering"
+  },
+  "title": {
+   "fr": "Tenir un registre des usages d'IA",
+   "en": "Keep a register of AI uses"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Savoir qui utilise quelle IA, pour quoi et avec quelles données.",
+   "en": "Know who uses which AI, for what and with which data."
+  },
+  "variables": [
+   "USAGE_LIST",
+   "APPROVED_TOOLS"
+  ],
+  "steps": {
+   "fr": [
+    "Définis les champs strictement utiles.",
+    "Classe chaque usage par niveau de risque.",
+    "Repère doublons et usages sans responsable.",
+    "Propose un rythme de mise à jour réaliste."
+   ],
+   "en": [
+    "Define only useful fields.",
+    "Rank each use by risk level.",
+    "Spot duplicates and uses without an owner.",
+    "Suggest a realistic update rhythm."
+   ]
+  },
+  "output": {
+   "fr": "Modèle de registre, lignes remplies, alertes, rythme.",
+   "en": "Register template, filled rows, alerts, rhythm."
+  },
+  "example": {
+   "fr": "Usage : résumé de réunions. Données : internes. Responsable : absent. Alerte.",
+   "en": "Use: meeting summaries. Data: internal. Owner: missing. Alert."
+  },
+  "validation": {
+   "fr": "Tirez cinq salariés au hasard : leurs usages y figurent.",
+   "en": "Pick five employees at random: their uses are listed."
+  },
+  "mistakes": {
+   "fr": [
+    "Créer un formulaire de trente champs.",
+    "Utiliser le registre pour sanctionner."
+   ],
+   "en": [
+    "Creating a thirty-field form.",
+    "Using the register to punish."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par une question anonyme : « qu'utilisez-vous vraiment ? ».",
+   "en": "Start with an anonymous question: \"what do you really use?\"."
+  }
+ },
+ {
+  "id": "GR-GOV-006",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Contrôle et pilotage",
+   "en": "Control and steering"
+  },
+  "title": {
+   "fr": "Définir où l'humain doit valider",
+   "en": "Define where humans must approve"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Placer une validation humaine utile, au bon endroit d'un processus avec IA.",
+   "en": "Place useful human approval at the right spot of an AI process."
+  },
+  "variables": [
+   "PROCESS_STEPS",
+   "RISK_PRIORITIES",
+   "TEAM_SIZE"
+  ],
+  "steps": {
+   "fr": [
+    "Repère les étapes irréversibles ou qui touchent une personne.",
+    "Choisis : validation avant, contrôle par échantillon, alerte.",
+    "Décris ce que le valideur doit regarder et le temps nécessaire.",
+    "Prévois quoi faire en cas de refus."
+   ],
+   "en": [
+    "Find irreversible steps or those affecting a person.",
+    "Choose: prior approval, sample check, alert.",
+    "Describe what the approver must look at and time needed.",
+    "Plan what happens on refusal."
+   ]
+  },
+  "output": {
+   "fr": "Schéma, table des validations, fiche du valideur.",
+   "en": "Diagram, approval table, approver sheet."
+  },
+  "example": {
+   "fr": "Paiement : validation avant, 100 %. Classement d'e-mails : échantillon de 20 par semaine.",
+   "en": "Payment: prior approval, 100%. E-mail sorting: sample of 20 a week."
+  },
+  "validation": {
+   "fr": "Insérez une erreur : le valideur la voit-il ?",
+   "en": "Insert an error: does the approver see it?"
+  },
+  "mistakes": {
+   "fr": [
+    "Demander de valider 300 éléments par jour.",
+    "Appeler « validation » un simple clic."
+   ],
+   "en": [
+    "Asking for 300 approvals a day.",
+    "Calling a simple click \"approval\"."
+   ]
+  },
+  "tip": {
+   "fr": "Un valideur qui n'a jamais refusé ne valide pas. Regardez le taux de refus.",
+   "en": "An approver who never refuses is not approving. Look at the refusal rate."
+  }
+ },
+ {
+  "id": "GR-GOV-007",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Contrôle et pilotage",
+   "en": "Control and steering"
+  },
+  "title": {
+   "fr": "Rechercher des biais dans un résultat d'IA",
+   "en": "Look for bias in an AI result"
+  },
+  "level": 3,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Vérifier si un résultat traite des groupes de façon inégale sans raison valable.",
+   "en": "Check whether a result treats groups unequally without a valid reason."
+  },
+  "variables": [
+   "AI_OUTPUT",
+   "AFFECTED_PEOPLE",
+   "EVALUATION_CRITERIA"
+  ],
+  "steps": {
+   "fr": [
+    "Définis ce que serait un traitement équitable ici.",
+    "Compare les résultats entre groupes, en taux.",
+    "Rejoue des cas identiques en changeant un seul attribut.",
+    "Distingue biais des données, du prompt et du critère."
+   ],
+   "en": [
+    "Define what fair treatment would be here.",
+    "Compare results between groups, as rates.",
+    "Replay identical cases changing a single attribute.",
+    "Separate data, prompt and criterion bias."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'utilise des attributs sensibles que pour le test, avec un cadre autorisé."
+   ],
+   "en": [
+    "Use sensitive attributes only for testing, within an authorised framework."
+   ]
+  },
+  "output": {
+   "fr": "Définition, comparaison, tests jumeaux, cause probable, action.",
+   "en": "Definition, comparison, twin tests, likely cause, action."
+  },
+  "example": {
+   "fr": "Même CV, deux prénoms : l'appréciation change dans 3 cas sur 20. Arrêter l'usage.",
+   "en": "Same CV, two first names: the assessment changes in 3 cases out of 20. Stop the use."
+  },
+  "validation": {
+   "fr": "Répétez le test : l'écart persiste-t-il ?",
+   "en": "Repeat the test: does the gap persist?"
+  },
+  "mistakes": {
+   "fr": [
+    "Conclure sur cinq cas.",
+    "Croire qu'enlever une colonne enlève le biais."
+   ],
+   "en": [
+    "Concluding on five cases.",
+    "Believing that removing a column removes bias."
+   ]
+  },
+  "tip": {
+   "fr": "Le test jumeau est simple et parlant. Faites-le avant tout déploiement.",
+   "en": "The twin test is simple and telling. Run it before any deployment."
+  }
+ },
+ {
+  "id": "GR-GOV-008",
+  "category": "21-AI-Governance",
+  "collection": "genai",
+  "topic": {
+   "fr": "Contrôle et pilotage",
+   "en": "Control and steering"
+  },
+  "title": {
+   "fr": "Réagir à une fuite de données vers une IA",
+   "en": "React to a data leak to an AI tool"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager",
+   "public"
+  ],
+  "objective": {
+   "fr": "Organiser les premières heures après un partage accidentel.",
+   "en": "Organise the first hours after accidental sharing."
+  },
+  "variables": [
+   "INCIDENT_DESCRIPTION",
+   "SHARING_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Établis les faits : quoi, quand, quel outil, quel compte.",
+    "Liste les actions immédiates dans l'ordre.",
+    "Prépare le message aux responsables, sans recopier la donnée.",
+    "Propose deux mesures de prévention."
+   ],
+   "en": [
+    "Establish facts: what, when, which tool, which account.",
+    "List immediate actions in order.",
+    "Prepare the message to managers without repeating the data.",
+    "Suggest two prevention measures."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Les obligations de notification dépendent du pays : le responsable des données décide."
+   ],
+   "en": [
+    "Notification duties depend on the country: the data protection officer decides."
+   ]
+  },
+  "output": {
+   "fr": "Chronologie, actions, message, prévention.",
+   "en": "Timeline, actions, message, prevention."
+  },
+  "example": {
+   "fr": "Supprimer la conversation, changer le mot de passe collé, prévenir le responsable dans l'heure.",
+   "en": "Delete the conversation, change the pasted password, inform the officer within the hour."
+  },
+  "validation": {
+   "fr": "Le mot de passe exposé ne fonctionne plus.",
+   "en": "The exposed password no longer works."
+  },
+  "mistakes": {
+   "fr": [
+    "Attendre d'être sûr avant de prévenir.",
+    "Chercher un coupable le premier jour."
+   ],
+   "en": [
+    "Waiting to be sure before informing.",
+    "Looking for a culprit on day one."
+   ]
+  },
+  "tip": {
+   "fr": "Remerciez la personne qui signale. C'est ainsi que la suivante parlera aussi.",
+   "en": "Thank the person who reports. That is how the next one will speak up."
+  }
+ }
+]

@@ -1,0 +1,643 @@
+[
+ {
+  "id": "GR-PUB-001",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Écrire et servir",
+   "en": "Write and serve"
+  },
+  "title": {
+   "fr": "Réécrire un courrier administratif en langage clair",
+   "en": "Rewrite an administrative letter in plain language"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Rendre un courrier compréhensible sans perdre sa valeur juridique.",
+   "en": "Make a letter understandable without losing its legal value."
+  },
+  "variables": [
+   "DOCUMENT",
+   "TARGET_AUDIENCE",
+   "LEGAL_REFERENCES"
+  ],
+  "steps": {
+   "fr": [
+    "Place en tête ce que l'usager doit faire et avant quand.",
+    "Remplace le jargon et garde les références de {{LEGAL_REFERENCES}}.",
+    "Ajoute voies de recours et contact.",
+    "Liste les phrases à faire valider par le service juridique."
+   ],
+   "en": [
+    "Put first what the user must do and by when.",
+    "Replace jargon and keep the references in {{LEGAL_REFERENCES}}.",
+    "Add appeal routes and contact.",
+    "List sentences for legal to approve."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne cite aucun texte de loi absent de {{LEGAL_REFERENCES}}."
+   ],
+   "en": [
+    "Do not quote any law missing from {{LEGAL_REFERENCES}}."
+   ]
+  },
+  "output": {
+   "fr": "Courrier réécrit, tableau avant et après, points juridiques.",
+   "en": "Rewritten letter, before-after table, legal points."
+  },
+  "example": {
+   "fr": "« Il vous manque un document. Envoyez votre justificatif de domicile avant le 15 mars. »",
+   "en": "\"One document is missing. Send proof of address before 15 March.\""
+  },
+  "validation": {
+   "fr": "Une personne extérieure dit en dix secondes ce qu'elle doit faire.",
+   "en": "An outsider says in ten seconds what they must do."
+  },
+  "mistakes": {
+   "fr": [
+    "Supprimer une mention obligatoire.",
+    "Commencer par trois articles de loi."
+   ],
+   "en": [
+    "Removing a mandatory mention.",
+    "Starting with three articles of law."
+   ]
+  },
+  "tip": {
+   "fr": "Testez avec quelqu'un qui n'a jamais rempli ce dossier.",
+   "en": "Test with someone who has never filled in this form."
+  }
+ },
+ {
+  "id": "GR-PUB-002",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Écrire et servir",
+   "en": "Write and serve"
+  },
+  "title": {
+   "fr": "Préparer une réponse à un usager",
+   "en": "Prepare a reply to a citizen"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Répondre à une demande avec exactitude, équité et empathie.",
+   "en": "Answer a request accurately, fairly and with empathy."
+  },
+  "variables": [
+   "RECEIVED_MESSAGE",
+   "LEGAL_REFERENCES",
+   "PROCESS_STEPS"
+  ],
+  "steps": {
+   "fr": [
+    "Identifie la demande réelle et l'urgence.",
+    "Réponds à partir de {{PROCESS_STEPS}} seulement.",
+    "Explique un refus et l'alternative.",
+    "Signale ce qui doit être décidé par un agent."
+   ],
+   "en": [
+    "Identify the real request and urgency.",
+    "Answer from {{PROCESS_STEPS}} only.",
+    "Explain a refusal and the alternative.",
+    "Flag what an officer must decide."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Retire identité, numéro de dossier et données de santé avant l'usage de l'outil."
+   ],
+   "en": [
+    "Remove identity, file number and health data before using the tool."
+   ]
+  },
+  "output": {
+   "fr": "Réponse, points à décider, pièces à demander.",
+   "en": "Reply, points to decide, documents to request."
+  },
+  "example": {
+   "fr": "« Votre demande est complète. La décision sera prise avant le 20 avril. Sans réponse, voici qui appeler. »",
+   "en": "\"Your application is complete. The decision will be made before 20 April. If you hear nothing, call this number.\""
+  },
+  "validation": {
+   "fr": "Deux usagers dans le même cas reçoivent la même réponse.",
+   "en": "Two citizens in the same case get the same answer."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser l'IA décider d'un droit.",
+    "Répondre « voir le site »."
+   ],
+   "en": [
+    "Letting AI decide on an entitlement.",
+    "Answering \"see the website\"."
+   ]
+  },
+  "tip": {
+   "fr": "L'IA rédige, l'agent décide et signe. Gardez cette ligne nette.",
+   "en": "AI drafts, the officer decides and signs. Keep that line sharp."
+  }
+ },
+ {
+  "id": "GR-PUB-003",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Écrire et servir",
+   "en": "Write and serve"
+  },
+  "title": {
+   "fr": "Simplifier une démarche administrative",
+   "en": "Simplify an administrative procedure"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Repérer les étapes et pièces inutiles d'une démarche.",
+   "en": "Spot useless steps and documents in a procedure."
+  },
+  "variables": [
+   "PROCESS_STEPS",
+   "LEGAL_REFERENCES",
+   "DATA_VOLUME"
+  ],
+  "steps": {
+   "fr": [
+    "Décris le parcours vu par l'usager, attentes comprises.",
+    "Pour chaque pièce, cherche la règle qui l'impose.",
+    "Sépare obligatoire, utile, habituel.",
+    "Propose un parcours simplifié et ses risques."
+   ],
+   "en": [
+    "Describe the journey as users live it, waiting included.",
+    "For each document, find the rule requiring it.",
+    "Separate mandatory, useful, habitual.",
+    "Suggest a simplified journey and its risks."
+   ]
+  },
+  "output": {
+   "fr": "Parcours actuel, pièces discutables, parcours cible, risques.",
+   "en": "Current journey, questionable documents, target journey, risks."
+  },
+  "example": {
+   "fr": "9 pièces demandées, 5 imposées par un texte, 2 déjà détenues par l'administration.",
+   "en": "9 documents requested, 5 required by a text, 2 already held by the administration."
+  },
+  "validation": {
+   "fr": "Le service juridique confirme chaque suppression.",
+   "en": "Legal confirms each removal."
+  },
+  "mistakes": {
+   "fr": [
+    "Numériser un formulaire inutile.",
+    "Oublier les personnes sans internet."
+   ],
+   "en": [
+    "Digitising a useless form.",
+    "Forgetting people without internet access."
+   ]
+  },
+  "tip": {
+   "fr": "Faites la démarche vous-même, avec les vraies files d'attente.",
+   "en": "Go through the procedure yourself, with the real queues."
+  }
+ },
+ {
+  "id": "GR-PUB-004",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Écrire et servir",
+   "en": "Write and serve"
+  },
+  "title": {
+   "fr": "Rédiger une note au décideur public",
+   "en": "Write a note to a public decision-maker"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Éclairer une décision publique avec faits, options et effets.",
+   "en": "Inform a public decision with facts, options and effects."
+  },
+  "variables": [
+   "DECISION_NEEDED",
+   "KNOWN_FACTS",
+   "LEGAL_REFERENCES",
+   "AFFECTED_PEOPLE"
+  ],
+  "steps": {
+   "fr": [
+    "Résume la question et l'échéance.",
+    "Présente les faits avec source et date.",
+    "Compare options : effet sur {{AFFECTED_PEOPLE}}, coût, délai, droit.",
+    "Reste neutre et marque clairement la recommandation."
+   ],
+   "en": [
+    "Summarise the question and deadline.",
+    "Present facts with source and date.",
+    "Compare options: effect on {{AFFECTED_PEOPLE}}, cost, time, law.",
+    "Stay neutral and clearly mark the recommendation."
+   ]
+  },
+  "output": {
+   "fr": "Note de deux pages, tableau d'options, sources, incertitudes.",
+   "en": "Two-page note, option table, sources, uncertainties."
+  },
+  "example": {
+   "fr": "Option 2 : ouverture le samedi matin, 3 agents, 1 200 usagers concernés, à évaluer après trois mois.",
+   "en": "Option 2: Saturday morning opening, 3 officers, 1,200 users concerned, review after three months."
+  },
+  "validation": {
+   "fr": "Un opposant politique jugerait les faits exacts.",
+   "en": "A political opponent would judge the facts accurate."
+  },
+  "mistakes": {
+   "fr": [
+    "Cacher l'avis dans les faits.",
+    "Oublier les effets sur les publics fragiles."
+   ],
+   "en": [
+    "Hiding an opinion in the facts.",
+    "Forgetting effects on vulnerable groups."
+   ]
+  },
+  "tip": {
+   "fr": "Séparez en deux couleurs : ce que l'on sait, ce que l'on propose.",
+   "en": "Use two colours: what is known, what is proposed."
+  }
+ },
+ {
+  "id": "GR-PUB-005",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter et rendre compte",
+   "en": "Steer and account"
+  },
+  "title": {
+   "fr": "Suivre l'exécution d'un budget public",
+   "en": "Track public budget execution"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Comparer crédits ouverts, engagés et payés, et repérer les risques.",
+   "en": "Compare allocated, committed and paid amounts and spot risks."
+  },
+  "variables": [
+   "BUDGET_DATA",
+   "ACTUAL_DATA",
+   "LAST_DATA_DATE"
+  ],
+  "steps": {
+   "fr": [
+    "Distingue ouvert, engagé, mandaté, payé.",
+    "Calcule les taux et compare au temps écoulé.",
+    "Repère sous-consommation et dépassement probable.",
+    "Propose virements ou reports à examiner."
+   ],
+   "en": [
+    "Separate allocated, committed, authorised, paid.",
+    "Compute rates and compare with elapsed time.",
+    "Spot underspending and likely overruns.",
+    "Suggest transfers or carry-overs to review."
+   ]
+  },
+  "output": {
+   "fr": "Tableau par ligne, alertes, questions, décisions à préparer.",
+   "en": "Table by line, alerts, questions, decisions to prepare."
+  },
+  "example": {
+   "fr": "Fin septembre : 75 % du temps, 48 % engagé sur l'entretien des écoles. Risque de crédits perdus.",
+   "en": "End of September: 75% of the time, 48% committed on school maintenance. Risk of lost funds."
+  },
+  "validation": {
+   "fr": "Payé ≤ mandaté ≤ engagé ≤ ouvert, sur chaque ligne.",
+   "en": "Paid ≤ authorised ≤ committed ≤ allocated on every line."
+  },
+  "mistakes": {
+   "fr": [
+    "Comparer payé et ouvert en oubliant l'engagé.",
+    "Dépenser vite en décembre."
+   ],
+   "en": [
+    "Comparing paid and allocated, forgetting committed.",
+    "Spending fast in December."
+   ]
+  },
+  "tip": {
+   "fr": "Un crédit non consommé est parfois un service non rendu. Demandez lequel.",
+   "en": "An unused budget is sometimes a service not delivered. Ask which."
+  }
+ },
+ {
+  "id": "GR-PUB-006",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter et rendre compte",
+   "en": "Steer and account"
+  },
+  "title": {
+   "fr": "Évaluer un service public avec des données",
+   "en": "Evaluate a public service with data"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Mesurer accès, délai, qualité et équité d'un service.",
+   "en": "Measure a service's access, delay, quality and fairness."
+  },
+  "variables": [
+   "SERVICE_DATA",
+   "AFFECTED_PEOPLE",
+   "THRESHOLD"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis un indicateur par dimension.",
+    "Compare territoires et publics en taux.",
+    "Cherche qui n'apparaît pas dans les données.",
+    "Propose deux améliorations et leur mesure."
+   ],
+   "en": [
+    "Choose one indicator per dimension.",
+    "Compare areas and groups as rates.",
+    "Look for who is missing from the data.",
+    "Suggest two improvements and how to measure them."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucun résultat sur un groupe de moins de {{THRESHOLD}} personnes."
+   ],
+   "en": [
+    "No result about a group under {{THRESHOLD}} people."
+   ]
+  },
+  "output": {
+   "fr": "Tableau, écarts, publics absents, améliorations.",
+   "en": "Table, gaps, missing groups, improvements."
+  },
+  "example": {
+   "fr": "Délai médian de 12 jours, mais 31 dans deux communes sans guichet.",
+   "en": "Median delay of 12 days, but 31 in two towns without a desk."
+  },
+  "validation": {
+   "fr": "Comparez avec des appels ou visites de terrain.",
+   "en": "Compare with calls or field visits."
+  },
+  "mistakes": {
+   "fr": [
+    "Mesurer seulement ceux qui ont réussi la démarche.",
+    "Publier une moyenne départementale."
+   ],
+   "en": [
+    "Measuring only those who completed the procedure.",
+    "Publishing a county average."
+   ]
+  },
+  "tip": {
+   "fr": "Cherchez les absents. Ceux qui abandonnent ne remplissent pas l'enquête.",
+   "en": "Look for the missing. Those who give up do not fill in the survey."
+  }
+ },
+ {
+  "id": "GR-PUB-007",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter et rendre compte",
+   "en": "Steer and account"
+  },
+  "title": {
+   "fr": "Préparer un marché public équitable",
+   "en": "Prepare a fair public tender"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Rédiger critères et pièces d'un marché de façon claire et non discriminante.",
+   "en": "Write clear, non-discriminatory tender criteria and documents."
+  },
+  "variables": [
+   "DEPARTMENT_NEEDS",
+   "REQUIREMENTS",
+   "LEGAL_REFERENCES"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que le besoin est décrit par ses résultats.",
+    "Repère critères vagues ou favorisant un candidat.",
+    "Propose pondération et méthode de notation.",
+    "Liste les points à contrôler par le service des marchés."
+   ],
+   "en": [
+    "Check that the need is described by results.",
+    "Spot vague criteria or ones favouring a bidder.",
+    "Suggest weighting and scoring method.",
+    "List points for the procurement office to check."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Les seuils et procédures dépendent du droit national : cite uniquement {{LEGAL_REFERENCES}}."
+   ],
+   "en": [
+    "Thresholds and procedures depend on national law: quote only {{LEGAL_REFERENCES}}."
+   ]
+  },
+  "output": {
+   "fr": "Critères reformulés, notation, risques, contrôles.",
+   "en": "Reworded criteria, scoring, risks, checks."
+  },
+  "example": {
+   "fr": "« Bonne réputation » devient « trois prestations comparables depuis 2022, avec attestation ».",
+   "en": "\"Good reputation\" becomes \"three comparable services since 2022, with a certificate\"."
+  },
+  "validation": {
+   "fr": "Deux personnes notent la même offre fictive et arrivent au même résultat.",
+   "en": "Two people score the same fictitious offer and reach the same result."
+  },
+  "mistakes": {
+   "fr": [
+    "Changer un critère après publication.",
+    "Transmettre une offre reçue à un outil non autorisé."
+   ],
+   "en": [
+    "Changing a criterion after publication.",
+    "Sending a received offer to an unapproved tool."
+   ]
+  },
+  "tip": {
+   "fr": "Notez une offre inventée avant de publier. Les critères flous se voient tout de suite.",
+   "en": "Score a made-up offer before publishing. Vague criteria show immediately."
+  }
+ },
+ {
+  "id": "GR-PUB-008",
+  "category": "24-Public-Sector",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter et rendre compte",
+   "en": "Steer and account"
+  },
+  "title": {
+   "fr": "Publier des données ouvertes utiles",
+   "en": "Publish useful open data"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "public",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Préparer un jeu de données réutilisable, documenté et sans risque.",
+   "en": "Prepare a reusable, documented and safe dataset."
+  },
+  "variables": [
+   "COLUMN_LIST",
+   "TARGET_AUDIENCE",
+   "SHARING_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis les colonnes utiles au public visé.",
+    "Contrôle les risques d'identification.",
+    "Décris chaque colonne, l'unité, la date et la fréquence.",
+    "Ajoute licence, contact et historique des changements."
+   ],
+   "en": [
+    "Choose columns useful to the target audience.",
+    "Check identification risks.",
+    "Describe each column, unit, date and frequency.",
+    "Add licence, contact and change history."
+   ]
+  },
+  "output": {
+   "fr": "Liste de colonnes, risques, notice, plan de mise à jour.",
+   "en": "Column list, risks, notice, update plan."
+  },
+  "example": {
+   "fr": "Horaires d'arrosage par parc : utile et sans risque. Interventions sociales par rue : à ne pas publier.",
+   "en": "Watering schedule by park: useful and safe. Social interventions by street: do not publish."
+  },
+  "validation": {
+   "fr": "Un développeur extérieur utilise le fichier sans appeler.",
+   "en": "An outside developer uses the file without calling."
+  },
+  "mistakes": {
+   "fr": [
+    "Publier un PDF.",
+    "Oublier de mettre à jour après le premier mois."
+   ],
+   "en": [
+    "Publishing a PDF.",
+    "Forgetting to update after the first month."
+   ]
+  },
+  "tip": {
+   "fr": "Mieux vaut cinq fichiers tenus à jour que cinquante abandonnés.",
+   "en": "Five maintained files beat fifty abandoned ones."
+  }
+ }
+]

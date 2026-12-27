@@ -1,0 +1,930 @@
+[
+ {
+  "id": "GR-EXE-001",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Informer un dirigeant",
+   "en": "Inform an executive"
+  },
+  "title": {
+   "fr": "Rédiger une synthèse d'une page pour la direction",
+   "en": "Write a one-page executive summary"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Donner à un dirigeant la réponse, les preuves et la décision en une page.",
+   "en": "Give an executive the answer, evidence and decision on one page."
+  },
+  "variables": [
+   "DOCUMENT",
+   "DECISION_NEEDED",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Écris la conclusion en premier.",
+    "Garde trois preuves chiffrées et leur source.",
+    "Montre options et recommandation.",
+    "Termine par la décision, sa date et son coût."
+   ],
+   "en": [
+    "Write the conclusion first.",
+    "Keep three quantified pieces of evidence with source.",
+    "Show options and recommendation.",
+    "End with the decision, its date and cost."
+   ]
+  },
+  "output": {
+   "fr": "Une page de 250 mots, sans annexe nécessaire pour comprendre.",
+   "en": "One 250-word page, understandable without an appendix."
+  },
+  "example": {
+   "fr": "« Nous proposons de quitter S09 avant juin. Une livraison à l'heure sur 27 en 2025. Coût de transition estimé : 6 000. »",
+   "en": "\"We propose leaving S09 before June. One delivery on time out of 27 in 2025. Estimated transition cost: 6,000.\""
+  },
+  "validation": {
+   "fr": "Lisez seulement la première phrase : la décision est-elle claire ?",
+   "en": "Read only the first sentence: is the decision clear?"
+  },
+  "mistakes": {
+   "fr": [
+    "Raconter la démarche avant le résultat.",
+    "Écrire « il convient d'envisager »."
+   ],
+   "en": [
+    "Telling the approach before the result.",
+    "Writing \"consideration should be given\"."
+   ]
+  },
+  "tip": {
+   "fr": "Un dirigeant lit la première ligne et les chiffres en gras. Placez tout là.",
+   "en": "An executive reads the first line and the bold figures. Put everything there."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-EXE-002",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Informer un dirigeant",
+   "en": "Inform an executive"
+  },
+  "title": {
+   "fr": "Préparer une note de cadrage pour une décision",
+   "en": "Prepare a decision brief"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Poser une décision avec contexte, options, risques et recommandation.",
+   "en": "Frame a decision with context, options, risks and recommendation."
+  },
+  "variables": [
+   "DECISION_NEEDED",
+   "OPTION_LIST",
+   "KNOWN_FACTS",
+   "RISK_PRIORITIES"
+  ],
+  "steps": {
+   "fr": [
+    "Formule la question à laquelle on répond par un choix.",
+    "Sépare faits, hypothèses, inconnues.",
+    "Compare les options, dont l'attente.",
+    "Recommande et indique ce qui ferait changer d'avis."
+   ],
+   "en": [
+    "Word the question so that the answer is a choice.",
+    "Separate facts, assumptions, unknowns.",
+    "Compare options, including waiting.",
+    "Recommend and state what would change the opinion."
+   ]
+  },
+  "output": {
+   "fr": "Note de deux pages, tableau d'options, recommandation, inconnues.",
+   "en": "Two-page note, option table, recommendation, unknowns."
+  },
+  "example": {
+   "fr": "« Ouvrons-nous à Sousse en 2027 ? » Option « attendre six mois » : perte du local, 40 000 économisés.",
+   "en": "\"Do we open in Sousse in 2027?\" Option \"wait six months\": premises lost, 40,000 saved."
+  },
+  "validation": {
+   "fr": "Un partisan de chaque option reconnaît son point de vue.",
+   "en": "A supporter of each option recognises their view."
+  },
+  "mistakes": {
+   "fr": [
+    "Présenter une seule option sérieuse et deux absurdes.",
+    "Cacher l'incertitude."
+   ],
+   "en": [
+    "Presenting one serious option and two absurd ones.",
+    "Hiding uncertainty."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez l'argument le plus fort contre votre recommandation.",
+   "en": "Write the strongest argument against your recommendation."
+  }
+ },
+ {
+  "id": "GR-EXE-003",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Informer un dirigeant",
+   "en": "Inform an executive"
+  },
+  "title": {
+   "fr": "Préparer un conseil d'administration",
+   "en": "Prepare a board meeting"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Organiser un dossier court qui laisse du temps au débat.",
+   "en": "Organise a short pack that leaves time for debate."
+  },
+  "variables": [
+   "BOARD_TOPICS",
+   "KPI_VALUES",
+   "DECISION_NEEDED"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les sujets : décider, débattre, informer.",
+    "Donne au moins la moitié du temps aux décisions et débats.",
+    "Prépare une page par sujet avec la question posée.",
+    "Anticipe dix questions et qui y répond."
+   ],
+   "en": [
+    "Sort topics: decide, discuss, inform.",
+    "Give at least half the time to decisions and discussion.",
+    "Prepare one page per topic with the question asked.",
+    "Anticipate ten questions and who answers."
+   ]
+  },
+  "output": {
+   "fr": "Ordre du jour minuté, fiches, questions probables, projets de décision.",
+   "en": "Timed agenda, sheets, likely questions, draft resolutions."
+  },
+  "example": {
+   "fr": "Trésorerie : 5 minutes d'information. Financement du stock : 25 minutes de débat, une décision.",
+   "en": "Cash: 5 minutes of information. Inventory funding: 25 minutes of debate, one decision."
+  },
+  "validation": {
+   "fr": "Les membres reçoivent le dossier une semaine avant.",
+   "en": "Members receive the pack a week before."
+  },
+  "mistakes": {
+   "fr": [
+    "Lire les diapositives à voix haute.",
+    "Placer la décision difficile à la fin."
+   ],
+   "en": [
+    "Reading slides aloud.",
+    "Putting the hard decision last."
+   ]
+  },
+  "tip": {
+   "fr": "Mettez le sujet qui fâche en deuxième. En premier, on n'est pas prêt ; en dernier, on est pressé.",
+   "en": "Put the difficult topic second. First, people are not ready; last, they are in a hurry."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-EXE-004",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Informer un dirigeant",
+   "en": "Inform an executive"
+  },
+  "title": {
+   "fr": "Analyser une performance mensuelle",
+   "en": "Analyse monthly performance"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Expliquer la performance avec peu de chiffres et une vraie cause.",
+   "en": "Explain performance with few figures and a real cause."
+  },
+  "variables": [
+   "KPI_VALUES",
+   "PERIOD_REFERENCE",
+   "KNOWN_EVENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que les chiffres sont complets et comparables.",
+    "Choisis les trois mouvements qui comptent.",
+    "Relie-les : un même événement les explique-t-il ?",
+    "Dis ce qui se poursuivra et ce qui s'arrêtera."
+   ],
+   "en": [
+    "Check that figures are complete and comparable.",
+    "Choose the three movements that matter.",
+    "Link them: does one event explain them?",
+    "Say what will continue and what will stop."
+   ]
+  },
+  "output": {
+   "fr": "Récit de 150 mots, trois chiffres, suite probable, question ouverte.",
+   "en": "150-word story, three figures, likely next step, open question."
+  },
+  "example": {
+   "fr": "Tickets techniques : 87,8 % dans le délai avant septembre, 50,0 % ensuite. Le total, 83,1 %, cachait la chute.",
+   "en": "Technical tickets: 87.8% within target before September, 50.0% after. The total, 83.1%, hid the drop."
+  },
+  "validation": {
+   "fr": "Le mois compte-t-il le même nombre de jours ouvrés ?",
+   "en": "Does the month have the same number of working days?"
+  },
+  "mistakes": {
+   "fr": [
+    "Commenter chaque indicateur.",
+    "Appeler « tendance » deux points."
+   ],
+   "en": [
+    "Commenting on every indicator.",
+    "Calling two points a \"trend\"."
+   ]
+  },
+  "tip": {
+   "fr": "Trouvez le chiffre qui dérange. Les autres peuvent attendre.",
+   "en": "Find the figure that bothers you. The others can wait."
+  },
+  "datasets": [
+   "Customer_Service.xlsx"
+  ]
+ },
+ {
+  "id": "GR-EXE-005",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Informer un dirigeant",
+   "en": "Inform an executive"
+  },
+  "title": {
+   "fr": "Écrire le message d'un dirigeant à ses équipes",
+   "en": "Write a leader's message to teams"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Annoncer une décision, même difficile, avec clarté et respect.",
+   "en": "Announce a decision, even a hard one, clearly and respectfully."
+  },
+  "variables": [
+   "DECISION_MADE",
+   "KNOWN_FACTS",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Dis la décision dans les deux premières phrases.",
+    "Explique la raison réelle, sans l'embellir.",
+    "Précise ce qui change, pour qui et quand.",
+    "Dis ce qui n'est pas encore connu et quand il le sera."
+   ],
+   "en": [
+    "State the decision in the first two sentences.",
+    "Explain the real reason without dressing it up.",
+    "Say what changes, for whom and when.",
+    "Say what is not yet known and when it will be."
+   ]
+  },
+  "output": {
+   "fr": "Message de 200 mots, questions probables, points à valider.",
+   "en": "200-word message, likely questions, points to approve."
+  },
+  "example": {
+   "fr": "« Nous fermons le site de Gabès le 30 juin. 14 personnes sont concernées. Chacune sera reçue cette semaine. »",
+   "en": "\"We are closing the Gabès site on 30 June. 14 people are affected. Each will be met this week.\""
+  },
+  "validation": {
+   "fr": "Les personnes concernées sont prévenues avant les autres.",
+   "en": "Those affected are told before everyone else."
+  },
+  "mistakes": {
+   "fr": [
+    "Parler de « transformation » pour une fermeture.",
+    "Promettre ce qui n'est pas décidé."
+   ],
+   "en": [
+    "Saying \"transformation\" for a closure.",
+    "Promising what is not decided."
+   ]
+  },
+  "tip": {
+   "fr": "Lisez-le en imaginant la personne la plus touchée. Changez ce qui la blesserait inutilement.",
+   "en": "Read it imagining the most affected person. Change what would hurt needlessly."
+  }
+ },
+ {
+  "id": "GR-EXE-006",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Décider",
+   "en": "Decide"
+  },
+  "title": {
+   "fr": "Identifier risques et opportunités stratégiques",
+   "en": "Identify strategic risks and opportunities"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Dresser une courte liste de risques et d'opportunités reliés à des signaux.",
+   "en": "Draw up a short list of risks and opportunities tied to signals."
+  },
+  "variables": [
+   "ORGANIZATION_CONTEXT",
+   "EVIDENCE",
+   "TIME_HORIZON"
+  ],
+  "steps": {
+   "fr": [
+    "Pars de ce dont l'activité dépend : clients, produits, personnes, fournisseurs.",
+    "Décris pour chaque dépendance la casse et la chance.",
+    "Mesure avec les données disponibles.",
+    "Choisis trois sujets et un premier pas."
+   ],
+   "en": [
+    "Start from what the business depends on: customers, products, people, suppliers.",
+    "Describe for each dependency what could break and the chance.",
+    "Measure with available data.",
+    "Choose three topics and a first step."
+   ]
+  },
+  "output": {
+   "fr": "Carte des dépendances, liste classée, signaux, premiers pas.",
+   "en": "Dependency map, ranked list, signals, first steps."
+  },
+  "example": {
+   "fr": "19 clients sur 80 font 80 % du chiffre. Risque : en perdre un. Chance : 61 autres clients, une seule visite par an.",
+   "en": "19 customers out of 80 make 80% of revenue. Risk: losing one. Chance: 61 other customers, a single visit a year."
+  },
+  "validation": {
+   "fr": "Chaque risque a un signal visible avant l'événement.",
+   "en": "Each risk has a signal visible before the event."
+  },
+  "mistakes": {
+   "fr": [
+    "Copier la liste d'un concurrent.",
+    "Lister trente risques sans choisir."
+   ],
+   "en": [
+    "Copying a competitor's list.",
+    "Listing thirty risks without choosing."
+   ]
+  },
+  "tip": {
+   "fr": "Un risque sans signal est une peur. Trouvez le signal.",
+   "en": "A risk without a signal is a fear. Find the signal."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-EXE-007",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Décider",
+   "en": "Decide"
+  },
+  "title": {
+   "fr": "Soumettre une décision à une équipe d'opposants",
+   "en": "Put a decision before a red team"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Chercher les failles d'une décision avant de l'annoncer.",
+   "en": "Look for flaws in a decision before announcing it."
+  },
+  "variables": [
+   "DECISION_MADE",
+   "KNOWN_FACTS",
+   "STAKEHOLDERS"
+  ],
+  "steps": {
+   "fr": [
+    "Joue trois opposants : financier, client, salarié.",
+    "Fais écrire à chacun sa meilleure objection.",
+    "Imagine l'échec dans un an et raconte sa cause.",
+    "Propose trois ajustements ou l'abandon."
+   ],
+   "en": [
+    "Play three opponents: finance, customer, employee.",
+    "Have each write their best objection.",
+    "Imagine failure in a year and tell its cause.",
+    "Suggest three adjustments or abandonment."
+   ]
+  },
+  "output": {
+   "fr": "Objections, récit de l'échec, ajustements, avis net.",
+   "en": "Objections, failure story, adjustments, clear opinion."
+  },
+  "example": {
+   "fr": "Salarié : « Vous centralisez pour gagner deux jours. Nous en perdrons cinq à attendre. »",
+   "en": "Employee: \"You centralise to gain two days. We will lose five waiting.\""
+  },
+  "validation": {
+   "fr": "L'une des objections change réellement le plan.",
+   "en": "One of the objections really changes the plan."
+  },
+  "mistakes": {
+   "fr": [
+    "Choisir des objections faciles.",
+    "Faire l'exercice après l'annonce."
+   ],
+   "en": [
+    "Choosing easy objections.",
+    "Running the exercise after the announcement."
+   ]
+  },
+  "tip": {
+   "fr": "Si rien ne change après l'exercice, il a été mal mené.",
+   "en": "If nothing changes after the exercise, it was badly run."
+  }
+ },
+ {
+  "id": "GR-EXE-008",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Décider",
+   "en": "Decide"
+  },
+  "title": {
+   "fr": "Prioriser les initiatives stratégiques",
+   "en": "Prioritise strategic initiatives"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Choisir quelques initiatives selon valeur, capacité et dépendances.",
+   "en": "Choose a few initiatives by value, capacity and dependency."
+  },
+  "variables": [
+   "INITIATIVE_LIST",
+   "AVAILABLE_BUDGET",
+   "TEAM_SIZE",
+   "STRATEGIC_QUESTION"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que chaque initiative répond à {{STRATEGIC_QUESTION}}.",
+    "Compare valeur, effort, délai et risque.",
+    "Additionne les ressources demandées et confronte au réel.",
+    "Propose : lancer, préparer, arrêter."
+   ],
+   "en": [
+    "Check that each initiative answers {{STRATEGIC_QUESTION}}.",
+    "Compare value, effort, time and risk.",
+    "Add up requested resources and compare with reality.",
+    "Suggest: launch, prepare, stop."
+   ]
+  },
+  "output": {
+   "fr": "Tableau, charge cumulée, trois listes, ce que l'on renonce à faire.",
+   "en": "Table, cumulative load, three lists, what is given up."
+  },
+  "example": {
+   "fr": "11 initiatives demandent 34 mois-personnes. Disponibles : 14. Quatre retenues.",
+   "en": "11 initiatives need 34 person-months. Available: 14. Four kept."
+  },
+  "validation": {
+   "fr": "Les mêmes trois personnes ne portent pas tout.",
+   "en": "The same three people do not carry everything."
+  },
+  "mistakes": {
+   "fr": [
+    "Tout lancer à moitié.",
+    "Oublier le travail quotidien dans la capacité."
+   ],
+   "en": [
+    "Launching everything halfway.",
+    "Forgetting daily work in capacity."
+   ]
+  },
+  "tip": {
+   "fr": "Publiez la liste de ce que vous arrêtez. C'est elle qui prouve une stratégie.",
+   "en": "Publish the list of what you stop. It is what proves a strategy."
+  }
+ },
+ {
+  "id": "GR-EXE-009",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Décider",
+   "en": "Decide"
+  },
+  "title": {
+   "fr": "Évaluer un partenaire ou une acquisition",
+   "en": "Assess a partner or an acquisition"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Préparer les bonnes vérifications avant de s'engager.",
+   "en": "Prepare the right checks before committing."
+  },
+  "variables": [
+   "ORGANIZATION_CONTEXT",
+   "FINANCIAL_STATEMENTS",
+   "STRATEGIC_QUESTION"
+  ],
+  "steps": {
+   "fr": [
+    "Écris ce qui doit être vrai pour que l'opération ait un sens.",
+    "Transforme chaque condition en vérification.",
+    "Cherche les signaux d'alerte dans les comptes fournis.",
+    "Prépare la liste de documents et questions."
+   ],
+   "en": [
+    "Write what must be true for the deal to make sense.",
+    "Turn each condition into a check.",
+    "Look for warning signs in the accounts supplied.",
+    "Prepare the document and question list."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'évalue pas un prix final : avocat, expert-comptable et fiscaliste interviennent."
+   ],
+   "en": [
+    "Do not value a final price: lawyer, accountant and tax adviser are involved."
+   ]
+  },
+  "output": {
+   "fr": "Conditions, vérifications, signaux, demandes, points de sortie.",
+   "en": "Conditions, checks, signals, requests, exit points."
+  },
+  "example": {
+   "fr": "Signal : résultat 40 000, mais clients payés à 59 jours au lieu de 45 et trésorerie divisée par presque trois.",
+   "en": "Signal: profit 40,000, but customers paying at 59 days instead of 45 and cash cut almost threefold."
+  },
+  "validation": {
+   "fr": "Une condition non remplie arrête vraiment le processus.",
+   "en": "An unmet condition really stops the process."
+  },
+  "mistakes": {
+   "fr": [
+    "Tomber amoureux du projet.",
+    "Vérifier les comptes et oublier les personnes clés."
+   ],
+   "en": [
+    "Falling in love with the deal.",
+    "Checking the accounts and forgetting key people."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez vos conditions de sortie avant la première visite.",
+   "en": "Write your exit conditions before the first visit."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-EXE-010",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Décider",
+   "en": "Decide"
+  },
+  "title": {
+   "fr": "Préparer une prise de parole importante",
+   "en": "Prepare an important speech"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Construire une intervention de cinq minutes avec un seul message.",
+   "en": "Build a five-minute talk with a single message."
+  },
+  "variables": [
+   "MAIN_IDEA",
+   "TARGET_AUDIENCE",
+   "KNOWN_FACTS"
+  ],
+  "steps": {
+   "fr": [
+    "Écris la phrase que l'auditoire doit retenir.",
+    "Choisis une histoire vraie et deux chiffres.",
+    "Structure : situation, tension, réponse, demande.",
+    "Marque pauses et passages à couper."
+   ],
+   "en": [
+    "Write the sentence the audience must remember.",
+    "Choose a true story and two figures.",
+    "Structure: situation, tension, answer, request.",
+    "Mark pauses and passages to cut."
+   ]
+  },
+  "output": {
+   "fr": "Texte oral, minutage, plan de secours en 90 secondes.",
+   "en": "Spoken text, timing, 90-second fallback."
+  },
+  "example": {
+   "fr": "« Nous vendons 12 % de plus. Et nous avons trois fois moins d'argent en banque. Voici pourquoi. »",
+   "en": "\"We sell 12% more. And we have three times less money in the bank. Here is why.\""
+  },
+  "validation": {
+   "fr": "Quelqu'un répète le message le lendemain.",
+   "en": "Someone repeats the message the next day."
+  },
+  "mistakes": {
+   "fr": [
+    "Lire un texte écrit pour l'œil.",
+    "Remercier pendant une minute."
+   ],
+   "en": [
+    "Reading a text written for the eye.",
+    "Thanking people for a minute."
+   ]
+  },
+  "tip": {
+   "fr": "Répétez debout et à voix haute, trois fois. Le texte se corrige tout seul.",
+   "en": "Rehearse standing and aloud, three times. The text corrects itself."
+  }
+ },
+ {
+  "id": "GR-EXE-011",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Décider",
+   "en": "Decide"
+  },
+  "title": {
+   "fr": "Relier objectifs stratégiques et indicateurs",
+   "en": "Link strategic goals and indicators"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Traduire une stratégie en quelques objectifs mesurés par équipe.",
+   "en": "Translate a strategy into a few measured goals per team."
+  },
+  "variables": [
+   "STRATEGIC_QUESTION",
+   "AVAILABLE_KPIS",
+   "TEAM_SKILLS"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule la stratégie en trois choix, avec ce qui est exclu.",
+    "Écris pour chaque choix un résultat et un moyen.",
+    "Vérifie que les équipes peuvent agir dessus.",
+    "Cherche l'effet pervers de chaque mesure."
+   ],
+   "en": [
+    "Restate the strategy as three choices with what is excluded.",
+    "Write one outcome and one means per choice.",
+    "Check that teams can act on them.",
+    "Look for each measure's perverse effect."
+   ]
+  },
+  "output": {
+   "fr": "Carte stratégique, indicateurs, effets pervers, contre-mesures.",
+   "en": "Strategy map, indicators, perverse effects, countermeasures."
+  },
+  "example": {
+   "fr": "« Délai de réponse » : on ferme les tickets trop vite. Contre-mesure : taux de réouverture.",
+   "en": "\"Response time\": tickets are closed too fast. Countermeasure: reopening rate."
+  },
+  "validation": {
+   "fr": "Un salarié explique son lien avec la stratégie en une phrase.",
+   "en": "An employee explains their link to the strategy in one sentence."
+  },
+  "mistakes": {
+   "fr": [
+    "Décliner quarante indicateurs.",
+    "Fixer une cible avant de connaître le niveau actuel."
+   ],
+   "en": [
+    "Cascading forty indicators.",
+    "Setting a target before knowing the current level."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez : « comment tricherais-je avec cet indicateur ? ». Puis ajoutez le garde-fou.",
+   "en": "Ask: \"how would I game this indicator?\" Then add the guardrail."
+  }
+ },
+ {
+  "id": "GR-EXE-012",
+  "category": "25-Executive-Management",
+  "collection": "business",
+  "topic": {
+   "fr": "Décider",
+   "en": "Decide"
+  },
+  "title": {
+   "fr": "Tenir un journal de décisions",
+   "en": "Keep a decision log"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "cfo",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Garder la trace des décisions, raisons et conditions de révision.",
+   "en": "Keep a record of decisions, reasons and review conditions."
+  },
+  "variables": [
+   "DECISION_MADE",
+   "OPTION_LIST",
+   "KNOWN_FACTS"
+  ],
+  "steps": {
+   "fr": [
+    "Note décision, date, auteur et question posée.",
+    "Résume options écartées et pourquoi.",
+    "Écris le résultat attendu et sa date de vérification.",
+    "Ajoute le signal qui oblige à rouvrir le sujet."
+   ],
+   "en": [
+    "Record decision, date, author and question asked.",
+    "Summarise discarded options and why.",
+    "Write the expected result and check date.",
+    "Add the signal that forces reopening the topic."
+   ]
+  },
+  "output": {
+   "fr": "Fiche d'une demi-page, modèle vierge, liste des révisions à venir.",
+   "en": "Half-page sheet, blank template, list of upcoming reviews."
+  },
+  "example": {
+   "fr": "« Attendu : délai clients à 50 jours en juin. À rouvrir si C007 dépasse 30 000 de retard. »",
+   "en": "\"Expected: collection period of 50 days in June. Reopen if C007 exceeds 30,000 overdue.\""
+  },
+  "validation": {
+   "fr": "Six mois plus tard, on sait encore pourquoi.",
+   "en": "Six months later, people still know why."
+  },
+  "mistakes": {
+   "fr": [
+    "Juger une décision sur son seul résultat.",
+    "Réécrire les raisons après coup."
+   ],
+   "en": [
+    "Judging a decision only by its outcome.",
+    "Rewriting reasons afterwards."
+   ]
+  },
+  "tip": {
+   "fr": "Une bonne décision peut mal tourner. Le journal vous évite d'apprendre la mauvaise leçon.",
+   "en": "A good decision can turn out badly. The log stops you learning the wrong lesson."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ }
+]

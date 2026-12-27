@@ -1,0 +1,769 @@
+[
+ {
+  "id": "GR-PRJ-001",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Lancer et planifier",
+   "en": "Launch and plan"
+  },
+  "title": {
+   "fr": "Rédiger une fiche de cadrage de projet",
+   "en": "Write a project charter"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Fixer en une page le problème, le résultat attendu et les limites.",
+   "en": "Set out on one page the problem, expected result and limits."
+  },
+  "variables": [
+   "PROJECT_IDEA",
+   "STAKEHOLDERS",
+   "AVAILABLE_BUDGET"
+  ],
+  "steps": {
+   "fr": [
+    "Décris le problème et son coût actuel, si connu.",
+    "Formule un résultat mesurable et daté.",
+    "Écris ce qui est inclus et exclu.",
+    "Liste décideurs, risques et critères d'arrêt."
+   ],
+   "en": [
+    "Describe the problem and its current cost, if known.",
+    "State a measurable, dated result.",
+    "Write what is included and excluded.",
+    "List decision-makers, risks and stop criteria."
+   ]
+  },
+  "output": {
+   "fr": "Fiche d'une page, questions ouvertes.",
+   "en": "One-page charter, open questions."
+  },
+  "example": {
+   "fr": "Résultat : clôture en 4 jours ouvrés au lieu de 9, au plus tard en juin. Exclu : la filiale étrangère.",
+   "en": "Result: close in 4 working days instead of 9, by June. Excluded: the foreign subsidiary."
+  },
+  "validation": {
+   "fr": "Le commanditaire signe sans demander d'explication.",
+   "en": "The sponsor signs without asking for explanations."
+  },
+  "mistakes": {
+   "fr": [
+    "Décrire la solution à la place du problème.",
+    "Oublier ce qui est exclu."
+   ],
+   "en": [
+    "Describing the solution instead of the problem.",
+    "Forgetting what is excluded."
+   ]
+  },
+  "tip": {
+   "fr": "La ligne « exclu » vous servira plus souvent que toutes les autres.",
+   "en": "The \"excluded\" line will serve you more often than all the others."
+  }
+ },
+ {
+  "id": "GR-PRJ-002",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Lancer et planifier",
+   "en": "Launch and plan"
+  },
+  "title": {
+   "fr": "Découper un projet en livrables",
+   "en": "Break a project into deliverables"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Obtenir une liste complète de livrables vérifiables.",
+   "en": "Get a complete list of verifiable deliverables."
+  },
+  "variables": [
+   "PROJECT_IDEA",
+   "CONTROL_POINTS",
+   "TEAM_SKILLS"
+  ],
+  "steps": {
+   "fr": [
+    "Pars du résultat final et remonte.",
+    "Nomme chaque livrable par un nom, pas par un verbe.",
+    "Donne critère d'acceptation, responsable et dépendance.",
+    "Vérifie les oublis : données, tests, formation, transfert."
+   ],
+   "en": [
+    "Start from the final result and work back.",
+    "Name each deliverable with a noun, not a verb.",
+    "Give acceptance criterion, owner and dependency.",
+    "Check omissions: data, tests, training, handover."
+   ]
+  },
+  "output": {
+   "fr": "Arborescence, tableau d'acceptation, oublis probables.",
+   "en": "Tree, acceptance table, likely omissions."
+  },
+  "example": {
+   "fr": "« Rapport validé : total égal à la comptabilité sur trois mois. »",
+   "en": "\"Approved report: total equal to accounting for three months.\""
+  },
+  "validation": {
+   "fr": "Chaque livrable peut être accepté ou refusé.",
+   "en": "Each deliverable can be accepted or refused."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « travailler sur les données ».",
+    "Oublier la formation des utilisateurs."
+   ],
+   "en": [
+    "Writing \"work on the data\".",
+    "Forgetting user training."
+   ]
+  },
+  "tip": {
+   "fr": "Si vous ne savez pas comment le refuser, ce n'est pas un livrable.",
+   "en": "If you do not know how to reject it, it is not a deliverable."
+  }
+ },
+ {
+  "id": "GR-PRJ-003",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Lancer et planifier",
+   "en": "Launch and plan"
+  },
+  "title": {
+   "fr": "Construire un planning avec chemin critique",
+   "en": "Build a schedule with a critical path"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Estimer une date de fin crédible et les tâches sans marge.",
+   "en": "Estimate a credible end date and the tasks with no slack."
+  },
+  "variables": [
+   "TASK_LIST",
+   "TEAM_SKILLS",
+   "HOLIDAY_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Donne pour chaque tâche une durée basse, probable et haute.",
+    "Établis les dépendances réelles.",
+    "Calcule le chemin critique et les marges.",
+    "Propose où placer une réserve visible."
+   ],
+   "en": [
+    "Give each task a low, likely and high duration.",
+    "Establish real dependencies.",
+    "Compute the critical path and slack.",
+    "Suggest where to place a visible reserve."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des tâches, chemin critique, date en fourchette, réserve.",
+   "en": "Task table, critical path, date range, reserve."
+  },
+  "example": {
+   "fr": "Fin entre le 12 et le 26 mai. Critique : accès aux données, modèle, recette.",
+   "en": "End between 12 and 26 May. Critical: data access, model, acceptance."
+  },
+  "validation": {
+   "fr": "Un jour ajouté à une tâche critique décale la fin d'un jour.",
+   "en": "One day added to a critical task moves the end by one day."
+  },
+  "mistakes": {
+   "fr": [
+    "Donner une date unique.",
+    "Oublier les délais de validation."
+   ],
+   "en": [
+    "Giving a single date.",
+    "Forgetting approval times."
+   ]
+  },
+  "tip": {
+   "fr": "Les validations prennent plus de temps que le travail. Planifiez-les comme des tâches.",
+   "en": "Approvals can take longer than the work. Schedule them as tasks."
+  }
+ },
+ {
+  "id": "GR-PRJ-004",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Lancer et planifier",
+   "en": "Launch and plan"
+  },
+  "title": {
+   "fr": "Établir un registre des risques utile",
+   "en": "Set up a useful risk register"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Lister les risques qui méritent une action, avec déclencheur et responsable.",
+   "en": "List risks worth acting on, with trigger and owner."
+  },
+  "variables": [
+   "PROJECT_IDEA",
+   "KNOWN_ISSUES",
+   "STAKEHOLDERS"
+  ],
+  "steps": {
+   "fr": [
+    "Formule chaque risque : cause, événement, effet.",
+    "Évalue probabilité et effet avec une raison.",
+    "Choisis : éviter, réduire, transférer, accepter.",
+    "Définis le signal qui déclenche le plan."
+   ],
+   "en": [
+    "Word each risk: cause, event, effect.",
+    "Assess likelihood and effect with a reason.",
+    "Choose: avoid, reduce, transfer, accept.",
+    "Define the signal that triggers the plan."
+   ]
+  },
+  "output": {
+   "fr": "Dix risques au plus, triés, avec signal, action, responsable.",
+   "en": "Ten risks at most, sorted, with signal, action, owner."
+  },
+  "example": {
+   "fr": "Accès à la base non accordé au 1er mars : le projet passe sur des extraits CSV.",
+   "en": "Database access not granted by 1 March: the project switches to CSV extracts."
+  },
+  "validation": {
+   "fr": "Chaque risque majeur a un responsable nommé et une date de revue.",
+   "en": "Each major risk has a named owner and review date."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « risque de retard ».",
+    "Remplir le registre puis l'oublier."
+   ],
+   "en": [
+    "Writing \"risk of delay\".",
+    "Filling the register then forgetting it."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez à l'équipe : « Nous sommes en décembre et c'est un échec. Pourquoi ? »",
+   "en": "Ask the team: \"It is December and we failed. Why?\""
+  }
+ },
+ {
+  "id": "GR-PRJ-005",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Piloter et conclure",
+   "en": "Run and close"
+  },
+  "title": {
+   "fr": "Écrire un point d'avancement honnête",
+   "en": "Write an honest status report"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Informer en une minute de l'état réel et de l'aide attendue.",
+   "en": "Report the real status and needed help in one minute."
+  },
+  "variables": [
+   "STATUS_NOTES",
+   "CONTROL_POINTS"
+  ],
+  "steps": {
+   "fr": [
+    "Donne la couleur et la raison en une phrase.",
+    "Compare livré et prévu.",
+    "Nomme les blocages avec la décision attendue.",
+    "Annonce les trois prochaines étapes datées."
+   ],
+   "en": [
+    "Give the colour and the reason in one sentence.",
+    "Compare delivered with planned.",
+    "Name blockers with the decision expected.",
+    "Announce the next three dated steps."
+   ]
+  },
+  "output": {
+   "fr": "Quinze lignes au plus, tableau livré ou prévu, demandes.",
+   "en": "Fifteen lines at most, delivered-planned table, requests."
+  },
+  "example": {
+   "fr": "Orange : 5 livrables sur 7. Décision attendue avant jeudi : accès au serveur de test.",
+   "en": "Amber: 5 of 7 deliverables. Decision expected before Thursday: access to the test server."
+  },
+  "validation": {
+   "fr": "Rien de ce qui est écrit ne surprendra l'équipe.",
+   "en": "Nothing written will surprise the team."
+  },
+  "mistakes": {
+   "fr": [
+    "Rester au vert jusqu'à la veille.",
+    "Lister des activités au lieu de résultats."
+   ],
+   "en": [
+    "Staying green until the day before.",
+    "Listing activities instead of results."
+   ]
+  },
+  "tip": {
+   "fr": "Passer à l'orange tôt est une compétence, pas un aveu.",
+   "en": "Turning amber early is a skill, not a confession."
+  }
+ },
+ {
+  "id": "GR-PRJ-006",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Piloter et conclure",
+   "en": "Run and close"
+  },
+  "title": {
+   "fr": "Analyser une demande de changement",
+   "en": "Analyse a change request"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Mesurer l'effet d'une demande sur délai, coût, qualité et décider.",
+   "en": "Measure a request's effect on time, cost and quality, then decide."
+  },
+  "variables": [
+   "CHANGE_REQUEST",
+   "PROJECT_BASELINE"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule le besoin derrière la demande.",
+    "Évalue l'effet sur délai, coût, qualité et risques.",
+    "Propose trois réponses : accepter, échanger, reporter.",
+    "Écris le message au demandeur."
+   ],
+   "en": [
+    "Restate the need behind the request.",
+    "Assess the effect on time, cost, quality and risks.",
+    "Suggest three answers: accept, trade, postpone.",
+    "Write the message to the requester."
+   ]
+  },
+  "output": {
+   "fr": "Fiche d'impact, options, recommandation, message.",
+   "en": "Impact sheet, options, recommendation, message."
+  },
+  "example": {
+   "fr": "« Juste un filtre de plus » : 3 jours, car la donnée n'existe pas dans la source.",
+   "en": "\"Just one more filter\": 3 days, because the data does not exist in the source."
+  },
+  "validation": {
+   "fr": "La décision et son auteur sont écrits.",
+   "en": "The decision and its author are written down."
+  },
+  "mistakes": {
+   "fr": [
+    "Dire oui dans le couloir.",
+    "Refuser sans proposer d'échange."
+   ],
+   "en": [
+    "Saying yes in the corridor.",
+    "Refusing without offering a trade."
+   ]
+  },
+  "tip": {
+   "fr": "Répondez « oui, et voici ce que nous retirons ».",
+   "en": "Answer \"yes, and here is what we remove\"."
+  }
+ },
+ {
+  "id": "GR-PRJ-007",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Piloter et conclure",
+   "en": "Run and close"
+  },
+  "title": {
+   "fr": "Prioriser une liste de demandes",
+   "en": "Prioritise a request list"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Classer des demandes selon valeur, effort et urgence réelle.",
+   "en": "Rank requests by value, effort and real urgency."
+  },
+  "variables": [
+   "REQUEST_LIST",
+   "DECISION_CRITERIA",
+   "TEAM_SIZE"
+  ],
+  "steps": {
+   "fr": [
+    "Regroupe les doublons et clarifie les demandes vagues.",
+    "Note valeur et effort avec une justification.",
+    "Repère les dépendances et obligations légales.",
+    "Propose ce qui sera fait, plus tard ou jamais."
+   ],
+   "en": [
+    "Merge duplicates and clarify vague requests.",
+    "Score value and effort with a justification.",
+    "Spot dependencies and legal obligations.",
+    "Suggest what is done, later or never."
+   ]
+  },
+  "output": {
+   "fr": "Liste classée, justification, demandes refusées avec message.",
+   "en": "Ranked list, justification, refused requests with message."
+  },
+  "example": {
+   "fr": "23 demandes, 6 doublons, 4 retenues ce mois, 5 refusées avec raison.",
+   "en": "23 requests, 6 duplicates, 4 kept this month, 5 refused with reason."
+  },
+  "validation": {
+   "fr": "Doublez le poids de l'effort : le haut du classement change-t-il ?",
+   "en": "Double the weight of effort: does the top change?"
+  },
+  "mistakes": {
+   "fr": [
+    "Tout classer « priorité haute ».",
+    "Laisser vieillir une demande au lieu de la refuser."
+   ],
+   "en": [
+    "Ranking everything \"high priority\".",
+    "Letting a request age instead of refusing it."
+   ]
+  },
+  "tip": {
+   "fr": "Une liste sans refus n'est pas une priorité, c'est un stock.",
+   "en": "A list without refusals is not a priority, it is a stock."
+  }
+ },
+ {
+  "id": "GR-PRJ-008",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Piloter et conclure",
+   "en": "Run and close"
+  },
+  "title": {
+   "fr": "Conduire le changement auprès des utilisateurs",
+   "en": "Lead change with users"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Préparer l'adoption d'un nouvel outil ou d'une nouvelle méthode.",
+   "en": "Prepare adoption of a new tool or method."
+  },
+  "variables": [
+   "CHANGE_DESCRIPTION",
+   "STAKEHOLDERS",
+   "CURRENT_PRACTICES"
+  ],
+  "steps": {
+   "fr": [
+    "Décris ce que chaque groupe gagne, perd et craint.",
+    "Choisis des relais et leur rôle.",
+    "Écris les messages : avant, jour J, après deux semaines.",
+    "Définis deux mesures d'usage réel."
+   ],
+   "en": [
+    "Describe what each group gains, loses and fears.",
+    "Choose relays and their role.",
+    "Write messages: before, launch day, two weeks later.",
+    "Define two real-usage measures."
+   ]
+  },
+  "output": {
+   "fr": "Carte des groupes, calendrier, messages, mesures.",
+   "en": "Group map, calendar, messages, measures."
+  },
+  "example": {
+   "fr": "Le comptable perd son fichier de 2014. Reconnaître ce travail et reprendre deux de ses contrôles.",
+   "en": "The accountant loses a file built in 2014. Acknowledge that work and reuse two of its checks."
+  },
+  "validation": {
+   "fr": "Interrogez trois sceptiques, pas trois enthousiastes.",
+   "en": "Interview three sceptics, not three enthusiasts."
+  },
+  "mistakes": {
+   "fr": [
+    "Envoyer un e-mail et une vidéo.",
+    "Garder l'ancien fichier ouvert « au cas où »."
+   ],
+   "en": [
+    "Sending one e-mail and one video.",
+    "Keeping the old file open \"just in case\"."
+   ]
+  },
+  "tip": {
+   "fr": "Annoncez la date de fermeture de l'ancien outil. Sans elle, rien ne change.",
+   "en": "Announce the closing date of the old tool. Without it, nothing changes."
+  }
+ },
+ {
+  "id": "GR-PRJ-009",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Piloter et conclure",
+   "en": "Run and close"
+  },
+  "title": {
+   "fr": "Animer un retour d'expérience",
+   "en": "Run a lessons-learned review"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Tirer d'un projet trois changements concrets pour le suivant.",
+   "en": "Draw three concrete changes from a project for the next one."
+  },
+  "variables": [
+   "PROJECT_BASELINE",
+   "STATUS_NOTES",
+   "PARTICIPANTS"
+  ],
+  "steps": {
+   "fr": [
+    "Reconstitue la chronologie avec les faits.",
+    "Compare prévu et réel, dans les deux sens.",
+    "Cherche les causes sans nommer de coupable.",
+    "Choisis trois changements avec responsable et date."
+   ],
+   "en": [
+    "Rebuild the timeline with facts.",
+    "Compare planned and actual, both ways.",
+    "Look for causes without naming a culprit.",
+    "Choose three changes with owner and date."
+   ]
+  },
+  "output": {
+   "fr": "Chronologie, écarts, causes, trois engagements, déroulé de séance.",
+   "en": "Timeline, gaps, causes, three commitments, session plan."
+  },
+  "example": {
+   "fr": "Changement : demander les accès aux données avant de signer le planning.",
+   "en": "Change: request data access before signing the schedule."
+  },
+  "validation": {
+   "fr": "Au projet suivant, vérifiez les trois engagements.",
+   "en": "On the next project, check the three commitments."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire vingt leçons.",
+    "Attendre six mois."
+   ],
+   "en": [
+    "Writing twenty lessons.",
+    "Waiting six months."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par ce qui a bien marché et pourquoi. On l'oublie toujours.",
+   "en": "Start with what worked and why. It is always forgotten."
+  }
+ },
+ {
+  "id": "GR-PRJ-010",
+  "category": "22-Project-Management",
+  "collection": "genai",
+  "topic": {
+   "fr": "Piloter et conclure",
+   "en": "Run and close"
+  },
+  "title": {
+   "fr": "Estimer la rentabilité d'un projet interne",
+   "en": "Estimate an internal project's return"
+  },
+  "level": 3,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "consultant-pbi",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Comparer coûts complets et gains prudents avant de décider.",
+   "en": "Compare full costs and cautious gains before deciding."
+  },
+  "variables": [
+   "PROJECT_BASELINE",
+   "COST_STRUCTURE",
+   "EXPECTED_BENEFITS",
+   "TIME_HORIZON"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les coûts : initial, récurrent, temps interne, abandon.",
+    "Classe les gains : argent réel, temps, qualité.",
+    "Calcule trois scénarios et le délai de retour.",
+    "Cherche le gain minimal qui rend le projet neutre."
+   ],
+   "en": [
+    "List costs: initial, recurring, internal time, exit.",
+    "Sort gains: real money, time, quality.",
+    "Compute three scenarios and payback.",
+    "Find the minimum gain making the project neutral."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Présente le temps gagné séparément de l'argent économisé."
+   ],
+   "en": [
+    "Show time saved separately from money saved."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des flux, scénarios, seuil neutre, hypothèses.",
+   "en": "Cash flow table, scenarios, break-even threshold, assumptions."
+  },
+  "example": {
+   "fr": "Coût 18 000, gain prudent 700 par mois : retour en 26 mois. Neutre sur 3 ans à 500 par mois.",
+   "en": "Cost 18,000, cautious gain 700 a month: payback in 26 months. Neutral over 3 years at 500 a month."
+  },
+  "validation": {
+   "fr": "Refaites le calcul avec la moitié des gains.",
+   "en": "Redo the calculation with half the gains."
+  },
+  "mistakes": {
+   "fr": [
+    "Convertir chaque minute gagnée en salaire économisé.",
+    "Oublier la maintenance."
+   ],
+   "en": [
+    "Turning every minute saved into saved salary.",
+    "Forgetting maintenance."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez : « que fera-t-on du temps gagné ? » Sans réponse, ne le comptez pas.",
+   "en": "Ask: \"what will we do with the time saved?\" Without an answer, do not count it."
+  }
+ }
+]

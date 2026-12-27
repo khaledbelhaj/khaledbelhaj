@@ -1,0 +1,627 @@
+[
+ {
+  "id": "GR-BIN-001",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Stratégie et organisation",
+   "en": "Strategy and organisation"
+  },
+  "title": {
+   "fr": "Recueillir le besoin d'un projet décisionnel",
+   "en": "Gather requirements for a BI project"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Passer de « je veux un tableau de bord » aux décisions et données nécessaires.",
+   "en": "Go from \"I want a dashboard\" to the decisions and data needed."
+  },
+  "variables": [
+   "BUSINESS_REQUEST",
+   "STAKEHOLDERS",
+   "CURRENT_PRACTICES"
+  ],
+  "steps": {
+   "fr": [
+    "Prépare dix questions sur les décisions, pas sur les graphiques.",
+    "Demande le dernier cas concret.",
+    "Relève définitions divergentes entre personnes.",
+    "Résume : décisions, mesures, données, fréquence."
+   ],
+   "en": [
+    "Prepare ten questions about decisions, not charts.",
+    "Ask for the last concrete case.",
+    "Note definitions that differ between people.",
+    "Summarise: decisions, measures, data, frequency."
+   ]
+  },
+  "output": {
+   "fr": "Guide d'entretien, fiche de synthèse, définitions à trancher.",
+   "en": "Interview guide, summary sheet, definitions to settle."
+  },
+  "example": {
+   "fr": "« Client actif » : douze mois pour les ventes, un contrat ouvert pour le support. À trancher avant tout.",
+   "en": "\"Active customer\": twelve months for sales, an open contract for support. Settle first."
+  },
+  "validation": {
+   "fr": "Le demandeur relit et corrige la fiche.",
+   "en": "The requester reviews and corrects the sheet."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander « quels graphiques voulez-vous ? ».",
+    "Interroger seulement le directeur."
+   ],
+   "en": [
+    "Asking \"which charts do you want?\".",
+    "Interviewing only the director."
+   ]
+  },
+  "tip": {
+   "fr": "« Montrez-moi votre dernier fichier Excel » vaut une heure de réunion.",
+   "en": "\"Show me your latest Excel file\" is worth an hour of meeting."
+  }
+ },
+ {
+  "id": "GR-BIN-002",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Stratégie et organisation",
+   "en": "Strategy and organisation"
+  },
+  "title": {
+   "fr": "Créer un glossaire d'indicateurs partagé",
+   "en": "Create a shared indicator glossary"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Donner à chaque indicateur une définition unique et un responsable.",
+   "en": "Give each indicator a single definition and an owner."
+  },
+  "variables": [
+   "KPI_LIST",
+   "BUSINESS_RULES",
+   "STAKEHOLDERS"
+  ],
+  "steps": {
+   "fr": [
+    "Recense les définitions existantes et leurs écarts.",
+    "Chiffre l'effet de chaque écart sur un exemple.",
+    "Propose une définition, ses exclusions et sa source.",
+    "Désigne un responsable et une règle de modification."
+   ],
+   "en": [
+    "List existing definitions and their gaps.",
+    "Quantify each gap's effect on an example.",
+    "Suggest a definition, exclusions and source.",
+    "Name an owner and a change rule."
+   ]
+  },
+  "output": {
+   "fr": "Fiche par indicateur, écarts chiffrés, décisions à prendre.",
+   "en": "Sheet per indicator, quantified gaps, decisions to take."
+  },
+  "example": {
+   "fr": "Ventes 2025 : 3 213 201 avec doublons, 3 208 524 sans. Définition retenue : commandes uniques, retours déduits.",
+   "en": "2025 sales: 3,213,201 with duplicates, 3,208,524 without. Definition kept: unique orders, returns deducted."
+  },
+  "validation": {
+   "fr": "Deux équipes calculent et trouvent le même nombre.",
+   "en": "Two teams compute and find the same number."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « chiffre d'affaires : total des ventes ».",
+    "Laisser l'informatique trancher une question métier."
+   ],
+   "en": [
+    "Writing \"revenue: total sales\".",
+    "Letting IT settle a business question."
+   ]
+  },
+  "tip": {
+   "fr": "Chiffrez le désaccord. Les gens tranchent vite quand ils voient l'écart.",
+   "en": "Quantify the disagreement. People decide fast when they see the gap."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-BIN-003",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Stratégie et organisation",
+   "en": "Strategy and organisation"
+  },
+  "title": {
+   "fr": "Choisir une architecture décisionnelle",
+   "en": "Choose a BI architecture"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Comparer des architectures selon taille, compétences et coût.",
+   "en": "Compare architectures by size, skills and cost."
+  },
+  "variables": [
+   "DATA_VOLUME",
+   "SOURCE_TABLES",
+   "TEAM_SKILLS",
+   "AVAILABLE_BUDGET"
+  ],
+  "steps": {
+   "fr": [
+    "Décris le besoin réel : volume, fraîcheur, utilisateurs.",
+    "Compare trois niveaux, du plus simple au plus complet.",
+    "Évalue coût total, compétences et réversibilité.",
+    "Recommande le plus simple qui suffit, avec le signal pour évoluer."
+   ],
+   "en": [
+    "Describe the real need: volume, freshness, users.",
+    "Compare three levels, from simplest to fullest.",
+    "Assess total cost, skills and reversibility.",
+    "Recommend the simplest sufficient one, with the signal to evolve."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Tarifs et fonctions : renvoie à la page officielle datée, ne les donne pas de mémoire."
+   ],
+   "en": [
+    "Prices and features: refer to the dated official page, do not state them from memory."
+   ]
+  },
+  "output": {
+   "fr": "Comparaison, recommandation, signal d'évolution, inconnues.",
+   "en": "Comparison, recommendation, evolution signal, unknowns."
+  },
+  "example": {
+   "fr": "Trois sources, 2 millions de lignes, une personne : base relationnelle et modèle importé. Pas de plateforme de données.",
+   "en": "Three sources, 2 million rows, one person: relational database and import model. No data platform."
+  },
+  "validation": {
+   "fr": "L'équipe sait exploiter le choix sans prestataire.",
+   "en": "The team can run the choice without a contractor."
+  },
+  "mistakes": {
+   "fr": [
+    "Choisir l'architecture d'une multinationale.",
+    "Oublier qui maintiendra."
+   ],
+   "en": [
+    "Choosing a multinational's architecture.",
+    "Forgetting who will maintain it."
+   ]
+  },
+  "tip": {
+   "fr": "La meilleure architecture est celle que l'équipe peut réparer un vendredi soir.",
+   "en": "The best architecture is one the team can fix on a Friday evening."
+  }
+ },
+ {
+  "id": "GR-BIN-004",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Stratégie et organisation",
+   "en": "Strategy and organisation"
+  },
+  "title": {
+   "fr": "Auditer l'usage des rapports existants",
+   "en": "Audit usage of existing reports"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Trouver les rapports utiles, morts ou redondants.",
+   "en": "Find useful, dead or redundant reports."
+  },
+  "variables": [
+   "REPORT_INVENTORY",
+   "USAGE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Croise inventaire et consultations.",
+    "Regroupe les rapports répondant à la même question.",
+    "Classe : garder, fusionner, archiver, enquêter.",
+    "Écris le message avant archivage."
+   ],
+   "en": [
+    "Cross inventory with views.",
+    "Group reports answering the same question.",
+    "Classify: keep, merge, archive, investigate.",
+    "Write the message before archiving."
+   ]
+  },
+  "output": {
+   "fr": "Table de décision, familles, message, calendrier d'archivage.",
+   "en": "Decision table, families, message, archiving calendar."
+  },
+  "example": {
+   "fr": "64 rapports, 23 sans lecteur depuis 90 jours, 5 versions du même rapport de ventes.",
+   "en": "64 reports, 23 without a reader for 90 days, 5 versions of the same sales report."
+  },
+  "validation": {
+   "fr": "Un rapport annuel n'est pas classé mort en mars.",
+   "en": "An annual report is not classed dead in March."
+  },
+  "mistakes": {
+   "fr": [
+    "Supprimer sans période d'attente.",
+    "Juger un rapport au nombre de vues seulement."
+   ],
+   "en": [
+    "Deleting without a waiting period.",
+    "Judging a report by views alone."
+   ]
+  },
+  "tip": {
+   "fr": "Archivez, attendez un mois, puis supprimez. Le silence est une réponse.",
+   "en": "Archive, wait a month, then delete. Silence is an answer."
+  }
+ },
+ {
+  "id": "GR-BIN-005",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Qualité et adoption",
+   "en": "Quality and adoption"
+  },
+  "title": {
+   "fr": "Construire un plan de qualité des données",
+   "en": "Build a data quality plan"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Choisir quelques contrôles utiles, avec responsable et délai de correction.",
+   "en": "Choose a few useful checks with owner and correction time."
+  },
+  "variables": [
+   "SOURCE_TABLES",
+   "KNOWN_ISSUES",
+   "DECISION_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Pars des décisions qui souffrent d'une donnée fausse.",
+    "Écris une règle mesurable par risque.",
+    "Place le contrôle au plus près de la saisie.",
+    "Prévois qui corrige, où et quand."
+   ],
+   "en": [
+    "Start from decisions hurt by wrong data.",
+    "Write one measurable rule per risk.",
+    "Place the check as close to entry as possible.",
+    "Plan who corrects, where and when."
+   ]
+  },
+  "output": {
+   "fr": "Table risque, règle, seuil, lieu, responsable, délai.",
+   "en": "Table of risk, rule, threshold, place, owner, time."
+  },
+  "example": {
+   "fr": "14 e-mails vides ou invalides sur 300 lignes : contrôle dans le formulaire, pas dans le rapport.",
+   "en": "14 empty or invalid e-mails in 300 rows: check in the form, not in the report."
+  },
+  "validation": {
+   "fr": "Le taux d'erreur baisse à la source, pas seulement dans le rapport.",
+   "en": "The error rate falls at the source, not just in the report."
+  },
+  "mistakes": {
+   "fr": [
+    "Corriger dans Power BI ce qui revient chaque jour.",
+    "Mesurer cent règles."
+   ],
+   "en": [
+    "Fixing in Power BI what returns daily.",
+    "Measuring a hundred rules."
+   ]
+  },
+  "tip": {
+   "fr": "Corriger en aval, c'est vider l'eau sans fermer le robinet.",
+   "en": "Fixing downstream is bailing water without closing the tap."
+  },
+  "datasets": [
+   "Data_Quality.xlsx"
+  ]
+ },
+ {
+  "id": "GR-BIN-006",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Qualité et adoption",
+   "en": "Quality and adoption"
+  },
+  "title": {
+   "fr": "Concevoir une offre de libre-service encadrée",
+   "en": "Design governed self-service"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Laisser les métiers créer leurs analyses sans multiplier les chiffres.",
+   "en": "Let business users build analyses without multiplying numbers."
+  },
+  "variables": [
+   "USER_PROFILES",
+   "ACCESS_RULES",
+   "TEAM_SIZE"
+  ],
+  "steps": {
+   "fr": [
+    "Définis trois profils : lecteur, explorateur, créateur.",
+    "Donne à chacun données, outils et limites.",
+    "Écris la règle pour qu'une analyse devienne officielle.",
+    "Prévois aide, formation et revue."
+   ],
+   "en": [
+    "Define three profiles: reader, explorer, creator.",
+    "Give each data, tools and limits.",
+    "Write the rule by which an analysis becomes official.",
+    "Plan help, training and review."
+   ]
+  },
+  "output": {
+   "fr": "Matrice des profils, règle de certification, aide, revue.",
+   "en": "Profile matrix, certification rule, support, review."
+  },
+  "example": {
+   "fr": "Un créateur part du modèle certifié. Toute nouvelle mesure reste « brouillon » jusqu'à relecture.",
+   "en": "A creator starts from the certified model. Any new measure stays \"draft\" until reviewed."
+  },
+  "validation": {
+   "fr": "Deux créateurs trouvent le même chiffre d'affaires.",
+   "en": "Two creators find the same revenue."
+  },
+  "mistakes": {
+   "fr": [
+    "Ouvrir l'accès aux tables brutes.",
+    "Demander un ticket pour changer une couleur."
+   ],
+   "en": [
+    "Opening access to raw tables.",
+    "Requiring a ticket to change a colour."
+   ]
+  },
+  "tip": {
+   "fr": "Un bon modèle partagé évite plus d'erreurs que dix pages de règles.",
+   "en": "One good shared model prevents more errors than ten pages of rules."
+  }
+ },
+ {
+  "id": "GR-BIN-007",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Qualité et adoption",
+   "en": "Quality and adoption"
+  },
+  "title": {
+   "fr": "Mesurer la valeur d'un projet décisionnel",
+   "en": "Measure the value of a BI project"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Démontrer ou infirmer l'utilité d'un rapport avec des faits.",
+   "en": "Prove or disprove a report's usefulness with facts."
+  },
+  "variables": [
+   "REPORT_DESCRIPTION",
+   "DECISION_LIST",
+   "TIME_SPENT"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les décisions prises grâce au rapport, avec exemple.",
+    "Mesure le temps gagné réel et ce que l'on en fait.",
+    "Compare avec coût de création et d'entretien.",
+    "Conclus : développer, garder, arrêter."
+   ],
+   "en": [
+    "List decisions made thanks to the report, with an example.",
+    "Measure real time saved and what it is used for.",
+    "Compare with build and upkeep cost.",
+    "Conclude: develop, keep, stop."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne présente pas un temps estimé comme une économie d'argent."
+   ],
+   "en": [
+    "Do not present estimated time as money saved."
+   ]
+  },
+  "output": {
+   "fr": "Fiche de valeur, preuves, coût, décision.",
+   "en": "Value sheet, evidence, cost, decision."
+  },
+  "example": {
+   "fr": "Décision réelle : prix de P11 corrigé, 21 ventes à perte arrêtées. Consultations : 4 par semaine.",
+   "en": "Real decision: P11 price fixed, 21 loss-making sales stopped. Views: 4 a week."
+  },
+  "validation": {
+   "fr": "Un utilisateur confirme chaque exemple.",
+   "en": "A user confirms each example."
+  },
+  "mistakes": {
+   "fr": [
+    "Compter les vues comme de la valeur.",
+    "Additionner des minutes gagnées sur mille personnes."
+   ],
+   "en": [
+    "Counting views as value.",
+    "Adding up minutes saved across a thousand people."
+   ]
+  },
+  "tip": {
+   "fr": "Une seule bonne décision documentée vaut toutes les statistiques d'usage.",
+   "en": "One documented good decision is worth all usage statistics."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-BIN-008",
+  "category": "23-Business-Intelligence",
+  "collection": "business",
+  "topic": {
+   "fr": "Qualité et adoption",
+   "en": "Quality and adoption"
+  },
+  "title": {
+   "fr": "Animer une communauté autour des données",
+   "en": "Run a data community"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Faire circuler bonnes pratiques et entraide dans l'organisation.",
+   "en": "Spread good practices and mutual help across the organisation."
+  },
+  "variables": [
+   "TEAM_SKILLS",
+   "CURRENT_PRACTICES",
+   "AVAILABLE_TIME"
+  ],
+  "steps": {
+   "fr": [
+    "Repère les personnes déjà actives, même sans titre.",
+    "Choisis un format court et régulier.",
+    "Prévois trois sujets issus de problèmes réels.",
+    "Définis comment savoir si cela sert."
+   ],
+   "en": [
+    "Spot people already active, even without a title.",
+    "Choose a short, regular format.",
+    "Plan three topics from real problems.",
+    "Define how to know whether it helps."
+   ]
+  },
+  "output": {
+   "fr": "Charte légère, calendrier, premiers sujets, signes de réussite.",
+   "en": "Light charter, calendar, first topics, signs of success."
+  },
+  "example": {
+   "fr": "Jeudi, 30 minutes : « mon erreur du mois et comment je l'ai trouvée ».",
+   "en": "Thursday, 30 minutes: \"my mistake of the month and how I found it\"."
+  },
+  "validation": {
+   "fr": "Des questions arrivent entre les séances.",
+   "en": "Questions arrive between sessions."
+  },
+  "mistakes": {
+   "fr": [
+    "Faire présenter toujours la même personne.",
+    "Exiger des diapositives."
+   ],
+   "en": [
+    "Having the same person present every time.",
+    "Requiring slides."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez en montrant votre propre erreur. Les autres oseront ensuite.",
+   "en": "Start by showing your own mistake. Others will then dare."
+  }
+ }
+]
