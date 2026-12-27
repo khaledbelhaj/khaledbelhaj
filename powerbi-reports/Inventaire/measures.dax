@@ -1,0 +1,33 @@
+// Inventaire | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 62 685
+ReferencesConformes total = SUM ( Faits[ReferencesConformes] )
+
+// Total : 65 226
+ReferencesComptees total = SUM ( Faits[ReferencesComptees] )
+
+// Résultat : 96,10 % | Format : 0.00%
+Exactitude du stock = DIVIDE ( [ReferencesConformes total], [ReferencesComptees total] )
+
+// Résultat : 96,64 % | Même période de 2024
+Exactitude du stock N-1 = CALCULATE ( [Exactitude du stock], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : -0,54 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Exactitude du stock N-1] ), ( [Exactitude du stock] - [Exactitude du stock N-1] ) * 100 )
+
+// Référence insensible au segment Famille
+Exactitude du stock tous Famille = CALCULATE ( [Exactitude du stock], REMOVEFILTERS ( Faits[Famille] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.96
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Exactitude du stock] >= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 892,72 TND
+Valeur moyenne par référence = DIVIDE ( SUM ( Faits[ValeurStock] ), SUM ( Faits[ReferencesComptees] ) )
+
+// Résultat : 0,90 %
+Écart en valeur = DIVIDE ( SUM ( Faits[EcartAbsolu] ), SUM ( Faits[ValeurStock] ) )

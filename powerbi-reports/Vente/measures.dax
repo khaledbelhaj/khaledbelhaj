@@ -1,0 +1,33 @@
+// Vente | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 2 840 855
+MargeBrute total = SUM ( Faits[MargeBrute] )
+
+// Total : 10 064 181
+CANet total = SUM ( Faits[CANet] )
+
+// Résultat : 28,23 % | Format : 0.00%
+Taux de marge = DIVIDE ( [MargeBrute total], [CANet total] )
+
+// Résultat : 29,04 % | Même période de 2024
+Taux de marge N-1 = CALCULATE ( [Taux de marge], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : -0,81 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Taux de marge N-1] ), ( [Taux de marge] - [Taux de marge N-1] ) * 100 )
+
+// Référence insensible au segment Gamme
+Taux de marge tous Gamme = CALCULATE ( [Taux de marge], REMOVEFILTERS ( Faits[Gamme] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.25
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Taux de marge] >= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 5,32 %
+Taux de remise = DIVIDE ( SUM ( Faits[Remises] ), SUM ( Faits[CANet] ) + SUM ( Faits[Remises] ) )
+
+// Résultat : 46,41 TND
+Prix net moyen = DIVIDE ( SUM ( Faits[CANet] ), SUM ( Faits[Quantite] ) )

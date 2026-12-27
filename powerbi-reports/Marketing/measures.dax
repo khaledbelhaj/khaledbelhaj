@@ -1,0 +1,33 @@
+// Marketing | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 5 337
+Clients total = SUM ( Faits[Clients] )
+
+// Total : 47 138
+Prospects total = SUM ( Faits[Prospects] )
+
+// Résultat : 11,32 % | Format : 0.00%
+Taux de transformation = DIVIDE ( [Clients total], [Prospects total] )
+
+// Résultat : 11,65 % | Même période de 2024
+Taux de transformation N-1 = CALCULATE ( [Taux de transformation], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : -0,33 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Taux de transformation N-1] ), ( [Taux de transformation] - [Taux de transformation N-1] ) * 100 )
+
+// Référence insensible au segment Canal
+Taux de transformation tous Canal = CALCULATE ( [Taux de transformation], REMOVEFILTERS ( Faits[Canal] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.11
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Taux de transformation] >= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 21,30 TND
+Coût par prospect = DIVIDE ( SUM ( Faits[Cout] ), SUM ( Faits[Prospects] ) )
+
+// Résultat : 2,74
+CA attribué par TND dépensé = DIVIDE ( SUM ( Faits[CAAttribue] ), SUM ( Faits[Cout] ) )

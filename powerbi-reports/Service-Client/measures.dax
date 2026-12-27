@@ -1,0 +1,33 @@
+// Service-Client | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 53 309
+DansDelai total = SUM ( Faits[DansDelai] )
+
+// Total : 61 960
+TicketsEchus total = SUM ( Faits[TicketsEchus] )
+
+// Résultat : 86,04 % | Format : 0.00%
+Respect du SLA = DIVIDE ( [DansDelai total], [TicketsEchus total] )
+
+// Résultat : 87,31 % | Même période de 2024
+Respect du SLA N-1 = CALCULATE ( [Respect du SLA], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : -1,27 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Respect du SLA N-1] ), ( [Respect du SLA] - [Respect du SLA N-1] ) * 100 )
+
+// Référence insensible au segment Canal
+Respect du SLA tous Canal = CALCULATE ( [Respect du SLA], REMOVEFILTERS ( Faits[Canal] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.85
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Respect du SLA] >= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 10,48
+Temps moyen par ticket (min) = DIVIDE ( SUM ( Faits[TempsTotalMin] ), SUM ( Faits[TicketsEchus] ) )
+
+// Résultat : 72,55 %
+Satisfaits sur tickets = DIVIDE ( SUM ( Faits[Satisfaits] ), SUM ( Faits[TicketsEchus] ) )

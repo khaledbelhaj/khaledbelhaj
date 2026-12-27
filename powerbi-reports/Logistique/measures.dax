@@ -1,0 +1,33 @@
+// Logistique | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 35 494
+CompletesATemps total = SUM ( Faits[CompletesATemps] )
+
+// Total : 38 854
+CommandesDues total = SUM ( Faits[CommandesDues] )
+
+// Résultat : 91,35 % | Format : 0.00%
+OTIF = DIVIDE ( [CompletesATemps total], [CommandesDues total] )
+
+// Résultat : 92,56 % | Même période de 2024
+OTIF N-1 = CALCULATE ( [OTIF], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : -1,21 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [OTIF N-1] ), ( [OTIF] - [OTIF N-1] ) * 100 )
+
+// Référence insensible au segment Transporteur
+OTIF tous Transporteur = CALCULATE ( [OTIF], REMOVEFILTERS ( Faits[Transporteur] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.92
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [OTIF] >= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 25,07 TND
+Coût par commande = DIVIDE ( SUM ( Faits[CoutTransport] ), SUM ( Faits[CommandesDues] ) )
+
+// Résultat : 2,64
+Colis par commande = DIVIDE ( SUM ( Faits[Colis] ), SUM ( Faits[CommandesDues] ) )

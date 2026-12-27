@@ -1,0 +1,33 @@
+// RH | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 41 026
+HeuresAbsence total = SUM ( Faits[HeuresAbsence] )
+
+// Total : 861 605
+HeuresPrevues total = SUM ( Faits[HeuresPrevues] )
+
+// Résultat : 4,76 % | Format : 0.00%
+Taux d'absentéisme = DIVIDE ( [HeuresAbsence total], [HeuresPrevues total] )
+
+// Résultat : 4,55 % | Même période de 2024
+Taux d'absentéisme N-1 = CALCULATE ( [Taux d'absentéisme], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : 0,21 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Taux d'absentéisme N-1] ), ( [Taux d'absentéisme] - [Taux d'absentéisme N-1] ) * 100 )
+
+// Référence insensible au segment Metier
+Taux d'absentéisme tous Metier = CALCULATE ( [Taux d'absentéisme], REMOVEFILTERS ( Faits[Metier] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.05
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Taux d'absentéisme] <= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 160,03
+Heures prévues par personne = DIVIDE ( SUM ( Faits[HeuresPrevues] ), SUM ( Faits[Effectif] ) )
+
+// Résultat : 1,24
+Départs pour 100 personnes par mois = DIVIDE ( 100 * SUM ( Faits[Departs] ), SUM ( Faits[Effectif] ) )

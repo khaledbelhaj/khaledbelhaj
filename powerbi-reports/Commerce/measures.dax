@@ -1,0 +1,33 @@
+// Commerce | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 160 048
+Acheteurs total = SUM ( Faits[Acheteurs] )
+
+// Total : 858 129
+Visiteurs total = SUM ( Faits[Visiteurs] )
+
+// Résultat : 18,65 % | Format : 0.00%
+Taux de conversion = DIVIDE ( [Acheteurs total], [Visiteurs total] )
+
+// Résultat : 19,04 % | Même période de 2024
+Taux de conversion N-1 = CALCULATE ( [Taux de conversion], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : -0,39 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Taux de conversion N-1] ), ( [Taux de conversion] - [Taux de conversion N-1] ) * 100 )
+
+// Référence insensible au segment Format
+Taux de conversion tous Format = CALCULATE ( [Taux de conversion], REMOVEFILTERS ( Faits[Format] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.16
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Taux de conversion] >= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 70,44 TND
+Panier moyen = DIVIDE ( SUM ( Faits[CA] ), SUM ( Faits[Acheteurs] ) )
+
+// Résultat : 1,91
+Articles par panier = DIVIDE ( SUM ( Faits[Articles] ), SUM ( Faits[Acheteurs] ) )

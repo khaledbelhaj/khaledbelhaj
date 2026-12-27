@@ -1,0 +1,33 @@
+// Finance | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 5 043 430
+Depenses total = SUM ( Faits[Depenses] )
+
+// Total : 5 117 214
+Budget total = SUM ( Faits[Budget] )
+
+// Résultat : 98,56 % | Format : 0.00%
+Consommation budgétaire = DIVIDE ( [Depenses total], [Budget total] )
+
+// Résultat : 96,92 % | Même période de 2024
+Consommation budgétaire N-1 = CALCULATE ( [Consommation budgétaire], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : 1,63 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Consommation budgétaire N-1] ), ( [Consommation budgétaire] - [Consommation budgétaire N-1] ) * 100 )
+
+// Référence insensible au segment Nature
+Consommation budgétaire tous Nature = CALCULATE ( [Consommation budgétaire], REMOVEFILTERS ( Faits[Nature] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 1.0
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Consommation budgétaire] <= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 103,62 %
+Taux d'engagement = DIVIDE ( SUM ( Faits[Engagements] ), SUM ( Faits[Budget] ) )
+
+// Résultat : 1,11
+Écritures pour 1 000 TND = DIVIDE ( 1000 * SUM ( Faits[NbEcritures] ), SUM ( Faits[Depenses] ) )
