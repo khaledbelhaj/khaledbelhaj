@@ -1,0 +1,5 @@
+**/.pbi/
+**/cache.abf
+**/localSettings.json
+__pycache__/
+_archive_livraison.zip

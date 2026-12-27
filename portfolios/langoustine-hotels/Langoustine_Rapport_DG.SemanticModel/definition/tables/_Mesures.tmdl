@@ -1,0 +1,1441 @@
+/// Toutes les mesures du rapport, rangées par dossier.
+table _Mesures
+	lineageTag: 30e07238-129c-569a-a8c9-b4546fdc4603
+
+	/// Nom du groupe, affiché sur la couverture, dans le menu et les pages communes.
+	measure 'Nom du groupe' = "Langoustine Hotels"
+		displayFolder: 0. Identité
+		lineageTag: 0704e356-4808-58ce-a92d-8f72912e837f
+
+	/// Nom placé devant la ville pour un hôtel seul, par exemple Langoustine Hotel Sousse.
+	measure 'Enseigne des hôtels' = "Langoustine Hotel"
+		displayFolder: 0. Identité
+		lineageTag: 23c36986-7e45-5165-bdf5-8b21d420561d
+
+	/// Capacité en chambres des hôtels sélectionnés.
+	measure Chambres = SUM ( Dim_Hotel[Chambres] )
+		formatString: #,0
+		displayFolder: 1. Exploitation
+		lineageTag: 6a9af8cc-7aa5-5fb4-a194-b5d66fb611aa
+
+	/// Nuitées-chambres vendues, tous canaux, d'après l'exploitation mensuelle.
+	measure 'Nuitées vendues' = SUM ( Fact_Exploitation[Nuitées vendues] )
+		formatString: #,0
+		displayFolder: 1. Exploitation
+		lineageTag: 18b33018-22f5-5534-816d-a65cb7375155
+
+	/// Chambres x jours ouverts.
+	measure 'Nuitées disponibles' = SUM ( Fact_Capacite_Budget[Nuitées disponibles] )
+		formatString: #,0
+		displayFolder: 1. Exploitation
+		lineageTag: 1769b86a-e2c7-5e61-8e3f-4fdcd98933b6
+
+	/// Nuitées vendues / nuitées disponibles.
+	measure 'Taux d''occupation' = DIVIDE ( [Nuitées vendues], [Nuitées disponibles] )
+		formatString: 0.0 %
+		displayFolder: 1. Exploitation
+		lineageTag: 1959afc0-dc13-5195-ad12-19522fb4420a
+
+	/// Chiffre d'affaires hébergement en DT, hors TVA et hors taxe de séjour.
+	measure 'Chiffre d''affaires' = SUM ( Fact_Exploitation[Chiffre d'affaires] )
+		formatString: #,0\ \D\T
+		displayFolder: 1. Exploitation
+		lineageTag: 2b7767f3-2877-5369-8600-2f5c0b077993
+
+	/// Prix moyen par nuitée-chambre vendue, hors taxes.
+	measure ADR = DIVIDE ( [Chiffre d'affaires], [Nuitées vendues] )
+		formatString: #,0\ \D\T
+		displayFolder: 1. Exploitation
+		lineageTag: 01c12457-705d-5c5d-b778-292064fa7bf3
+
+	/// Chiffre d'affaires par nuitée-chambre disponible, hors taxes.
+	measure RevPAR = DIVIDE ( [Chiffre d'affaires], [Nuitées disponibles] )
+		formatString: #,0\ \D\T
+		displayFolder: 1. Exploitation
+		lineageTag: ac9e668a-26d7-5eb8-9212-80c977d5cf3f
+
+	/// Commissions dues aux OTA et aux agences.
+	measure Commissions = SUM ( Fact_Exploitation[Commissions] )
+		formatString: #,0\ \D\T
+		displayFolder: 1. Exploitation
+		lineageTag: 356ad216-fe2b-5799-a41d-9870dda0c244
+
+	/// ADR après déduction des commissions de distribution.
+	measure 'ADR net' = DIVIDE ( [Chiffre d'affaires] - [Commissions], [Nuitées vendues] )
+		formatString: #,0\ \D\T
+		displayFolder: 1. Exploitation
+		lineageTag: 25f28203-de97-503c-a839-27a1e781c414
+
+	/// Part des nuitées vendues par les tour-opérateurs : mesure la dépendance commerciale.
+	measure 'Part tour-opérateurs' = ```
+			DIVIDE (
+				CALCULATE ( [Nuitées vendues], KEEPFILTERS ( Fact_Exploitation[Canal] = "Tour-opérateur" ) ),
+				[Nuitées vendues]
+			)
+			```
+		formatString: 0.0 %
+		displayFolder: 1. Exploitation
+		lineageTag: 6bb521f3-6ca7-5931-9292-d7ec43276381
+
+	/// Budget de chiffre d'affaires hébergement.
+	measure 'Budget chiffre d''affaires' = SUM ( Fact_Capacite_Budget[Budget chiffre d'affaires] )
+		formatString: #,0\ \D\T
+		displayFolder: 2. Budget et N-1
+		lineageTag: 2c52d7a2-be65-570b-953b-8cf4e7cdf640
+
+	/// RevPAR prévu au budget.
+	measure 'RevPAR budget' = DIVIDE ( [Budget chiffre d'affaires], [Nuitées disponibles] )
+		formatString: #,0\ \D\T
+		displayFolder: 2. Budget et N-1
+		lineageTag: a2bd3958-aae9-5042-ac4a-684957563c49
+
+	/// Écart relatif du chiffre d'affaires au budget.
+	measure 'Écart CA vs budget' = DIVIDE ( [Chiffre d'affaires] - [Budget chiffre d'affaires], [Budget chiffre d'affaires] )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: 2. Budget et N-1
+		lineageTag: a142d917-1a26-59b6-a3d7-d17e6e668faa
+
+	/// Taux d'occupation de la même période, un an plus tôt.
+	measure 'Taux d''occupation N-1' = CALCULATE ( [Taux d'occupation], SAMEPERIODLASTYEAR ( Dim_Calendrier[Date] ) )
+		formatString: 0.0 %
+		displayFolder: 2. Budget et N-1
+		lineageTag: ae85d543-8e77-5a28-ade6-4004493ceb05
+
+	/// ADR de la même période, un an plus tôt.
+	measure 'ADR N-1' = CALCULATE ( [ADR], SAMEPERIODLASTYEAR ( Dim_Calendrier[Date] ) )
+		formatString: #,0\ \D\T
+		displayFolder: 2. Budget et N-1
+		lineageTag: 317b85bb-87b6-5d68-bda0-2e2c077ec87b
+
+	/// RevPAR de la même période, un an plus tôt.
+	measure 'RevPAR N-1' = CALCULATE ( [RevPAR], SAMEPERIODLASTYEAR ( Dim_Calendrier[Date] ) )
+		formatString: #,0\ \D\T
+		displayFolder: 2. Budget et N-1
+		lineageTag: 77532269-aceb-545c-97ab-d01dc204aea8
+
+	/// Part des tour-opérateurs, un an plus tôt.
+	measure 'Part tour-opérateurs N-1' = CALCULATE ( [Part tour-opérateurs], SAMEPERIODLASTYEAR ( Dim_Calendrier[Date] ) )
+		formatString: 0.0 %
+		displayFolder: 2. Budget et N-1
+		lineageTag: dc17cf05-6b78-5b0a-8cba-03c18ce87fa1
+
+	/// Nombre de dossiers de réservation (groupes, contrats et lots mensuels de vente directe).
+	measure 'Nombre de dossiers' = COUNTROWS ( Dim_Dossier ) + 0
+		formatString: #,0
+		displayFolder: 3. Dossiers
+		lineageTag: 3fa0d782-e225-55e2-8307-3808ee682adb
+
+	/// Montant total des dossiers, échu ou non.
+	measure 'Montant contractualisé' = SUM ( Dim_Dossier[Montant contrat] )
+		formatString: #,0\ \D\T
+		displayFolder: 3. Dossiers
+		lineageTag: 3add35fd-bfb9-5598-a3da-73cdd30c7d79
+
+	/// Nuitées réellement consommées / nuitées contractualisées.
+	measure 'Part du contrat consommée' = ```
+			DIVIDE (
+				SUM ( Dim_Dossier[Nuitées consommées] ),
+				SUM ( Dim_Dossier[Nuitées contractualisées] )
+			)
+			```
+		formatString: 0.0 %
+		displayFolder: 3. Dossiers
+		lineageTag: 212827f9-3639-557c-b3f4-ab029fb18407
+
+	/// Nombre d'échéances arrivées à terme, payées ou non.
+	measure 'Échéances échues' = ```
+			CALCULATE (
+				COUNTROWS ( Fact_Echeances ),
+				Fact_Echeances[Statut] IN { "PAYÉE", "ÉCHUE IMPAYÉE" }
+			) + 0
+			```
+		formatString: #,0
+		displayFolder: 4. Recouvrement
+		lineageTag: 904b646b-cc26-54cf-a145-796e9230be4e
+
+	/// Nombre d'échéances payées.
+	measure 'Échéances encaissées' = CALCULATE ( COUNTROWS ( Fact_Echeances ), Fact_Echeances[Statut] = "PAYÉE" ) + 0
+		formatString: #,0
+		displayFolder: 4. Recouvrement
+		lineageTag: 6e3890b4-aeae-5a94-aff6-e9c17fe54863
+
+	/// Nombre d'échéances échues et non payées.
+	measure 'Échéances impayées' = [Échéances échues] - [Échéances encaissées]
+		formatString: #,0
+		displayFolder: 4. Recouvrement
+		lineageTag: 3f3789ca-a7a7-52e9-9fd0-1568d2eeda97
+
+	/// Échéances encaissées / échéances échues, en nombre.
+	measure 'Taux d''encaissement' = DIVIDE ( [Échéances encaissées], [Échéances échues], 0 )
+		formatString: 0.0 %
+		displayFolder: 4. Recouvrement
+		lineageTag: 56b3bebb-ba27-50e7-a060-8d9af510f350
+
+	/// Échéances impayées / échéances échues, en nombre.
+	measure 'Part d''échéances impayées' = DIVIDE ( [Échéances impayées], [Échéances échues], 0 )
+		formatString: 0.0 %
+		displayFolder: 4. Recouvrement
+		lineageTag: 500666db-6c22-53c2-b434-c5aeeed202a0
+
+	/// Montant des échéances payées.
+	measure 'Montant encaissé' = CALCULATE ( SUM ( Fact_Echeances[Montant] ), Fact_Echeances[Statut] = "PAYÉE" ) + 0
+		formatString: #,0\ \D\T
+		displayFolder: 4. Recouvrement
+		lineageTag: 808c9bd1-1433-54eb-8a46-64ec4d967638
+
+	/// Montant des échéances échues et non payées.
+	measure 'Montant impayé' = CALCULATE ( SUM ( Fact_Echeances[Montant] ), Fact_Echeances[Statut] = "ÉCHUE IMPAYÉE" ) + 0
+		formatString: #,0\ \D\T
+		displayFolder: 4. Recouvrement
+		lineageTag: 254fc448-9a7c-5ccc-b8e4-d856edbe6da3
+
+	/// Montant échu : encaissé + impayé.
+	measure 'Montant facturé' = [Montant encaissé] + [Montant impayé]
+		formatString: #,0\ \D\T
+		displayFolder: 4. Recouvrement
+		lineageTag: 800d6137-57bf-5d5f-9410-dc6dc522131f
+
+	/// Montant des échéances à venir.
+	measure 'Montant non échu' = CALCULATE ( SUM ( Fact_Echeances[Montant] ), Fact_Echeances[Statut] = "NON ÉCHUE" ) + 0
+		formatString: #,0\ \D\T
+		displayFolder: 4. Recouvrement
+		lineageTag: 534f7562-0530-5921-92f7-4224d0af37aa
+
+	/// Montant impayé par les tour-opérateurs, OTA et agences.
+	measure 'Impayé TO & Agences' = CALCULATE ( [Montant impayé], Dim_Partenaire[Segment] = "TO & Agences" ) + 0
+		formatString: #,0\ \D\T
+		displayFolder: 4. Recouvrement
+		lineageTag: b2965e77-7309-5148-90e8-3577c6f23bd9
+
+	/// Montant impayé par les clients directs et les entreprises.
+	measure 'Impayé Direct' = CALCULATE ( [Montant impayé], Dim_Partenaire[Segment] = "Direct" ) + 0
+		formatString: #,0\ \D\T
+		displayFolder: 4. Recouvrement
+		lineageTag: e66d968d-d176-56a5-a352-7ba83c5f322b
+
+	/// Premier jour choisi dans le sélecteur.
+	measure 'Début de période' = MIN ( Dim_Periode[Date] )
+		formatString: dd/mm/yyyy
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: 64764b2d-1259-5159-9eb8-a898b9780875
+
+	/// Dernier jour choisi dans le sélecteur.
+	measure 'Fin de période' = MAX ( Dim_Periode[Date] )
+		formatString: dd/mm/yyyy
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: d8cfa347-514f-57dc-9e87-0401951fa94f
+
+	/// Encaissé : arrivées antérieures à la période choisie.
+	measure 'Encaissé avant période' = ```
+			VAR Debut = [Début de période]
+			RETURN
+				CALCULATE ( [Montant encaissé], Dim_Dossier[Date arrivée] < Debut ) + 0
+			```
+		formatString: #,0\ \D\T
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: 70b7fb43-f054-5e40-b5b5-4399f63a2f58
+
+	/// Encaissé : arrivées comprises dans la période choisie.
+	measure 'Encaissé sur la période' = ```
+			VAR Debut = [Début de période]
+			VAR Fin = [Fin de période]
+			RETURN
+				CALCULATE ( [Montant encaissé], Dim_Dossier[Date arrivée] >= Debut, Dim_Dossier[Date arrivée] <= Fin ) + 0
+			```
+		formatString: #,0\ \D\T
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: bca4ded8-c0a7-54fe-85a7-789b9d9ad4d3
+
+	/// Impayé : arrivées antérieures à la période choisie.
+	measure 'Impayé avant période' = ```
+			VAR Debut = [Début de période]
+			RETURN
+				CALCULATE ( [Montant impayé], Dim_Dossier[Date arrivée] < Debut ) + 0
+			```
+		formatString: #,0\ \D\T
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: c7a9de07-6243-5b34-b68b-44d250ff4160
+
+	/// Impayé : arrivées comprises dans la période choisie.
+	measure 'Impayé sur la période' = ```
+			VAR Debut = [Début de période]
+			VAR Fin = [Fin de période]
+			RETURN
+				CALCULATE ( [Montant impayé], Dim_Dossier[Date arrivée] >= Debut, Dim_Dossier[Date arrivée] <= Fin ) + 0
+			```
+		formatString: #,0\ \D\T
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: 485530a3-6576-5c2d-b45b-9791595c7577
+
+	/// Dossiers : arrivées antérieures à la période choisie.
+	measure 'Dossiers avant période' = ```
+			VAR Debut = [Début de période]
+			RETURN
+				CALCULATE ( [Nombre de dossiers], Dim_Dossier[Date arrivée] < Debut ) + 0
+			```
+		formatString: #,0
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: dfa2c200-0cab-500a-a5b3-73b551eb5168
+
+	/// Dossiers : arrivées comprises dans la période choisie.
+	measure 'Dossiers sur la période' = ```
+			VAR Debut = [Début de période]
+			VAR Fin = [Fin de période]
+			RETURN
+				CALCULATE ( [Nombre de dossiers], Dim_Dossier[Date arrivée] >= Debut, Dim_Dossier[Date arrivée] <= Fin ) + 0
+			```
+		formatString: #,0
+		displayFolder: 5. Avant et pendant la période
+		lineageTag: e5fe6063-3974-5144-b4cd-f65cea8ec0cd
+
+	/// Couverture : carrousel 3D de photos des 8 destinations, fond photo en mouvement lent et message d'accroche pour la direction générale.
+	measure 'Couverture HTML' = ```
+			VAR Groupe = SUBSTITUTE ( [Nom du groupe], "&", "&amp;" )
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = "Sidi Bou Saïd" && Ref_Photos[Format] = "Fond" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Anneau =
+				CONCATENATEX (
+					FILTER ( Ref_Photos, Ref_Photos[Format] = "Carrousel" ),
+					IF ( Ref_Photos[Morceau] = 1, "<div class='p' style='transform:rotateY(" & ( Ref_Photos[Ordre] - 1 ) * 45 & "deg) translateZ(268px)'><div class='im'><img alt='' src='data:image/webp;base64,", "" )
+						& Ref_Photos[Contenu]
+						& IF ( Ref_Photos[Morceau] = Ref_Photos[Morceaux], "'></div><span>" & Ref_Photos[Destination] & "</span></div>", "" ),
+					"",
+					Ref_Photos[Ordre] * 100 + Ref_Photos[Morceau], ASC
+				)
+			VAR NbHotels = FORMAT ( COUNTROWS ( Dim_Hotel ), "#,0", "fr-FR" )
+			VAR Imp = IF ( [Montant impayé] < 100000, FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & " DT", FORMAT ( [Montant impayé] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR Occ = FORMAT ( [Taux d'occupation], "0.0 %", "fr-FR" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.cv{position:relative;width:100%;height:100vh;overflow:hidden;background:#0A3B56;color:#FFF}
+			.cv>.sc{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;animation:zz 32s ease-in-out infinite alternate}
+			@keyframes zz{from{transform:scale(1.03)}to{transform:scale(1.17) translate(-2.5%,-1.5%)}}
+			.ov{position:absolute;inset:0;background:linear-gradient(98deg,rgba(4,24,37,.90) 0%,rgba(5,30,46,.76) 38%,rgba(6,36,55,.26) 66%,rgba(6,36,55,.12) 100%),linear-gradient(0deg,rgba(4,24,37,.62),rgba(4,24,37,0) 34%)}
+			.th{position:absolute;left:645px;top:70px;width:600px;height:540px;perspective:1150px;perspective-origin:50% 34%}
+			.an{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:rr 36s linear infinite}
+			@keyframes rr{from{transform:rotateX(-7deg) rotateY(-14deg)}to{transform:rotateX(-7deg) rotateY(-374deg)}}
+			.p{position:absolute;left:-96px;top:-150px;width:192px;height:276px;transform-style:preserve-3d}
+			.im{position:absolute;inset:0;border-radius:17px;overflow:hidden;border:3px solid #FFF;background:#0A3B56;box-shadow:0 18px 40px rgba(0,0,0,.5);-webkit-box-reflect:below 7px linear-gradient(transparent 74%,rgba(255,255,255,.3))}
+			.im::after{content:'';position:absolute;left:0;right:0;bottom:0;height:84px;background:linear-gradient(180deg,rgba(6,34,51,0),rgba(6,34,51,.92))}
+			.p>*{animation:pr 36s linear infinite;outline:1px solid transparent}
+			.p:nth-child(1)>*{animation-delay:-37.4s}.p:nth-child(2)>*{animation-delay:-32.9s}.p:nth-child(3)>*{animation-delay:-28.4s}.p:nth-child(4)>*{animation-delay:-23.9s}.p:nth-child(5)>*{animation-delay:-19.4s}.p:nth-child(6)>*{animation-delay:-14.9s}.p:nth-child(7)>*{animation-delay:-10.4s}.p:nth-child(8)>*{animation-delay:-5.9s}
+			@keyframes pr{0%,15%{opacity:1}18.5%,28%{opacity:0}34%,66%{opacity:.85}72%,81.5%{opacity:0}85%,100%{opacity:1}}
+			.im img{display:block;width:100%;height:100%;object-fit:cover}
+			.p span{position:absolute;left:3px;right:3px;bottom:3px;padding-bottom:12px;text-align:center;font-size:17px;font-weight:800;text-shadow:0 1px 5px rgba(0,0,0,.6);transform:translateZ(3px);backface-visibility:hidden}
+			.so{position:absolute;left:680px;top:560px;width:540px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(3,18,28,.55),rgba(3,18,28,0));animation:pl 5s ease-in-out infinite}
+			@keyframes pl{50%{transform:scaleX(.88);opacity:.6}}
+			.ma{position:absolute;left:84px;top:0;height:588px;width:590px;display:flex;flex-direction:column;justify-content:center}
+			.br{display:flex;align-items:center;gap:15px;margin-bottom:22px}
+			.logo{flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));animation:na 9s ease-in-out infinite}
+			@keyframes na{0%,60%,100%{transform:rotateY(0)}80%{transform:rotateY(180deg)}}
+			.bn{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:400;letter-spacing:3px;text-transform:uppercase;line-height:1.15}.bn span{display:block;font-family:'Segoe UI',Tahoma,sans-serif;letter-spacing:.3px;text-transform:none;font-size:13px;font-weight:500;color:#E9D8B4;margin-top:4px}
+			.ti{font-size:60px;font-weight:800;line-height:1.07;font-family:Georgia,'Times New Roman',serif;font-weight:400;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+			.ti em{font-style:normal;color:#F3DDA8}
+			.su{margin-top:18px;font-size:24px;font-weight:600;line-height:1.4;color:#E3EEF1;max-width:560px}
+			.st{display:flex;gap:14px;margin-top:28px;perspective:700px}
+			.sq{padding:11px 18px;min-width:134px;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1px solid rgba(255,255,255,.38);border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:ba 7s ease-in-out infinite}.sq:nth-child(2){animation-delay:-2s}.sq:nth-child(3){animation-delay:-4s}
+			@keyframes ba{0%,100%{transform:rotateY(-9deg)}50%{transform:rotateY(9deg)}}
+			.sq b{display:block;font-size:25px;font-weight:800;line-height:1.1;white-space:nowrap}.sq span{font-size:12px;color:#E9D8B4}
+			.im2{background:rgba(190,62,48,.62);border-color:rgba(255,205,190,.75)}.im2 span{color:#FFE7DE!important}
+			.ct{position:absolute;left:84px;top:594px;width:260px;height:56px;border-radius:29px;background:linear-gradient(180deg,#FFF6DF,#E9D8B4);color:#0E4D6E;font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 5px 0 #B89B66,0 14px 26px rgba(0,0,0,.4)}
+			.ct i{font-style:normal;font-size:20px;animation:fx 1.6s ease-in-out infinite}@keyframes fx{50%{transform:translateX(7px)}}
+			.gr{position:absolute;right:28px;bottom:22px;display:flex;align-items:center;gap:11px;padding:7px 16px 7px 8px;border-radius:14px;background:rgba(6,38,57,.78);border:1px solid rgba(233,216,180,.45);font-size:11.5px;line-height:1.3;color:#E3EEF1}.gr img{width:50px;height:50px;display:block}.gr b{display:block;font-size:15px;letter-spacing:.8px;color:#F3DDA8}
+			.ft{position:absolute;right:246px;bottom:42px;font-size:12px;color:#FFF;background:rgba(6,38,57,.72);padding:4px 12px;border-radius:12px}
+			</style>
+			<div class='cv'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'><div class='ov'></div><div class='so'></div><div class='th'><div class='an'>" & Anneau & "</div></div>
+			<div class='ma'><div class='br'><svg class='logo' width='92' height='92' viewBox='0 0 120 120' fill='none' stroke-linecap='round' stroke-linejoin='round'><mask id='lgc'><rect width='120' height='120' fill='#fff' stroke='none'/><line x1='60' y1='58' x2='107.5' y2='51.3' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='104.5' y2='76.0' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='89.6' y2='95.8' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='66.7' y2='105.5' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='42.0' y2='102.5' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='22.2' y2='87.6' stroke='#000' stroke-width='2.6'/></mask>
+			<circle cx='60' cy='60' r='56' stroke-width='1.8' stroke='#FFFFFF'/><circle cx='60' cy='60' r='51.5' stroke-width='.8' stroke='#E3C58C'/>
+			<path d='M52 27 C80 24 94 44 88 66 C82 87 56 94 36 77 C52 84 67 78 71 63 C74 51 68 43 58 40 C53 38 48 34 45 30 Z' fill='#FFFFFF' mask='url(#lgc)'/>
+			<path d='M36 77 C28 77 23 73 21 66 C27 67 31 69 34 73 C31 68 31 63 33 58 C38 63 40 70 36 77Z' fill='#E3C58C'/>
+			<path d='M48 29 C40 22 31 21 23 26 M47 32 C38 29 31 32 27 39' stroke='#E3C58C' stroke-width='1.8'/>
+			<path d='M63 45 C58 50 52 52 46 51' stroke='#FFFFFF' stroke-width='3'/><path d='M47 51 C40 55 34 52 33 46 C37 48 40 48 42 46 C41 43 42 40 45 38 C50 42 51 47 47 51Z' fill='#FFFFFF'/><circle cx='59' cy='32' r='1.900' fill='#E3C58C'/></svg><div class='bn'>" & Groupe & "<span>Le tableau de bord du directeur général</span></div></div>
+			<div class='ti'>Tous mes hôtels<br><em>sur un seul écran.</em></div>
+			<div class='su'>Et je sais qui me doit de l’argent.</div>
+			<div class='st'><div class='sq'><b>" & NbHotels & "</b><span>hôtels</span></div><div class='sq'><b>" & Occ & "</b><span>occupation</span></div><div class='sq im2'><b>" & Imp & "</b><span>impayés à récupérer</span></div></div></div>
+			<div class='ct'>Explorer le rapport <i>&rarr;</i></div><div class='ft'>Groupe et données fictifs</div><div class='gr'><img alt='Logo Gold Report' src='data:image/webp;base64,UklGRvgLAABXRUJQVlA4WAoAAAAQAAAAgwAAgwAAQUxQSA0CAAABJ8OojSRHW9Wb97v82V6AEBFZAGol2sVcll1MH1DD7KmQOCI/1aPyGN0WGtFU6AAJpW0bQf3Y7T9z4NGI/k9ATRd0z8pQIUeSZNV2qs+9X8xsaQtagpZOC2CWx0yPPt/TxgPvdNwnKyImAKAbOHnh6sUeCQQYMFhmtTAgMCtlAWLZAowAjEEGgQyykREWAiGWjeru5M/siFJZe+r23Uu0+M+jz0daIc7duYRrgzr4fZ9lc/oCxy60uNb+cAfoOCpWodVDp0NcF3uIhg/M94pfqdJ08+jg3H7nttXu3+cLp1DbChfPX6TS+FouXqT55lTXPjhFgn0EGTqCDK0ISFBOwBkwFsoJWBEQgSMgQkUQoSPACYgIlMB4qAwcAWOhnECGcgKOIENFgCJwAlIC46EjyFBKIERFkKETMBEqgq2iI8AJOAKVBPBYIBL0aKAIUAImQo8F7hJAEUToCKQEcAJmm1AjwAkUErQSyNARoARMhE7ARKgI/ktWBNtFlQgYDRQB2wQUQYQlAimBItQ+RIAiQUdQawL7P3EA/1DrCpPpvty2ymwye6uhcXqyr3cHpbZs6OcfVSYPi2u7BnFvtwzQ01WrSR56TrJsDnbpq9UcFzF9wGoxfbI4S4snTz/urQGm769cuNUhFa2SEGiF1lmALQxeMhhTMGCMBQgDEgUQWjLeQLaHwV///N2nWwIAVlA4IMQJAAAQLwCdASqEAIQAPmEmkUUkJqQXGR7saAYEsTb02AbbPncu/APx+DfbScxedj/SetXypOg95mP1g/bH3m/9f+qvu43kf+Sf7j2AP1A9OP9u/ho/xn/C/bD2pKRZkEf5ni12wf87wU3Jv6R/v+6d9CfrN5qv+69QP9P4iFAD+bf0n/weyx/X+RL87/zHsB/zf+2/9bsRej2BdIjJIm1YCMuKHep6OzcYzGhaNBqfezAQUhaZCPjgw6SzUUv3A+ATT3DQt/m3hpn0kQgtNPMJsoSvAbxXytr1LZJE56eRJgoNoDHVWjk6mx9zA6N0NEneNgCgDgGB5pxFPZXfedgnxIs+5Bg6ctwz7qco6osibE3vkFdzTjR6lHfUS970D9e7Tb9tMon4txX1EhrBkl3ICoLStPCMjltWlS7H2k3v3t31dE4ThXF2sbavxlEtv7ShWNP9oD0nG/0dHvBdHYllUjkDn4FRdd47Rn4kDeBoukET34gn9qw63DnG9FFN2oCj8rCgAPhF7Ki52W+lcwmgn1It4oUlCd8YhnETwiXyxBhFB3nfdbUDiZJBPQN+eTm5PyvUSgqfMR173Ef7y08DKV2R+Ti8ryGWE+8V8hlLgpj1IwY+AWyF0w1q+ZdXqYEOhg0vsORFJ68ye0fHKClZx+vUBGIAZW0yKVvccs6QKGzhLRO+J5pQ6TSqP3SH5cQmxrHFY5nr/ti6E7MjpG0i1mgGJ3C0zl3uOIZSOs7lARKswh31Qmy1/8wMWjkHnZDU9KwvsV/vXH1KtduA15RYUv2H/l9yjJLkDZpWpDd36zXuw092e+jzf2z3IvQ8OXX0jv48521018oN2Q06ChuQusnzwg6SreCXE8zkc6SA2wEdGlMH7i6G1M1LXrPARzt102e2bbABvXriU9fwvDQU3SRClNjIyImJHZiuaUqoRj9140+SM3pad9rDDtaBda30NU93f83wANlLIhls0JI6SUfGcL5mhGTMfxujxnJ3Fupbdewjo/dOV/ojXKdbxPBBxGUNd47tPo5Vfkhrhotg3YCs7pKXcxNP+Izm+Ur9/dxtnYRck9rD/W9z2VrnIjmMtATJ6usyAq4rHPxO54fhgSFi6gLqVktpAI4GInWBq93lFvNssMPR5nvdmOkRvgc5CWdvDx3Z3kJK/q79isjnyM5/F5JTF3GziBxk1ibw6xOe42Oq/FQJyPgkNVHWWQAey1HqF6VmsF8B/JXDBIEr4yE1EoOkYZ/GaUQYeJ0hZl5FZZkG3kgPIj0O2hZ2VHVK5JULRYs1+/1la2F537BjHZHJCdRKBj45Rx+IFqjPHtF0AvxERMt6QkjH6oo4hdSz8VibBKgCOb4DVO8DFU08/8tVHyoo2XiY35asKivH5L11COTFNZsmaJ1mwd5PNSVd12bN8GtUucjtmN7bRtVo3X8TnEI1yh/qC6E/fw3cKAzs2bshBfobSiljeil8E/4Fo4aep95jvGxF25zclEuhZxCAOYt9ubd+ooLKD5YKUdc30v9+9RuG1x7gifgFoCFLanH9ZlkGLqf8KFtGQIvOA4f6uM/2al6N8zxGlRtlCU7XuR2NMKlrxLd4dY9UsTsWsWJKjUi3kU9OmYtfo9dxWY1I1mt7AQoLebm2kUZGiEyMEDwsPUpowWqy3iHDjH6zJ6D1DRFzYA16mFs/l37kOOUIEhi3nSXHn61idUwOPY2uqNNF/u8tWe6ICqQtDxS6v+M1sWr3nyurDLwqUjxE+011LpWYA8yrc79GE/ZWweklwR5WLG6FM2afRLwYez2Tc5EpcuHtQgLy5kEcPI9OjpMf7FObpuBUg7e2c4ld8YJJDtsVDcUpOZCqngOLfMkF5tp0bplQmoKj+ksSJs2u8f95l4Oge9M2v87hS+F4ukRilGyyFhmmKsoTI7U+mhROkLcSPeM/PCSLOYhdZ0TpuyiP16TPszWGu/BiyMvyM58jiEWVxHoidIazSVkxBRb7tLwWv8jEKGd5owIxoAquNDrESGuPHQi53rJ0fJdR/8GtQmZZFVSltrqLyaJVqCFbnSu5MmLLmQKdNCliDUbNjLTxhqlmMs4S9eva7VLkTydk1+XzVN4onq04c/vxCQ2FxV6MArzQ8W2nKIGVNwF1647BvmO45WAedGIUsCbzSBdjsfQzdOCK8SStvlhQwjr9qktj/QF+Iqs8qOf/vr53/rai50/3YDDyVJ0hVjtf+77P1/4/t11/chdkoPP5SzIu3pItuW2yV1asN1xnQjktGoWf6v+Vbl00gSespg5FSpomOYBhOv2SWGud4X42fwFj7WAdl7ev7NHVb7/xL23XzJ+Pr/RgYkHyIU7uG//BbMN/mxl3f/oTaRhH0Bzq+0LCKKnqxEV2cbAmRQNW8H6PoKLnj3NjvLe7e0jW6wIZRxSQ4EoJwOSDN8fgWnj3eH9PPcGq2HH9H8mxROe+L+NkmCVMXNQS/j2X1nOp4L2Psc6Fle9iSyudrRUIs7Fz1C+2c1NSYmIt95CNYtfbIMxrf8OTYojruol9gYtTRJKezimLMnY13Z1IZ5nVaOidI5Z5ajtaKkB7hd09hAn9+fUyAV+C6Rh4FjBLomn1M10HUasdmVm1hTi9dd1meBaPeFB2poe72gGsKokqX99A7IqlfmSOyg10ZuJL1W0pVcyt1hfXQ8RFOftb5hEcwxvkZXnQmSZKQGuTvmel2gZG/iMy5Fo1PAg02QGM6cKZMmE6Uq9u8XLU08mMt2KPOBX+74H/ZWKyEhq95pX4OSHmoM3kH8ZxYhbj4Bn152ZwYrmgmzgUUZAG4T+7sTbfnu8I1cFxzHR8jusM7g8lr5XY0DdpawQmIL2a13Wk7y5ddBENe1j6hijTJWbsaiHoAJ33itGM4iaN/XN9/q2Nxbh9DZkU7Jupj+5dXZphbCRUmIfSFuqsXbxLHrDK5zm5OB6ZsvK9I/as4h8mFDHN+vH1nqoHDX+7u0aghhOjNLxeERzM5hfi3JXtbZk/af77t3Ze6r+aDiyL9Bz7Azcl9RKrUuSA8AvoeK1E5gIcj4oys0H94RjfcVvw9BfvAlTZER4obyH0BT+tuhrigOeIKeFUQiM7rzrgX45HVliCYPwxf3DjCOHA7jnMc3EHt2N0K9I4KHfXtVo7mflbrCMbk5lUAMb3soaxtlItQhy4JkFh4p9LNTI9Pc43sUjSfSc7LNxMaSU/6qiCf9gx8OmgFiCOvagneX/wXw+Oot0itxvddPajNKywndbFl6AruK9XWBR54m+hhR2HxVfoFRuClikoVPwaqaRCmZCncJiPECc/SAwaTnOXP6w4p0itGM3vR92wueal4ca64AAA'><div>Réalisé par<b>GOLD REPORT</b>goldreport.tn</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: a857981f-044b-5f3d-a9b5-ecca4c81f7bf
+
+	/// Logo animé et nom du groupe, en haut du menu latéral.
+	measure 'Marque HTML' = ```
+			VAR Groupe = SUBSTITUTE ( [Nom du groupe], "&", "&amp;" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			html,body{background:#0A2D42!important}
+			.bt{position:relative;width:100%;height:100vh;display:flex;align-items:center;gap:10px;padding:6px 12px;background:linear-gradient(180deg,#0A2C41,#0A2F45);color:#FFF}
+			.bt::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:1.5px;background:linear-gradient(90deg,#E9D8B4,rgba(127,201,198,.1))}
+			.logo{flex:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));transition:transform .4s}.bt:hover .logo{transform:rotateY(180deg)}
+			.n{font-family:Georgia,'Times New Roman',serif;font-size:14.5px;letter-spacing:1.6px;text-transform:uppercase;line-height:1.2}.n span{display:block;font-family:'Segoe UI',Tahoma,sans-serif;letter-spacing:0;text-transform:none;font-size:10px;font-weight:500;color:#E9D8B4;margin-top:3px}
+			</style>
+			<div class='bt'><svg class='logo' width='54' height='54' viewBox='0 0 120 120' fill='none' stroke-linecap='round' stroke-linejoin='round'><mask id='lgm'><rect width='120' height='120' fill='#fff' stroke='none'/><line x1='60' y1='58' x2='107.5' y2='51.3' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='104.5' y2='76.0' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='89.6' y2='95.8' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='66.7' y2='105.5' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='42.0' y2='102.5' stroke='#000' stroke-width='2.6'/><line x1='60' y1='58' x2='22.2' y2='87.6' stroke='#000' stroke-width='2.6'/></mask>
+			<circle cx='60' cy='60' r='56' stroke-width='1.8' stroke='#FFFFFF'/><circle cx='60' cy='60' r='51.5' stroke-width='.8' stroke='#E3C58C'/>
+			<path d='M52 27 C80 24 94 44 88 66 C82 87 56 94 36 77 C52 84 67 78 71 63 C74 51 68 43 58 40 C53 38 48 34 45 30 Z' fill='#FFFFFF' mask='url(#lgm)'/>
+			<path d='M36 77 C28 77 23 73 21 66 C27 67 31 69 34 73 C31 68 31 63 33 58 C38 63 40 70 36 77Z' fill='#E3C58C'/>
+			<path d='M48 29 C40 22 31 21 23 26 M47 32 C38 29 31 32 27 39' stroke='#E3C58C' stroke-width='1.8'/>
+			<path d='M63 45 C58 50 52 52 46 51' stroke='#FFFFFF' stroke-width='3'/><path d='M47 51 C40 55 34 52 33 46 C37 48 40 48 42 46 C41 43 42 40 45 38 C50 42 51 47 47 51Z' fill='#FFFFFF'/><circle cx='59' cy='32' r='1.900' fill='#E3C58C'/></svg><div class='n'>" & Groupe & "<span>Retour à la couverture</span></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: 94c25d96-7ebb-5e2f-83d7-2ed36680b452
+
+	/// Bandeau animé de la page d'accueil.
+	measure 'Bandeau Accueil HTML' = ```
+			VAR Groupe = SUBSTITUTE ( [Nom du groupe], "&", "&amp;" )
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = "Sidi Bou Saïd" && Ref_Photos[Format] = "Bandeau" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = FORMAT ( [Taux d'occupation], "0.0 %", "fr-FR" )
+			VAR Rev = FORMAT ( [RevPAR], "#,0", "fr-FR" ) & " DT"
+			VAR Imp = IF ( [Montant impayé] < 100000, FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & " DT", FORMAT ( [Montant impayé] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.hd{position:fixed;inset:0;overflow:hidden;background:#0E4D6E;display:flex;align-items:center;justify-content:space-between;padding:0 24px 3px}
+			.sc{position:absolute;left:0;top:-18%;width:100%;height:170%;object-fit:cover;z-index:0;animation:kb 24s ease-in-out infinite alternate}
+			@keyframes kb{from{transform:translateY(-9%) scale(1)}to{transform:translateY(-24%) scale(1.07)}}
+			.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#C9A66B,#F3E2BC 45%,#C9A66B);z-index:2}
+			.hd::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,34,51,.95) 0%,rgba(6,34,51,.80) 36%,rgba(6,34,51,.30) 68%,rgba(6,34,51,.22) 100%);z-index:1}
+			.vg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:15px;z-index:2}
+			.l{position:relative;z-index:3;display:flex;align-items:center;gap:14px}
+			.bar{width:4px;height:46px;background:linear-gradient(180deg,#E9D8B4,#7FC9C6);border-radius:3px}
+			.t{font-size:23px;font-weight:800;color:#FFF;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap}
+			.s{margin-top:7px;display:flex;align-items:center;gap:9px}
+			.pill{font-size:9.5px;font-weight:700;letter-spacing:1.3px;color:#0E4D6E;background:#E9D8B4;padding:3px 10px;border-radius:10px;white-space:nowrap}
+			.sub{font-size:11.5px;color:#F3F8F9;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap}
+			.tabs{position:relative;z-index:3;display:flex;gap:9px;perspective:500px}
+			.tab{position:relative;width:120px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(9,50,74,.78);color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:10px;font-size:11.5px;font-weight:700;box-shadow:0 5px 0 rgba(4,28,43,.65),0 9px 14px rgba(0,0,0,.25)}
+			.tab.on{background:linear-gradient(180deg,#F6EBD0,#E9D8B4);color:#0E4D6E;border-color:#FFF6DF;transform:translateY(3px);box-shadow:0 2px 0 #B89B66,0 6px 16px rgba(0,0,0,.35)}
+			.mi{position:relative;z-index:3;display:flex;gap:10px;perspective:600px}.mi div{min-width:104px;padding:7px 13px;border-radius:12px;background:rgba(9,50,74,.8);border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 0 rgba(4,28,43,.65);color:#E9D8B4;font-size:11px;animation:ba 7s ease-in-out infinite}.mi div:nth-child(2){animation-delay:-2.3s}.mi div:nth-child(3){animation-delay:-4.6s}.mi b{display:block;font-size:18px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}
+			@keyframes ba{0%,100%{transform:rotateY(-10deg)}50%{transform:rotateY(10deg)}}
+			</style>
+			<div class='hd'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'><div class='l'><div class='bar'></div><div><div class='t'>Performance &amp; encaissement</div><div class='s'><span class='pill'>2024-2026</span><span class='sub'>" & Groupe & " : choisissez un hôtel pour voir son détail</span></div></div></div><div class='mi'><div>Occupation<b>" & Occ & "</b></div><div>RevPAR<b>" & Rev & "</b></div><div>Impayé<b>" & Imp & "</b></div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: 517cd77c-caf0-5ffe-aa5b-23211ffd70de
+
+	/// Carte 3D de l'hôtel de Hammamet.
+	measure 'Carte Hammamet HTML' = ```
+			VAR Hotel = "Hammamet"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -0.0s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -0.0s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: 35cdd34e-05d5-5342-9c9c-d9d1c0063cf2
+
+	/// Carte 3D de l'hôtel de Sousse.
+	measure 'Carte Sousse HTML' = ```
+			VAR Hotel = "Sousse"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -1.1s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -2.3s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: 3f41a4b4-77a6-5e05-85a8-16c2968d623a
+
+	/// Carte 3D de l'hôtel de Monastir.
+	measure 'Carte Monastir HTML' = ```
+			VAR Hotel = "Monastir"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -2.2s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -4.6s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: 8637405e-f972-5205-81f3-433a2ab7f8b9
+
+	/// Carte 3D de l'hôtel de Mahdia.
+	measure 'Carte Mahdia HTML' = ```
+			VAR Hotel = "Mahdia"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -3.3s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -6.9s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: 7e0c1940-bf32-57fa-bd1f-28e1b9610bc8
+
+	/// Carte 3D de l'hôtel de Djerba.
+	measure 'Carte Djerba HTML' = ```
+			VAR Hotel = "Djerba"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -4.4s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -9.2s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: c320e67a-8c6c-5bd5-bb74-3ea61d166688
+
+	/// Carte 3D de l'hôtel de Gammarth.
+	measure 'Carte Gammarth HTML' = ```
+			VAR Hotel = "Gammarth"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -5.5s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -11.5s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: 80b87b06-747a-5f71-bbb8-0ba5e6ffe598
+
+	/// Carte 3D de l'hôtel de Tunis.
+	measure 'Carte Tunis HTML' = ```
+			VAR Hotel = "Tunis"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -6.6s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -13.8s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: d3010d9e-96ec-50d3-89c5-05f742e7c3e3
+
+	/// Carte 3D de l'hôtel de Tozeur.
+	measure 'Carte Tozeur HTML' = ```
+			VAR Hotel = "Tozeur"
+			VAR Titre = Hotel
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Carte" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR Occ = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = Hotel )
+			VAR Enc = CALCULATE ( [Taux d'encaissement], Dim_Hotel[Hôtel] = Hotel )
+			VAR Imp = CALCULATE ( [Montant impayé], Dim_Hotel[Hôtel] = Hotel )
+			VAR Etoiles = REPT ( "★", CALCULATE ( MAX ( Dim_Hotel[Étoiles] ), Dim_Hotel[Hôtel] = Hotel ) )
+			VAR Chb = FORMAT ( CALCULATE ( [Chambres], Dim_Hotel[Hôtel] = Hotel ), "#,0", "fr-FR" ) & " chambres"
+			VAR OccT = FORMAT ( Occ, "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( Occ * 100, "0.0", "en-US" )
+			VAR EncT = FORMAT ( Enc, "0.0 %", "fr-FR" )
+			VAR ImpT = IF ( Imp < 100000, FORMAT ( Imp, "#,0", "fr-FR" ) & " DT", FORMAT ( Imp / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.z{padding:7px;perspective:900px;width:260px}
+			.c{position:relative;width:245px;height:280px;border-radius:16px;transform-style:preserve-3d;animation:fl 9s ease-in-out -7.7s infinite;transition:transform .5s}
+			@keyframes fl{0%,100%{transform:rotateY(-5deg) rotateX(2deg)}50%{transform:rotateY(5deg) rotateX(-2deg)}}
+			.z:hover .c{animation-play-state:paused}
+			.m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0A3B56;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 0 #072C42,0 5px 7px rgba(14,77,110,.35)}
+			.sc{position:absolute;left:0;top:0;width:100%;height:184px;object-fit:cover;display:block;animation:zo 18s ease-in-out -16.1s infinite alternate}@keyframes zo{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2.5%)}}
+			.m::after{content:'';position:absolute;left:0;right:0;top:86px;bottom:0;background:linear-gradient(180deg,rgba(10,59,86,0) 0,rgba(10,59,86,.62) 48px,#0A3B56 94px)}
+			.e{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:1px;color:#0E4D6E;background:rgba(255,248,230,.94);border-radius:9px;padding:2px 8px;transform:translateZ(26px);font-weight:700}
+			.h{position:absolute;left:16px;top:134px;transform:translateZ(38px);color:#FFF;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+			.h b{display:block;font-size:22px;font-weight:800;line-height:1.05}.h span{font-size:10.5px;font-weight:500}
+			.q{position:absolute;left:12px;right:12px;top:185px;display:flex;justify-content:space-between;transform:translateZ(20px);color:#FFF}
+			.q div{font-size:9.5px;color:#D5E6EA}.q b{display:block;font-size:14.5px;color:#FFF;font-weight:800;line-height:1.2;white-space:nowrap}.q .i b{color:#F6E3B4}
+			.j{position:absolute;left:12px;right:12px;top:225px;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.j i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FC9C6,#E9D8B4);transform-origin:0 0;animation:po 1.4s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}}
+			.go{position:absolute;left:12px;right:12px;bottom:11px;height:31px;border-radius:9px;background:linear-gradient(180deg,#F6EBD0,#E9D8B4);box-shadow:0 3px 0 #B89B66;color:#0E4D6E;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateZ(14px)}
+			</style>
+			<div class='z'><div class='c'><div class='m'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'></div><div class='e'>" & Etoiles & "</div><div class='h'><b>" & Titre & "</b><span>" & Chb & "</span></div><div class='q'><div>Occupation<b>" & OccT & "</b></div><div>Encaissement<b>" & EncT & "</b></div><div class='i'>Impayé<b>" & ImpT & "</b></div></div><div class='j'><i style='width:" & OccL & "%'></i></div><div class='go'>Voir l’hôtel &rarr;</div></div></div>"
+			```
+		displayFolder: 6. HTML - Accueil
+		lineageTag: c6385aaf-b99a-54a7-bb54-1af74da3b40f
+
+	/// Bandeau de la page Synthèse groupe.
+	measure 'Bandeau Synthèse groupe HTML' = ```
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = "Sousse" && Ref_Photos[Format] = "Bandeau" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.hd{position:fixed;inset:0;overflow:hidden;background:#0E4D6E;display:flex;align-items:center;justify-content:space-between;padding:0 24px 3px}
+			.sc{position:absolute;left:0;top:-18%;width:100%;height:170%;object-fit:cover;z-index:0;animation:kb 24s ease-in-out infinite alternate}
+			@keyframes kb{from{transform:translateY(-9%) scale(1)}to{transform:translateY(-24%) scale(1.07)}}
+			.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#C9A66B,#F3E2BC 45%,#C9A66B);z-index:2}
+			.hd::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,34,51,.95) 0%,rgba(6,34,51,.80) 36%,rgba(6,34,51,.30) 68%,rgba(6,34,51,.22) 100%);z-index:1}
+			.vg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:15px;z-index:2}
+			.l{position:relative;z-index:3;display:flex;align-items:center;gap:14px}
+			.bar{width:4px;height:46px;background:linear-gradient(180deg,#E9D8B4,#7FC9C6);border-radius:3px}
+			.t{font-size:23px;font-weight:800;color:#FFF;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap}
+			.s{margin-top:7px;display:flex;align-items:center;gap:9px}
+			.pill{font-size:9.5px;font-weight:700;letter-spacing:1.3px;color:#0E4D6E;background:#E9D8B4;padding:3px 10px;border-radius:10px;white-space:nowrap}
+			.sub{font-size:11.5px;color:#F3F8F9;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap}
+			.tabs{position:relative;z-index:3;display:flex;gap:9px;perspective:500px}
+			.tab{position:relative;width:120px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(9,50,74,.78);color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:10px;font-size:11.5px;font-weight:700;box-shadow:0 5px 0 rgba(4,28,43,.65),0 9px 14px rgba(0,0,0,.25)}
+			.tab.on{background:linear-gradient(180deg,#F6EBD0,#E9D8B4);color:#0E4D6E;border-color:#FFF6DF;transform:translateY(3px);box-shadow:0 2px 0 #B89B66,0 6px 16px rgba(0,0,0,.35)}
+			</style>
+			<div class='hd'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'><div class='l'><div class='bar'></div><div><div class='t'>Synthèse du groupe</div><div class='s'><span class='pill'>TOUS LES HÔTELS</span><span class='sub'>Cumul de janvier 2024 à décembre 2026, montants en DT hors taxes</span></div></div></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: ad16b47a-7c11-5ee0-858d-190068cbd503
+
+	/// Bandeau de la page Encaissement par période.
+	measure 'Bandeau Par période HTML' = ```
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = "Monastir" && Ref_Photos[Format] = "Bandeau" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.hd{position:fixed;inset:0;overflow:hidden;background:#0E4D6E;display:flex;align-items:center;justify-content:space-between;padding:0 24px 3px}
+			.sc{position:absolute;left:0;top:-18%;width:100%;height:170%;object-fit:cover;z-index:0;animation:kb 24s ease-in-out infinite alternate}
+			@keyframes kb{from{transform:translateY(-9%) scale(1)}to{transform:translateY(-24%) scale(1.07)}}
+			.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#C9A66B,#F3E2BC 45%,#C9A66B);z-index:2}
+			.hd::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,34,51,.95) 0%,rgba(6,34,51,.80) 36%,rgba(6,34,51,.30) 68%,rgba(6,34,51,.22) 100%);z-index:1}
+			.vg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:15px;z-index:2}
+			.l{position:relative;z-index:3;display:flex;align-items:center;gap:14px}
+			.bar{width:4px;height:46px;background:linear-gradient(180deg,#E9D8B4,#7FC9C6);border-radius:3px}
+			.t{font-size:23px;font-weight:800;color:#FFF;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap}
+			.s{margin-top:7px;display:flex;align-items:center;gap:9px}
+			.pill{font-size:9.5px;font-weight:700;letter-spacing:1.3px;color:#0E4D6E;background:#E9D8B4;padding:3px 10px;border-radius:10px;white-space:nowrap}
+			.sub{font-size:11.5px;color:#F3F8F9;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap}
+			.tabs{position:relative;z-index:3;display:flex;gap:9px;perspective:500px}
+			.tab{position:relative;width:120px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(9,50,74,.78);color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:10px;font-size:11.5px;font-weight:700;box-shadow:0 5px 0 rgba(4,28,43,.65),0 9px 14px rgba(0,0,0,.25)}
+			.tab.on{background:linear-gradient(180deg,#F6EBD0,#E9D8B4);color:#0E4D6E;border-color:#FFF6DF;transform:translateY(3px);box-shadow:0 2px 0 #B89B66,0 6px 16px rgba(0,0,0,.35)}
+			</style>
+			<div class='hd'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'><div class='l'><div class='bar'></div><div><div class='t'>Encaissement par période</div><div class='s'><span class='pill'>AVANT / PENDANT</span><span class='sub'>Selon la date d’arrivée des clients</span></div></div></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: 7ec0159b-6413-5729-be54-c9b8691b3bfe
+
+	/// Bandeau de la page Exploitation.
+	measure 'Bandeau Exploitation HTML' = ```
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = "Gammarth" && Ref_Photos[Format] = "Bandeau" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.hd{position:fixed;inset:0;overflow:hidden;background:#0E4D6E;display:flex;align-items:center;justify-content:space-between;padding:0 24px 3px}
+			.sc{position:absolute;left:0;top:-18%;width:100%;height:170%;object-fit:cover;z-index:0;animation:kb 24s ease-in-out infinite alternate}
+			@keyframes kb{from{transform:translateY(-9%) scale(1)}to{transform:translateY(-24%) scale(1.07)}}
+			.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#C9A66B,#F3E2BC 45%,#C9A66B);z-index:2}
+			.hd::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,34,51,.95) 0%,rgba(6,34,51,.80) 36%,rgba(6,34,51,.30) 68%,rgba(6,34,51,.22) 100%);z-index:1}
+			.vg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:15px;z-index:2}
+			.l{position:relative;z-index:3;display:flex;align-items:center;gap:14px}
+			.bar{width:4px;height:46px;background:linear-gradient(180deg,#E9D8B4,#7FC9C6);border-radius:3px}
+			.t{font-size:23px;font-weight:800;color:#FFF;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap}
+			.s{margin-top:7px;display:flex;align-items:center;gap:9px}
+			.pill{font-size:9.5px;font-weight:700;letter-spacing:1.3px;color:#0E4D6E;background:#E9D8B4;padding:3px 10px;border-radius:10px;white-space:nowrap}
+			.sub{font-size:11.5px;color:#F3F8F9;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap}
+			.tabs{position:relative;z-index:3;display:flex;gap:9px;perspective:500px}
+			.tab{position:relative;width:120px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(9,50,74,.78);color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:10px;font-size:11.5px;font-weight:700;box-shadow:0 5px 0 rgba(4,28,43,.65),0 9px 14px rgba(0,0,0,.25)}
+			.tab.on{background:linear-gradient(180deg,#F6EBD0,#E9D8B4);color:#0E4D6E;border-color:#FFF6DF;transform:translateY(3px);box-shadow:0 2px 0 #B89B66,0 6px 16px rgba(0,0,0,.35)}
+			</style>
+			<div class='hd'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'><div class='l'><div class='bar'></div><div><div class='t'>Exploitation</div><div class='s'><span class='pill'>AU BON PRIX ?</span><span class='sub'>Occupation, prix moyen, RevPAR et canaux de vente</span></div></div></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: f0dbae8e-750d-54ae-8bc6-e626be8a1911
+
+	/// Indicateurs de la page Synthèse groupe.
+	measure 'KPI Synthèse groupe HTML' = ```
+			VAR Occ = FORMAT ( [Taux d'occupation], "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( [Taux d'occupation] * 100, "0.0", "en-US" )
+			VAR Nui = FORMAT ( [Nuitées vendues], "#,0", "fr-FR" ) & " nuitées"
+			VAR Rev = FORMAT ( [RevPAR], "#,0", "fr-FR" ) & " DT"
+			VAR Adr = "ADR " & FORMAT ( [ADR], "#,0", "fr-FR" ) & " DT"
+			VAR Enc = IF ( [Montant encaissé] < 100000, FORMAT ( [Montant encaissé], "#,0", "fr-FR" ) & " DT", FORMAT ( [Montant encaissé] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR EncD = "encore à échoir : " & IF ( [Montant non échu] < 100000, FORMAT ( [Montant non échu], "#,0", "fr-FR" ) & " DT", FORMAT ( [Montant non échu] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR Tx = FORMAT ( [Taux d'encaissement], "0.0 %", "fr-FR" )
+			VAR TxL = FORMAT ( [Taux d'encaissement] * 100, "0.0", "en-US" )
+			VAR TxD = FORMAT ( [Échéances encaissées], "#,0", "fr-FR" ) & " / " & FORMAT ( [Échéances échues], "#,0", "fr-FR" ) & " éch."
+			VAR Imp = IF ( [Montant impayé] < 100000, FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & " DT", FORMAT ( [Montant impayé] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR ImpD = FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & " DT"
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.row{color:#0E4D6E;line-height:1.2;display:flex;gap:10px;width:100%;height:100vh;padding:2px 2px 7px;perspective:900px}
+			.k{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:linear-gradient(160deg,#FFF 55%,#FBF6EA);border:1px solid #E7DDC6;border-radius:12px;padding:4px 6px 5px 13px;box-shadow:0 1px 0 #FFF inset,0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16);transform-origin:50% 100%;animation:pose .8s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .3s,box-shadow .3s;overflow:hidden}
+			.k:nth-child(2){animation-delay:.07s}.k:nth-child(3){animation-delay:.14s}.k:nth-child(4){animation-delay:.21s}.k:nth-child(5){animation-delay:.28s}.k:nth-child(6){animation-delay:.35s}
+			@keyframes pose{from{transform:rotateX(-38deg) translateY(10px)}to{transform:none}}
+			.k:hover{transform:translateY(-2px) rotateX(9deg);box-shadow:0 5px 0 #DDD0B0,0 12px 20px rgba(14,77,110,.22)}
+			.k::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:#0E4D6E}
+			.k.tu::before{background:#1F7F86}.k.ve::before{background:#2E7D4F}.k.ro::before{background:#B3372F}.k.sa::before{background:#C9A66B}
+			.x{min-width:0;flex:1}
+			.kl{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:#5C6773;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.kv{font-size:20px;font-weight:800;line-height:1.15;white-space:nowrap}
+			.ve .kv{color:#2E7D4F}.ro .kv{color:#B3372F}.tu .kv{color:#1A6F76}
+			.ks{font-size:10.5px;color:#5C6773;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.an{flex:none;width:44px;height:44px;transform:rotate(-90deg)}
+			.an circle{fill:none;stroke-width:5}.an .f{stroke:#EDE4CF}.an .a{stroke:#1F7F86;stroke-linecap:round;animation:tour 1.3s ease-out both}.ve .an .a{stroke:#2E7D4F}.sa .an .a{stroke:#C9A66B}
+			@keyframes tour{from{stroke-dasharray:0 100}}
+			.up{color:#2E7D4F;font-weight:700}.dn{color:#B3372F;font-weight:700}
+			.sp{flex:none;width:40px;height:26px;overflow:visible}.sp polyline{fill:none;stroke:#1F7F86;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:400;animation:trait 1.8s ease-out both}
+			@keyframes trait{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+			</style>
+			<div class='row'><div class='k tu'><svg class='an' viewBox='0 0 40 40'><circle class='f' cx='20' cy='20' r='15.9'/><circle class='a' cx='20' cy='20' r='15.9' stroke-dasharray='" & OccL & " 100'/></svg><div class='x'><div class='kl'>OCCUPATION</div><div class='kv'>" & Occ & "</div><div class='ks'>" & Nui & "</div></div></div><div class='k '><div class='x'><div class='kl'>REVPAR</div><div class='kv'>" & Rev & "</div><div class='ks'>" & Adr & "</div></div></div><div class='k ve'><div class='x'><div class='kl'>MONTANT ENCAISSÉ</div><div class='kv'>" & Enc & "</div><div class='ks'>" & EncD & "</div></div></div><div class='k ve'><svg class='an' viewBox='0 0 40 40'><circle class='f' cx='20' cy='20' r='15.9'/><circle class='a' cx='20' cy='20' r='15.9' stroke-dasharray='" & TxL & " 100'/></svg><div class='x'><div class='kl'>ENCAISSEMENT</div><div class='kv'>" & Tx & "</div><div class='ks'>" & TxD & "</div></div></div><div class='k ro'><div class='x'><div class='kl'>MONTANT IMPAYÉ</div><div class='kv'>" & Imp & "</div><div class='ks'>" & ImpD & "</div></div></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: c6153f00-f270-570c-9ba9-623239e976f5
+
+	/// Tableau comparatif des hôtels.
+	measure 'Tableau Synthèse groupe HTML' = ```
+			VAR Hotels =
+				ADDCOLUMNS (
+					SUMMARIZE ( Dim_Hotel, Dim_Hotel[Hôtel], Dim_Hotel[Ordre] ),
+					"@Chb", [Chambres],
+					"@Nui", [Nuitées vendues],
+					"@Occ", [Taux d'occupation],
+					"@Con", [Montant contractualisé],
+					"@Fac", [Montant facturé],
+					"@Enc", [Montant encaissé],
+					"@ImT", [Impayé TO & Agences],
+					"@ImD", [Impayé Direct],
+					"@Imp", [Montant impayé]
+				)
+			VAR ImpMax = MAXX ( Hotels, [@Imp] )
+			VAR Lignes =
+				CONCATENATEX (
+					Hotels,
+					"<tr><td>" & Dim_Hotel[Hôtel] & "</td>"
+						& "<td>" & FORMAT ( [@Chb], "#,0", "fr-FR" ) & "</td>"
+						& "<td>" & FORMAT ( [@Nui], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='b'><i class='q' style='width:" & FORMAT ( [@Occ] * 88, "0.0", "en-US" ) & "%'></i><span>" & FORMAT ( [@Occ], "0.0 %", "fr-FR" ) & "</span></td>"
+						& "<td>" & FORMAT ( [@Con], "#,0", "fr-FR" ) & "</td>"
+						& "<td>" & FORMAT ( [@Fac], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='g'>" & FORMAT ( [@Enc], "#,0", "fr-FR" ) & "</td>"
+						& "<td>" & FORMAT ( [@ImT], "#,0", "fr-FR" ) & "</td>"
+						& "<td>" & FORMAT ( [@ImD], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='r b'><i class='o' style='width:" & FORMAT ( DIVIDE ( [@Imp], ImpMax, 0 ) * 88, "0.0", "en-US" ) & "%'></i><span>" & FORMAT ( [@Imp], "#,0", "fr-FR" ) & "</span></td></tr>",
+					"",
+					Dim_Hotel[Ordre], ASC
+				)
+			VAR Total =
+				"<tr class='t'><td>TOTAL</td><td>" & FORMAT ( [Chambres], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Nuitées vendues], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Taux d'occupation], "0.0 %", "fr-FR" )
+					& "</td><td>" & FORMAT ( [Montant contractualisé], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Montant facturé], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Montant encaissé], "#,0", "fr-FR" )
+					& "</td><td>" & FORMAT ( [Impayé TO & Agences], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Impayé Direct], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & "</td></tr>"
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.w{color:#0E4D6E;width:100%;height:100vh;padding:0 1px 6px}
+			table{width:100%;height:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#FFF;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16)}
+			th{background:linear-gradient(180deg,#125A80,#0E4D6E);color:#FFF;font-size:11px;font-weight:700;text-align:right;padding:0 12px;line-height:1.2;height:44px}
+			th:first-child,td:first-child{text-align:left;padding-left:18px}
+			td{position:relative;text-align:right;padding:0 12px;font-size:13.5px;font-weight:600;border-bottom:1px solid #F1EADB;white-space:nowrap;font-variant-numeric:tabular-nums}
+			tbody tr{animation:gl .6s cubic-bezier(.2,.8,.3,1) both}
+			@keyframes gl{from{transform:translateX(-14px)}to{transform:none}}
+			tbody tr:nth-child(2){animation-delay:.04s}tbody tr:nth-child(3){animation-delay:.08s}tbody tr:nth-child(4){animation-delay:.12s}tbody tr:nth-child(5){animation-delay:.16s}tbody tr:nth-child(6){animation-delay:.2s}tbody tr:nth-child(7){animation-delay:.24s}tbody tr:nth-child(8){animation-delay:.28s}
+			tbody tr:hover td{background:#F5F9F9}
+			td.g{color:#2E7D4F}td.r{color:#B3372F}td.z{color:#7C8791;font-weight:500}
+			td.b span{position:relative;z-index:1}
+			td.b i{position:absolute;left:6px;top:22%;bottom:22%;border-radius:5px;transform-origin:0 50%;animation:po 1s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}to{transform:none}}
+			i.v{background:linear-gradient(180deg,rgba(46,125,79,.16),rgba(46,125,79,.30))}i.o{background:linear-gradient(180deg,rgba(179,55,47,.13),rgba(179,55,47,.27))}i.q{background:linear-gradient(180deg,rgba(31,127,134,.16),rgba(31,127,134,.32))}
+			tr.t td{background:#0E4D6E!important;color:#FFF;font-weight:700;border-bottom:none;border-top:3px solid #E9D8B4}
+			tr.t td:first-child{color:#E9D8B4;letter-spacing:1.5px}
+			.c{display:inline-block;margin-left:9px;font-size:9.5px;font-weight:700;color:#0E4D6E;background:#EFE4C9;border-radius:9px;padding:2px 8px;vertical-align:1px}
+			</style>
+			<div class='w'><table><colgroup><col style='width:108px'><col style='width:74px'><col style='width:84px'><col style='width:92px'><col style='width:112px'><col style='width:112px'><col style='width:112px'><col style='width:96px'><col style='width:84px'><col style='width:118px'></colgroup><thead><tr><th>Hôtel</th><th>Chambres</th><th>Nuitées vendues</th><th>Occupation</th><th>Contractualisé</th><th>Facturé (échu)</th><th>Encaissé</th><th>Impayé TO &amp; Agences</th><th>Impayé Direct</th><th>Impayé total</th></tr></thead><tbody>" & Lignes & "" & Total & "</tbody></table></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: a973eb5e-c021-5fa0-b348-b5316e24d9ee
+
+	/// Indicateurs avant et pendant la période choisie.
+	measure 'KPI Par période HTML' = ```
+			VAR D = FORMAT ( [Début de période], "dd/MM/yyyy" )
+			VAR F = FORMAT ( [Fin de période], "dd/MM/yyyy" )
+			VAR EA = IF ( [Encaissé avant période] < 100000, FORMAT ( [Encaissé avant période], "#,0", "fr-FR" ) & " DT", FORMAT ( [Encaissé avant période] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR EP = IF ( [Encaissé sur la période] < 100000, FORMAT ( [Encaissé sur la période], "#,0", "fr-FR" ) & " DT", FORMAT ( [Encaissé sur la période] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR IA = IF ( [Impayé avant période] < 100000, FORMAT ( [Impayé avant période], "#,0", "fr-FR" ) & " DT", FORMAT ( [Impayé avant période] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR IP = IF ( [Impayé sur la période] < 100000, FORMAT ( [Impayé sur la période], "#,0", "fr-FR" ) & " DT", FORMAT ( [Impayé sur la période] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR DA = "Avant le " & D & " · " & FORMAT ( [Dossiers avant période], "#,0", "fr-FR" ) & IF ( [Dossiers avant période] < 2, " dossier", " dossiers" )
+			VAR DP = "Du " & D & " au " & F & " · " & FORMAT ( [Dossiers sur la période], "#,0", "fr-FR" ) & IF ( [Dossiers sur la période] < 2, " dossier", " dossiers" )
+			VAR IAd = FORMAT ( [Impayé avant période], "#,0", "fr-FR" ) & " DT"
+			VAR IPd = FORMAT ( [Impayé sur la période], "#,0", "fr-FR" ) & " DT"
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.row{color:#0E4D6E;line-height:1.2;display:flex;gap:10px;width:100%;height:100vh;padding:2px 2px 7px;perspective:900px}
+			.k{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:linear-gradient(160deg,#FFF 55%,#FBF6EA);border:1px solid #E7DDC6;border-radius:12px;padding:4px 6px 5px 13px;box-shadow:0 1px 0 #FFF inset,0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16);transform-origin:50% 100%;animation:pose .8s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .3s,box-shadow .3s;overflow:hidden}
+			.k:nth-child(2){animation-delay:.07s}.k:nth-child(3){animation-delay:.14s}.k:nth-child(4){animation-delay:.21s}.k:nth-child(5){animation-delay:.28s}.k:nth-child(6){animation-delay:.35s}
+			@keyframes pose{from{transform:rotateX(-38deg) translateY(10px)}to{transform:none}}
+			.k:hover{transform:translateY(-2px) rotateX(9deg);box-shadow:0 5px 0 #DDD0B0,0 12px 20px rgba(14,77,110,.22)}
+			.k::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:#0E4D6E}
+			.k.tu::before{background:#1F7F86}.k.ve::before{background:#2E7D4F}.k.ro::before{background:#B3372F}.k.sa::before{background:#C9A66B}
+			.x{min-width:0;flex:1}
+			.kl{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:#5C6773;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.kv{font-size:20px;font-weight:800;line-height:1.15;white-space:nowrap}
+			.ve .kv{color:#2E7D4F}.ro .kv{color:#B3372F}.tu .kv{color:#1A6F76}
+			.ks{font-size:10.5px;color:#5C6773;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.an{flex:none;width:44px;height:44px;transform:rotate(-90deg)}
+			.an circle{fill:none;stroke-width:5}.an .f{stroke:#EDE4CF}.an .a{stroke:#1F7F86;stroke-linecap:round;animation:tour 1.3s ease-out both}.ve .an .a{stroke:#2E7D4F}.sa .an .a{stroke:#C9A66B}
+			@keyframes tour{from{stroke-dasharray:0 100}}
+			.up{color:#2E7D4F;font-weight:700}.dn{color:#B3372F;font-weight:700}
+			.sp{flex:none;width:40px;height:26px;overflow:visible}.sp polyline{fill:none;stroke:#1F7F86;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:400;animation:trait 1.8s ease-out both}
+			@keyframes trait{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+			</style>
+			<div class='row'><div class='k ve'><div class='x'><div class='kl'>ENCAISSÉ AVANT</div><div class='kv'>" & EA & "</div><div class='ks'>" & DA & "</div></div></div><div class='k ve'><div class='x'><div class='kl'>ENCAISSÉ SUR LA PÉRIODE</div><div class='kv'>" & EP & "</div><div class='ks'>" & DP & "</div></div></div><div class='k ro'><div class='x'><div class='kl'>IMPAYÉ AVANT</div><div class='kv'>" & IA & "</div><div class='ks'>" & IAd & "</div></div></div><div class='k ro'><div class='x'><div class='kl'>IMPAYÉ SUR LA PÉRIODE</div><div class='kv'>" & IP & "</div><div class='ks'>" & IPd & "</div></div></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: 7d1a087b-d124-532e-b955-d04d5992fe2c
+
+	/// Encaissé, impayé et dossiers par hôtel, avant et pendant la période.
+	measure 'Tableau Par période HTML' = ```
+			VAR Hotels =
+				ADDCOLUMNS (
+					SUMMARIZE ( Dim_Hotel, Dim_Hotel[Hôtel], Dim_Hotel[Ordre] ),
+					"@EA", [Encaissé avant période],
+					"@EP", [Encaissé sur la période],
+					"@IA", [Impayé avant période],
+					"@IP", [Impayé sur la période],
+					"@DA", [Dossiers avant période],
+					"@DP", [Dossiers sur la période]
+				)
+			VAR Lignes =
+				CONCATENATEX (
+					Hotels,
+					"<tr><td>" & Dim_Hotel[Hôtel] & "</td>"
+						& "<td class='g" & IF ( [@EA] = 0, " z", "" ) & "'>" & FORMAT ( [@EA], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='g n" & IF ( [@EP] = 0, " z", "" ) & "'>" & FORMAT ( [@EP], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='r" & IF ( [@IA] = 0, " z", "" ) & "'>" & FORMAT ( [@IA], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='r n" & IF ( [@IP] = 0, " z", "" ) & "'>" & FORMAT ( [@IP], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='" & IF ( [@DA] = 0, " z", "" ) & "'>" & FORMAT ( [@DA], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='n" & IF ( [@DP] = 0, " z", "" ) & "'>" & FORMAT ( [@DP], "#,0", "fr-FR" ) & "</td>" & "</tr>",
+					"",
+					Dim_Hotel[Ordre], ASC
+				)
+			VAR Total =
+				"<tr class='t'><td>TOTAL</td><td>" & FORMAT ( [Encaissé avant période], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Encaissé sur la période], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Impayé avant période], "#,0", "fr-FR" )
+					& "</td><td>" & FORMAT ( [Impayé sur la période], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Dossiers avant période], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Dossiers sur la période], "#,0", "fr-FR" ) & "</td></tr>"
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.w{color:#0E4D6E;width:100%;height:100vh;padding:0 1px 6px}
+			table{width:100%;height:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#FFF;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16)}
+			th{background:linear-gradient(180deg,#125A80,#0E4D6E);color:#FFF;font-size:11px;font-weight:700;text-align:right;padding:0 12px;line-height:1.2;height:44px}
+			th:first-child,td:first-child{text-align:left;padding-left:18px}
+			td{position:relative;text-align:right;padding:0 12px;font-size:13.5px;font-weight:600;border-bottom:1px solid #F1EADB;white-space:nowrap;font-variant-numeric:tabular-nums}
+			tbody tr{animation:gl .6s cubic-bezier(.2,.8,.3,1) both}
+			@keyframes gl{from{transform:translateX(-14px)}to{transform:none}}
+			tbody tr:nth-child(2){animation-delay:.04s}tbody tr:nth-child(3){animation-delay:.08s}tbody tr:nth-child(4){animation-delay:.12s}tbody tr:nth-child(5){animation-delay:.16s}tbody tr:nth-child(6){animation-delay:.2s}tbody tr:nth-child(7){animation-delay:.24s}tbody tr:nth-child(8){animation-delay:.28s}
+			tbody tr:hover td{background:#F5F9F9}
+			td.g{color:#2E7D4F}td.r{color:#B3372F}td.z{color:#7C8791;font-weight:500}
+			td.b span{position:relative;z-index:1}
+			td.b i{position:absolute;left:6px;top:22%;bottom:22%;border-radius:5px;transform-origin:0 50%;animation:po 1s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}to{transform:none}}
+			i.v{background:linear-gradient(180deg,rgba(46,125,79,.16),rgba(46,125,79,.30))}i.o{background:linear-gradient(180deg,rgba(179,55,47,.13),rgba(179,55,47,.27))}i.q{background:linear-gradient(180deg,rgba(31,127,134,.16),rgba(31,127,134,.32))}
+			tr.t td{background:#0E4D6E!important;color:#FFF;font-weight:700;border-bottom:none;border-top:3px solid #E9D8B4}
+			tr.t td:first-child{color:#E9D8B4;letter-spacing:1.5px}
+			.c{display:inline-block;margin-left:9px;font-size:9.5px;font-weight:700;color:#0E4D6E;background:#EFE4C9;border-radius:9px;padding:2px 8px;vertical-align:1px}
+			td.n{background:#FBF5E6}th.n{background:#E9D8B4;color:#0E4D6E}tr.a th{height:32px;text-align:center;font-size:12px;border-bottom:1px solid rgba(255,255,255,.25)}tr.a+tr th{height:34px}tbody tr:hover td.n{background:#F6EBD0}</style>
+			<div class='w'><table><colgroup><col style='width:170px'></colgroup><thead><tr class='a'><th></th><th colspan='2'>Encaissé (DT)</th><th colspan='2'>Impayé (DT)</th><th colspan='2'>Dossiers</th></tr><tr><th>Hôtel</th><th>Avant</th><th class='n'>Période</th><th>Avant</th><th class='n'>Période</th><th>Avant</th><th class='n'>Période</th></tr></thead><tbody>" & Lignes & "" & Total & "</tbody></table></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: 92c09445-c674-5521-b33f-0829b4715e3c
+
+	/// Cadre décoratif placé sous le sélecteur de dates.
+	measure 'Cadre Sélecteur période HTML' = ```
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.wr{width:100%;height:100vh;display:flex;align-items:center;justify-content:flex-end;padding:5px 0}
+			.br{display:flex;align-items:center;gap:12px;height:100%;padding:0 14px;border-radius:14px;background:rgba(9,50,74,.86);border:1px solid rgba(255,255,255,.38);box-shadow:0 4px 0 rgba(4,28,43,.65),0 10px 18px rgba(0,0,0,.25)}
+			.lt{font-size:12px;font-weight:700;color:#FFF;line-height:1.2}.lt span{display:block;font-size:10px;font-weight:500;color:#E9D8B4}
+			.sl{width:276px;height:56px;border-radius:9px;background:#FFF}
+			svg{animation:sw 5s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotateY(0)}50%{transform:rotateY(35deg)}}
+			</style>
+			<div class='wr'><div class='br'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#E9D8B4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg><div class='lt'>Arrivées<span>du / au</span></div><div class='sl'></div></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: 2a634131-7130-59ff-86f9-c8d45bee5f99
+
+	/// Occupation, ADR, RevPAR, chiffre d'affaires et dépendance aux tour-opérateurs, comparés à N-1 et au budget.
+	measure 'KPI Exploitation HTML' = ```
+			VAR Occ = FORMAT ( [Taux d'occupation], "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( [Taux d'occupation] * 100, "0.0", "en-US" )
+			VAR OccDv = [Taux d'occupation] - [Taux d'occupation N-1]
+			VAR OccD = IF ( ISBLANK ( [Taux d'occupation N-1] ), "pas de N-1", "<span class='" & IF ( OccDv >= 0, "up'>▲ ", "dn'>▼ " ) & FORMAT ( OccDv * 100, "+0.0;-0.0;0.0", "fr-FR" ) & " pt" & "</span> vs N-1" )
+			VAR Adr = FORMAT ( [ADR], "#,0", "fr-FR" ) & " DT"
+			VAR AdrDv = DIVIDE ( [ADR] - [ADR N-1], [ADR N-1] )
+			VAR AdrD = IF ( ISBLANK ( [ADR N-1] ), "pas de N-1", "<span class='" & IF ( AdrDv >= 0, "up'>▲ ", "dn'>▼ " ) & FORMAT ( AdrDv, "+0.0 %;-0.0 %;0.0 %", "fr-FR" ) & "</span> vs N-1" )
+			VAR AdrSt = FILTER ( ADDCOLUMNS ( VALUES ( Dim_Calendrier[Mois n°] ), "@V", [ADR] ), NOT ISBLANK ( [@V] ) )
+			VAR AdrSm = MAXX ( AdrSt, [@V] )
+			VAR AdrS = CONCATENATEX ( AdrSt, FORMAT ( ( Dim_Calendrier[Mois n°] - 1 ) * 5, "0", "en-US" ) & "," & FORMAT ( 28 - 26 * DIVIDE ( [@V], AdrSm, 0 ), "0.0", "en-US" ), " ", Dim_Calendrier[Mois n°], ASC )
+			VAR Rev = FORMAT ( [RevPAR], "#,0", "fr-FR" ) & " DT"
+			VAR RevDv = DIVIDE ( [RevPAR] - [RevPAR N-1], [RevPAR N-1] )
+			VAR RevD = IF ( ISBLANK ( [RevPAR N-1] ), "pas de N-1", "<span class='" & IF ( RevDv >= 0, "up'>▲ ", "dn'>▼ " ) & FORMAT ( RevDv, "+0.0 %;-0.0 %;0.0 %", "fr-FR" ) & "</span> vs N-1" )
+			VAR RevSt = FILTER ( ADDCOLUMNS ( VALUES ( Dim_Calendrier[Mois n°] ), "@V", [RevPAR] ), NOT ISBLANK ( [@V] ) )
+			VAR RevSm = MAXX ( RevSt, [@V] )
+			VAR RevS = CONCATENATEX ( RevSt, FORMAT ( ( Dim_Calendrier[Mois n°] - 1 ) * 5, "0", "en-US" ) & "," & FORMAT ( 28 - 26 * DIVIDE ( [@V], RevSm, 0 ), "0.0", "en-US" ), " ", Dim_Calendrier[Mois n°], ASC )
+			VAR Ca = IF ( [Chiffre d'affaires] < 100000, FORMAT ( [Chiffre d'affaires], "#,0", "fr-FR" ) & " DT", FORMAT ( [Chiffre d'affaires] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR Ec = [Écart CA vs budget]
+			VAR CaD = "<span class='" & IF ( Ec >= 0, "up'>▲ ", "dn'>▼ " ) & FORMAT ( Ec, "+0.0 %;-0.0 %;0.0 %", "fr-FR" ) & "</span> vs budget"
+			VAR Net = FORMAT ( [ADR net], "#,0", "fr-FR" ) & " DT"
+			VAR NetD = "commissions " & IF ( [Commissions] < 100000, FORMAT ( [Commissions], "#,0", "fr-FR" ) & " DT", FORMAT ( [Commissions] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR Pto = FORMAT ( [Part tour-opérateurs], "0.0 %", "fr-FR" )
+			VAR PtoL = FORMAT ( [Part tour-opérateurs] * 100, "0.0", "en-US" )
+			VAR PtoD = IF ( ISBLANK ( [Part tour-opérateurs N-1] ), "des nuitées", FORMAT ( [Part tour-opérateurs N-1], "0.0 %", "fr-FR" ) & " en N-1" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.row{color:#0E4D6E;line-height:1.2;display:flex;gap:10px;width:100%;height:100vh;padding:2px 2px 7px;perspective:900px}
+			.k{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:linear-gradient(160deg,#FFF 55%,#FBF6EA);border:1px solid #E7DDC6;border-radius:12px;padding:4px 6px 5px 13px;box-shadow:0 1px 0 #FFF inset,0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16);transform-origin:50% 100%;animation:pose .8s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .3s,box-shadow .3s;overflow:hidden}
+			.k:nth-child(2){animation-delay:.07s}.k:nth-child(3){animation-delay:.14s}.k:nth-child(4){animation-delay:.21s}.k:nth-child(5){animation-delay:.28s}.k:nth-child(6){animation-delay:.35s}
+			@keyframes pose{from{transform:rotateX(-38deg) translateY(10px)}to{transform:none}}
+			.k:hover{transform:translateY(-2px) rotateX(9deg);box-shadow:0 5px 0 #DDD0B0,0 12px 20px rgba(14,77,110,.22)}
+			.k::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:#0E4D6E}
+			.k.tu::before{background:#1F7F86}.k.ve::before{background:#2E7D4F}.k.ro::before{background:#B3372F}.k.sa::before{background:#C9A66B}
+			.x{min-width:0;flex:1}
+			.kl{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:#5C6773;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.kv{font-size:20px;font-weight:800;line-height:1.15;white-space:nowrap}
+			.ve .kv{color:#2E7D4F}.ro .kv{color:#B3372F}.tu .kv{color:#1A6F76}
+			.ks{font-size:10.5px;color:#5C6773;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.an{flex:none;width:44px;height:44px;transform:rotate(-90deg)}
+			.an circle{fill:none;stroke-width:5}.an .f{stroke:#EDE4CF}.an .a{stroke:#1F7F86;stroke-linecap:round;animation:tour 1.3s ease-out both}.ve .an .a{stroke:#2E7D4F}.sa .an .a{stroke:#C9A66B}
+			@keyframes tour{from{stroke-dasharray:0 100}}
+			.up{color:#2E7D4F;font-weight:700}.dn{color:#B3372F;font-weight:700}
+			.sp{flex:none;width:40px;height:26px;overflow:visible}.sp polyline{fill:none;stroke:#1F7F86;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:400;animation:trait 1.8s ease-out both}
+			@keyframes trait{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+			</style>
+			<div class='row'><div class='k tu'><svg class='an' viewBox='0 0 40 40'><circle class='f' cx='20' cy='20' r='15.9'/><circle class='a' cx='20' cy='20' r='15.9' stroke-dasharray='" & OccL & " 100'/></svg><div class='x'><div class='kl'>OCCUPATION</div><div class='kv'>" & Occ & "</div><div class='ks'>" & OccD & "</div></div></div><div class='k '><svg class='sp' viewBox='0 0 55 30'><polyline points='" & AdrS & "'/></svg><div class='x'><div class='kl'>ADR</div><div class='kv'>" & Adr & "</div><div class='ks'>" & AdrD & "</div></div></div><div class='k '><svg class='sp' viewBox='0 0 55 30'><polyline points='" & RevS & "'/></svg><div class='x'><div class='kl'>REVPAR</div><div class='kv'>" & Rev & "</div><div class='ks'>" & RevD & "</div></div></div><div class='k tu'><div class='x'><div class='kl'>CHIFFRE D’AFFAIRES</div><div class='kv'>" & Ca & "</div><div class='ks'>" & CaD & "</div></div></div><div class='k sa'><div class='x'><div class='kl'>ADR NET</div><div class='kv'>" & Net & "</div><div class='ks'>" & NetD & "</div></div></div><div class='k sa'><svg class='an' viewBox='0 0 40 40'><circle class='f' cx='20' cy='20' r='15.9'/><circle class='a' cx='20' cy='20' r='15.9' stroke-dasharray='" & PtoL & " 100'/></svg><div class='x'><div class='kl'>POIDS DES TO</div><div class='kv'>" & Pto & "</div><div class='ks'>" & PtoD & "</div></div></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: 7c5d5611-cb8f-5a5f-b374-4ec408eabcda
+
+	/// Taux d'occupation par hôtel et par mois : montre où et quand un hôtel décroche.
+	measure 'Carte de chaleur occupation HTML' = ```
+			VAR Entete = CONCATENATEX ( SUMMARIZE ( Dim_Calendrier, Dim_Calendrier[Mois n°], Dim_Calendrier[Mois] ), "<th>" & Dim_Calendrier[Mois] & "</th>", "", Dim_Calendrier[Mois n°], ASC )
+			VAR Lignes =
+				CONCATENATEX (
+					SUMMARIZE ( Dim_Hotel, Dim_Hotel[Hôtel], Dim_Hotel[Ordre] ),
+					VAR HotelLigne = Dim_Hotel[Hôtel]
+					RETURN
+						"<tr><td>" & HotelLigne & "</td>"
+							& CONCATENATEX (
+								SUMMARIZE ( Dim_Calendrier, Dim_Calendrier[Mois n°] ),
+								VAR T = CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = HotelLigne )
+								VAR Fort = T >= 0.55
+								VAR Alpha = IF ( Fort, 0.78 + ( T - 0.55 ) * 0.49, T * 0.55 )
+								RETURN
+									"<td class='" & IF ( Fort, "f", "" ) & "' style='background:rgba(14,77,110," & FORMAT ( Alpha, "0.00", "en-US" ) & ");animation-delay:" & Dim_Calendrier[Mois n°] * 45 & "ms'>" & FORMAT ( T * 100, "0", "en-US" ) & "</td>",
+								"",
+								Dim_Calendrier[Mois n°], ASC
+							)
+							& "<td class='m'>" & FORMAT ( CALCULATE ( [Taux d'occupation], Dim_Hotel[Hôtel] = HotelLigne ), "0.0 %", "fr-FR" ) & "</td></tr>",
+					"",
+					Dim_Hotel[Ordre], ASC
+				)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.w{color:#0E4D6E;width:100%;height:100vh;padding:0 1px 6px}.q{width:100%;height:100%;background:#FFF;border-radius:14px;box-shadow:0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16);padding:9px 12px 10px;display:flex;flex-direction:column}
+			h3{font-size:13px;font-weight:700;margin-bottom:5px}h3 span{font-weight:500;color:#5C6773;font-size:11px}
+			table{width:100%;flex:1;border-collapse:separate;border-spacing:2px;table-layout:fixed;perspective:900px}
+			th{font-size:9.5px;font-weight:600;color:#5C6773}th:first-child{width:66px}th:last-child{width:46px}
+			td{text-align:center;font-size:11px;font-weight:600;border-radius:5px;font-variant-numeric:tabular-nums;animation:fp .7s ease-out both}td.f{color:#FFF}td:first-child{text-align:left;font-size:11.5px;animation:none}td.m{font-weight:800;font-size:11.5px;animation:none}
+			@keyframes fp{from{transform:rotateX(75deg)}to{transform:none}}
+			td:hover{outline:2px solid #C9A66B}
+			</style>
+			<div class='w'><div class='q'><h3>Occupation par hôtel et par mois <span>en %, texte blanc à partir de 55 %</span></h3><table><thead><tr><th></th>" & Entete & "<th>Année</th></tr></thead><tbody>" & Lignes & "</tbody></table></div></div>"
+			```
+		displayFolder: 7. HTML - Pages groupe
+		lineageTag: 010e5c72-ddc2-5942-9b07-96a668da5688
+
+	/// Liste des hôtels du menu latéral ; l'hôtel choisi est surligné. Les boutons transparents posés dessus appliquent les signets.
+	measure 'Menu hôtels HTML' = ```
+			VAR Choisi = SELECTEDVALUE ( Dim_Hotel[Hôtel] )
+			VAR Lignes =
+				CONCATENATEX (
+					ALL ( Dim_Hotel[Hôtel], Dim_Hotel[Ordre] ),
+					"<div class='li" & IF ( Dim_Hotel[Hôtel] = Choisi, " on", "" ) & "'><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 19V8M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15'/><circle cx='7' cy='11.5' r='2'/></svg>" & Dim_Hotel[Hôtel] & "</div>",
+					"",
+					Dim_Hotel[Ordre], ASC
+				)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.w{width:100%;height:100vh}
+			.li{height:34px;margin-bottom:2px;padding-left:9px;display:flex;align-items:center;gap:10px;border-radius:8px;color:#FFF;font-size:14.6px;font-weight:600}
+			.li.on{background:#E9D8B4;color:#0E4D6E;animation:ap .45s cubic-bezier(.2,.9,.3,1.1)}@keyframes ap{from{transform:translateX(-14px);opacity:.3}to{transform:none;opacity:1}}
+			</style>
+			<div class='w'>" & Lignes & "</div>"
+			```
+		displayFolder: 8. HTML - Pages hôtel
+		lineageTag: 54a441a1-9ba9-5516-a292-4e0bd9edbad5
+
+	/// Bandeau des pages Synthèse, TO & Agences et Direct d'un hôtel.
+	measure 'Bandeau Hôtel HTML' = ```
+			VAR Hotel = SELECTEDVALUE ( Dim_Hotel[Hôtel], "Tunis" )
+			VAR Titre = SUBSTITUTE ( [Enseigne des hôtels], "&", "&amp;" ) & " " & Hotel
+			VAR Actif = SELECTEDVALUE ( Dim_Partenaire[Segment], "Synthèse" )
+			VAR Pastille = UPPER ( SUBSTITUTE ( Actif, "&", "&amp;" ) )
+			VAR Etoiles = REPT ( "★", SELECTEDVALUE ( Dim_Hotel[Étoiles], 0 ) )
+			VAR Detail = Etoiles & " · " & SUBSTITUTE ( SELECTEDVALUE ( Dim_Hotel[Type] ), "&", "&amp;" ) & " · " & SELECTEDVALUE ( Dim_Hotel[Région] )
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Bandeau" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR O1 = IF ( Actif = "Synthèse", " on", "" )
+			VAR O2 = IF ( Actif = "TO & Agences", " on", "" )
+			VAR O3 = IF ( Actif = "Direct", " on", "" )
+			VAR O4 = IF ( Actif = "Par partenaire", " on", "" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.hd{position:fixed;inset:0;overflow:hidden;background:#0E4D6E;display:flex;align-items:center;justify-content:space-between;padding:0 24px 3px}
+			.sc{position:absolute;left:0;top:-18%;width:100%;height:170%;object-fit:cover;z-index:0;animation:kb 24s ease-in-out infinite alternate}
+			@keyframes kb{from{transform:translateY(-9%) scale(1)}to{transform:translateY(-24%) scale(1.07)}}
+			.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#C9A66B,#F3E2BC 45%,#C9A66B);z-index:2}
+			.hd::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,34,51,.95) 0%,rgba(6,34,51,.80) 36%,rgba(6,34,51,.30) 68%,rgba(6,34,51,.22) 100%);z-index:1}
+			.vg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:15px;z-index:2}
+			.l{position:relative;z-index:3;display:flex;align-items:center;gap:14px}
+			.bar{width:4px;height:46px;background:linear-gradient(180deg,#E9D8B4,#7FC9C6);border-radius:3px}
+			.t{font-size:23px;font-weight:800;color:#FFF;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap}
+			.s{margin-top:7px;display:flex;align-items:center;gap:9px}
+			.pill{font-size:9.5px;font-weight:700;letter-spacing:1.3px;color:#0E4D6E;background:#E9D8B4;padding:3px 10px;border-radius:10px;white-space:nowrap}
+			.sub{font-size:11.5px;color:#F3F8F9;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap}
+			.tabs{position:relative;z-index:3;display:flex;gap:9px;perspective:500px}
+			.tab{position:relative;width:120px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(9,50,74,.78);color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:10px;font-size:11.5px;font-weight:700;box-shadow:0 5px 0 rgba(4,28,43,.65),0 9px 14px rgba(0,0,0,.25)}
+			.tab.on{background:linear-gradient(180deg,#F6EBD0,#E9D8B4);color:#0E4D6E;border-color:#FFF6DF;transform:translateY(3px);box-shadow:0 2px 0 #B89B66,0 6px 16px rgba(0,0,0,.35)}
+			</style>
+			<div class='hd'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'><div class='l'><div class='bar'></div><div><div class='t'>" & Titre & "</div><div class='s'><span class='pill'>" & Pastille & "</span><span class='sub'>" & Detail & "</span></div></div></div><div class='tabs'><div class='tab" & O1 & "'>Synthèse</div><div class='tab" & O2 & "'>TO &amp; Agences</div><div class='tab" & O3 & "'>Direct</div><div class='tab" & O4 & "'>Par partenaire</div></div></div>"
+			```
+		displayFolder: 8. HTML - Pages hôtel
+		lineageTag: ad94d3b2-3f3a-54cd-be44-5e1c9aa873fe
+
+	/// Bandeau de la page Par partenaire d'un hôtel.
+	measure 'Bandeau Hôtel par partenaire HTML' = ```
+			VAR Hotel = SELECTEDVALUE ( Dim_Hotel[Hôtel], "Tunis" )
+			VAR Titre = SUBSTITUTE ( [Enseigne des hôtels], "&", "&amp;" ) & " " & Hotel
+			VAR Actif = "Par partenaire"
+			VAR Pastille = UPPER ( SUBSTITUTE ( Actif, "&", "&amp;" ) )
+			VAR Etoiles = REPT ( "★", SELECTEDVALUE ( Dim_Hotel[Étoiles], 0 ) )
+			VAR Detail = Etoiles & " · " & SUBSTITUTE ( SELECTEDVALUE ( Dim_Hotel[Type] ), "&", "&amp;" ) & " · " & SELECTEDVALUE ( Dim_Hotel[Région] )
+			VAR Scene = CONCATENATEX ( FILTER ( Ref_Photos, Ref_Photos[Destination] = Hotel && Ref_Photos[Format] = "Bandeau" ), Ref_Photos[Contenu], "", Ref_Photos[Morceau], ASC )
+			VAR O1 = IF ( Actif = "Synthèse", " on", "" )
+			VAR O2 = IF ( Actif = "TO & Agences", " on", "" )
+			VAR O3 = IF ( Actif = "Direct", " on", "" )
+			VAR O4 = IF ( Actif = "Par partenaire", " on", "" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.hd{position:fixed;inset:0;overflow:hidden;background:#0E4D6E;display:flex;align-items:center;justify-content:space-between;padding:0 24px 3px}
+			.sc{position:absolute;left:0;top:-18%;width:100%;height:170%;object-fit:cover;z-index:0;animation:kb 24s ease-in-out infinite alternate}
+			@keyframes kb{from{transform:translateY(-9%) scale(1)}to{transform:translateY(-24%) scale(1.07)}}
+			.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#C9A66B,#F3E2BC 45%,#C9A66B);z-index:2}
+			.hd::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,34,51,.95) 0%,rgba(6,34,51,.80) 36%,rgba(6,34,51,.30) 68%,rgba(6,34,51,.22) 100%);z-index:1}
+			.vg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:15px;z-index:2}
+			.l{position:relative;z-index:3;display:flex;align-items:center;gap:14px}
+			.bar{width:4px;height:46px;background:linear-gradient(180deg,#E9D8B4,#7FC9C6);border-radius:3px}
+			.t{font-size:23px;font-weight:800;color:#FFF;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap}
+			.s{margin-top:7px;display:flex;align-items:center;gap:9px}
+			.pill{font-size:9.5px;font-weight:700;letter-spacing:1.3px;color:#0E4D6E;background:#E9D8B4;padding:3px 10px;border-radius:10px;white-space:nowrap}
+			.sub{font-size:11.5px;color:#F3F8F9;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap}
+			.tabs{position:relative;z-index:3;display:flex;gap:9px;perspective:500px}
+			.tab{position:relative;width:120px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(9,50,74,.78);color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:10px;font-size:11.5px;font-weight:700;box-shadow:0 5px 0 rgba(4,28,43,.65),0 9px 14px rgba(0,0,0,.25)}
+			.tab.on{background:linear-gradient(180deg,#F6EBD0,#E9D8B4);color:#0E4D6E;border-color:#FFF6DF;transform:translateY(3px);box-shadow:0 2px 0 #B89B66,0 6px 16px rgba(0,0,0,.35)}
+			</style>
+			<div class='hd'><img class='sc' alt='' src='data:image/webp;base64," & Scene & "'><div class='l'><div class='bar'></div><div><div class='t'>" & Titre & "</div><div class='s'><span class='pill'>" & Pastille & "</span><span class='sub'>" & Detail & "</span></div></div></div><div class='tabs'><div class='tab" & O1 & "'>Synthèse</div><div class='tab" & O2 & "'>TO &amp; Agences</div><div class='tab" & O3 & "'>Direct</div><div class='tab" & O4 & "'>Par partenaire</div></div></div>"
+			```
+		displayFolder: 8. HTML - Pages hôtel
+		lineageTag: 721a6a98-1bc1-55d4-b3e8-364fa7787d03
+
+	/// Indicateurs des pages hôtel. L'occupation porte sur tous les canaux, quel que soit le segment affiché.
+	measure 'KPI Hôtel HTML' = ```
+			VAR Dos = FORMAT ( [Nombre de dossiers], "#,0", "fr-FR" )
+			VAR DosD = "contrat total : " & IF ( [Montant contractualisé] < 100000, FORMAT ( [Montant contractualisé], "#,0", "fr-FR" ) & " DT", FORMAT ( [Montant contractualisé] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR Occ = FORMAT ( [Taux d'occupation], "0.0 %", "fr-FR" )
+			VAR OccL = FORMAT ( [Taux d'occupation] * 100, "0.0", "en-US" )
+			VAR OccD = FORMAT ( [Chambres], "#,0", "fr-FR" ) & " chambres"
+			VAR Con = FORMAT ( [Part du contrat consommée], "0.0 %", "fr-FR" )
+			VAR ConL = FORMAT ( [Part du contrat consommée] * 100, "0.0", "en-US" )
+			VAR Tx = FORMAT ( [Taux d'encaissement], "0.0 %", "fr-FR" )
+			VAR TxL = FORMAT ( [Taux d'encaissement] * 100, "0.0", "en-US" )
+			VAR TxD = FORMAT ( [Échéances encaissées], "#,0", "fr-FR" ) & " / " & FORMAT ( [Échéances échues], "#,0", "fr-FR" ) & IF ( [Échéances échues] < 2, " échéance", " échéances" )
+			VAR Imp = IF ( [Montant impayé] < 100000, FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & " DT", FORMAT ( [Montant impayé] / 1000000, "#,0.0", "fr-FR" ) & " M DT" )
+			VAR ImpD = FORMAT ( [Échéances impayées], "#,0", "fr-FR" ) & IF ( [Échéances impayées] < 2, " échéance", " échéances" )
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.row{color:#0E4D6E;line-height:1.2;display:flex;gap:10px;width:100%;height:100vh;padding:2px 2px 7px;perspective:900px}
+			.k{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:linear-gradient(160deg,#FFF 55%,#FBF6EA);border:1px solid #E7DDC6;border-radius:12px;padding:4px 6px 5px 13px;box-shadow:0 1px 0 #FFF inset,0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16);transform-origin:50% 100%;animation:pose .8s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .3s,box-shadow .3s;overflow:hidden}
+			.k:nth-child(2){animation-delay:.07s}.k:nth-child(3){animation-delay:.14s}.k:nth-child(4){animation-delay:.21s}.k:nth-child(5){animation-delay:.28s}.k:nth-child(6){animation-delay:.35s}
+			@keyframes pose{from{transform:rotateX(-38deg) translateY(10px)}to{transform:none}}
+			.k:hover{transform:translateY(-2px) rotateX(9deg);box-shadow:0 5px 0 #DDD0B0,0 12px 20px rgba(14,77,110,.22)}
+			.k::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:#0E4D6E}
+			.k.tu::before{background:#1F7F86}.k.ve::before{background:#2E7D4F}.k.ro::before{background:#B3372F}.k.sa::before{background:#C9A66B}
+			.x{min-width:0;flex:1}
+			.kl{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:#5C6773;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.kv{font-size:20px;font-weight:800;line-height:1.15;white-space:nowrap}
+			.ve .kv{color:#2E7D4F}.ro .kv{color:#B3372F}.tu .kv{color:#1A6F76}
+			.ks{font-size:10.5px;color:#5C6773;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.an{flex:none;width:44px;height:44px;transform:rotate(-90deg)}
+			.an circle{fill:none;stroke-width:5}.an .f{stroke:#EDE4CF}.an .a{stroke:#1F7F86;stroke-linecap:round;animation:tour 1.3s ease-out both}.ve .an .a{stroke:#2E7D4F}.sa .an .a{stroke:#C9A66B}
+			@keyframes tour{from{stroke-dasharray:0 100}}
+			.up{color:#2E7D4F;font-weight:700}.dn{color:#B3372F;font-weight:700}
+			.sp{flex:none;width:40px;height:26px;overflow:visible}.sp polyline{fill:none;stroke:#1F7F86;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:400;animation:trait 1.8s ease-out both}
+			@keyframes trait{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+			</style>
+			<div class='row'><div class='k '><div class='x'><div class='kl'>DOSSIERS</div><div class='kv'>" & Dos & "</div><div class='ks'>" & DosD & "</div></div></div><div class='k tu'><svg class='an' viewBox='0 0 40 40'><circle class='f' cx='20' cy='20' r='15.9'/><circle class='a' cx='20' cy='20' r='15.9' stroke-dasharray='" & OccL & " 100'/></svg><div class='x'><div class='kl'>OCCUPATION</div><div class='kv'>" & Occ & "</div><div class='ks'>" & OccD & "</div></div></div><div class='k sa'><svg class='an' viewBox='0 0 40 40'><circle class='f' cx='20' cy='20' r='15.9'/><circle class='a' cx='20' cy='20' r='15.9' stroke-dasharray='" & ConL & " 100'/></svg><div class='x'><div class='kl'>CONTRAT CONSOMMÉ</div><div class='kv'>" & Con & "</div><div class='ks'>des nuitées réservées</div></div></div><div class='k ve'><svg class='an' viewBox='0 0 40 40'><circle class='f' cx='20' cy='20' r='15.9'/><circle class='a' cx='20' cy='20' r='15.9' stroke-dasharray='" & TxL & " 100'/></svg><div class='x'><div class='kl'>ENCAISSEMENT</div><div class='kv'>" & Tx & "</div><div class='ks'>" & TxD & "</div></div></div><div class='k ro'><div class='x'><div class='kl'>MONTANT IMPAYÉ</div><div class='kv'>" & Imp & "</div><div class='ks'>" & ImpD & "</div></div></div></div>"
+			```
+		displayFolder: 8. HTML - Pages hôtel
+		lineageTag: 1336a508-a97c-5ce1-80ff-a93a6abea6ee
+
+	/// Suivi du recouvrement par échéance, de l'acompte P1 au solde P7.
+	measure 'Matrice Échéances HTML' = ```
+			VAR Ech =
+				ADDCOLUMNS (
+					SUMMARIZE ( Dim_Echeance, Dim_Echeance[Échéance], Dim_Echeance[Ordre] ),
+					"@NE", [Échéances échues],
+					"@NP", [Échéances encaissées],
+					"@ME", [Montant encaissé],
+					"@TX", [Taux d'encaissement],
+					"@NI", [Échéances impayées],
+					"@MI", [Montant impayé],
+					"@PI", [Part d'échéances impayées],
+					"@MF", [Montant facturé]
+				)
+			VAR ImpMax = MAXX ( Ech, [@MI] )
+			VAR Entete = CONCATENATEX ( Ech, "<th>" & Dim_Echeance[Échéance] & "</th>", "", Dim_Echeance[Ordre], ASC )
+			VAR L1 = CONCATENATEX ( Ech, "<td class='" & IF ( [@NE] = 0, " z", "" ) & "'>" & FORMAT ( [@NE], "#,0", "fr-FR" ) & "</td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Échéances échues], "#,0", "fr-FR" ) & "</td>"
+			VAR L2 = CONCATENATEX ( Ech, "<td class='" & IF ( [@NE] = 0, " z", "" ) & "'>" & FORMAT ( [@NP], "#,0", "fr-FR" ) & "</td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Échéances encaissées], "#,0", "fr-FR" ) & "</td>"
+			VAR L3 = CONCATENATEX ( Ech, "<td class='g" & IF ( [@NE] = 0, " z", "" ) & "'>" & FORMAT ( [@ME], "#,0", "fr-FR" ) & "</td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Montant encaissé], "#,0", "fr-FR" ) & "</td>"
+			VAR L4 = CONCATENATEX ( Ech, "<td class='b" & IF ( [@NE] = 0, " z", "" ) & "'><i class='v' style='width:" & FORMAT ( [@TX] * 88, "0.0", "en-US" ) & "%'></i><span>" & FORMAT ( [@TX], "0.0 %", "fr-FR" ) & "</span></td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Taux d'encaissement], "0.0 %", "fr-FR" ) & "</td>"
+			VAR L5 = CONCATENATEX ( Ech, "<td class='" & IF ( [@NE] = 0, " z", "" ) & "'>" & FORMAT ( [@NI], "#,0", "fr-FR" ) & "</td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Échéances impayées], "#,0", "fr-FR" ) & "</td>"
+			VAR L6 = CONCATENATEX ( Ech, "<td class='r b" & IF ( [@NE] = 0, " z", "" ) & "'><i class='o' style='width:" & FORMAT ( DIVIDE ( [@MI], ImpMax, 0 ) * 88, "0.0", "en-US" ) & "%'></i><span>" & FORMAT ( [@MI], "#,0", "fr-FR" ) & "</span></td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & "</td>"
+			VAR L7 = CONCATENATEX ( Ech, "<td class='" & IF ( [@NE] = 0, " z", "" ) & "'>" & FORMAT ( [@PI], "0.0 %", "fr-FR" ) & "</td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Part d'échéances impayées], "0.0 %", "fr-FR" ) & "</td>"
+			VAR L8 = CONCATENATEX ( Ech, "<td class='" & IF ( [@NE] = 0, " z", "" ) & "'>" & FORMAT ( [@MF], "#,0", "fr-FR" ) & "</td>", "", Dim_Echeance[Ordre], ASC ) & "<td class='to'>" & FORMAT ( [Montant facturé], "#,0", "fr-FR" ) & "</td>"
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.w{color:#0E4D6E;width:100%;height:100vh;padding:0 1px 6px}
+			table{width:100%;height:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#FFF;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16)}
+			th{background:linear-gradient(180deg,#125A80,#0E4D6E);color:#FFF;font-size:11px;font-weight:700;text-align:right;padding:0 12px;line-height:1.2;height:44px}
+			th:first-child,td:first-child{text-align:left;padding-left:18px}
+			td{position:relative;text-align:right;padding:0 12px;font-size:13.5px;font-weight:600;border-bottom:1px solid #F1EADB;white-space:nowrap;font-variant-numeric:tabular-nums}
+			tbody tr{animation:gl .6s cubic-bezier(.2,.8,.3,1) both}
+			@keyframes gl{from{transform:translateX(-14px)}to{transform:none}}
+			tbody tr:nth-child(2){animation-delay:.04s}tbody tr:nth-child(3){animation-delay:.08s}tbody tr:nth-child(4){animation-delay:.12s}tbody tr:nth-child(5){animation-delay:.16s}tbody tr:nth-child(6){animation-delay:.2s}tbody tr:nth-child(7){animation-delay:.24s}tbody tr:nth-child(8){animation-delay:.28s}
+			tbody tr:hover td{background:#F5F9F9}
+			td.g{color:#2E7D4F}td.r{color:#B3372F}td.z{color:#7C8791;font-weight:500}
+			td.b span{position:relative;z-index:1}
+			td.b i{position:absolute;left:6px;top:22%;bottom:22%;border-radius:5px;transform-origin:0 50%;animation:po 1s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}to{transform:none}}
+			i.v{background:linear-gradient(180deg,rgba(46,125,79,.16),rgba(46,125,79,.30))}i.o{background:linear-gradient(180deg,rgba(179,55,47,.13),rgba(179,55,47,.27))}i.q{background:linear-gradient(180deg,rgba(31,127,134,.16),rgba(31,127,134,.32))}
+			tr.t td{background:#0E4D6E!important;color:#FFF;font-weight:700;border-bottom:none;border-top:3px solid #E9D8B4}
+			tr.t td:first-child{color:#E9D8B4;letter-spacing:1.5px}
+			.c{display:inline-block;margin-left:9px;font-size:9.5px;font-weight:700;color:#0E4D6E;background:#EFE4C9;border-radius:9px;padding:2px 8px;vertical-align:1px}
+			td.to{background:#F7F1E2;font-weight:800}th:last-child{background:#E9D8B4;color:#0E4D6E}tbody tr:last-child td{border-bottom:none;font-weight:800;background:#EDF4F5}</style>
+			<div class='w'><table><colgroup><col style='width:178px'></colgroup><thead><tr><th>De l’acompte (P1) au solde (P7)</th>" & Entete & "<th>Total</th></tr></thead><tbody><tr><td>Échéances échues</td>" & L1 & "</tr><tr><td>Échéances encaissées</td>" & L2 & "</tr><tr><td>Montant encaissé (DT)</td>" & L3 & "</tr><tr><td>Taux d’encaissement</td>" & L4 & "</tr><tr><td>Échéances impayées</td>" & L5 & "</tr><tr><td>Montant impayé (DT)</td>" & L6 & "</tr><tr><td>Part impayée</td>" & L7 & "</tr><tr><td>Montant facturé (DT)</td>" & L8 & "</tr></tbody></table></div>"
+			```
+		displayFolder: 8. HTML - Pages hôtel
+		lineageTag: 69442b8b-e7ac-5cf4-bb3b-3af97be9ca5a
+
+	/// Qui doit de l'argent à l'hôtel, partenaire par partenaire.
+	measure 'Tableau Partenaires HTML' = ```
+			VAR Part =
+				FILTER (
+					ADDCOLUMNS (
+						SUMMARIZE ( Dim_Partenaire, Dim_Partenaire[Partenaire], Dim_Partenaire[Canal] ),
+						"@Dos", [Nombre de dossiers],
+						"@Con", [Montant contractualisé],
+						"@Fac", [Montant facturé],
+						"@Enc", [Montant encaissé],
+						"@Tx", [Taux d'encaissement],
+						"@Imp", [Montant impayé]
+					),
+					[@Dos] > 0
+				)
+			VAR ImpMax = MAXX ( Part, [@Imp] )
+			VAR Lignes =
+				CONCATENATEX (
+					Part,
+					"<tr><td>" & SUBSTITUTE ( Dim_Partenaire[Partenaire], "&", "&amp;" ) & "<span class='c'>" & Dim_Partenaire[Canal] & "</span></td>"
+						& "<td>" & FORMAT ( [@Dos], "#,0", "fr-FR" ) & "</td>"
+						& "<td>" & FORMAT ( [@Con], "#,0", "fr-FR" ) & "</td>"
+						& "<td>" & FORMAT ( [@Fac], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='g'>" & FORMAT ( [@Enc], "#,0", "fr-FR" ) & "</td>"
+						& "<td class='b'><i class='v' style='width:" & FORMAT ( [@Tx] * 88, "0.0", "en-US" ) & "%'></i><span>" & FORMAT ( [@Tx], "0.0 %", "fr-FR" ) & "</span></td>"
+						& "<td class='r b'><i class='o' style='width:" & FORMAT ( DIVIDE ( [@Imp], ImpMax, 0 ) * 88, "0.0", "en-US" ) & "%'></i><span>" & FORMAT ( [@Imp], "#,0", "fr-FR" ) & "</span></td></tr>",
+					"",
+					[@Imp], DESC
+				)
+			VAR Total =
+				"<tr class='t'><td>TOTAL</td><td>" & FORMAT ( [Nombre de dossiers], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Montant contractualisé], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Montant facturé], "#,0", "fr-FR" )
+					& "</td><td>" & FORMAT ( [Montant encaissé], "#,0", "fr-FR" ) & "</td><td>" & FORMAT ( [Taux d'encaissement], "0.0 %", "fr-FR" ) & "</td><td>" & FORMAT ( [Montant impayé], "#,0", "fr-FR" ) & "</td></tr>"
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0}
+			body *{font-family:inherit}
+			.hd,.cv,.bt,.z,.row,.w,.wr{font-family:'Segoe UI',Tahoma,sans-serif}
+			html,body,#htmlViewer,#htmlContent{width:100%;height:100%;margin:0!important;padding:0!important;overflow:hidden;background:transparent;font-family:'Segoe UI',Tahoma,sans-serif;color:#0E4D6E}
+			.w{color:#0E4D6E;width:100%;height:100vh;padding:0 1px 6px}
+			table{width:100%;height:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#FFF;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #DDD0B0,0 4px 5px rgba(14,77,110,.16)}
+			th{background:linear-gradient(180deg,#125A80,#0E4D6E);color:#FFF;font-size:11px;font-weight:700;text-align:right;padding:0 12px;line-height:1.2;height:44px}
+			th:first-child,td:first-child{text-align:left;padding-left:18px}
+			td{position:relative;text-align:right;padding:0 12px;font-size:13.5px;font-weight:600;border-bottom:1px solid #F1EADB;white-space:nowrap;font-variant-numeric:tabular-nums}
+			tbody tr{animation:gl .6s cubic-bezier(.2,.8,.3,1) both}
+			@keyframes gl{from{transform:translateX(-14px)}to{transform:none}}
+			tbody tr:nth-child(2){animation-delay:.04s}tbody tr:nth-child(3){animation-delay:.08s}tbody tr:nth-child(4){animation-delay:.12s}tbody tr:nth-child(5){animation-delay:.16s}tbody tr:nth-child(6){animation-delay:.2s}tbody tr:nth-child(7){animation-delay:.24s}tbody tr:nth-child(8){animation-delay:.28s}
+			tbody tr:hover td{background:#F5F9F9}
+			td.g{color:#2E7D4F}td.r{color:#B3372F}td.z{color:#7C8791;font-weight:500}
+			td.b span{position:relative;z-index:1}
+			td.b i{position:absolute;left:6px;top:22%;bottom:22%;border-radius:5px;transform-origin:0 50%;animation:po 1s ease-out both}
+			@keyframes po{from{transform:scaleX(0)}to{transform:none}}
+			i.v{background:linear-gradient(180deg,rgba(46,125,79,.16),rgba(46,125,79,.30))}i.o{background:linear-gradient(180deg,rgba(179,55,47,.13),rgba(179,55,47,.27))}i.q{background:linear-gradient(180deg,rgba(31,127,134,.16),rgba(31,127,134,.32))}
+			tr.t td{background:#0E4D6E!important;color:#FFF;font-weight:700;border-bottom:none;border-top:3px solid #E9D8B4}
+			tr.t td:first-child{color:#E9D8B4;letter-spacing:1.5px}
+			.c{display:inline-block;margin-left:9px;font-size:9.5px;font-weight:700;color:#0E4D6E;background:#EFE4C9;border-radius:9px;padding:2px 8px;vertical-align:1px}
+			</style>
+			<div class='w'><table><colgroup><col style='width:282px'><col style='width:84px'></colgroup><thead><tr><th>TO et agences, du plus gros impayé au plus faible</th><th>Dossiers</th><th>Contractualisé (DT)</th><th>Facturé, échu (DT)</th><th>Encaissé (DT)</th><th>Taux d’encaissement</th><th>Impayé (DT)</th></tr></thead><tbody>" & Lignes & "" & Total & "</tbody></table></div>"
+			```
+		displayFolder: 8. HTML - Pages hôtel
+		lineageTag: 5e31dbcc-0fe4-59f6-953a-0662a2baf1f7
+
+	column Colonne
+		isHidden
+		lineageTag: f883617a-d899-597d-9fa0-fe9850667716
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Colonne]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Mesures = calculated
+		mode: import
+		source = ROW ( "Colonne", BLANK () )
+

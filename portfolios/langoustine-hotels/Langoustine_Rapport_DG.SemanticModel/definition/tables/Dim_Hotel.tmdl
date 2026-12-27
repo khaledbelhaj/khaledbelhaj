@@ -1,0 +1,73 @@
+/// Un enregistrement par hôtel du groupe (8 hôtels fictifs).
+table Dim_Hotel
+	lineageTag: d471713e-8d04-5592-897e-9cb220593b82
+
+	/// Ville de l'hôtel, clé de la table.
+	column 'Hôtel'
+		dataType: string
+		isKey
+		lineageTag: 1849c94d-27fa-5694-8820-1b59f9058390
+		summarizeBy: none
+		sourceColumn: Hôtel
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ordre d'affichage.
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: f7914092-00d5-5795-9783-36162f6db172
+		summarizeBy: none
+		sourceColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Région touristique.
+	column 'Région'
+		dataType: string
+		lineageTag: f3e45d25-f694-5f41-b166-95b41f2f9844
+		summarizeBy: none
+		sourceColumn: Région
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Positionnement de l'hôtel.
+	column Type
+		dataType: string
+		lineageTag: 0851b0ff-bbf5-57e5-9c97-ea1cb74fcf03
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Classement en étoiles.
+	column 'Étoiles'
+		dataType: int64
+		lineageTag: a481dba0-0889-561e-ae73-c5a1c5524098
+		summarizeBy: none
+		sourceColumn: Étoiles
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Capacité en chambres.
+	column Chambres
+		dataType: int64
+		formatString: #,0
+		lineageTag: 05c0b826-bf74-5e25-ba0d-614075262301
+		summarizeBy: none
+		sourceColumn: Chambres
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Hotel = m
+		mode: import
+		source =
+				let
+				    Source = fnLireCsv("dim_hotel.csv"),
+				    Types = Table.TransformColumnTypes(Source, {{"Hôtel", type text}, {"Ordre", Int64.Type}, {"Région", type text}, {"Type", type text}, {"Étoiles", Int64.Type}, {"Chambres", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

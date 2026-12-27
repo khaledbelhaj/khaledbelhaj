@@ -1,0 +1,101 @@
+{
+  "name": "Méditerranée et Sable",
+  "dataColors": [
+    "#0E4D6E",
+    "#1F7F86",
+    "#C9A66B",
+    "#2E7D4F",
+    "#B3372F",
+    "#9A6200",
+    "#5C6773",
+    "#8A5A3C",
+    "#7FB3B8",
+    "#D9C08C",
+    "#3E7FA3",
+    "#A9B4BC"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0E4D6E",
+  "tableAccent": "#0E4D6E",
+  "good": "#2E7D4F",
+  "bad": "#B3372F",
+  "neutral": "#9A6200",
+  "maximum": "#0E4D6E",
+  "center": "#E9D8B4",
+  "minimum": "#FAF7F1",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5C6773"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#0E4D6E"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#0E4D6E"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#0E4D6E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E7DDC6"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#0E4D6E"
+              }
+            },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF7F1"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
