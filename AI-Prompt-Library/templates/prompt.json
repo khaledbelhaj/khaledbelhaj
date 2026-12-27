@@ -1,0 +1,19 @@
+{
+ "id": "GR-DAX-031",
+ "category": "06-DAX",
+ "collection": "power-bi",
+ "topic": { "fr": "", "en": "" },
+ "title": { "fr": "", "en": "" },
+ "level": 2,
+ "minutes": 8,
+ "tools": ["chatgpt", "claude"],
+ "roles": ["consultant-pbi"],
+ "objective": { "fr": "", "en": "" },
+ "variables": ["MODEL_SCHEMA"],
+ "steps": { "fr": [""], "en": [""] },
+ "output": { "fr": "", "en": "" },
+ "example": { "fr": "", "en": "" },
+ "validation": { "fr": "", "en": "" },
+ "mistakes": { "fr": [""], "en": [""] },
+ "tip": { "fr": "", "en": "" }
+}
