@@ -1,0 +1,298 @@
+{
+ "ABS": {
+  "fr": "ABS",
+  "since": "2016"
+ },
+ "AND": {
+  "fr": "ET",
+  "since": "2016"
+ },
+ "AVERAGEIFS": {
+  "fr": "MOYENNE.SI.ENS",
+  "since": "2016"
+ },
+ "CHOOSE": {
+  "fr": "CHOISIR",
+  "since": "2016"
+ },
+ "COUNTA": {
+  "fr": "NBVAL",
+  "since": "2016"
+ },
+ "COUNTBLANK": {
+  "fr": "NB.VIDE",
+  "since": "2016"
+ },
+ "COUNTIF": {
+  "fr": "NB.SI",
+  "since": "2016"
+ },
+ "COUNTIFS": {
+  "fr": "NB.SI.ENS",
+  "since": "2016"
+ },
+ "EDATE": {
+  "fr": "MOIS.DECALER",
+  "since": "2016"
+ },
+ "EOMONTH": {
+  "fr": "FIN.MOIS",
+  "since": "2016"
+ },
+ "FILTER": {
+  "fr": "FILTRE",
+  "since": "2021",
+  "alt": {
+   "fr": "Filtre avancé, ou INDEX avec AGREGAT recopié vers le bas",
+   "en": "Advanced Filter, or INDEX with AGGREGATE filled down"
+  }
+ },
+ "FORECAST.ETS": {
+  "fr": "PREVISION.ETS",
+  "since": "2016"
+ },
+ "FORECAST.LINEAR": {
+  "fr": "PREVISION.LINEAIRE",
+  "since": "2016"
+ },
+ "FORMULATEXT": {
+  "fr": "FORMULETEXTE",
+  "since": "2016"
+ },
+ "GETPIVOTDATA": {
+  "fr": "LIREDONNEESTABCROISDYNAMIQUE",
+  "since": "2016"
+ },
+ "IF": {
+  "fr": "SI",
+  "since": "2016"
+ },
+ "IFERROR": {
+  "fr": "SIERREUR",
+  "since": "2016"
+ },
+ "IFNA": {
+  "fr": "SI.NON.DISP",
+  "since": "2016"
+ },
+ "IFS": {
+  "fr": "SI.CONDITIONS",
+  "since": "2019",
+  "alt": {
+   "fr": "SI imbriqués ou table de correspondance",
+   "en": "Nested IF or a lookup table"
+  }
+ },
+ "INDEX": {
+  "fr": "INDEX",
+  "since": "2016"
+ },
+ "IRR": {
+  "fr": "TRI",
+  "since": "2016"
+ },
+ "ISFORMULA": {
+  "fr": "ESTFORMULE",
+  "since": "2016"
+ },
+ "ISTEXT": {
+  "fr": "ESTTEXTE",
+  "since": "2016"
+ },
+ "LAMBDA": {
+  "fr": "LAMBDA",
+  "since": "2024",
+  "alt": {
+   "fr": "Formule répétée dans une colonne d'aide, ou fonction VBA",
+   "en": "Repeated formula in a helper column, or a VBA function"
+  }
+ },
+ "LET": {
+  "fr": "LET",
+  "since": "2021",
+  "alt": {
+   "fr": "Colonnes d'aide nommées",
+   "en": "Named helper columns"
+  }
+ },
+ "LOOKUP": {
+  "fr": "RECHERCHE",
+  "since": "2016"
+ },
+ "MATCH": {
+  "fr": "EQUIV",
+  "since": "2016"
+ },
+ "MAX": {
+  "fr": "MAX",
+  "since": "2016"
+ },
+ "MEDIAN": {
+  "fr": "MEDIANE",
+  "since": "2016"
+ },
+ "MIN": {
+  "fr": "MIN",
+  "since": "2016"
+ },
+ "MOD": {
+  "fr": "MOD",
+  "since": "2016"
+ },
+ "NA": {
+  "fr": "NA",
+  "since": "2016"
+ },
+ "NETWORKDAYS.INTL": {
+  "fr": "NB.JOURS.OUVRES.INTL",
+  "since": "2016"
+ },
+ "NPV": {
+  "fr": "VAN",
+  "since": "2016"
+ },
+ "NUMBERVALUE": {
+  "fr": "VALEURNOMBRE",
+  "since": "2016"
+ },
+ "OFFSET": {
+  "fr": "DECALER",
+  "since": "2016"
+ },
+ "PERCENTILE.INC": {
+  "fr": "CENTILE.INCLURE",
+  "since": "2016"
+ },
+ "PMT": {
+  "fr": "VPM",
+  "since": "2016"
+ },
+ "QUARTILE.INC": {
+  "fr": "QUARTILE.INCLURE",
+  "since": "2016"
+ },
+ "RANK.EQ": {
+  "fr": "EQUATION.RANG",
+  "since": "2016"
+ },
+ "ROUND": {
+  "fr": "ARRONDI",
+  "since": "2016"
+ },
+ "ROUNDUP": {
+  "fr": "ARRONDI.SUP",
+  "since": "2016"
+ },
+ "SCAN": {
+  "fr": "SCAN",
+  "since": "2024",
+  "alt": {
+   "fr": "Cumul ligne par ligne avec SOMME et une plage extensible",
+   "en": "Running total with SUM and an expanding range"
+  }
+ },
+ "SEQUENCE": {
+  "fr": "SEQUENCE",
+  "since": "2021",
+  "alt": {
+   "fr": "LIGNE() recopiée vers le bas",
+   "en": "ROW() filled down"
+  }
+ },
+ "SORT": {
+  "fr": "TRIER",
+  "since": "2021",
+  "alt": {
+   "fr": "Tri manuel, ou RANG avec INDEX et EQUIV",
+   "en": "Manual sort, or RANK with INDEX and MATCH"
+  }
+ },
+ "SUBSTITUTE": {
+  "fr": "SUBSTITUE",
+  "since": "2016"
+ },
+ "SUMIFS": {
+  "fr": "SOMME.SI.ENS",
+  "since": "2016"
+ },
+ "SUMPRODUCT": {
+  "fr": "SOMMEPROD",
+  "since": "2016"
+ },
+ "SWITCH": {
+  "fr": "SI.MULTIPLE",
+  "since": "2019",
+  "alt": {
+   "fr": "INDEX et EQUIV sur une petite table",
+   "en": "INDEX and MATCH on a small table"
+  }
+ },
+ "TEXT": {
+  "fr": "TEXTE",
+  "since": "2016"
+ },
+ "TEXTAFTER": {
+  "fr": "TEXTE.APRES",
+  "since": "2024",
+  "alt": {
+   "fr": "STXT avec CHERCHE et NBCAR",
+   "en": "MID with SEARCH and LEN"
+  }
+ },
+ "TEXTJOIN": {
+  "fr": "JOINDRE.TEXTE",
+  "since": "2019",
+  "alt": {
+   "fr": "Opérateur & avec colonnes d'aide",
+   "en": "& operator with helper columns"
+  }
+ },
+ "TRIM": {
+  "fr": "SUPPRESPACE",
+  "since": "2016"
+ },
+ "UNIQUE": {
+  "fr": "UNIQUE",
+  "since": "2021",
+  "alt": {
+   "fr": "Supprimer les doublons, ou tableau croisé",
+   "en": "Remove Duplicates, or a pivot table"
+  }
+ },
+ "UPPER": {
+  "fr": "MAJUSCULE",
+  "since": "2016"
+ },
+ "VLOOKUP": {
+  "fr": "RECHERCHEV",
+  "since": "2016"
+ },
+ "WEEKDAY": {
+  "fr": "JOURSEM",
+  "since": "2016"
+ },
+ "WORKDAY.INTL": {
+  "fr": "SERIE.JOUR.OUVRE.INTL",
+  "since": "2016"
+ },
+ "XLOOKUP": {
+  "fr": "RECHERCHEX",
+  "since": "2021",
+  "alt": {
+   "fr": "INDEX et EQUIV",
+   "en": "INDEX and MATCH"
+  }
+ },
+ "XNPV": {
+  "fr": "VAN.PAIEMENTS",
+  "since": "2016"
+ },
+ "YEAR": {
+  "fr": "ANNEE",
+  "since": "2016"
+ },
+ "YEARFRAC": {
+  "fr": "FRACTION.ANNEE",
+  "since": "2016"
+ }
+}

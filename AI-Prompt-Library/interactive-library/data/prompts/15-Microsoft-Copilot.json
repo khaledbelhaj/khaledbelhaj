@@ -1,0 +1,1062 @@
+[
+ {
+  "id": "GR-COP-001",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Rédiger un document Word à partir de fichiers",
+   "en": "Draft a Word document from files"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Obtenir dans Word un premier jet structuré, fondé sur des fichiers précis.",
+   "en": "Get a structured first draft in Word based on specific files."
+  },
+  "variables": [
+   "DOCUMENT_LIST",
+   "TARGET_AUDIENCE",
+   "KEY_OUTPUTS"
+  ],
+  "steps": {
+   "fr": [
+    "Utilise seulement {{DOCUMENT_LIST}} comme sources.",
+    "Propose d'abord le plan et attends l'accord.",
+    "Rédige avec une idée par paragraphe.",
+    "Signale les informations absentes entre crochets."
+   ],
+   "en": [
+    "Use only {{DOCUMENT_LIST}} as sources.",
+    "Offer the outline first and wait for agreement.",
+    "Write with one idea per paragraph.",
+    "Flag missing information in brackets."
+   ]
+  },
+  "output": {
+   "fr": "Plan validé, premier jet, liste des informations à compléter.",
+   "en": "Approved outline, first draft, list of information to complete."
+  },
+  "example": {
+   "fr": "Note de deux pages à partir de « Budget 2025.xlsx » et « Compte rendu mars.docx ». Trois crochets à remplir.",
+   "en": "Two-page note from \"Budget 2025.xlsx\" and \"March minutes.docx\". Three brackets to fill in."
+  },
+  "validation": {
+   "fr": "Ouvrez chaque fichier cité et contrôlez trois phrases.",
+   "en": "Open each quoted file and check three sentences."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander « écris un rapport » sans fichier.",
+    "Laisser les crochets dans la version envoyée."
+   ],
+   "en": [
+    "Asking to \"write a report\" without a file.",
+    "Leaving brackets in the sent version."
+   ]
+  },
+  "tip": {
+   "fr": "Exigez le plan avant le texte. Corriger un plan prend une minute.",
+   "en": "Require the outline before the text. Fixing an outline takes a minute."
+  }
+ },
+ {
+  "id": "GR-COP-002",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Transformer un document en présentation PowerPoint",
+   "en": "Turn a document into a PowerPoint deck"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Créer une présentation courte dont chaque titre porte un message.",
+   "en": "Create a short deck where every title carries a message."
+  },
+  "variables": [
+   "DOCUMENT",
+   "TARGET_AUDIENCE",
+   "SLIDE_COUNT"
+  ],
+  "steps": {
+   "fr": [
+    "Extrais le message principal et trois idées d'appui.",
+    "Limite à {{SLIDE_COUNT}} diapositives.",
+    "Écris des titres complets, pas des thèmes.",
+    "Place les détails dans les commentaires."
+   ],
+   "en": [
+    "Extract the main message and three supporting ideas.",
+    "Limit to {{SLIDE_COUNT}} slides.",
+    "Write full-sentence titles, not topics.",
+    "Put details in the notes."
+   ]
+  },
+  "output": {
+   "fr": "Plan des diapositives, titres, contenu court, commentaires.",
+   "en": "Slide outline, titles, short content, notes."
+  },
+  "example": {
+   "fr": "Titre : « La publicité dépasse le budget de 22 311 », pas « Budget marketing ».",
+   "en": "Title: \"Advertising exceeds budget by 22,311\", not \"Marketing budget\"."
+  },
+  "validation": {
+   "fr": "Lisez seulement les titres : l'histoire se comprend-elle ?",
+   "en": "Read only the titles: does the story make sense?"
+  },
+  "mistakes": {
+   "fr": [
+    "Garder les images proposées sans rapport.",
+    "Copier des paragraphes entiers."
+   ],
+   "en": [
+    "Keeping unrelated suggested images.",
+    "Copying whole paragraphs."
+   ]
+  },
+  "tip": {
+   "fr": "Mettez les titres bout à bout. S'ils forment un texte, la présentation est prête.",
+   "en": "Put the titles end to end. If they read as a text, the deck is ready."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-COP-003",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Résumer un long échange Outlook",
+   "en": "Summarise a long Outlook thread"
+  },
+  "level": 1,
+  "minutes": 3,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Comprendre un fil d'e-mails : décisions, désaccords, demandes.",
+   "en": "Understand an e-mail thread: decisions, disagreements, requests."
+  },
+  "variables": [
+   "USAGE_SITUATION",
+   "PARTICIPANTS"
+  ],
+  "steps": {
+   "fr": [
+    "Résume l'échange en trois lignes.",
+    "Liste décisions et auteur de chacune.",
+    "Relève les questions restées sans réponse.",
+    "Dis ce que l'on attend de moi et pour quand."
+   ],
+   "en": [
+    "Summarise the thread in three lines.",
+    "List decisions and who made each.",
+    "Note unanswered questions.",
+    "Say what is expected of me and by when."
+   ]
+  },
+  "output": {
+   "fr": "Trois lignes, tableau des décisions, questions, ma prochaine action.",
+   "en": "Three lines, decision table, questions, my next action."
+  },
+  "example": {
+   "fr": "Décision : report au 12 mai (Leïla). Sans réponse : qui prévient le client ?",
+   "en": "Decision: postponed to 12 May (Leïla). Unanswered: who informs the customer?"
+  },
+  "validation": {
+   "fr": "Vérifiez la date et l'auteur dans le message d'origine.",
+   "en": "Check date and author in the original message."
+  },
+  "mistakes": {
+   "fr": [
+    "Répondre à tous à partir du seul résumé.",
+    "Rater une pièce jointe."
+   ],
+   "en": [
+    "Replying to all from the summary alone.",
+    "Missing an attachment."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez surtout les questions sans réponse. C'est là que l'on peut être utile.",
+   "en": "Ask above all for unanswered questions. That is where you can help."
+  }
+ },
+ {
+  "id": "GR-COP-004",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Relire un e-mail avant envoi avec Copilot",
+   "en": "Review an e-mail before sending with Copilot"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Contrôler clarté, ton et engagement d'un brouillon Outlook.",
+   "en": "Check an Outlook draft's clarity, tone and commitments."
+  },
+  "variables": [
+   "DRAFT_TEXT",
+   "RESPONSE_GOAL"
+  ],
+  "steps": {
+   "fr": [
+    "Dis ce que le lecteur comprendra et ressentira.",
+    "Repère phrases ambiguës, dures ou inutiles.",
+    "Vérifie que l'action demandée et la date sont visibles.",
+    "Propose une version plus courte sans changer le sens."
+   ],
+   "en": [
+    "Say what the reader will understand and feel.",
+    "Spot ambiguous, harsh or useless sentences.",
+    "Check that the requested action and date are visible.",
+    "Suggest a shorter version without changing the meaning."
+   ]
+  },
+  "output": {
+   "fr": "Avis en quatre points, version courte.",
+   "en": "Four-point opinion, shorter version."
+  },
+  "example": {
+   "fr": "« Comme déjà dit » : perçu comme un reproche. Remplacer par « Pour rappel, la date est le 12 ».",
+   "en": "\"As already said\": read as a reproach. Replace with \"As a reminder, the date is the 12th\"."
+  },
+  "validation": {
+   "fr": "Le destinataire sait quoi faire dès les deux premières lignes.",
+   "en": "The recipient knows what to do in the first two lines."
+  },
+  "mistakes": {
+   "fr": [
+    "Accepter un ton qui n'est pas le vôtre.",
+    "Laisser une promesse ajoutée par l'IA."
+   ],
+   "en": [
+    "Accepting a tone that is not yours.",
+    "Leaving a promise added by AI."
+   ]
+  },
+  "tip": {
+   "fr": "Relisez les verbes au futur. Chacun est une promesse.",
+   "en": "Reread the future tense verbs. Each one is a promise."
+  }
+ },
+ {
+  "id": "GR-COP-005",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Rattraper une réunion Teams manquée",
+   "en": "Catch up on a missed Teams meeting"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Extraire d'une réunion transcrite ce qui vous concerne.",
+   "en": "Extract from a transcribed meeting what concerns you."
+  },
+  "variables": [
+   "MEETING_DESCRIPTION",
+   "USAGE_SITUATION"
+  ],
+  "steps": {
+   "fr": [
+    "Résume les décisions et leur raison.",
+    "Liste les actions qui me concernent, avec la citation.",
+    "Décris les désaccords sans prendre parti.",
+    "Propose deux questions à poser."
+   ],
+   "en": [
+    "Summarise decisions and their reason.",
+    "List actions concerning me, with the quotation.",
+    "Describe disagreements without taking sides.",
+    "Suggest two questions to ask."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Nécessite une transcription autorisée ; respecte la règle d'information des participants."
+   ],
+   "en": [
+    "Requires an authorised transcript; respect the rule on informing participants."
+   ]
+  },
+  "output": {
+   "fr": "Décisions, mes actions avec citation, désaccords, questions.",
+   "en": "Decisions, my actions with quotation, disagreements, questions."
+  },
+  "example": {
+   "fr": "Action : « envoyer les chiffres de mars », demandée à 14 h 22, sans date. À confirmer.",
+   "en": "Action: \"send the March figures\", requested at 2:22 pm, no date. To be confirmed."
+  },
+  "validation": {
+   "fr": "Réécoutez le passage d'une action importante.",
+   "en": "Replay the passage behind an important action."
+  },
+  "mistakes": {
+   "fr": [
+    "Croire que le silence vaut accord.",
+    "Attribuer une phrase à la mauvaise personne."
+   ],
+   "en": [
+    "Believing silence means agreement.",
+    "Attributing a sentence to the wrong person."
+   ]
+  },
+  "tip": {
+   "fr": "Confirmez vos actions par écrit. Une transcription peut se tromper de nom.",
+   "en": "Confirm your actions in writing. A transcript can get a name wrong."
+  }
+ },
+ {
+  "id": "GR-COP-006",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Analyser un tableau avec Copilot dans Excel",
+   "en": "Analyse a table with Copilot in Excel"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "copilot-excel"
+  ],
+  "roles": [
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Obtenir dans le classeur une analyse vérifiable d'un tableau nommé.",
+   "en": "Get a verifiable analysis of a named table inside the workbook."
+  },
+  "variables": [
+   "TABLE_NAME",
+   "BUSINESS_QUESTIONS",
+   "EXCEL_VERSION"
+  ],
+  "steps": {
+   "fr": [
+    "Travaille sur le tableau {{TABLE_NAME}} uniquement.",
+    "Annonce les colonnes utilisées et les lignes exclues.",
+    "Crée les résultats dans une nouvelle feuille, avec formules visibles.",
+    "Ajoute un contrôle du total."
+   ],
+   "en": [
+    "Work on table {{TABLE_NAME}} only.",
+    "State the columns used and rows excluded.",
+    "Create results on a new sheet with visible formulas.",
+    "Add a total check."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne modifie pas la feuille source. Les modifications s'appliquent directement : enregistre une copie avant."
+   ],
+   "en": [
+    "Do not change the source sheet. Edits apply directly: save a copy first."
+   ]
+  },
+  "output": {
+   "fr": "Nouvelle feuille, formules, contrôle, liste des hypothèses.",
+   "en": "New sheet, formulas, check, list of assumptions."
+  },
+  "example": {
+   "fr": "Ventes par région avec SOMME.SI.ENS. Contrôle : total égal à la colonne net_amount.",
+   "en": "Sales by region with SUMIFS. Check: total equal to the net_amount column."
+  },
+  "validation": {
+   "fr": "Cliquez dans trois cellules : la formule est-elle celle attendue ?",
+   "en": "Click three cells: is the formula what you expect?"
+  },
+  "mistakes": {
+   "fr": [
+    "Garder le calcul manuel activé.",
+    "Accepter des valeurs collées sans formule."
+   ],
+   "en": [
+    "Leaving manual calculation on.",
+    "Accepting pasted values without formulas."
+   ]
+  },
+  "tip": {
+   "fr": "Exigez des formules, pas des résultats. Une formule se vérifie.",
+   "en": "Demand formulas, not results. A formula can be checked."
+  },
+  "functions": [
+   "SUMIFS"
+  ],
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-COP-007",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Préparer un modèle Power BI pour Copilot",
+   "en": "Prepare a Power BI model for Copilot"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Rendre un modèle compréhensible par Copilot : noms, descriptions, champs masqués.",
+   "en": "Make a model understandable for Copilot: names, descriptions, hidden fields."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "MEASURE_LIST",
+   "USER_QUESTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Repère noms techniques, doublons et champs ambigus.",
+    "Écris une description métier par mesure importante.",
+    "Liste ce qu'il faut masquer.",
+    "Prépare dix questions de test avec la réponse attendue."
+   ],
+   "en": [
+    "Spot technical names, duplicates and ambiguous fields.",
+    "Write a business description per important measure.",
+    "List what to hide.",
+    "Prepare ten test questions with the expected answer."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Rappelle les prérequis à vérifier : capacité payante et réglage de l'administrateur."
+   ],
+   "en": [
+    "Recall prerequisites to check: paid capacity and administrator setting."
+   ]
+  },
+  "output": {
+   "fr": "Table des changements, descriptions, champs à masquer, tests.",
+   "en": "Change table, descriptions, fields to hide, tests."
+  },
+  "example": {
+   "fr": "« Amt_1 » devient « Ventes nettes ». Description : « commandes uniques, retours déduits, hors taxe ».",
+   "en": "\"Amt_1\" becomes \"Net Sales\". Description: \"unique orders, returns deducted, before tax\"."
+  },
+  "validation": {
+   "fr": "Copilot choisit la bonne mesure pour les dix questions.",
+   "en": "Copilot picks the right measure for all ten questions."
+  },
+  "mistakes": {
+   "fr": [
+    "Activer Copilot sur un modèle de brouillon.",
+    "Garder trois mesures appelées « Ventes »."
+   ],
+   "en": [
+    "Turning on Copilot for a draft model.",
+    "Keeping three measures named \"Sales\"."
+   ]
+  },
+  "tip": {
+   "fr": "Ce travail aide aussi vos collègues humains. Faites-le même sans Copilot.",
+   "en": "This work also helps your human colleagues. Do it even without Copilot."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-COP-008",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Copilot dans les applications",
+   "en": "Copilot in the apps"
+  },
+  "title": {
+   "fr": "Demander une page de rapport à Copilot Power BI",
+   "en": "Ask Copilot in Power BI for a report page"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Écrire une demande précise pour une première page de rapport.",
+   "en": "Write a precise request for a first report page."
+  },
+  "variables": [
+   "BUSINESS_QUESTIONS",
+   "MEASURE_LIST",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Nomme mesures et dimensions exactes du modèle.",
+    "Décris la question, pas le graphique.",
+    "Limite à cinq visuels avec un ordre de lecture.",
+    "Prévois les corrections à faire à la main."
+   ],
+   "en": [
+    "Name exact measures and dimensions from the model.",
+    "Describe the question, not the chart.",
+    "Limit to five visuals with a reading order.",
+    "Plan corrections to make by hand."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Reste sous 10 000 caractères par demande."
+   ],
+   "en": [
+    "Stay under 10,000 characters per request."
+   ]
+  },
+  "output": {
+   "fr": "Demande prête à coller, contrôles après génération, retouches.",
+   "en": "Ready-to-paste request, post-generation checks, edits."
+  },
+  "example": {
+   "fr": "« Page qui montre [Net Sales] et [Margin %] par région et par mois 2025, pour repérer la région en baisse. »",
+   "en": "\"Page showing [Net Sales] and [Margin %] by region and month in 2025, to spot the declining region.\""
+  },
+  "validation": {
+   "fr": "Les totaux de la page égalent ceux d'une table simple.",
+   "en": "Page totals equal those of a simple table."
+  },
+  "mistakes": {
+   "fr": [
+    "Publier la page générée sans la relire.",
+    "Demander « un beau tableau de bord »."
+   ],
+   "en": [
+    "Publishing the generated page without review.",
+    "Asking for \"a nice dashboard\"."
+   ]
+  },
+  "tip": {
+   "fr": "Considérez la page générée comme un brouillon. La hiérarchie reste votre métier.",
+   "en": "Treat the generated page as a draft. Hierarchy remains your job."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-COP-009",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Travailler avec vos données d'entreprise",
+   "en": "Work with your company data"
+  },
+  "title": {
+   "fr": "Retrouver une information dans l'entreprise",
+   "en": "Find information across the company"
+  },
+  "level": 2,
+  "minutes": 5,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Poser une question à Copilot en limitant sources et période.",
+   "en": "Ask Copilot a question while limiting sources and period."
+  },
+  "variables": [
+   "RESEARCH_QUESTION",
+   "DOCUMENT_LIST",
+   "DATE_RANGE"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche la réponse à {{RESEARCH_QUESTION}} dans {{DOCUMENT_LIST}}.",
+    "Garde les éléments de {{DATE_RANGE}}.",
+    "Donne pour chaque fait le fichier, l'auteur et la date.",
+    "Signale les versions contradictoires."
+   ],
+   "en": [
+    "Look for the answer to {{RESEARCH_QUESTION}} in {{DOCUMENT_LIST}}.",
+    "Keep items from {{DATE_RANGE}}.",
+    "Give file, author and date for each fact.",
+    "Flag contradictory versions."
+   ]
+  },
+  "output": {
+   "fr": "Réponse courte, tableau des sources, contradictions, manques.",
+   "en": "Short answer, source table, contradictions, gaps."
+  },
+  "example": {
+   "fr": "Deux délais trouvés : 30 jours (contrat, 2024) et 45 jours (avenant, 2025). L'avenant est plus récent.",
+   "en": "Two periods found: 30 days (contract, 2024) and 45 days (amendment, 2025). The amendment is newer."
+  },
+  "validation": {
+   "fr": "Ouvrez la source la plus récente.",
+   "en": "Open the most recent source."
+  },
+  "mistakes": {
+   "fr": [
+    "Croire que « rien trouvé » veut dire « n'existe pas ».",
+    "Partager une réponse issue d'un fichier restreint."
+   ],
+   "en": [
+    "Believing \"nothing found\" means \"does not exist\".",
+    "Sharing an answer drawn from a restricted file."
+   ]
+  },
+  "tip": {
+   "fr": "Si Copilot montre un fichier que vous ne devriez pas voir, signalez le droit, pas Copilot.",
+   "en": "If Copilot shows a file you should not see, report the permission, not Copilot."
+  }
+ },
+ {
+  "id": "GR-COP-010",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Travailler avec vos données d'entreprise",
+   "en": "Work with your company data"
+  },
+  "title": {
+   "fr": "Préparer sa journée avec Copilot",
+   "en": "Prepare your day with Copilot"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Obtenir une vue courte des réunions, demandes et priorités du jour.",
+   "en": "Get a short view of the day's meetings, requests and priorities."
+  },
+  "variables": [
+   "AVAILABLE_TIME",
+   "USAGE_SITUATION"
+  ],
+  "steps": {
+   "fr": [
+    "Liste mes réunions et ce qu'il faut lire avant.",
+    "Repère les messages qui attendent une réponse de ma part.",
+    "Propose trois priorités avec leur raison.",
+    "Signale un conflit ou une heure impossible."
+   ],
+   "en": [
+    "List my meetings and what to read beforehand.",
+    "Spot messages awaiting my reply.",
+    "Suggest three priorities with reasons.",
+    "Flag a conflict or an impossible hour."
+   ]
+  },
+  "output": {
+   "fr": "Vue d'une page : agenda, réponses attendues, trois priorités.",
+   "en": "One-page view: calendar, expected replies, three priorities."
+  },
+  "example": {
+   "fr": "10 h : lire le devis de S08 avant (4 pages). Réponse attendue depuis lundi : Karim.",
+   "en": "10 am: read S08's quote first (4 pages). Reply expected since Monday: Karim."
+  },
+  "validation": {
+   "fr": "Une demande importante a-t-elle été oubliée ? Notez laquelle.",
+   "en": "Was an important request missed? Note which."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser l'outil choisir vos priorités.",
+    "Lire le résumé au lieu du devis."
+   ],
+   "en": [
+    "Letting the tool choose your priorities.",
+    "Reading the summary instead of the quote."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez votre priorité avant de regarder celle de Copilot. Comparez ensuite.",
+   "en": "Write your priority before looking at Copilot's. Then compare."
+  }
+ },
+ {
+  "id": "GR-COP-011",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Travailler avec vos données d'entreprise",
+   "en": "Work with your company data"
+  },
+  "title": {
+   "fr": "Écrire les instructions d'un agent Copilot Studio",
+   "en": "Write instructions for a Copilot Studio agent"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "copilot-studio"
+  ],
+  "roles": [
+   "digital",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Rédiger des instructions claires, reliées aux connaissances et aux actions.",
+   "en": "Write clear instructions linked to knowledge and actions."
+  },
+  "variables": [
+   "ASSISTANT_MISSION",
+   "KNOWLEDGE_SOURCES",
+   "ALLOWED_ACTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Écris objectif, public et ton en trois lignes.",
+    "Associe chaque type de question à une source.",
+    "Décris quand utiliser une action et quand demander confirmation.",
+    "Ajoute la réponse à donner sans source."
+   ],
+   "en": [
+    "Write goal, audience and tone in three lines.",
+    "Match each question type with a source.",
+    "Describe when to use an action and when to ask for confirmation.",
+    "Add the answer to give without a source."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Vérifie les limites et licences en vigueur sur la page officielle avant de promettre une capacité."
+   ],
+   "en": [
+    "Check current limits and licences on the official page before promising a capability."
+   ]
+  },
+  "output": {
+   "fr": "Instructions prêtes à coller, table question et source, tests.",
+   "en": "Ready-to-paste instructions, question-source table, tests."
+  },
+  "example": {
+   "fr": "« Pour les frais, utilise Guide_frais_2026.pdf. Si la réponse n'y est pas, dis-le et donne le contact. »",
+   "en": "\"For expenses, use Expense_guide_2026.pdf. If the answer is not there, say so and give the contact.\""
+  },
+  "validation": {
+   "fr": "Posez une question dont la réponse n'est nulle part.",
+   "en": "Ask a question whose answer is nowhere."
+  },
+  "mistakes": {
+   "fr": [
+    "Coller toute la politique dans les instructions.",
+    "Oublier de publier après modification."
+   ],
+   "en": [
+    "Pasting the whole policy into the instructions.",
+    "Forgetting to publish after a change."
+   ]
+  },
+  "tip": {
+   "fr": "Les instructions guident, les sources répondent. Ne mélangez pas les deux.",
+   "en": "Instructions guide, sources answer. Do not mix them."
+  }
+ },
+ {
+  "id": "GR-COP-012",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Travailler avec vos données d'entreprise",
+   "en": "Work with your company data"
+  },
+  "title": {
+   "fr": "Concevoir une rubrique guidée Copilot Studio",
+   "en": "Design a guided Copilot Studio topic"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "copilot-studio"
+  ],
+  "roles": [
+   "digital",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Décrire un dialogue fiable pour une demande fréquente et sensible à l'erreur.",
+   "en": "Describe a reliable dialogue for a frequent, error-sensitive request."
+  },
+  "variables": [
+   "PROCESS_STEPS",
+   "INPUT_FIELDS",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis ce qui doit être guidé et ce qui peut rester libre.",
+    "Écris les questions, une information à la fois.",
+    "Prévois réponse invalide, abandon et retour.",
+    "Termine par un récapitulatif à confirmer."
+   ],
+   "en": [
+    "Choose what must be guided and what can stay free.",
+    "Write questions, one piece of information at a time.",
+    "Plan for invalid answer, abandonment and return.",
+    "End with a summary to confirm."
+   ]
+  },
+  "output": {
+   "fr": "Schéma du dialogue, textes, contrôles, cas d'erreur.",
+   "en": "Dialogue diagram, texts, checks, error cases."
+  },
+  "example": {
+   "fr": "« 32 mars » : « Cette date n'existe pas. Quel jour souhaitez-vous ? »",
+   "en": "\"32 March\": \"That date does not exist. Which day would you like?\""
+  },
+  "validation": {
+   "fr": "Un utilisateur se trompe deux fois et termine quand même.",
+   "en": "A user makes two mistakes and still finishes."
+  },
+  "mistakes": {
+   "fr": [
+    "Poser huit questions d'affilée.",
+    "Enregistrer avant le récapitulatif."
+   ],
+   "en": [
+    "Asking eight questions in a row.",
+    "Saving before the summary."
+   ]
+  },
+  "tip": {
+   "fr": "Faites jouer le dialogue à voix haute par deux collègues avant de le construire.",
+   "en": "Have two colleagues act the dialogue aloud before building it."
+  }
+ },
+ {
+  "id": "GR-COP-013",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Déployer et adopter",
+   "en": "Deploy and adopt"
+  },
+  "title": {
+   "fr": "Choisir les premiers cas d'usage Copilot",
+   "en": "Choose the first Copilot use cases"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Sélectionner quelques usages mesurables avant d'acheter des licences.",
+   "en": "Select a few measurable uses before buying licences."
+  },
+  "variables": [
+   "DEPARTMENT_NEEDS",
+   "USER_PROFILES",
+   "LICENSING_CONTEXT"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les tâches fréquentes faites dans Microsoft 365.",
+    "Évalue fréquence, durée, risque et données nécessaires.",
+    "Vérifie la licence requise pour chacune.",
+    "Propose un essai de six semaines avec mesure."
+   ],
+   "en": [
+    "List frequent tasks done in Microsoft 365.",
+    "Assess frequency, time, risk and data needed.",
+    "Check the licence each one requires.",
+    "Suggest a six-week trial with measurement."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Les droits par licence changent : renvoie à la page officielle et à sa date."
+   ],
+   "en": [
+    "Rights by licence change: refer to the official page and its date."
+   ]
+  },
+  "output": {
+   "fr": "Table des cas, licence à vérifier, essai, mesures.",
+   "en": "Case table, licence to check, trial, measures."
+  },
+  "example": {
+   "fr": "Résumé de réunion : 12 fois par semaine, risque faible. Avis juridique : risque élevé, exclu.",
+   "en": "Meeting summary: 12 times a week, low risk. Legal opinion: high risk, excluded."
+  },
+  "validation": {
+   "fr": "Le temps est mesuré avant l'essai.",
+   "en": "Time is measured before the trial."
+  },
+  "mistakes": {
+   "fr": [
+    "Équiper d'abord les dirigeants par principe.",
+    "Mesurer la satisfaction seulement."
+   ],
+   "en": [
+    "Equipping executives first on principle.",
+    "Measuring satisfaction only."
+   ]
+  },
+  "tip": {
+   "fr": "Choisissez des volontaires qui ont un vrai irritant. L'enthousiasme seul retombe.",
+   "en": "Choose volunteers with a real irritant. Enthusiasm alone fades."
+  }
+ },
+ {
+  "id": "GR-COP-014",
+  "category": "15-Microsoft-Copilot",
+  "collection": "agents",
+  "topic": {
+   "fr": "Déployer et adopter",
+   "en": "Deploy and adopt"
+  },
+  "title": {
+   "fr": "Préparer les droits d'accès avant Copilot",
+   "en": "Prepare access rights before Copilot"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "m365-copilot"
+  ],
+  "roles": [
+   "digital"
+  ],
+  "objective": {
+   "fr": "Repérer les partages trop larges qu'une IA rendrait visibles.",
+   "en": "Spot oversharing that AI would make visible."
+  },
+  "variables": [
+   "DOCUMENT_LIST",
+   "ACCESS_RULES",
+   "RISK_PRIORITIES"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les espaces par sensibilité.",
+    "Cherche accès « toute l'entreprise », liens anonymes et anciens membres.",
+    "Priorise : paie, contrats, direction, clients.",
+    "Écris le plan de correction et le message aux propriétaires."
+   ],
+   "en": [
+    "Rank spaces by sensitivity.",
+    "Look for \"whole company\" access, anonymous links and former members.",
+    "Prioritise: payroll, contracts, management, customers.",
+    "Write the correction plan and message to owners."
+   ]
+  },
+  "output": {
+   "fr": "Table espace, risque, correction, propriétaire, échéance.",
+   "en": "Table of space, risk, fix, owner, deadline."
+  },
+  "example": {
+   "fr": "Dossier « Paie 2022 » lisible par 340 personnes : corriger aujourd'hui.",
+   "en": "Folder \"Payroll 2022\" readable by 340 people: fix today."
+  },
+  "validation": {
+   "fr": "Un compte de test ordinaire ne trouve plus ces fichiers.",
+   "en": "An ordinary test account no longer finds these files."
+  },
+  "mistakes": {
+   "fr": [
+    "Activer Copilot puis regarder les droits.",
+    "Retirer tous les accès sans prévenir."
+   ],
+   "en": [
+    "Turning on Copilot, then looking at rights.",
+    "Removing all access without warning."
+   ]
+  },
+  "tip": {
+   "fr": "Copilot respecte les droits existants. Le problème, ce sont souvent les droits existants.",
+   "en": "Copilot respects existing rights. The problem is often the existing rights."
+  }
+ }
+]

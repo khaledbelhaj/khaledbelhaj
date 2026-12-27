@@ -3380,8 +3380,8 @@
    ]
   },
   "tip": {
-   "fr": "Un message de refus qui cite la ligne divise les échanges par deux.",
-   "en": "A rejection message quoting the row halves the exchanges."
+   "fr": "Un message de refus qui cite la ligne évite un aller-retour.",
+   "en": "A rejection message quoting the row saves a round trip."
   }
  },
  {
@@ -3667,7 +3667,7 @@
   },
   "example": {
    "fr": "Actualisation liée au compte de Paul : le rapport s'arrête quand son mot de passe expire.",
-   "en": "Refresh tied to Paul's account: the report stops when his password expires."
+   "en": "Refresh tied to Paul's account: the report stops when the account password expires."
   },
   "validation": {
    "fr": "L'exercice d'une semaine sans l'auteur réussit.",

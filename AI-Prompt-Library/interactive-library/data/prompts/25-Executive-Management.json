@@ -437,8 +437,8 @@
    "en": "Dependency map, ranked list, signals, first steps."
   },
   "example": {
-   "fr": "19 clients sur 80 font 80 % du chiffre. Risque : en perdre un. Chance : 61 autres clients, une seule visite par an.",
-   "en": "19 customers out of 80 make 80% of revenue. Risk: losing one. Chance: 61 other customers, a single visit a year."
+   "fr": "19 clients sur 80 font 80 % du chiffre. Risque : en perdre un. Chance : les 61 autres clients, qui ne pèsent que 20 %.",
+   "en": "19 customers out of 80 make 80% of revenue. Risk: losing one. Chance: the 61 other customers, only 20% today."
   },
   "validation": {
    "fr": "Chaque risque a un signal visible avant l'événement.",

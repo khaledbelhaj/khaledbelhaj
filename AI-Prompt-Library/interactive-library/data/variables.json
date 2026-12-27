@@ -1,0 +1,2666 @@
+{
+ "BUSINESS_CONTEXT": {
+  "fr": "Contexte métier",
+  "en": "Business context",
+  "example": {
+   "fr": "PME de distribution, 80 clients, 4 régions",
+   "en": "Distribution SME, 80 customers, 4 regions"
+  }
+ },
+ "CONSTRAINTS": {
+  "fr": "Contraintes",
+  "en": "Constraints",
+  "example": {
+   "fr": "Excel 2016 seulement, réponse avant vendredi",
+   "en": "Excel 2016 only, answer before Friday"
+  }
+ },
+ "ABSENCE_DATA": {
+  "fr": "Données d'absence anonymisées",
+  "en": "Anonymised absence data",
+  "example": {
+   "fr": "service;début;fin;motif",
+   "en": "department;start;end;reason"
+  }
+ },
+ "ACCESS_RULES": {
+  "fr": "Règles d'accès",
+  "en": "Access rules",
+  "example": {
+   "fr": "Chaque région ne voit que ses ventes",
+   "en": "Each region sees only its own sales"
+  }
+ },
+ "ACCOUNT_TYPES": {
+  "fr": "Comptes et leur type",
+  "en": "Accounts and their type",
+  "example": {
+   "fr": "512000 Banque = actif",
+   "en": "512000 Bank = asset"
+  }
+ },
+ "ACTION_DESCRIPTION": {
+  "fr": "Action menée ou prévue",
+  "en": "Action taken or planned",
+  "example": {
+   "fr": "Formation de l'agence de Sousse en mars",
+   "en": "Training of the Sousse branch in March"
+  }
+ },
+ "ACTIVITY_DEFINITION": {
+  "fr": "Définition de l'activité",
+  "en": "Definition of activity",
+  "example": {
+   "fr": "Au moins une commande sur 12 mois",
+   "en": "At least one order in 12 months"
+  }
+ },
+ "ACTIVITY_DRIVERS": {
+  "fr": "Facteurs d'activité",
+  "en": "Activity drivers",
+  "example": {
+   "fr": "Nombre de colis, heures ouvertes",
+   "en": "Number of parcels, opening hours"
+  }
+ },
+ "ACTUAL_DATA": {
+  "fr": "Données réalisées",
+  "en": "Actual data",
+  "example": {
+   "fr": "mois;centre;nature;montant",
+   "en": "month;centre;account;amount"
+  }
+ },
+ "ACTUAL_MEASURE": {
+  "fr": "Mesure du réalisé",
+  "en": "Actuals measure",
+  "example": {
+   "fr": "[Actual Amount]",
+   "en": "[Actual Amount]"
+  }
+ },
+ "AFFECTED_PEOPLE": {
+  "fr": "Personnes concernées",
+  "en": "People affected",
+  "example": {
+   "fr": "Usagers sans accès internet",
+   "en": "Users without internet access"
+  }
+ },
+ "AGEING_BANDS": {
+  "fr": "Tranches d'ancienneté",
+  "en": "Ageing bands",
+  "example": {
+   "fr": "0, 1-30, 31-60, 61-90, plus de 90 jours",
+   "en": "0, 1-30, 31-60, 61-90, over 90 days"
+  }
+ },
+ "AI_OUTPUT": {
+  "fr": "Réponse d'IA à examiner",
+  "en": "AI answer to review",
+  "example": {
+   "fr": "Coller la réponse complète",
+   "en": "Paste the full answer"
+  }
+ },
+ "AI_TOOL_LIST": {
+  "fr": "Outils d'IA visés",
+  "en": "Target AI tools",
+  "example": {
+   "fr": "ChatGPT, Claude, Copilot dans Excel",
+   "en": "ChatGPT, Claude, Copilot in Excel"
+  }
+ },
+ "ALLOCATION_KEYS": {
+  "fr": "Clés de répartition",
+  "en": "Allocation keys",
+  "example": {
+   "fr": "Effectif, surface, nombre de postes",
+   "en": "Headcount, floor area, workstations"
+  }
+ },
+ "ALLOWED_ACTIONS": {
+  "fr": "Actions autorisées",
+  "en": "Allowed actions",
+  "example": {
+   "fr": "Lire, préparer un brouillon. Jamais envoyer",
+   "en": "Read, prepare a draft. Never send"
+  }
+ },
+ "ANALYSIS_DIMENSION": {
+  "fr": "Axe d'analyse",
+  "en": "Analysis dimension",
+  "example": {
+   "fr": "Région",
+   "en": "Region"
+  }
+ },
+ "ANALYSIS_DOCUMENT": {
+  "fr": "Analyse à relire",
+  "en": "Analysis to review",
+  "example": {
+   "fr": "Rapport de ventes de mars",
+   "en": "March sales report"
+  }
+ },
+ "ANALYSIS_GOAL": {
+  "fr": "But de l'analyse",
+  "en": "Analysis goal",
+  "example": {
+   "fr": "Trouver les motifs d'insatisfaction",
+   "en": "Find reasons for dissatisfaction"
+  }
+ },
+ "ANALYSIS_RESULTS": {
+  "fr": "Résultats de l'analyse",
+  "en": "Analysis results",
+  "example": {
+   "fr": "Transporteur C : 9,3 % à l'heure dans le Sud",
+   "en": "Carrier C: 9.3% on time in the South"
+  }
+ },
+ "ANSWER_LIST": {
+  "fr": "Réponses à comparer",
+  "en": "Answers to compare",
+  "example": {
+   "fr": "Réponse A, réponse B, réponse C",
+   "en": "Answer A, answer B, answer C"
+  }
+ },
+ "API_DESCRIPTION": {
+  "fr": "Description de l'API",
+  "en": "API description",
+  "example": {
+   "fr": "GET /orders, réponse JSON, clé dans l'en-tête",
+   "en": "GET /orders, JSON response, key in header"
+  }
+ },
+ "APPROVAL_RULES": {
+  "fr": "Règles d'approbation",
+  "en": "Approval rules",
+  "example": {
+   "fr": "Jusqu'à 1 000 : responsable. Au-delà : direction",
+   "en": "Up to 1,000: manager. Above: management"
+  }
+ },
+ "APPROVED_TOOLS": {
+  "fr": "Outils approuvés",
+  "en": "Approved tools",
+  "example": {
+   "fr": "Copilot Chat avec compte professionnel",
+   "en": "Copilot Chat with a work account"
+  }
+ },
+ "ASSET_LIST": {
+  "fr": "Liste des immobilisations",
+  "en": "Fixed asset list",
+  "example": {
+   "fr": "bien;date;valeur;durée",
+   "en": "asset;date;value;life"
+  }
+ },
+ "ASSISTANT_MISSION": {
+  "fr": "Mission de l'assistant",
+  "en": "Assistant's mission",
+  "example": {
+   "fr": "Répondre aux questions sur les frais",
+   "en": "Answer questions about expenses"
+  }
+ },
+ "AUTOMATION_COST": {
+  "fr": "Coût de l'automatisation",
+  "en": "Automation cost",
+  "example": {
+   "fr": "3 jours de création, 1 heure par mois",
+   "en": "3 days to build, 1 hour a month"
+  }
+ },
+ "AVAILABLE_BUDGET": {
+  "fr": "Budget disponible",
+  "en": "Available budget",
+  "example": {
+   "fr": "18 000",
+   "en": "18 000"
+  }
+ },
+ "AVAILABLE_DATA": {
+  "fr": "Données disponibles",
+  "en": "Available data",
+  "example": {
+   "fr": "Ventes et tickets depuis 2023",
+   "en": "Sales and tickets since 2023"
+  }
+ },
+ "AVAILABLE_KPIS": {
+  "fr": "Indicateurs disponibles",
+  "en": "Available indicators",
+  "example": {
+   "fr": "Ventes, marge, délai de réponse",
+   "en": "Sales, margin, response time"
+  }
+ },
+ "AVAILABLE_TIME": {
+  "fr": "Temps disponible",
+  "en": "Available time",
+  "example": {
+   "fr": "3 heures par semaine",
+   "en": "3 hours a week"
+  }
+ },
+ "BALANCE_COLUMN": {
+  "fr": "Colonne de solde",
+  "en": "Balance column",
+  "example": {
+   "fr": "Solde_Fin_Jour",
+   "en": "End_Of_Day_Balance"
+  }
+ },
+ "BAND_RULES": {
+  "fr": "Règles de tranches",
+  "en": "Band rules",
+  "example": {
+   "fr": "Petit : moins de 500, moyen : 500 à 5 000",
+   "en": "Small: under 500, medium: 500 to 5,000"
+  }
+ },
+ "BANK_LINES": {
+  "fr": "Lignes du relevé bancaire",
+  "en": "Bank statement lines",
+  "example": {
+   "fr": "date;libellé;montant",
+   "en": "date;description;amount"
+  }
+ },
+ "BASE_CASE": {
+  "fr": "Scénario de base",
+  "en": "Base case",
+  "example": {
+   "fr": "Ventes 100 000, coûts 82 000",
+   "en": "Sales 100,000, costs 82,000"
+  }
+ },
+ "BASE_MEASURE": {
+  "fr": "Mesure de base",
+  "en": "Base measure",
+  "example": {
+   "fr": "[Net Sales]",
+   "en": "[Net Sales]"
+  }
+ },
+ "BOARD_TOPICS": {
+  "fr": "Sujets du conseil",
+  "en": "Board topics",
+  "example": {
+   "fr": "Trésorerie, financement du stock, recrutement",
+   "en": "Cash, inventory funding, hiring"
+  }
+ },
+ "BOUNDARY_RULE": {
+  "fr": "Règle aux bornes",
+  "en": "Boundary rule",
+  "example": {
+   "fr": "La borne haute appartient à la tranche suivante",
+   "en": "The upper bound belongs to the next band"
+  }
+ },
+ "BRAND_COLORS": {
+  "fr": "Couleurs de marque",
+  "en": "Brand colours",
+  "example": {
+   "fr": "#071426, #D4AF37",
+   "en": "#071426, #D4AF37"
+  }
+ },
+ "BUDGET_DATA": {
+  "fr": "Données de budget",
+  "en": "Budget data",
+  "example": {
+   "fr": "mois;centre;nature;montant",
+   "en": "month;centre;account;amount"
+  }
+ },
+ "BUDGET_MEASURE": {
+  "fr": "Mesure du budget",
+  "en": "Budget measure",
+  "example": {
+   "fr": "[Budget Amount]",
+   "en": "[Budget Amount]"
+  }
+ },
+ "BUDGET_REQUEST": {
+  "fr": "Demande budgétaire",
+  "en": "Budget request",
+  "example": {
+   "fr": "Publicité : 80 000, +12 %",
+   "en": "Advertising: 80,000, +12%"
+  }
+ },
+ "BUSINESS_QUESTIONS": {
+  "fr": "Questions métier",
+  "en": "Business questions",
+  "example": {
+   "fr": "Quelle région recule et pourquoi ?",
+   "en": "Which region is declining and why?"
+  }
+ },
+ "BUSINESS_REQUEST": {
+  "fr": "Demande métier",
+  "en": "Business request",
+  "example": {
+   "fr": "Ventes par région, retours déduits, année 2025",
+   "en": "Sales by region, returns deducted, year 2025"
+  }
+ },
+ "BUSINESS_RULES": {
+  "fr": "Règles métier",
+  "en": "Business rules",
+  "example": {
+   "fr": "Un retour a une quantité négative",
+   "en": "A return has a negative quantity"
+  }
+ },
+ "CALCULATION_LIST": {
+  "fr": "Calculs à réaliser",
+  "en": "Calculations to perform",
+  "example": {
+   "fr": "Cumul annuel, évolution, moyenne mobile",
+   "en": "Year to date, growth, moving average"
+  }
+ },
+ "CAMPAIGN_DATA": {
+  "fr": "Données de campagne",
+  "en": "Campaign data",
+  "example": {
+   "fr": "dépense;contacts;ventes",
+   "en": "spend;leads;sales"
+  }
+ },
+ "CAMPAIGN_GOAL": {
+  "fr": "Objectif de la campagne",
+  "en": "Campaign goal",
+  "example": {
+   "fr": "20 nouveaux clients rentables",
+   "en": "20 new profitable customers"
+  }
+ },
+ "CASH_FLOWS": {
+  "fr": "Flux de trésorerie",
+  "en": "Cash flows",
+  "example": {
+   "fr": "-50 000 ; 15 000 par an pendant 5 ans",
+   "en": "-50,000; 15,000 a year for 5 years"
+  }
+ },
+ "CASH_INFLOWS": {
+  "fr": "Encaissements prévus",
+  "en": "Expected receipts",
+  "example": {
+   "fr": "Semaine 3 : C007, 21 480",
+   "en": "Week 3: C007, 21,480"
+  }
+ },
+ "CASH_OUTFLOWS": {
+  "fr": "Décaissements prévus",
+  "en": "Expected payments",
+  "example": {
+   "fr": "Salaires le 28, loyer le 5",
+   "en": "Payroll on the 28th, rent on the 5th"
+  }
+ },
+ "CATEGORY_LIST": {
+  "fr": "Liste des catégories",
+  "en": "Category list",
+  "example": {
+   "fr": "Facturation, livraison, technique, autre",
+   "en": "Billing, delivery, technical, other"
+  }
+ },
+ "CHANGE_DESCRIPTION": {
+  "fr": "Changement prévu",
+  "en": "Planned change",
+  "example": {
+   "fr": "Le fichier Excel est remplacé par un rapport",
+   "en": "The Excel file is replaced by a report"
+  }
+ },
+ "CHANGE_EXAMPLES": {
+  "fr": "Exemples de changements",
+  "en": "Change examples",
+  "example": {
+   "fr": "Colonne « Client » devenue « Nom client »",
+   "en": "Column \"Customer\" became \"Customer name\""
+  }
+ },
+ "CHANGE_REQUEST": {
+  "fr": "Changement demandé",
+  "en": "Change requested",
+  "example": {
+   "fr": "Remplacer Mktg par Marketing",
+   "en": "Replace Mktg with Marketing"
+  }
+ },
+ "CLAIM": {
+  "fr": "Affirmation à vérifier",
+  "en": "Claim to check",
+  "example": {
+   "fr": "80 % des projets de données échouent",
+   "en": "80% of data projects fail"
+  }
+ },
+ "CLASS_THRESHOLDS": {
+  "fr": "Seuils des classes",
+  "en": "Class thresholds",
+  "example": {
+   "fr": "A jusqu'à 80 %, B jusqu'à 95 %",
+   "en": "A up to 80%, B up to 95%"
+  }
+ },
+ "CLOSING_DATE": {
+  "fr": "Date de clôture",
+  "en": "Closing date",
+  "example": {
+   "fr": "2025-12-31",
+   "en": "2025-12-31"
+  }
+ },
+ "COHORT_GRAIN": {
+  "fr": "Maille des cohortes",
+  "en": "Cohort grain",
+  "example": {
+   "fr": "Mois de première commande",
+   "en": "Month of first order"
+  }
+ },
+ "COLUMN_LIST": {
+  "fr": "Liste des colonnes",
+  "en": "Column list",
+  "example": {
+   "fr": "matricule, service, âge, ville",
+   "en": "number, department, age, city"
+  }
+ },
+ "COLUMN_PROFILE": {
+  "fr": "Profil des colonnes",
+  "en": "Column profile",
+  "example": {
+   "fr": "Ville : 12 valeurs, 2 % de vides",
+   "en": "City: 12 values, 2% blank"
+  }
+ },
+ "COLUMN_STATS": {
+  "fr": "Statistiques des colonnes",
+  "en": "Column statistics",
+  "example": {
+   "fr": "OrderDateTime : 2,1 M de valeurs, 38 % du modèle",
+   "en": "OrderDateTime: 2.1M values, 38% of model"
+  }
+ },
+ "COLUMN_VALUES": {
+  "fr": "Valeurs de la colonne",
+  "en": "Column values",
+  "example": {
+   "fr": "Tunis, tunis, TUNIS, Tunis (espace)",
+   "en": "Tunis, tunis, TUNIS, Tunis (space)"
+  }
+ },
+ "COMMENT_LIST": {
+  "fr": "Commentaires à analyser",
+  "en": "Comments to analyse",
+  "example": {
+   "fr": "Coller 100 commentaires sans nom",
+   "en": "Paste 100 comments without names"
+  }
+ },
+ "COMMISSION_RULES": {
+  "fr": "Règles de commission",
+  "en": "Commission rules",
+  "example": {
+   "fr": "2 % jusqu'à 50 000, 3 % au-delà",
+   "en": "2% up to 50,000, 3% beyond"
+  }
+ },
+ "COMPARISON_CRITERIA": {
+  "fr": "Critères de comparaison",
+  "en": "Comparison criteria",
+  "example": {
+   "fr": "Prix, délai, qualité",
+   "en": "Price, lead time, quality"
+  }
+ },
+ "COMPETITOR_LIST": {
+  "fr": "Concurrents",
+  "en": "Competitors",
+  "example": {
+   "fr": "Cinq cabinets de conseil de la région",
+   "en": "Five consulting firms in the region"
+  }
+ },
+ "CONCEPT": {
+  "fr": "Notion à expliquer",
+  "en": "Concept to explain",
+  "example": {
+   "fr": "Contexte de filtre",
+   "en": "Filter context"
+  }
+ },
+ "CONDITIONAL_RULES": {
+  "fr": "Conditions à appliquer",
+  "en": "Conditions to apply",
+  "example": {
+   "fr": "Remise si quantité ≥ 100 et client Pro",
+   "en": "Discount if quantity ≥ 100 and Pro customer"
+  }
+ },
+ "CONTROL_POINTS": {
+  "fr": "Points de contrôle",
+  "en": "Control points",
+  "example": {
+   "fr": "Total égal à la comptabilité",
+   "en": "Total equal to accounting"
+  }
+ },
+ "CONVERSION_RULE": {
+  "fr": "Règle de conversion",
+  "en": "Conversion rule",
+  "example": {
+   "fr": "Taux moyen du mois",
+   "en": "Average monthly rate"
+  }
+ },
+ "COST_STRUCTURE": {
+  "fr": "Structure des coûts",
+  "en": "Cost structure",
+  "example": {
+   "fr": "Fixe 60 000, variable 25 par unité",
+   "en": "Fixed 60,000, variable 25 per unit"
+  }
+ },
+ "CURRENT_PRACTICES": {
+  "fr": "Pratiques actuelles",
+  "en": "Current practices",
+  "example": {
+   "fr": "Chacun garde sa version du fichier",
+   "en": "Everyone keeps their own file version"
+  }
+ },
+ "CUSTOMER_NEED": {
+  "fr": "Besoin du client",
+  "en": "Customer need",
+  "example": {
+   "fr": "Nous attendons les chiffres dix jours",
+   "en": "We wait ten days for the figures"
+  }
+ },
+ "CUSTOMER_PROFILE": {
+  "fr": "Profil du client",
+  "en": "Customer profile",
+  "example": {
+   "fr": "Distributeur, 14 commandes, client depuis 2024",
+   "en": "Distributor, 14 orders, customer since 2024"
+  }
+ },
+ "CV_TEXT": {
+  "fr": "CV sans coordonnées",
+  "en": "CV without contact details",
+  "example": {
+   "fr": "Coller le CV sans nom, adresse ni téléphone",
+   "en": "Paste the CV without name, address or phone"
+  }
+ },
+ "DATA_COLUMN": {
+  "fr": "Colonne étudiée",
+  "en": "Column studied",
+  "example": {
+   "fr": "unit_price",
+   "en": "unit_price"
+  }
+ },
+ "DATA_DESCRIPTION": {
+  "fr": "Description des données",
+  "en": "Data description",
+  "example": {
+   "fr": "3 000 commandes, 8 colonnes, 2024-2025",
+   "en": "3,000 orders, 8 columns, 2024-2025"
+  }
+ },
+ "DATA_VOLUME": {
+  "fr": "Volume de données",
+  "en": "Data volume",
+  "example": {
+   "fr": "2 millions de lignes, 300 par mois",
+   "en": "2 million rows, 300 a month"
+  }
+ },
+ "DATE_COLUMNS": {
+  "fr": "Colonnes de dates",
+  "en": "Date columns",
+  "example": {
+   "fr": "order_date, delivery_date",
+   "en": "order_date, delivery_date"
+  }
+ },
+ "DATE_RANGE": {
+  "fr": "Période",
+  "en": "Period",
+  "example": {
+   "fr": "1er janvier au 31 décembre 2025",
+   "en": "1 January to 31 December 2025"
+  }
+ },
+ "DATE_ROLES": {
+  "fr": "Rôles de dates",
+  "en": "Date roles",
+  "example": {
+   "fr": "Commande (active), livraison, facture",
+   "en": "Order (active), delivery, invoice"
+  }
+ },
+ "DATE_TABLE": {
+  "fr": "Table de dates",
+  "en": "Date table",
+  "example": {
+   "fr": "'Date'[Date]",
+   "en": "'Date'[Date]"
+  }
+ },
+ "DAX_MEASURE": {
+  "fr": "Mesure DAX",
+  "en": "DAX measure",
+  "example": {
+   "fr": "Margin % = DIVIDE ( [Margin], [Net Sales] )",
+   "en": "Margin % = DIVIDE ( [Margin], [Net Sales] )"
+  }
+ },
+ "DECISION_CRITERIA": {
+  "fr": "Critères de décision",
+  "en": "Decision criteria",
+  "example": {
+   "fr": "Coût 40 %, délai 30 %, risque 30 %",
+   "en": "Cost 40%, time 30%, risk 30%"
+  }
+ },
+ "DECISION_LIST": {
+  "fr": "Décisions à éclairer",
+  "en": "Decisions to inform",
+  "example": {
+   "fr": "Recruter, changer de fournisseur",
+   "en": "Hire, change supplier"
+  }
+ },
+ "DECISION_MADE": {
+  "fr": "Décision prise",
+  "en": "Decision made",
+  "example": {
+   "fr": "Fermeture du site le 30 juin",
+   "en": "Site closing on 30 June"
+  }
+ },
+ "DECISION_NEEDED": {
+  "fr": "Décision attendue",
+  "en": "Decision needed",
+  "example": {
+   "fr": "Garder ou remplacer le fournisseur S09",
+   "en": "Keep or replace supplier S09"
+  }
+ },
+ "DEPARTMENT_NEEDS": {
+  "fr": "Besoins des services",
+  "en": "Department needs",
+  "example": {
+   "fr": "Ventes : détail client. Finance : total mensuel",
+   "en": "Sales: customer detail. Finance: monthly total"
+  }
+ },
+ "DEPRECIATION_RULES": {
+  "fr": "Règles d'amortissement",
+  "en": "Depreciation rules",
+  "example": {
+   "fr": "Linéaire, 5 ans, prorata en jours",
+   "en": "Straight line, 5 years, daily pro rata"
+  }
+ },
+ "DIMENSION_DESCRIPTION": {
+  "fr": "Description de la dimension",
+  "en": "Dimension description",
+  "example": {
+   "fr": "Client : une ligne par client, région qui change",
+   "en": "Customer: one row per customer, changing region"
+  }
+ },
+ "DIMENSION_LIST": {
+  "fr": "Dimensions",
+  "en": "Dimensions",
+  "example": {
+   "fr": "Date, client, produit",
+   "en": "Date, customer, product"
+  }
+ },
+ "DISCOUNT_RATE": {
+  "fr": "Taux d'actualisation",
+  "en": "Discount rate",
+  "example": {
+   "fr": "8 %",
+   "en": "8%"
+  }
+ },
+ "DOCUMENT": {
+  "fr": "Document",
+  "en": "Document",
+  "example": {
+   "fr": "Rapport annuel, 48 pages",
+   "en": "Annual report, 48 pages"
+  }
+ },
+ "DOCUMENT_A": {
+  "fr": "Document A",
+  "en": "Document A",
+  "example": {
+   "fr": "Contrat, version de mars",
+   "en": "Contract, March version"
+  }
+ },
+ "DOCUMENT_B": {
+  "fr": "Document B",
+  "en": "Document B",
+  "example": {
+   "fr": "Contrat, version de juin",
+   "en": "Contract, June version"
+  }
+ },
+ "DOCUMENT_DESCRIPTION": {
+  "fr": "Description du document",
+  "en": "Document description",
+  "example": {
+   "fr": "Tableau de 40 salariés avec salaire et service",
+   "en": "Table of 40 employees with pay and department"
+  }
+ },
+ "DOCUMENT_LIST": {
+  "fr": "Documents",
+  "en": "Documents",
+  "example": {
+   "fr": "Guide 2025.pdf, Note mars.docx",
+   "en": "Guide 2025.pdf, March note.docx"
+  }
+ },
+ "DRAFT_TEXT": {
+  "fr": "Brouillon",
+  "en": "Draft",
+  "example": {
+   "fr": "Coller le brouillon",
+   "en": "Paste the draft"
+  }
+ },
+ "ENVIRONMENTS": {
+  "fr": "Environnements",
+  "en": "Environments",
+  "example": {
+   "fr": "Développement, test, production",
+   "en": "Development, test, production"
+  }
+ },
+ "ERROR_MESSAGE": {
+  "fr": "Message d'erreur",
+  "en": "Error message",
+  "example": {
+   "fr": "DataFormat.Error : conversion en nombre impossible",
+   "en": "DataFormat.Error: We couldn't convert to Number"
+  }
+ },
+ "EVALUATION_CRITERIA": {
+  "fr": "Critères d'évaluation",
+  "en": "Evaluation criteria",
+  "example": {
+   "fr": "Exactitude, clarté, sources",
+   "en": "Accuracy, clarity, sources"
+  }
+ },
+ "EVIDENCE": {
+  "fr": "Faits et preuves",
+  "en": "Facts and evidence",
+  "example": {
+   "fr": "2 clients = 41 % du chiffre d'affaires",
+   "en": "2 customers = 41% of revenue"
+  }
+ },
+ "EXCEL_FORMULA": {
+  "fr": "Formule Excel",
+  "en": "Excel formula",
+  "example": {
+   "fr": "=SUMIFS(D:D,B:B,\"Sud\")",
+   "en": "=SUMIFS(D:D,B:B,\"South\")"
+  }
+ },
+ "EXCEL_FORMULAS": {
+  "fr": "Formules Excel",
+  "en": "Excel formulas",
+  "example": {
+   "fr": "=VLOOKUP(A2,Prix!A:C,3,FALSE)",
+   "en": "=VLOOKUP(A2,Prices!A:C,3,FALSE)"
+  }
+ },
+ "EXCEL_RESULTS": {
+  "fr": "Résultats Excel",
+  "en": "Excel results",
+  "example": {
+   "fr": "Ventes de mars : 268 410",
+   "en": "March sales: 268,410"
+  }
+ },
+ "EXCEL_VERSION": {
+  "fr": "Version et langue d'Excel",
+  "en": "Excel version and language",
+  "example": {
+   "fr": "Excel 2016, interface en français",
+   "en": "Excel 2016, English interface"
+  }
+ },
+ "EXCHANGE_RATE_TABLE": {
+  "fr": "Table des taux de change",
+  "en": "Exchange rate table",
+  "example": {
+   "fr": "date;devise;taux",
+   "en": "date;currency;rate"
+  }
+ },
+ "EXECUTION_PLAN": {
+  "fr": "Plan d'exécution",
+  "en": "Execution plan",
+  "example": {
+   "fr": "Coller le plan texte",
+   "en": "Paste the text plan"
+  }
+ },
+ "EXPECTED_BENEFITS": {
+  "fr": "Bénéfices attendus",
+  "en": "Expected benefits",
+  "example": {
+   "fr": "700 par mois, 12 heures gagnées",
+   "en": "700 a month, 12 hours saved"
+  }
+ },
+ "EXPECTED_FILES": {
+  "fr": "Fichiers attendus",
+  "en": "Expected files",
+  "example": {
+   "fr": "12 fichiers, un par agence, le 3 du mois",
+   "en": "12 files, one per branch, on the 3rd"
+  }
+ },
+ "EXPECTED_RESULT": {
+  "fr": "Résultat attendu",
+  "en": "Expected result",
+  "example": {
+   "fr": "Un tableau de 4 lignes, une par région",
+   "en": "A 4-row table, one per region"
+  }
+ },
+ "EXPERTISE_AREAS": {
+  "fr": "Domaines d'expertise",
+  "en": "Areas of expertise",
+  "example": {
+   "fr": "Power BI, contrôle de gestion",
+   "en": "Power BI, management control"
+  }
+ },
+ "EXPERT_PROFILE": {
+  "fr": "Profil de l'expert",
+  "en": "Expert profile",
+  "example": {
+   "fr": "Responsable de la consolidation, 15 ans de métier",
+   "en": "Head of consolidation, 15 years' experience"
+  }
+ },
+ "EXTERNAL_CONTENT_TYPES": {
+  "fr": "Contenus externes traités",
+  "en": "External content handled",
+  "example": {
+   "fr": "E-mails, factures PDF",
+   "en": "E-mails, PDF invoices"
+  }
+ },
+ "EXTRACTION_RULE": {
+  "fr": "Règle d'extraction",
+  "en": "Extraction rule",
+  "example": {
+   "fr": "Code entre le premier et le second tiret",
+   "en": "Code between the first and second dash"
+  }
+ },
+ "FACT_A": {
+  "fr": "Table de faits A",
+  "en": "Fact table A",
+  "example": {
+   "fr": "Ventes, par jour et client",
+   "en": "Sales, by day and customer"
+  }
+ },
+ "FACT_B": {
+  "fr": "Table de faits B",
+  "en": "Fact table B",
+  "example": {
+   "fr": "Budget, par mois et région",
+   "en": "Budget, by month and region"
+  }
+ },
+ "FIGURE_A": {
+  "fr": "Chiffre A",
+  "en": "Figure A",
+  "example": {
+   "fr": "3 213 201 (Excel)",
+   "en": "3,213,201 (Excel)"
+  }
+ },
+ "FIGURE_B": {
+  "fr": "Chiffre B",
+  "en": "Figure B",
+  "example": {
+   "fr": "3 208 524 (Power BI)",
+   "en": "3,208,524 (Power BI)"
+  }
+ },
+ "FILE_VARIATIONS": {
+  "fr": "Variantes de fichiers",
+  "en": "File variations",
+  "example": {
+   "fr": "Deux agences ajoutent une colonne « Note »",
+   "en": "Two branches add a \"Note\" column"
+  }
+ },
+ "FILTER_CRITERIA": {
+  "fr": "Critères de filtre",
+  "en": "Filter criteria",
+  "example": {
+   "fr": "Région Sud, montant supérieur à 1 000",
+   "en": "South region, amount over 1,000"
+  }
+ },
+ "FINANCIAL_STATEMENTS": {
+  "fr": "États financiers",
+  "en": "Financial statements",
+  "example": {
+   "fr": "Bilan et résultat 2024 et 2025",
+   "en": "2024 and 2025 balance sheet and income statement"
+  }
+ },
+ "FISCAL_YEAR_END": {
+  "fr": "Fin d'exercice",
+  "en": "Fiscal year end",
+  "example": {
+   "fr": "30 juin",
+   "en": "30 June"
+  }
+ },
+ "FLOW_LIST": {
+  "fr": "Liste des flux",
+  "en": "Flow list",
+  "example": {
+   "fr": "nom;propriétaire;fréquence;dernier échec",
+   "en": "name;owner;frequency;last failure"
+  }
+ },
+ "FOLDER_SOURCE": {
+  "fr": "Dossier source",
+  "en": "Source folder",
+  "example": {
+   "fr": "SharePoint, dossier Ventes/Entrant",
+   "en": "SharePoint, folder Sales/Inbox"
+  }
+ },
+ "FONT_NAME": {
+  "fr": "Police",
+  "en": "Font",
+  "example": {
+   "fr": "Segoe UI",
+   "en": "Segoe UI"
+  }
+ },
+ "FORECAST_HORIZON": {
+  "fr": "Horizon de prévision",
+  "en": "Forecast horizon",
+  "example": {
+   "fr": "3 mois",
+   "en": "3 months"
+  }
+ },
+ "FORECAST_VALUES": {
+  "fr": "Valeurs prévues",
+  "en": "Forecast values",
+  "example": {
+   "fr": "Avril 5 200, mai 4 900",
+   "en": "April 5,200, May 4,900"
+  }
+ },
+ "FRESHNESS_NEED": {
+  "fr": "Fraîcheur attendue",
+  "en": "Required freshness",
+  "example": {
+   "fr": "Données de la veille à 8 h",
+   "en": "Previous day's data at 8 am"
+  }
+ },
+ "GLOSSARY": {
+  "fr": "Glossaire",
+  "en": "Glossary",
+  "example": {
+   "fr": "réalisé = actual ; écart = variance",
+   "en": "actual = réalisé; variance = écart"
+  }
+ },
+ "HEADCOUNT_DATA": {
+  "fr": "Données d'effectif anonymisées",
+  "en": "Anonymised headcount data",
+  "example": {
+   "fr": "service;contrat;entrée;départ",
+   "en": "department;contract;hire;leave"
+  }
+ },
+ "HEADER_STRUCTURE": {
+  "fr": "Structure des en-têtes",
+  "en": "Header structure",
+  "example": {
+   "fr": "Ligne 1 : trimestre, ligne 2 : mois",
+   "en": "Row 1: quarter, row 2: month"
+  }
+ },
+ "HIERARCHY_ROWS": {
+  "fr": "Lignes de la hiérarchie",
+  "en": "Hierarchy rows",
+  "example": {
+   "fr": "id;parent;nom",
+   "en": "id;parent;name"
+  }
+ },
+ "HOLIDAY_LIST": {
+  "fr": "Jours fériés",
+  "en": "Public holidays",
+  "example": {
+   "fr": "2026-01-01, 2026-01-14, 2026-03-20",
+   "en": "2026-01-01, 2026-01-14, 2026-03-20"
+  }
+ },
+ "INACTIVITY_RULE": {
+  "fr": "Règle d'inactivité",
+  "en": "Inactivity rule",
+  "example": {
+   "fr": "Aucun mouvement depuis 180 jours",
+   "en": "No movement for 180 days"
+  }
+ },
+ "INCIDENT_DESCRIPTION": {
+  "fr": "Description de l'incident",
+  "en": "Incident description",
+  "example": {
+   "fr": "Fichier client collé à 10 h dans un outil public",
+   "en": "Customer file pasted at 10 am into a public tool"
+  }
+ },
+ "INITIATIVE_LIST": {
+  "fr": "Liste des initiatives",
+  "en": "Initiative list",
+  "example": {
+   "fr": "Nouveau site, refonte des prix, formation",
+   "en": "New site, price redesign, training"
+  }
+ },
+ "INPUT_FIELDS": {
+  "fr": "Champs de saisie",
+  "en": "Input fields",
+  "example": {
+   "fr": "Date, montant, motif",
+   "en": "Date, amount, reason"
+  }
+ },
+ "INVOICE_LINES": {
+  "fr": "Lignes de factures",
+  "en": "Invoice lines",
+  "example": {
+   "fr": "numéro;tiers;date;échéance;montant;payé",
+   "en": "number;party;date;due;amount;paid"
+  }
+ },
+ "ITEM_LIST": {
+  "fr": "Liste des articles",
+  "en": "Item list",
+  "example": {
+   "fr": "article;famille;coût;délai",
+   "en": "item;family;cost;lead time"
+  }
+ },
+ "JOB_DESCRIPTION": {
+  "fr": "Description du poste",
+  "en": "Job description",
+  "example": {
+   "fr": "Analyste de données, équipe de 4",
+   "en": "Data analyst, team of 4"
+  }
+ },
+ "JOIN_KEYS": {
+  "fr": "Clés de rapprochement",
+  "en": "Matching keys",
+  "example": {
+   "fr": "Numéro de facture + date",
+   "en": "Invoice number + date"
+  }
+ },
+ "JOURNAL_LINES": {
+  "fr": "Lignes du journal",
+  "en": "Journal lines",
+  "example": {
+   "fr": "écriture;date;compte;débit;crédit",
+   "en": "entry;date;account;debit;credit"
+  }
+ },
+ "JSON_SAMPLE": {
+  "fr": "Extrait JSON",
+  "en": "JSON sample",
+  "example": {
+   "fr": "{\"id\":1,\"lines\":[{\"sku\":\"A\",\"qty\":2}]}",
+   "en": "{\"id\":1,\"lines\":[{\"sku\":\"A\",\"qty\":2}]}"
+  }
+ },
+ "KEEP_RULE": {
+  "fr": "Règle de conservation",
+  "en": "Keep rule",
+  "example": {
+   "fr": "Garder la ligne la plus récente",
+   "en": "Keep the latest row"
+  }
+ },
+ "KEY_OUTPUTS": {
+  "fr": "Résultats essentiels",
+  "en": "Key outputs",
+  "example": {
+   "fr": "Marge totale, trésorerie finale",
+   "en": "Total margin, closing cash"
+  }
+ },
+ "KNOWLEDGE_SOURCES": {
+  "fr": "Sources de connaissance",
+  "en": "Knowledge sources",
+  "example": {
+   "fr": "Guide RH 2026, notes signées",
+   "en": "HR guide 2026, signed notes"
+  }
+ },
+ "KNOWN_EVENTS": {
+  "fr": "Événements connus",
+  "en": "Known events",
+  "example": {
+   "fr": "Fermeture d'une semaine en août",
+   "en": "One-week closure in August"
+  }
+ },
+ "KNOWN_FACTS": {
+  "fr": "Faits établis",
+  "en": "Established facts",
+  "example": {
+   "fr": "27 commandes, une livrée à l'heure",
+   "en": "27 orders, one delivered on time"
+  }
+ },
+ "KNOWN_ISSUES": {
+  "fr": "Problèmes connus",
+  "en": "Known issues",
+  "example": {
+   "fr": "Fichier de septembre souvent en retard",
+   "en": "September file often late"
+  }
+ },
+ "KPI_DEFINITION": {
+  "fr": "Définition de l'indicateur",
+  "en": "Indicator definition",
+  "example": {
+   "fr": "Livraisons à l'heure ÷ livraisons totales",
+   "en": "On-time deliveries ÷ total deliveries"
+  }
+ },
+ "KPI_LIST": {
+  "fr": "Liste d'indicateurs",
+  "en": "Indicator list",
+  "example": {
+   "fr": "Ventes nettes, marge, clients actifs",
+   "en": "Net sales, margin, active customers"
+  }
+ },
+ "KPI_VALUES": {
+  "fr": "Valeurs des indicateurs",
+  "en": "Indicator values",
+  "example": {
+   "fr": "Ventes 3 208 524 ; marge 38,1 %",
+   "en": "Sales 3,208,524; margin 38.1%"
+  }
+ },
+ "LAST_DATA_DATE": {
+  "fr": "Dernière date de données",
+  "en": "Last data date",
+  "example": {
+   "fr": "2025-09-30",
+   "en": "2025-09-30"
+  }
+ },
+ "LATE_CHANGES_RULE": {
+  "fr": "Règle des modifications tardives",
+  "en": "Late change rule",
+  "example": {
+   "fr": "Une vente peut changer pendant 10 jours",
+   "en": "A sale can change for 10 days"
+  }
+ },
+ "LEAD_TIME_DATA": {
+  "fr": "Délais d'approvisionnement",
+  "en": "Lead time data",
+  "example": {
+   "fr": "30 jours, écart type de 9",
+   "en": "30 days, standard deviation 9"
+  }
+ },
+ "LEARNER_PROFILE": {
+  "fr": "Profil des participants",
+  "en": "Learner profile",
+  "example": {
+   "fr": "12 comptables, niveau Excel moyen",
+   "en": "12 accountants, intermediate Excel"
+  }
+ },
+ "LEARNER_WORK": {
+  "fr": "Travail de l'apprenant",
+  "en": "Learner's work",
+  "example": {
+   "fr": "Coller la réponse sans le nom",
+   "en": "Paste the answer without the name"
+  }
+ },
+ "LEARNING_GOAL": {
+  "fr": "But d'apprentissage",
+  "en": "Learning goal",
+  "example": {
+   "fr": "Créer un rapport Power BI seul",
+   "en": "Build a Power BI report alone"
+  }
+ },
+ "LEARNING_OBJECTIVES": {
+  "fr": "Objectifs pédagogiques",
+  "en": "Learning objectives",
+  "example": {
+   "fr": "Construire un tableau croisé en 10 minutes",
+   "en": "Build a pivot table in 10 minutes"
+  }
+ },
+ "LEAVER_DATA": {
+  "fr": "Données de départ anonymisées",
+  "en": "Anonymised leaver data",
+  "example": {
+   "fr": "service;ancienneté;motif",
+   "en": "department;tenure;reason"
+  }
+ },
+ "LEAVE_RULES": {
+  "fr": "Règles de congés",
+  "en": "Leave rules",
+  "example": {
+   "fr": "2 jours par mois travaillé",
+   "en": "2 days per month worked"
+  }
+ },
+ "LEDGER_LINES": {
+  "fr": "Lignes du grand livre",
+  "en": "Ledger lines",
+  "example": {
+   "fr": "date;référence;montant",
+   "en": "date;reference;amount"
+  }
+ },
+ "LEGAL_REFERENCES": {
+  "fr": "Références juridiques fournies",
+  "en": "Legal references supplied",
+  "example": {
+   "fr": "Texte officiel fourni en pièce jointe",
+   "en": "Official text supplied as attachment"
+  }
+ },
+ "LICENSING_CONTEXT": {
+  "fr": "Licences disponibles",
+  "en": "Available licences",
+  "example": {
+   "fr": "12 licences Pro, aucune capacité",
+   "en": "12 Pro licences, no capacity"
+  }
+ },
+ "LIST_A": {
+  "fr": "Liste A",
+  "en": "List A",
+  "example": {
+   "fr": "Clients du logiciel de vente",
+   "en": "Customers from the sales system"
+  }
+ },
+ "LIST_B": {
+  "fr": "Liste B",
+  "en": "List B",
+  "example": {
+   "fr": "Clients de la comptabilité",
+   "en": "Customers from accounting"
+  }
+ },
+ "LOAN_TERMS": {
+  "fr": "Conditions du prêt",
+  "en": "Loan terms",
+  "example": {
+   "fr": "100 000, 6 %, 60 mois",
+   "en": "100,000, 6%, 60 months"
+  }
+ },
+ "LOOKUP_NEED": {
+  "fr": "Recherche à effectuer",
+  "en": "Lookup needed",
+  "example": {
+   "fr": "Prix selon le code article et la date",
+   "en": "Price by item code and date"
+  }
+ },
+ "LOSS_HISTORY": {
+  "fr": "Historique des pertes",
+  "en": "Loss history",
+  "example": {
+   "fr": "61-90 jours : 20 % perdus sur 3 ans",
+   "en": "61-90 days: 20% lost over 3 years"
+  }
+ },
+ "MAIN_IDEA": {
+  "fr": "Idée principale",
+  "en": "Main idea",
+  "example": {
+   "fr": "Un total juste peut cacher deux erreurs",
+   "en": "A correct total can hide two errors"
+  }
+ },
+ "MANUAL_STEPS": {
+  "fr": "Étapes manuelles",
+  "en": "Manual steps",
+  "example": {
+   "fr": "Copier 12 fichiers, corriger les dates",
+   "en": "Copy 12 files, fix the dates"
+  }
+ },
+ "MANY_TO_MANY_CASE": {
+  "fr": "Cas plusieurs à plusieurs",
+  "en": "Many-to-many case",
+  "example": {
+   "fr": "Un client a plusieurs vendeurs",
+   "en": "A customer has several salespeople"
+  }
+ },
+ "MAPPING_RULES": {
+  "fr": "Règles de correspondance",
+  "en": "Mapping rules",
+  "example": {
+   "fr": "607000 et 608000 = Achats",
+   "en": "607000 and 608000 = Purchases"
+  }
+ },
+ "MARKET_FACTS": {
+  "fr": "Faits de marché sourcés",
+  "en": "Sourced market facts",
+  "example": {
+   "fr": "Étude officielle 2025, page 14",
+   "en": "2025 official study, page 14"
+  }
+ },
+ "MATERIALITY": {
+  "fr": "Seuil de signification",
+  "en": "Materiality",
+  "example": {
+   "fr": "5 000 ou 5 %",
+   "en": "5,000 or 5%"
+  }
+ },
+ "MATRIX_VALUES": {
+  "fr": "Valeurs de la matrice",
+  "en": "Matrix values",
+  "example": {
+   "fr": "Ventes par région et par mois",
+   "en": "Sales by region and month"
+  }
+ },
+ "MAX_DEPTH": {
+  "fr": "Profondeur maximale",
+  "en": "Maximum depth",
+  "example": {
+   "fr": "10",
+   "en": "10"
+  }
+ },
+ "MEASURE_LIST": {
+  "fr": "Liste des mesures",
+  "en": "Measure list",
+  "example": {
+   "fr": "[Net Sales], [Cost], [Margin %]",
+   "en": "[Net Sales], [Cost], [Margin %]"
+  }
+ },
+ "MEETING_DESCRIPTION": {
+  "fr": "Description de la réunion",
+  "en": "Meeting description",
+  "example": {
+   "fr": "Revue fournisseur, mardi 14 h, 30 minutes",
+   "en": "Supplier review, Tuesday 2 pm, 30 minutes"
+  }
+ },
+ "MEETING_NOTES": {
+  "fr": "Notes de réunion",
+  "en": "Meeting notes",
+  "example": {
+   "fr": "Coller les notes brutes",
+   "en": "Paste the rough notes"
+  }
+ },
+ "MISSING_DAYS_RULE": {
+  "fr": "Règle des jours manquants",
+  "en": "Missing days rule",
+  "example": {
+   "fr": "Reprendre le dernier taux connu",
+   "en": "Use the last known rate"
+  }
+ },
+ "MOCKUP_A": {
+  "fr": "Maquette A",
+  "en": "Mock-up A",
+  "example": {
+   "fr": "Trois cartes, une courbe, un tableau",
+   "en": "Three cards, one line chart, one table"
+  }
+ },
+ "MOCKUP_B": {
+  "fr": "Maquette B",
+  "en": "Mock-up B",
+  "example": {
+   "fr": "Une courbe large et deux barres",
+   "en": "One wide line chart and two bar charts"
+  }
+ },
+ "MODEL_SCHEMA": {
+  "fr": "Schéma du modèle",
+  "en": "Model schema",
+  "example": {
+   "fr": "Sales (*) → (1) Customer, Date, Product",
+   "en": "Sales (*) → (1) Customer, Date, Product"
+  }
+ },
+ "MONTHLY_SERIES": {
+  "fr": "Série mensuelle",
+  "en": "Monthly series",
+  "example": {
+   "fr": "2024-01 ; 210 400",
+   "en": "2024-01; 210,400"
+  }
+ },
+ "M_QUERY": {
+  "fr": "Requête M",
+  "en": "M query",
+  "example": {
+   "fr": "let Source = Csv.Document(...) in Source",
+   "en": "let Source = Csv.Document(...) in Source"
+  }
+ },
+ "NAMING_RULES": {
+  "fr": "Règles de nommage",
+  "en": "Naming rules",
+  "example": {
+   "fr": "Ventes_AAAA-MM_SITE.xlsx",
+   "en": "Sales_YYYY-MM_SITE.xlsx"
+  }
+ },
+ "NEGOTIATION_LIMITS": {
+  "fr": "Limites de négociation",
+  "en": "Negotiation limits",
+  "example": {
+   "fr": "Remise de 10 % au plus",
+   "en": "Discount of 10% at most"
+  }
+ },
+ "NEXT_STEP": {
+  "fr": "Utilisation suivante",
+  "en": "Next step",
+  "example": {
+   "fr": "Coller le résultat dans Excel",
+   "en": "Paste the result into Excel"
+  }
+ },
+ "OBJECTION_TEXT": {
+  "fr": "Objection entendue",
+  "en": "Objection heard",
+  "example": {
+   "fr": "C'est trop cher",
+   "en": "It is too expensive"
+  }
+ },
+ "OBSERVED_FACTS": {
+  "fr": "Faits observés",
+  "en": "Observed facts",
+  "example": {
+   "fr": "En mars, rapport repris en deux jours",
+   "en": "In March, report taken over in two days"
+  }
+ },
+ "OFFER_DESCRIPTION": {
+  "fr": "Description de l'offre",
+  "en": "Offer description",
+  "example": {
+   "fr": "Rapport actualisé chaque nuit, 2 formations",
+   "en": "Report refreshed nightly, 2 training sessions"
+  }
+ },
+ "OFFER_TABLE": {
+  "fr": "Tableau des offres",
+  "en": "Offer table",
+  "example": {
+   "fr": "fournisseur;prix;délai;qualité;conforme",
+   "en": "supplier;price;lead time;quality;compliant"
+  }
+ },
+ "OPENING_BALANCE": {
+  "fr": "Solde d'ouverture",
+  "en": "Opening balance",
+  "example": {
+   "fr": "248 250",
+   "en": "248,250"
+  }
+ },
+ "OPENING_STOCK": {
+  "fr": "Stock d'ouverture",
+  "en": "Opening stock",
+  "example": {
+   "fr": "article;quantité",
+   "en": "item;quantity"
+  }
+ },
+ "OPTIMIZATION_GOAL": {
+  "fr": "Objectif d'optimisation",
+  "en": "Optimisation goal",
+  "example": {
+   "fr": "Coût minimal, 40 heures maximum",
+   "en": "Minimum cost, 40 hours maximum"
+  }
+ },
+ "OPTION_LIST": {
+  "fr": "Options envisagées",
+  "en": "Options considered",
+  "example": {
+   "fr": "Louer, acheter, attendre",
+   "en": "Rent, buy, wait"
+  }
+ },
+ "ORGANIZATION_CONTEXT": {
+  "fr": "Contexte de l'organisation",
+  "en": "Organisation context",
+  "example": {
+   "fr": "160 personnes, trois sites",
+   "en": "160 people, three sites"
+  }
+ },
+ "ORIGINAL_PROMPT": {
+  "fr": "Prompt d'origine",
+  "en": "Original prompt",
+  "example": {
+   "fr": "Analyse mes ventes",
+   "en": "Analyse my sales"
+  }
+ },
+ "ORPHAN_KEYS": {
+  "fr": "Clés orphelines",
+  "en": "Orphan keys",
+  "example": {
+   "fr": "C081, C092",
+   "en": "C081, C092"
+  }
+ },
+ "OUTPUT_SCHEMA": {
+  "fr": "Schéma de sortie",
+  "en": "Output schema",
+  "example": {
+   "fr": "numéro, date, total HT, taxe, total",
+   "en": "number, date, net, tax, total"
+  }
+ },
+ "OVERDUE_LINES": {
+  "fr": "Factures en retard",
+  "en": "Overdue invoices",
+  "example": {
+   "fr": "2025-118 ; C007 ; 38 jours ; 7 400",
+   "en": "2025-118; C007; 38 days; 7,400"
+  }
+ },
+ "PAGE_LIST": {
+  "fr": "Liste des pages",
+  "en": "Page list",
+  "example": {
+   "fr": "Synthèse, Clients, Produits",
+   "en": "Summary, Customers, Products"
+  }
+ },
+ "PAGE_SIZE": {
+  "fr": "Taille de page",
+  "en": "Page size",
+  "example": {
+   "fr": "1280 × 720",
+   "en": "1280 × 720"
+  }
+ },
+ "PAGINATION_RULE": {
+  "fr": "Règle de pagination",
+  "en": "Pagination rule",
+  "example": {
+   "fr": "Paramètre page, 100 lignes, arrêt si vide",
+   "en": "page parameter, 100 rows, stop when empty"
+  }
+ },
+ "PARTICIPANTS": {
+  "fr": "Participants (rôles)",
+  "en": "Participants (roles)",
+  "example": {
+   "fr": "Acheteur, responsable logistique",
+   "en": "Buyer, logistics manager"
+  }
+ },
+ "PAST_COMMITMENTS": {
+  "fr": "Engagements précédents",
+  "en": "Past commitments",
+  "example": {
+   "fr": "80 % à l'heure en juin",
+   "en": "80% on time in June"
+  }
+ },
+ "PAST_ERRORS": {
+  "fr": "Erreurs passées",
+  "en": "Past errors",
+  "example": {
+   "fr": "Taux saisi en 19 au lieu de 0,19",
+   "en": "Rate typed as 19 instead of 0.19"
+  }
+ },
+ "PAY_BANDS_DATA": {
+  "fr": "Données salariales agrégées",
+  "en": "Aggregated pay data",
+  "example": {
+   "fr": "niveau;groupe;médiane;effectif",
+   "en": "level;group;median;count"
+  }
+ },
+ "PAY_RANGE": {
+  "fr": "Fourchette de rémunération",
+  "en": "Pay range",
+  "example": {
+   "fr": "À compléter avec la fourchette validée",
+   "en": "To be completed with the approved range"
+  }
+ },
+ "PDF_DESCRIPTION": {
+  "fr": "Description du PDF",
+  "en": "PDF description",
+  "example": {
+   "fr": "12 pages, un tableau par page",
+   "en": "12 pages, one table per page"
+  }
+ },
+ "PERFORMANCE_EXPORT": {
+  "fr": "Export de l'analyseur",
+  "en": "Performance export",
+  "example": {
+   "fr": "Visuel ventes : DAX 1 840 ms, rendu 210 ms",
+   "en": "Sales visual: DAX 1,840 ms, render 210 ms"
+  }
+ },
+ "PERIOD_CURRENT": {
+  "fr": "Période étudiée",
+  "en": "Current period",
+  "example": {
+   "fr": "2025",
+   "en": "2025"
+  }
+ },
+ "PERIOD_REFERENCE": {
+  "fr": "Période de référence",
+  "en": "Reference period",
+  "example": {
+   "fr": "2024",
+   "en": "2024"
+  }
+ },
+ "PIPELINE_DATA": {
+  "fr": "Portefeuille d'opportunités",
+  "en": "Pipeline data",
+  "example": {
+   "fr": "affaire;étape;montant;date;dernier contact",
+   "en": "deal;stage;amount;date;last contact"
+  }
+ },
+ "PIVOT_DESCRIPTION": {
+  "fr": "Description du tableau croisé",
+  "en": "Pivot description",
+  "example": {
+   "fr": "Lignes : région, colonnes : mois, valeurs : somme",
+   "en": "Rows: region, columns: month, values: sum"
+  }
+ },
+ "POWERBI_RESULTS": {
+  "fr": "Résultats Power BI",
+  "en": "Power BI results",
+  "example": {
+   "fr": "Ventes de mars : 266 980",
+   "en": "March sales: 266,980"
+  }
+ },
+ "PRICE_ASSUMPTIONS": {
+  "fr": "Hypothèses de prix",
+  "en": "Price assumptions",
+  "example": {
+   "fr": "Prix 40, variation de 5 %",
+   "en": "Price 40, 5% variation"
+  }
+ },
+ "PRICING_ELEMENTS": {
+  "fr": "Éléments de prix",
+  "en": "Pricing elements",
+  "example": {
+   "fr": "Forfait de 6 000, deux échéances",
+   "en": "Fixed fee of 6,000, two instalments"
+  }
+ },
+ "PRINTED_TOTALS": {
+  "fr": "Totaux imprimés",
+  "en": "Printed totals",
+  "example": {
+   "fr": "Total page 3 : 48 210,50",
+   "en": "Page 3 total: 48,210.50"
+  }
+ },
+ "PRINT_FORMAT": {
+  "fr": "Format d'impression",
+  "en": "Print format",
+  "example": {
+   "fr": "A4 paysage, une page de large",
+   "en": "A4 landscape, one page wide"
+  }
+ },
+ "PROBLEM_DESCRIPTION": {
+  "fr": "Description du problème",
+  "en": "Problem description",
+  "example": {
+   "fr": "Le total est faux depuis lundi",
+   "en": "The total has been wrong since Monday"
+  }
+ },
+ "PROCESS_STEPS": {
+  "fr": "Étapes du processus",
+  "en": "Process steps",
+  "example": {
+   "fr": "Demande, contrôle, accord, paiement",
+   "en": "Request, check, approval, payment"
+  }
+ },
+ "PRODUCT_LIST": {
+  "fr": "Liste des produits",
+  "en": "Product list",
+  "example": {
+   "fr": "produit;catégorie;prix",
+   "en": "product;category;price"
+  }
+ },
+ "PROFESSIONAL_BACKGROUND": {
+  "fr": "Parcours professionnel",
+  "en": "Professional background",
+  "example": {
+   "fr": "10 ans en finance, 4 ans en données",
+   "en": "10 years in finance, 4 in data"
+  }
+ },
+ "PROJECT_BASELINE": {
+  "fr": "Référence du projet",
+  "en": "Project baseline",
+  "example": {
+   "fr": "7 livrables, fin le 12 mai, 18 000",
+   "en": "7 deliverables, end on 12 May, 18,000"
+  }
+ },
+ "PROJECT_IDEA": {
+  "fr": "Idée de projet",
+  "en": "Project idea",
+  "example": {
+   "fr": "Clôturer en 4 jours au lieu de 9",
+   "en": "Close in 4 days instead of 9"
+  }
+ },
+ "PROOF_POINTS": {
+  "fr": "Preuves disponibles",
+  "en": "Available evidence",
+  "example": {
+   "fr": "Trois rapports livrés, attestations jointes",
+   "en": "Three reports delivered, certificates attached"
+  }
+ },
+ "QUESTION_COUNT": {
+  "fr": "Nombre de questions",
+  "en": "Number of questions",
+  "example": {
+   "fr": "10",
+   "en": "10"
+  }
+ },
+ "REAL_EXPERIENCE": {
+  "fr": "Expérience réelle",
+  "en": "Real experience",
+  "example": {
+   "fr": "Raconter les faits en cinq lignes",
+   "en": "Tell the facts in five lines"
+  }
+ },
+ "RECEIVED_MESSAGE": {
+  "fr": "Message reçu",
+  "en": "Message received",
+  "example": {
+   "fr": "Coller le message sans données personnelles",
+   "en": "Paste the message without personal data"
+  }
+ },
+ "REFERENCE_DATA": {
+  "fr": "Données de référence",
+  "en": "Reference data",
+  "example": {
+   "fr": "Extrait de 50 lignes vérifiées",
+   "en": "Extract of 50 verified rows"
+  }
+ },
+ "REFERENCE_LIST": {
+  "fr": "Liste de référence",
+  "en": "Reference list",
+  "example": {
+   "fr": "Tunis, Sfax, Sousse, Bizerte",
+   "en": "Tunis, Sfax, Sousse, Bizerte"
+  }
+ },
+ "REFERENCE_TOTALS": {
+  "fr": "Totaux de référence",
+  "en": "Reference totals",
+  "example": {
+   "fr": "Ventes 2025 : 3 208 524",
+   "en": "2025 sales: 3,208,524"
+  }
+ },
+ "REFRESH_HISTORY": {
+  "fr": "Historique d'exécution",
+  "en": "Run history",
+  "example": {
+   "fr": "10 exécutions, 2 échecs, 14 minutes en moyenne",
+   "en": "10 runs, 2 failures, 14 minutes on average"
+  }
+ },
+ "REFRESH_SETTINGS": {
+  "fr": "Réglages d'actualisation",
+  "en": "Refresh settings",
+  "example": {
+   "fr": "8 h et 14 h, passerelle standard",
+   "en": "8 am and 2 pm, standard gateway"
+  }
+ },
+ "RELATIONSHIP_LIST": {
+  "fr": "Liste des relations",
+  "en": "Relationship list",
+  "example": {
+   "fr": "Sales[customer_id] → Customer[customer_id]",
+   "en": "Sales[customer_id] → Customer[customer_id]"
+  }
+ },
+ "REORDER_RULES": {
+  "fr": "Règles de réapprovisionnement",
+  "en": "Reorder rules",
+  "example": {
+   "fr": "Commander sous 78, par lot de 50",
+   "en": "Order below 78, in lots of 50"
+  }
+ },
+ "REPEATED_LOGIC": {
+  "fr": "Logique répétée",
+  "en": "Repeated logic",
+  "example": {
+   "fr": "Même nettoyage de texte dans 9 requêtes",
+   "en": "Same text cleaning in 9 queries"
+  }
+ },
+ "REPORT_DESCRIPTION": {
+  "fr": "Description du rapport",
+  "en": "Report description",
+  "example": {
+   "fr": "Suivi mensuel des ventes, 3 pages",
+   "en": "Monthly sales tracking, 3 pages"
+  }
+ },
+ "REPORT_INVENTORY": {
+  "fr": "Inventaire des rapports",
+  "en": "Report inventory",
+  "example": {
+   "fr": "nom;propriétaire;vues;dernière ouverture",
+   "en": "name;owner;views;last opened"
+  }
+ },
+ "REPORT_LANGUAGE": {
+  "fr": "Langue du rapport",
+  "en": "Report language",
+  "example": {
+   "fr": "Français",
+   "en": "English"
+  }
+ },
+ "REPORT_LAYOUT": {
+  "fr": "Disposition du rapport",
+  "en": "Report layout",
+  "example": {
+   "fr": "Titre, 4 cartes, 2 graphiques, 1 tableau",
+   "en": "Title, 4 cards, 2 charts, 1 table"
+  }
+ },
+ "REQUEST_LIST": {
+  "fr": "Liste des demandes",
+  "en": "Request list",
+  "example": {
+   "fr": "Nouveau filtre, export PDF, correction du total",
+   "en": "New filter, PDF export, total fix"
+  }
+ },
+ "REQUIREMENTS": {
+  "fr": "Exigences",
+  "en": "Requirements",
+  "example": {
+   "fr": "Livraison sous 30 jours, garantie de 24 mois",
+   "en": "Delivery within 30 days, 24-month warranty"
+  }
+ },
+ "RESEARCH_QUESTION": {
+  "fr": "Question de recherche",
+  "en": "Research question",
+  "example": {
+   "fr": "Quel délai de préavis s'applique ?",
+   "en": "Which notice period applies?"
+  }
+ },
+ "RESOURCE_LIMITS": {
+  "fr": "Limites de ressources",
+  "en": "Resource limits",
+  "example": {
+   "fr": "4 600 unités par mois, 2 équipes",
+   "en": "4,600 units a month, 2 teams"
+  }
+ },
+ "RESPONSE_GOAL": {
+  "fr": "But de la réponse",
+  "en": "Reply goal",
+  "example": {
+   "fr": "Garder le client et confirmer la date",
+   "en": "Keep the customer and confirm the date"
+  }
+ },
+ "RESPONSE_RATE": {
+  "fr": "Taux de réponse",
+  "en": "Response rate",
+  "example": {
+   "fr": "64 réponses sur 160",
+   "en": "64 answers out of 160"
+  }
+ },
+ "RISK_PRIORITIES": {
+  "fr": "Risques prioritaires",
+  "en": "Priority risks",
+  "example": {
+   "fr": "Confidentialité, erreur de chiffre",
+   "en": "Confidentiality, wrong figure"
+  }
+ },
+ "ROLE_REQUIREMENTS": {
+  "fr": "Exigences du poste",
+  "en": "Role requirements",
+  "example": {
+   "fr": "Power BI niveau 3, communication niveau 2",
+   "en": "Power BI level 3, communication level 2"
+  }
+ },
+ "SALES_DATA": {
+  "fr": "Données de ventes",
+  "en": "Sales data",
+  "example": {
+   "fr": "commande;date;client;produit;quantité;montant",
+   "en": "order;date;customer;product;quantity;amount"
+  }
+ },
+ "SAMPLE_ROWS": {
+  "fr": "Lignes d'exemple",
+  "en": "Sample rows",
+  "example": {
+   "fr": "Coller 5 à 10 lignes fictives",
+   "en": "Paste 5 to 10 fictitious rows"
+  }
+ },
+ "SAVINGS_LIST": {
+  "fr": "Économies annoncées",
+  "en": "Announced savings",
+  "example": {
+   "fr": "Formation −39 240",
+   "en": "Training −39,240"
+  }
+ },
+ "SCENARIO_ASSUMPTIONS": {
+  "fr": "Hypothèses de scénarios",
+  "en": "Scenario assumptions",
+  "example": {
+   "fr": "Prudent −5 %, central 0, haut +4 %",
+   "en": "Cautious −5%, central 0, high +4%"
+  }
+ },
+ "SCHEDULE_RULES": {
+  "fr": "Règles de calendrier",
+  "en": "Schedule rules",
+  "example": {
+   "fr": "Le 3 du mois à 7 h, sauf week-end",
+   "en": "3rd of the month at 7 am, except weekends"
+  }
+ },
+ "SCORING_WEIGHTS": {
+  "fr": "Pondération",
+  "en": "Weights",
+  "example": {
+   "fr": "Prix 40, délai 20, qualité 30, garantie 10",
+   "en": "Price 40, lead time 20, quality 30, warranty 10"
+  }
+ },
+ "SCREENSHOT": {
+  "fr": "Capture d'écran",
+  "en": "Screenshot",
+  "example": {
+   "fr": "Joindre l'image sans données personnelles",
+   "en": "Attach the image without personal data"
+  }
+ },
+ "SECTOR": {
+  "fr": "Secteur",
+  "en": "Sector",
+  "example": {
+   "fr": "Distribution",
+   "en": "Retail"
+  }
+ },
+ "SEGMENT_PURPOSE": {
+  "fr": "Usage de la segmentation",
+  "en": "Purpose of segmentation",
+  "example": {
+   "fr": "Choisir qui appeler en premier",
+   "en": "Choose whom to call first"
+  }
+ },
+ "SENSITIVE_FIELDS": {
+  "fr": "Champs sensibles",
+  "en": "Sensitive fields",
+  "example": {
+   "fr": "Salaire, santé, adresse",
+   "en": "Pay, health, address"
+  }
+ },
+ "SERVER_TIMINGS": {
+  "fr": "Temps serveur",
+  "en": "Server timings",
+  "example": {
+   "fr": "SE 1 620 ms, FE 90 ms, 14 requêtes",
+   "en": "SE 1,620 ms, FE 90 ms, 14 queries"
+  }
+ },
+ "SERVICE_DATA": {
+  "fr": "Données du service",
+  "en": "Service data",
+  "example": {
+   "fr": "demande;commune;délai;issue",
+   "en": "request;town;delay;outcome"
+  }
+ },
+ "SERVICE_TARGET": {
+  "fr": "Objectif de service",
+  "en": "Service target",
+  "example": {
+   "fr": "95 % de disponibilité",
+   "en": "95% availability"
+  }
+ },
+ "SHARED_COSTS": {
+  "fr": "Coûts partagés",
+  "en": "Shared costs",
+  "example": {
+   "fr": "Informatique 372 000",
+   "en": "IT 372,000"
+  }
+ },
+ "SHARED_DIMENSIONS": {
+  "fr": "Dimensions partagées",
+  "en": "Shared dimensions",
+  "example": {
+   "fr": "Date, région",
+   "en": "Date, region"
+  }
+ },
+ "SHARING_RULES": {
+  "fr": "Règles de partage",
+  "en": "Sharing rules",
+  "example": {
+   "fr": "Données clients interdites hors outils approuvés",
+   "en": "Customer data forbidden outside approved tools"
+  }
+ },
+ "SHIPMENT_DATA": {
+  "fr": "Données d'expédition",
+  "en": "Shipment data",
+  "example": {
+   "fr": "transporteur;zone;délai promis;réel;coût",
+   "en": "carrier;zone;promised;actual;cost"
+  }
+ },
+ "SIMULATION_GOAL": {
+  "fr": "But de la simulation",
+  "en": "Simulation goal",
+  "example": {
+   "fr": "Répondre calmement à un désaccord",
+   "en": "Answer a disagreement calmly"
+  }
+ },
+ "SIMULATION_ROLE": {
+  "fr": "Rôle à jouer",
+  "en": "Role to play",
+  "example": {
+   "fr": "Client qui conteste une facture",
+   "en": "Customer disputing an invoice"
+  }
+ },
+ "SIZE_TARGET": {
+  "fr": "Taille visée",
+  "en": "Target size",
+  "example": {
+   "fr": "Moins de 200 Mo",
+   "en": "Under 200 MB"
+  }
+ },
+ "SKILLS_DATA": {
+  "fr": "Données de compétences",
+  "en": "Skills data",
+  "example": {
+   "fr": "service;compétence;actuel;cible",
+   "en": "department;skill;current;target"
+  }
+ },
+ "SKILL_LEVEL": {
+  "fr": "Niveau",
+  "en": "Level",
+  "example": {
+   "fr": "Débutant",
+   "en": "Beginner"
+  }
+ },
+ "SLIDE_COUNT": {
+  "fr": "Nombre de diapositives",
+  "en": "Number of slides",
+  "example": {
+   "fr": "8",
+   "en": "8"
+  }
+ },
+ "SORT_ORDER": {
+  "fr": "Ordre de tri",
+  "en": "Sort order",
+  "example": {
+   "fr": "Montant décroissant",
+   "en": "Amount, descending"
+  }
+ },
+ "SOURCE_LANGUAGE": {
+  "fr": "Langue d'origine",
+  "en": "Source language",
+  "example": {
+   "fr": "Français",
+   "en": "French"
+  }
+ },
+ "SOURCE_LOCALE": {
+  "fr": "Paramètres régionaux",
+  "en": "Source locale",
+  "example": {
+   "fr": "fr-FR, virgule décimale",
+   "en": "fr-FR, decimal comma"
+  }
+ },
+ "SOURCE_RULES": {
+  "fr": "Règles sur les sources",
+  "en": "Source rules",
+  "example": {
+   "fr": "Sites officiels, moins de deux ans",
+   "en": "Official sites, under two years old"
+  }
+ },
+ "SOURCE_TABLES": {
+  "fr": "Tables sources",
+  "en": "Source tables",
+  "example": {
+   "fr": "Sales, Customers, Products",
+   "en": "Sales, Customers, Products"
+  }
+ },
+ "SOURCE_TYPE": {
+  "fr": "Type de source",
+  "en": "Source type",
+  "example": {
+   "fr": "Dossier SharePoint de fichiers Excel",
+   "en": "SharePoint folder of Excel files"
+  }
+ },
+ "SQL_DIALECT": {
+  "fr": "Dialecte SQL",
+  "en": "SQL dialect",
+  "example": {
+   "fr": "SQL Server",
+   "en": "SQL Server"
+  }
+ },
+ "SQL_QUERY": {
+  "fr": "Requête SQL",
+  "en": "SQL query",
+  "example": {
+   "fr": "SELECT region, SUM(net_amount) FROM sales GROUP BY region",
+   "en": "SELECT region, SUM(net_amount) FROM sales GROUP BY region"
+  }
+ },
+ "STAGE_DEFINITIONS": {
+  "fr": "Définition des étapes",
+  "en": "Stage definitions",
+  "example": {
+   "fr": "Contact 10 %, offre 40 %, accord 80 %",
+   "en": "Contact 10%, offer 40%, agreement 80%"
+  }
+ },
+ "STAKEHOLDERS": {
+  "fr": "Parties prenantes (rôles)",
+  "en": "Stakeholders (roles)",
+  "example": {
+   "fr": "Direction, comptabilité, agences",
+   "en": "Management, accounting, branches"
+  }
+ },
+ "STATUS_NOTES": {
+  "fr": "Notes d'avancement",
+  "en": "Status notes",
+  "example": {
+   "fr": "5 livrables sur 7, accès au serveur attendu",
+   "en": "5 of 7 deliverables, server access pending"
+  }
+ },
+ "STOCK_MOVEMENTS": {
+  "fr": "Mouvements de stock",
+  "en": "Stock movements",
+  "example": {
+   "fr": "date;article;type;quantité;unité",
+   "en": "date;item;type;quantity;unit"
+  }
+ },
+ "STRATEGIC_QUESTION": {
+  "fr": "Question stratégique",
+  "en": "Strategic question",
+  "example": {
+   "fr": "Comment dépendre moins de deux clients ?",
+   "en": "How do we depend less on two customers?"
+  }
+ },
+ "SUPPLIER_DATA": {
+  "fr": "Données fournisseurs",
+  "en": "Supplier data",
+  "example": {
+   "fr": "commande;fournisseur;promis;reçu;prix",
+   "en": "order;supplier;promised;received;price"
+  }
+ },
+ "SURVEY_DATA": {
+  "fr": "Résultats du questionnaire",
+  "en": "Survey results",
+  "example": {
+   "fr": "question;note;effectif",
+   "en": "question;score;count"
+  }
+ },
+ "SYSTEM_PROMPT": {
+  "fr": "Instructions système",
+  "en": "System instructions",
+  "example": {
+   "fr": "Coller les instructions actuelles",
+   "en": "Paste the current instructions"
+  }
+ },
+ "TABLE_NAME": {
+  "fr": "Nom du tableau",
+  "en": "Table name",
+  "example": {
+   "fr": "tblSales",
+   "en": "tblSales"
+  }
+ },
+ "TABLE_STRUCTURE": {
+  "fr": "Structure de la table",
+  "en": "Table structure",
+  "example": {
+   "fr": "sales(order_id, order_date, customer_id, net_amount)",
+   "en": "sales(order_id, order_date, customer_id, net_amount)"
+  }
+ },
+ "TARGET_AUDIENCE": {
+  "fr": "Public visé",
+  "en": "Target audience",
+  "example": {
+   "fr": "Comité de direction",
+   "en": "Management committee"
+  }
+ },
+ "TARGET_DIALECT": {
+  "fr": "Dialecte cible",
+  "en": "Target dialect",
+  "example": {
+   "fr": "PostgreSQL",
+   "en": "PostgreSQL"
+  }
+ },
+ "TARGET_LANGUAGE": {
+  "fr": "Langue cible",
+  "en": "Target language",
+  "example": {
+   "fr": "Anglais",
+   "en": "French"
+  }
+ },
+ "TARGET_MEASURE": {
+  "fr": "Mesure visée",
+  "en": "Target measure",
+  "example": {
+   "fr": "Délai de réponse",
+   "en": "Response time"
+  }
+ },
+ "TARGET_SCHEMA": {
+  "fr": "Schéma cible",
+  "en": "Target schema",
+  "example": {
+   "fr": "Date, Client, Montant",
+   "en": "Date, Customer, Amount"
+  }
+ },
+ "TASK_DESCRIPTION": {
+  "fr": "Description de la tâche",
+  "en": "Task description",
+  "example": {
+   "fr": "Classer 300 demandes par mois",
+   "en": "Sort 300 requests a month"
+  }
+ },
+ "TASK_LIST": {
+  "fr": "Liste des tâches",
+  "en": "Task list",
+  "example": {
+   "fr": "Contrôler le budget (2 h), appeler S09 (30 min)",
+   "en": "Check the budget (2 h), call S09 (30 min)"
+  }
+ },
+ "TEAM_SIZE": {
+  "fr": "Taille de l'équipe",
+  "en": "Team size",
+  "example": {
+   "fr": "4 personnes",
+   "en": "4 people"
+  }
+ },
+ "TEAM_SKILLS": {
+  "fr": "Compétences de l'équipe",
+  "en": "Team skills",
+  "example": {
+   "fr": "Excel solide, Power BI débutant",
+   "en": "Strong Excel, beginner Power BI"
+  }
+ },
+ "TEST_CASES": {
+  "fr": "Cas de test",
+  "en": "Test cases",
+  "example": {
+   "fr": "Courant, incomplet, hors sujet",
+   "en": "Common, incomplete, off-topic"
+  }
+ },
+ "THEME_COLORS": {
+  "fr": "Couleurs du thème",
+  "en": "Theme colours",
+  "example": {
+   "fr": "#071426, #D4AF37, #5AA9E6",
+   "en": "#071426, #D4AF37, #5AA9E6"
+  }
+ },
+ "THRESHOLD": {
+  "fr": "Seuil",
+  "en": "Threshold",
+  "example": {
+   "fr": "10 000",
+   "en": "10,000"
+  }
+ },
+ "THRESHOLD_TABLE": {
+  "fr": "Table des seuils",
+  "en": "Threshold table",
+  "example": {
+   "fr": "Vert ≥ 95 %, orange ≥ 90 %, rouge en dessous",
+   "en": "Green ≥ 95%, amber ≥ 90%, red below"
+  }
+ },
+ "TIME_CALCULATIONS": {
+  "fr": "Calculs temporels",
+  "en": "Time calculations",
+  "example": {
+   "fr": "Mois, cumul annuel, année précédente",
+   "en": "Month, year to date, prior year"
+  }
+ },
+ "TIME_HORIZON": {
+  "fr": "Horizon de temps",
+  "en": "Time horizon",
+  "example": {
+   "fr": "3 ans",
+   "en": "3 years"
+  }
+ },
+ "TIME_SPENT": {
+  "fr": "Temps passé",
+  "en": "Time spent",
+  "example": {
+   "fr": "6 heures par mois",
+   "en": "6 hours a month"
+  }
+ },
+ "TMDL_DIFF": {
+  "fr": "Différence TMDL",
+  "en": "TMDL diff",
+  "example": {
+   "fr": "- measure Sales ... + measure 'Net Sales' ...",
+   "en": "- measure Sales ... + measure 'Net Sales' ..."
+  }
+ },
+ "TOLERANCE": {
+  "fr": "Tolérance",
+  "en": "Tolerance",
+  "example": {
+   "fr": "0,01",
+   "en": "0.01"
+  }
+ },
+ "TOOL_CAPABILITIES": {
+  "fr": "Capacités vérifiées des outils",
+  "en": "Verified tool capabilities",
+  "example": {
+   "fr": "Accepte .xlsx, exécute du code (page du 12 mars)",
+   "en": "Accepts .xlsx, runs code (page dated 12 March)"
+  }
+ },
+ "TOP_N": {
+  "fr": "Nombre d'éléments à garder",
+  "en": "Number of items to keep",
+  "example": {
+   "fr": "10",
+   "en": "10"
+  }
+ },
+ "TRAINING_DATA": {
+  "fr": "Résultats de formation agrégés",
+  "en": "Aggregated training results",
+  "example": {
+   "fr": "session;présents;score avant;score après",
+   "en": "session;attendees;score before;score after"
+  }
+ },
+ "TRAINING_DURATION": {
+  "fr": "Durée de la formation",
+  "en": "Training duration",
+  "example": {
+   "fr": "1 jour, 7 heures",
+   "en": "1 day, 7 hours"
+  }
+ },
+ "TRAINING_TOPIC": {
+  "fr": "Sujet de la formation",
+  "en": "Training topic",
+  "example": {
+   "fr": "Tableaux croisés dynamiques",
+   "en": "Pivot tables"
+  }
+ },
+ "TRIAL_BALANCE": {
+  "fr": "Balance comptable",
+  "en": "Trial balance",
+  "example": {
+   "fr": "compte;libellé;débit;crédit",
+   "en": "account;label;debit;credit"
+  }
+ },
+ "TWO_CRITERIA": {
+  "fr": "Deux critères",
+  "en": "Two criteria",
+  "example": {
+   "fr": "Code article et entrepôt",
+   "en": "Item code and warehouse"
+  }
+ },
+ "USAGE_LIST": {
+  "fr": "Usages recensés",
+  "en": "Recorded uses",
+  "example": {
+   "fr": "rapport;utilisateurs;fréquence",
+   "en": "report;users;frequency"
+  }
+ },
+ "USAGE_SITUATION": {
+  "fr": "Situation d'usage",
+  "en": "Situation of use",
+  "example": {
+   "fr": "Chaque lundi, pour la réunion de 9 h",
+   "en": "Every Monday, for the 9 am meeting"
+  }
+ },
+ "USER_PROFILES": {
+  "fr": "Profils d'utilisateurs",
+  "en": "User profiles",
+  "example": {
+   "fr": "Lecteur, analyste, administrateur",
+   "en": "Reader, analyst, administrator"
+  }
+ },
+ "USER_QUESTIONS": {
+  "fr": "Questions des utilisateurs",
+  "en": "User questions",
+  "example": {
+   "fr": "Combien avons-nous vendu en mars ?",
+   "en": "How much did we sell in March?"
+  }
+ },
+ "USE_CASE_DESCRIPTION": {
+  "fr": "Description du cas d'usage",
+  "en": "Use case description",
+  "example": {
+   "fr": "L'IA propose une réponse aux réclamations",
+   "en": "AI suggests replies to complaints"
+  }
+ },
+ "VARIANCE_TABLE": {
+  "fr": "Tableau des écarts",
+  "en": "Variance table",
+  "example": {
+   "fr": "nature;budget;réalisé;écart",
+   "en": "account;budget;actual;variance"
+  }
+ },
+ "VAT_RATES": {
+  "fr": "Taux de taxe fournis",
+  "en": "Tax rates supplied",
+  "example": {
+   "fr": "19 % normal, 7 % réduit",
+   "en": "19% standard, 7% reduced"
+  }
+ },
+ "VBA_CODE": {
+  "fr": "Code VBA",
+  "en": "VBA code",
+  "example": {
+   "fr": "Sub Import() ... End Sub",
+   "en": "Sub Import() ... End Sub"
+  }
+ },
+ "VISUAL_DESCRIPTION": {
+  "fr": "Description du visuel",
+  "en": "Visual description",
+  "example": {
+   "fr": "Camembert de 9 régions",
+   "en": "Pie chart of 9 regions"
+  }
+ },
+ "VISUAL_LIST": {
+  "fr": "Liste des visuels",
+  "en": "Visual list",
+  "example": {
+   "fr": "4 cartes, 1 courbe, 1 matrice",
+   "en": "4 cards, 1 line chart, 1 matrix"
+  }
+ },
+ "WEEKEND_RULE": {
+  "fr": "Règle de week-end",
+  "en": "Weekend rule",
+  "example": {
+   "fr": "Samedi et dimanche",
+   "en": "Saturday and Sunday"
+  }
+ },
+ "WORKBOOK_DESCRIPTION": {
+  "fr": "Description du classeur",
+  "en": "Workbook description",
+  "example": {
+   "fr": "14 feuilles, budget annuel, 3 auteurs",
+   "en": "14 sheets, annual budget, 3 authors"
+  }
+ },
+ "WORKBOOK_INVENTORY": {
+  "fr": "Inventaire des classeurs",
+  "en": "Workbook inventory",
+  "example": {
+   "fr": "fichier;auteur;taille;usage",
+   "en": "file;author;size;use"
+  }
+ },
+ "WORK_RULES": {
+  "fr": "Règles de travail",
+  "en": "Work rules",
+  "example": {
+   "fr": "Lundi à vendredi, 8 h à 18 h",
+   "en": "Monday to Friday, 8 am to 6 pm"
+  }
+ }
+}
