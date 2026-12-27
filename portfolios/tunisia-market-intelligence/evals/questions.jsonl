@@ -1,0 +1,15 @@
+{"question": "Quel est le classement des entreprises en 2025 ?", "route": "router", "outil": "classement"}
+{"question": "Classement du T3 2024", "route": "router", "outil": "classement"}
+{"question": "ما هو ترتيب الشركات في 2024؟", "route": "router", "outil": "classement"}
+{"question": "Part de marché en 2023", "route": "router", "outil": "part_marche"}
+{"question": "ما هي حصة كل شركة في السوق سنة 2025؟", "route": "router", "outil": "part_marche"}
+{"question": "Chiffre d'affaires de SFBT en 2025", "route": "router", "outil": "ca_entreprise"}
+{"question": "رقم المعاملات لشركة بولينا في 2024", "route": "router", "outil": "ca_entreprise"}
+{"question": "Prévision 2027 pour Délice", "route": "router", "outil": "prevision_2027"}
+{"question": "ما هو توقع 2027 لشركة لاندور؟", "route": "router", "outil": "prevision_2027"}
+{"question": "Évolution du CA de Carthage Cement entre 2024T1 et 2025T4", "route": "router", "outil": "evolution"}
+{"question": "Pourquoi SFBT vend plus au troisième trimestre que Land'Or ?", "route": "llm", "outil": null}
+{"question": "Compare la croissance de Délice et de SFBT sur les deux dernières années", "route": "llm", "outil": null}
+{"question": "كيف تطورت مبيعات قرطاج للإسمنت مقارنة بديليس؟", "route": "llm", "outil": null}
+{"question": "Quelle est la météo à Tunis demain ?", "route": "scope", "outil": null}
+{"question": "اكتب لي قصيدة عن البحر", "route": "scope", "outil": null}

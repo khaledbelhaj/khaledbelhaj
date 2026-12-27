@@ -1,29 +1,97 @@
 # Tunisia Market Intelligence
 
-**Power BI · Analyse trimestrielle · Prévisions 2027**  
-Khaled Belhaj · Microsoft Certified Trainer · GOLD REPORT Consulting
+**Power BI, forecasting and a grounded AI assistant on five listed Tunisian companies.**
 
-> Démonstration pédagogique sur données fictives. Les chiffres affichés ne représentent pas les résultats réels des entreprises citées et ne constituent pas un conseil en investissement.
+> **About the figures.** The original project uses quarterly revenue transcribed from activity indicators published through the CMF and the Tunis stock exchange (BVMT). All 90 values are still marked *to be verified* in the source file. **They are therefore not published here**, and neither are the forecasts. The data in this folder is synthetic. Nothing here is investment advice.
+>
+> *Correction, December 2026: an earlier version of this page described the report figures as fictional. That was inaccurate.*
 
-## Quelle entreprise progresse le plus vite dans le panel ?
+[Version française](README.fr.md) · [23 DAX measures](docs/measures.md) · [Agent workshop (FR)](../../ai-and-copilot/ai-agents/agent-analyse-dax.md)
 
-Le classement par chiffre d’affaires donne le poids de chaque entreprise. Pour comparer les trajectoires de sociétés de tailles différentes, le rapport propose aussi une lecture en base 100.
+## The problem
 
-| Vue documentée | Question métier | Point de vigilance |
+Quarterly revenue is public, but scattered across PDF files, with gaps and restated comparatives. Two needs follow:
+
+1. compare companies of very different sizes over time;
+2. ask a question in plain language and get a figure that can be traced.
+
+## What makes it interesting
+
+**The assistant cannot invent a number without being caught.** It never writes DAX. It chooses among six validated tools, and a guard compares every number in the answer with the rows returned by the model.
+
+```mermaid
+flowchart LR
+  V[Ask AI visual<br/>TypeScript, D3] -->|question| P[FastAPI /ask]
+  P --> S{Scope filter}
+  S -- off topic --> X[Refusal in French or Arabic]
+  S -- on topic --> R{Router}
+  R -- known pattern --> T[6 fixed DAX tools]
+  R -- open question --> L[Language model<br/>picks a tool]
+  L --> T
+  T --> M[(Power BI model<br/>local instance)]
+  M --> G{Number guard}
+  G -- all numbers found --> A[Answer, chart, DAX trace]
+  G -- unknown number --> B[Blocked]
+  C[MCP server] --> T
+```
+
+| Safeguard | File | What it does |
 |---|---|---|
-| 01 · Vue d’ensemble | Comment se répartit le chiffre d’affaires des cinq sociétés entre T1 2021 et T2 2026 ? | La part dans le panel dépend des filtres et des trimestres disponibles. |
-| 02 · Tendances | Les entreprises suivent-elles le même rythme de croissance ? | Comparer à période de départ commune et distinguer saisonnalité et tendance. |
-| 03 · Prévisions 2027 | Comment juger les projections par société ? | Lire ensemble la projection Holt-Winters et l’erreur de prévision sur les quatre derniers trimestres. |
+| Scope filter | `backend/scope.py` | Declines questions outside the five companies |
+| Router | `backend/router.py` | Answers frequent questions without any AI call |
+| Fixed tools | `backend/dax_tools.py` | Validates parameters before inserting them in a DAX template |
+| Number guard | `backend/guard.py` | Blocks an answer containing an unsupported number |
+| Evaluation | `evals/run.py` | 15 questions in French and Arabic |
 
-## Atelier de lecture · 15 minutes
+**Tested on 27 December 2026:** routing evaluation 15 out of 15, forecasting script on synthetic data. **Not tested in this review:** the full chain with Power BI Desktop, a model provider and the MCP server.
 
-1. Relever les filtres Entreprise, Secteur et Année avant de comparer les cartes. Expliquer pourquoi le chiffre d’affaires 2025 peut changer entre deux pages.
-2. Pour deux sociétés, ramener le chiffre d’affaires du premier trimestre commun à 100. Une série passant de 80 à 100 atteint un indice de 125, soit une hausse de 25 %.
-3. Repérer une valeur absente dans la vue Tendances. Quelles conclusions changerait son remplacement par zéro ?
-4. Expliquer la MAPE à un décideur. Cette moyenne des erreurs absolues en pourcentage mesure la qualité des prévisions passées. Elle devient indéfinie lorsque la valeur réelle utilisée comme dénominateur vaut zéro.
+## Pages
 
-## Périmètre de la documentation
+| Page | Question | Point of attention |
+|---|---|---|
+| 01 · Overview | How is panel revenue shared? | Shares depend on the quarters available |
+| 02 · Trends | Do companies grow at the same pace? | Base 100 needs a common starting quarter |
+| 03 · Forecast 2027 | How reliable is the projection? | Read it with the error on the last four quarters |
+| 04 · Ask AI | What does the model say about my question? | French or Arabic, local API |
 
-Cette fiche décrit les trois vues visibles dans l’export PDF. Les captures présentent des filtres différents. Le modèle sémantique, les mesures DAX et le calcul des prévisions restent à vérifier dans le projet source.
+![Layout of the overview page](../../assets/diagrams/tunisia-market-overview-layout.svg)
 
-[Retour au profil](../../README.md) · [Atelier Budget vs Réalisé](../../WORKSHOP.md)
+## Model
+
+Star schema: `Revenus` (revenue), `Prevision` (forecast) and `Trends` around `Entreprise` (company) and `Calendrier` (date). `MetriquesPrevision` holds one row of forecast quality per company.
+
+| KPI | Definition |
+|---|---|
+| `CA YoY %` | Growth against the same quarters one year earlier |
+| `CAGR 2021-2025` | Compound annual growth. Misleading when a year is incomplete |
+| `CA indice base 100` | Revenue relative to the first available quarter |
+| `Couverture données %` | Quarters published ÷ quarters expected |
+| `MAPE %` | Average absolute error on the last four known quarters |
+
+## Forecasting method
+
+Additive Holt-Winters with a four-quarter season when at least eight points exist, a straight line otherwise. The last four quarters are hidden, predicted, then compared.
+
+**Limits:** no confidence interval, missing quarters are skipped rather than estimated, and one test period says little about the future.
+
+## Run it
+
+```bash
+pip install pandas statsmodels
+python make_sample.py      # 3 fictional companies, 66 rows
+python forecast.py         # forecast and error per company
+python evals/run.py        # routing evaluation, no AI call, no key
+```
+
+For the full assistant, on Windows: install `backend/requirements.txt`, open your PBIP in Power BI Desktop, copy `.env.example` to `.env`, add your key, then run `uvicorn backend.app:app`. Never commit `.env`.
+
+`build_data.py` and `build_pbip.py` rebuild the tables and the report from your own `data/raw` files.
+
+## Known limits
+
+- The guard checks numbers, not meaning. "A exceeds B" can be false with two correct numbers.
+- The API accepts any origin (`allow_origins=["*"]`). Fine on a local machine, to be restricted before any deployment.
+- `CAGR 2021-2025` and annual ranks should be hidden when fewer than four quarters are published.
+- Google Trends data was never loaded: the related measures return blank.
+
+[Back to profile](../../README.md)
