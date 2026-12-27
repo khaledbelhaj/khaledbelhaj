@@ -462,11 +462,11 @@
    "en": "Copilot in the apps"
   },
   "title": {
-   "fr": "Préparer un modèle Power BI pour Copilot",
-   "en": "Prepare a Power BI model for Copilot"
+   "fr": "Mesurer la fiabilité de Copilot sur un rapport Power BI",
+   "en": "Measure how reliable Copilot is on a Power BI report"
   },
   "level": 2,
-  "minutes": 6,
+  "minutes": 8,
   "tools": [
    "copilot-powerbi"
   ],
@@ -475,26 +475,26 @@
    "data-analyst"
   ],
   "objective": {
-   "fr": "Rendre un modèle compréhensible par Copilot : noms, descriptions, champs masqués.",
-   "en": "Make a model understandable for Copilot: names, descriptions, hidden fields."
+   "fr": "Décider, preuves en main, si Copilot peut être ouvert aux utilisateurs d'un rapport.",
+   "en": "Decide with evidence whether Copilot can be opened to a report's users."
   },
   "variables": [
-   "MODEL_SCHEMA",
-   "MEASURE_LIST",
-   "USER_QUESTIONS"
+   "REPORT_DESCRIPTION",
+   "USER_QUESTIONS",
+   "REFERENCE_TOTALS"
   ],
   "steps": {
    "fr": [
-    "Repère noms techniques, doublons et champs ambigus.",
-    "Écris une description métier par mesure importante.",
-    "Liste ce qu'il faut masquer.",
-    "Prépare dix questions de test avec la réponse attendue."
+    "Classe {{USER_QUESTIONS}} : simple, avec filtre, ambiguë, sans réponse dans le modèle.",
+    "Prépare pour chacune la réponse de référence depuis {{REFERENCE_TOTALS}}.",
+    "Crée une grille : juste, faux, incomplet, refus correct.",
+    "Fixe le résultat minimal pour ouvrir l'accès et la mesure à prendre sinon."
    ],
    "en": [
-    "Spot technical names, duplicates and ambiguous fields.",
-    "Write a business description per important measure.",
-    "List what to hide.",
-    "Prepare ten test questions with the expected answer."
+    "Sort {{USER_QUESTIONS}}: simple, with a filter, ambiguous, no answer in the model.",
+    "Prepare the reference answer for each from {{REFERENCE_TOTALS}}.",
+    "Create a grid: right, wrong, incomplete, correct refusal.",
+    "Set the minimum result for opening access and what to do otherwise."
    ]
   },
   "rules": {
@@ -506,30 +506,30 @@
    ]
   },
   "output": {
-   "fr": "Table des changements, descriptions, champs à masquer, tests.",
-   "en": "Change table, descriptions, fields to hide, tests."
+   "fr": "Vingt questions avec référence, grille de notation, seuil, décision.",
+   "en": "Twenty questions with references, scoring grid, threshold, decision."
   },
   "example": {
-   "fr": "« Amt_1 » devient « Ventes nettes ». Description : « commandes uniques, retours déduits, hors taxe ».",
-   "en": "\"Amt_1\" becomes \"Net Sales\". Description: \"unique orders, returns deducted, before tax\"."
+   "fr": "20 questions : 14 justes, 3 fausses, 2 incomplètes, 1 refus correct. Seuil fixé à 18 : on corrige le modèle avant d'ouvrir.",
+   "en": "20 questions: 14 right, 3 wrong, 2 incomplete, 1 correct refusal. Threshold set at 18: fix the model before opening."
   },
   "validation": {
-   "fr": "Copilot choisit la bonne mesure pour les dix questions.",
-   "en": "Copilot picks the right measure for all ten questions."
+   "fr": "Rejouez cinq questions avec d'autres mots.",
+   "en": "Replay five questions with other words."
   },
   "mistakes": {
    "fr": [
-    "Activer Copilot sur un modèle de brouillon.",
-    "Garder trois mesures appelées « Ventes »."
+    "Ne tester que les questions faciles.",
+    "Changer le seuil après avoir vu le résultat."
    ],
    "en": [
-    "Turning on Copilot for a draft model.",
-    "Keeping three measures named \"Sales\"."
+    "Testing only easy questions.",
+    "Changing the threshold after seeing the result."
    ]
   },
   "tip": {
-   "fr": "Ce travail aide aussi vos collègues humains. Faites-le même sans Copilot.",
-   "en": "This work also helps your human colleagues. Do it even without Copilot."
+   "fr": "Une réponse fausse et assurée coûte plus cher qu'un refus. Comptez-les séparément.",
+   "en": "A confident wrong answer costs more than a refusal. Count them separately."
   },
   "datasets": [
    "Sales.xlsx"

@@ -1,0 +1,3118 @@
+{
+ "chains": [
+  {
+   "id": "excel-to-powerbi",
+   "title": {
+    "fr": "D'un classeur Excel à un rapport Power BI",
+    "en": "From an Excel workbook to a Power BI report"
+   },
+   "goal": {
+    "fr": "Migrer un rapport mensuel sans perdre une règle cachée ni un chiffre.",
+    "en": "Migrate a monthly report without losing a hidden rule or a figure."
+   },
+   "prompts": [
+    "GR-XPB-032",
+    "GR-XPB-012",
+    "GR-XPB-001",
+    "GR-DAX-001",
+    "GR-XPB-007",
+    "GR-XPB-047"
+   ],
+   "handover": {
+    "fr": [
+     "La liste des règles trouvées.",
+     "Les défauts corrigés et ceux qui restent.",
+     "Le schéma du modèle validé.",
+     "Les mesures avec leur test.",
+     "L'écart restant, expliqué."
+    ],
+    "en": [
+     "The list of rules found.",
+     "Defects fixed and those remaining.",
+     "The approved model schema.",
+     "Measures with their test.",
+     "The remaining gap, explained."
+    ]
+   }
+  },
+  {
+   "id": "month-close",
+   "title": {
+    "fr": "Une clôture mensuelle maîtrisée",
+    "en": "A controlled monthly close"
+   },
+   "goal": {
+    "fr": "Passer du relevé bancaire au commentaire envoyé à la direction.",
+    "en": "Go from the bank statement to the comment sent to management."
+   },
+   "prompts": [
+    "GR-FIN-008",
+    "GR-FIN-001",
+    "GR-FIN-002",
+    "GR-CTL-002",
+    "GR-CTL-005",
+    "GR-EXE-001"
+   ],
+   "handover": {
+    "fr": [
+     "La liste des tâches et des preuves.",
+     "L'état de rapprochement signé.",
+     "Les écritures corrigées.",
+     "Les écarts retenus et leurs questions.",
+     "Le commentaire relu."
+    ],
+    "en": [
+     "The task and evidence list.",
+     "The signed reconciliation statement.",
+     "The corrected entries.",
+     "Selected variances and questions.",
+     "The reviewed comment."
+    ]
+   }
+  },
+  {
+   "id": "supplier-choice",
+   "title": {
+    "fr": "Choisir un fournisseur équitablement",
+    "en": "Choose a supplier fairly"
+   },
+   "goal": {
+    "fr": "Du besoin à la signature, avec un barème fixé avant les offres.",
+    "en": "From need to signature with a scale set before offers."
+   },
+   "prompts": [
+    "GR-PRO-002",
+    "GR-PRO-001",
+    "GR-PRO-003",
+    "GR-PRO-009",
+    "GR-PRO-004",
+    "GR-EXE-012"
+   ],
+   "handover": {
+    "fr": [
+     "Le cahier des charges et le barème.",
+     "Les offres conformes notées.",
+     "Les coûts complets.",
+     "Les risques de dépendance.",
+     "L'accord négocié."
+    ],
+    "en": [
+     "The specification and scale.",
+     "Compliant offers scored.",
+     "Full costs.",
+     "Dependency risks.",
+     "The negotiated agreement."
+    ]
+   }
+  },
+  {
+   "id": "useful-dashboard",
+   "title": {
+    "fr": "Un tableau de bord vraiment utilisé",
+    "en": "A dashboard people really use"
+   },
+   "goal": {
+    "fr": "Partir d'une réunion réelle et finir par une mesure d'usage.",
+    "en": "Start from a real meeting and end with usage measurement."
+   },
+   "prompts": [
+    "GR-BIN-001",
+    "GR-VIZ-002",
+    "GR-VIZ-010",
+    "GR-DAX-001",
+    "GR-PBI-025",
+    "GR-PBI-030"
+   ],
+   "handover": {
+    "fr": [
+     "Les décisions à éclairer.",
+     "La page et son ordre de lecture.",
+     "La maquette validée.",
+     "Les mesures testées.",
+     "La liste de contrôle signée."
+    ],
+    "en": [
+     "Decisions to inform.",
+     "The page and its reading order.",
+     "The approved mock-up.",
+     "Tested measures.",
+     "The signed checklist."
+    ]
+   }
+  },
+  {
+   "id": "better-prompt",
+   "title": {
+    "fr": "D'une demande vague à un prompt fiable",
+    "en": "From a vague request to a reliable prompt"
+   },
+   "goal": {
+    "fr": "Construire un prompt d'équipe testé et documenté.",
+    "en": "Build a tested, documented team prompt."
+   },
+   "prompts": [
+    "GR-ENG-003",
+    "GR-ENG-002",
+    "GR-ENG-001",
+    "GR-ENG-005",
+    "GR-ENG-013",
+    "GR-ENG-020"
+   ],
+   "handover": {
+    "fr": [
+     "L'objectif choisi.",
+     "Les réponses aux questions bloquantes.",
+     "Le prompt amélioré.",
+     "La version avec garde-fous.",
+     "Les résultats de vrais essais."
+    ],
+    "en": [
+     "The chosen goal.",
+     "Answers to blocking questions.",
+     "The improved prompt.",
+     "The version with guardrails.",
+     "Results of real runs."
+    ]
+   }
+  },
+  {
+   "id": "agent-launch",
+   "title": {
+    "fr": "Mettre un agent en service sans surprise",
+    "en": "Put an agent into service without surprises"
+   },
+   "goal": {
+    "fr": "De l'idée à la surveillance, avec un arrêt possible à chaque étape.",
+    "en": "From idea to monitoring, with a possible stop at each step."
+   },
+   "prompts": [
+    "GR-AGT-016",
+    "GR-AGT-017",
+    "GR-AGT-020",
+    "GR-AGT-018",
+    "GR-AGT-019",
+    "GR-AGT-022"
+   ],
+   "handover": {
+    "fr": [
+     "La décision motivée.",
+     "La fiche de mission.",
+     "Les sources nettoyées.",
+     "La matrice des droits.",
+     "Les résultats des tests."
+    ],
+    "en": [
+     "The reasoned decision.",
+     "The job description.",
+     "Cleaned sources.",
+     "The rights matrix.",
+     "Test results."
+    ]
+   }
+  },
+  {
+   "id": "training-day",
+   "title": {
+    "fr": "Préparer une journée de formation",
+    "en": "Prepare a training day"
+   },
+   "goal": {
+    "fr": "Des objectifs à la mesure de l'effet, soixante jours plus tard.",
+    "en": "From objectives to measuring the effect sixty days later."
+   },
+   "prompts": [
+    "GR-TRN-001",
+    "GR-TRN-002",
+    "GR-TRN-003",
+    "GR-TRN-004",
+    "GR-TRN-012"
+   ],
+   "handover": {
+    "fr": [
+     "Les objectifs observables.",
+     "Le programme minuté.",
+     "L'exercice et son corrigé.",
+     "Le quiz relié aux objectifs."
+    ],
+    "en": [
+     "Observable objectives.",
+     "The timed programme.",
+     "The exercise and its answers.",
+     "The quiz tied to objectives."
+    ]
+   }
+  },
+  {
+   "id": "data-story",
+   "title": {
+    "fr": "D'un fichier brut à une conclusion défendable",
+    "en": "From a raw file to a defensible conclusion"
+   },
+   "goal": {
+    "fr": "Explorer, vérifier, décomposer, conclure.",
+    "en": "Explore, check, break down, conclude."
+   },
+   "prompts": [
+    "GR-DAT-001",
+    "GR-XLS-018",
+    "GR-DAT-004",
+    "GR-DAT-012",
+    "GR-DAT-011"
+   ],
+   "handover": {
+    "fr": [
+     "Les anomalies trouvées.",
+     "Le fichier dédoublonné.",
+     "Les contributions calculées.",
+     "Les remarques du relecteur."
+    ],
+    "en": [
+     "Anomalies found.",
+     "The deduplicated file.",
+     "Computed contributions.",
+     "The reviewer's comments."
+    ]
+   }
+  }
+ ],
+ "beforeAfter": [
+  {
+   "id": "sales",
+   "title": {
+    "fr": "Analyser des ventes",
+    "en": "Analyse sales"
+   },
+   "before": {
+    "fr": "Analyse mes ventes.",
+    "en": "Analyse my sales."
+   },
+   "after": {
+    "fr": "Voici 3 000 commandes 2024-2025 (commande, date, client, produit, quantité, montant). Une quantité négative est un retour. Compare 2025 à 2024 par région, en points de contribution. Supprime d'abord les numéros de commande en double et dis combien. Réponds avec un tableau de 4 lignes, un contrôle de la somme et trois phrases.",
+    "en": "Here are 3,000 orders for 2024-2025 (order, date, customer, product, quantity, amount). A negative quantity is a return. Compare 2025 with 2024 by region in contribution points. First remove duplicate order numbers and say how many. Answer with a 4-row table, a sum check and three sentences."
+   },
+   "why": {
+    "fr": [
+     "Le sens d'une quantité négative est donné.",
+     "Le contrôle des doublons passe avant le calcul.",
+     "Le format rend la réponse vérifiable."
+    ],
+    "en": [
+     "The meaning of a negative quantity is given.",
+     "Duplicate check comes before the calculation.",
+     "The format makes the answer verifiable."
+    ]
+   },
+   "prompt": "GR-DAT-004"
+  },
+  {
+   "id": "dax",
+   "title": {
+    "fr": "Demander une mesure DAX",
+    "en": "Request a DAX measure"
+   },
+   "before": {
+    "fr": "Donne-moi la formule DAX pour la croissance.",
+    "en": "Give me the DAX formula for growth."
+   },
+   "after": {
+    "fr": "Modèle : Sales (date, client, net_amount), table Date marquée, relation active. Écris la croissance des ventes nettes par rapport à la même période de l'an dernier. L'année en cours s'arrête au 30 septembre : compare à dates égales. Donne le code, le comportement au total et un test calculable à la main.",
+    "en": "Model: Sales (date, customer, net_amount), marked Date table, active relationship. Write net sales growth against the same period last year. The current year stops on 30 September: compare on equal dates. Give the code, total-level behaviour and a test I can compute by hand."
+   },
+   "why": {
+    "fr": [
+     "Le modèle est décrit.",
+     "Le piège de l'année incomplète est annoncé.",
+     "Un test est exigé."
+    ],
+    "en": [
+     "The model is described.",
+     "The incomplete-year trap is announced.",
+     "A test is required."
+    ]
+   },
+   "prompt": "GR-DAX-006"
+  },
+  {
+   "id": "contract",
+   "title": {
+    "fr": "Comparer deux contrats",
+    "en": "Compare two contracts"
+   },
+   "before": {
+    "fr": "Quelles sont les différences ?",
+    "en": "What are the differences?"
+   },
+   "after": {
+    "fr": "Compare les deux contrats par sujet : durée, résiliation, prix, responsabilité. Cite les deux textes exacts. Liste aussi ce qui manque dans un seul. N'évalue pas la validité juridique : prépare les questions pour notre juriste.",
+    "en": "Compare both contracts by topic: term, termination, price, liability. Quote both exact texts. Also list what is missing from only one. Do not assess legal validity: prepare questions for our lawyer."
+   },
+   "why": {
+    "fr": [
+     "Les sujets importants sont nommés.",
+     "Les citations permettent de vérifier.",
+     "La limite du rôle est claire."
+    ],
+    "en": [
+     "Important topics are named.",
+     "Quotations allow checking.",
+     "The limit of the role is clear."
+    ]
+   },
+   "prompt": "GR-GEN-002"
+  },
+  {
+   "id": "email",
+   "title": {
+    "fr": "Écrire un e-mail",
+    "en": "Write an e-mail"
+   },
+   "before": {
+    "fr": "Écris un mail pour relancer un client.",
+    "en": "Write an e-mail to chase a customer."
+   },
+   "after": {
+    "fr": "Écris une relance de 80 mots pour une facture échue depuis 12 jours. Le client est régulier et n'a jamais payé en retard. Ton courtois, une question ouverte, aucun reproche. Laisse [numéro], [montant] et [date] entre crochets.",
+    "en": "Write an 80-word reminder for an invoice 12 days overdue. The customer is regular and has never paid late. Courteous tone, one open question, no reproach. Leave [number], [amount] and [date] in brackets."
+   },
+   "why": {
+    "fr": [
+     "La relation change le ton.",
+     "La longueur est fixée.",
+     "Les données réelles restent hors de l'outil."
+    ],
+    "en": [
+     "The relationship changes the tone.",
+     "Length is set.",
+     "Real data stays out of the tool."
+    ]
+   },
+   "prompt": "GR-FIN-013"
+  },
+  {
+   "id": "excel",
+   "title": {
+    "fr": "Obtenir une formule Excel",
+    "en": "Get an Excel formula"
+   },
+   "before": {
+    "fr": "Formule pour chercher un prix.",
+    "en": "Formula to find a price."
+   },
+   "after": {
+    "fr": "Excel 2016, interface française. Feuille Prix : code en A, date de début en B, prix en C, dates croissantes. En D2, je veux le prix du code A2 valable à la date B2. Donne la formule, explique-la et dis ce qui se passe si la date précède le premier prix.",
+    "en": "Excel 2016, English interface. Sheet Prices: code in A, start date in B, price in C, ascending dates. In D2 I want the price of code A2 valid on date B2. Give the formula, explain it and say what happens if the date is before the first price."
+   },
+   "why": {
+    "fr": [
+     "La version évite une fonction indisponible.",
+     "La disposition des colonnes est donnée.",
+     "Le cas limite est demandé."
+    ],
+    "en": [
+     "The version avoids an unavailable function.",
+     "Column layout is given.",
+     "The edge case is requested."
+    ]
+   },
+   "prompt": "GR-XLS-004"
+  },
+  {
+   "id": "meeting",
+   "title": {
+    "fr": "Résumer une réunion",
+    "en": "Summarise a meeting"
+   },
+   "before": {
+    "fr": "Résume cette réunion.",
+    "en": "Summarise this meeting."
+   },
+   "after": {
+    "fr": "À partir des notes, liste séparément : décisions, actions (personne, date), désaccords, questions ouvertes. Si une date ou une personne manque, écris « à préciser ». N'ajoute rien qui ne soit pas dans les notes. 150 mots au plus.",
+    "en": "From the notes, list separately: decisions, actions (person, date), disagreements, open questions. If a date or person is missing, write \"to be specified\". Add nothing that is not in the notes. 150 words at most."
+   },
+   "why": {
+    "fr": [
+     "Quatre catégories remplacent un résumé flou.",
+     "Le manque est rendu visible.",
+     "L'invention est interdite et une sortie est prévue."
+    ],
+    "en": [
+     "Four categories replace a vague summary.",
+     "Gaps become visible.",
+     "Making things up is banned and an exit is offered."
+    ]
+   },
+   "prompt": "GR-GEN-004"
+  },
+  {
+   "id": "training",
+   "title": {
+    "fr": "Créer un exercice",
+    "en": "Create an exercise"
+   },
+   "before": {
+    "fr": "Fais un exercice sur les tableaux croisés.",
+    "en": "Make an exercise on pivot tables."
+   },
+   "after": {
+    "fr": "Public : 12 comptables, niveau moyen. Objectif : trouver en 15 minutes la région qui recule. Crée 40 lignes fictives avec un doublon et une date fausse. Donne l'énoncé, trois indices sous forme de questions et le corrigé recalculé.",
+    "en": "Audience: 12 accountants, intermediate level. Goal: find the declining region in 15 minutes. Create 40 fictitious rows with one duplicate and one wrong date. Give the brief, three hints as questions and the recomputed answers."
+   },
+   "why": {
+    "fr": [
+     "L'objectif est observable.",
+     "Les pièges sont choisis.",
+     "Les indices ne donnent pas la réponse."
+    ],
+    "en": [
+     "The objective is observable.",
+     "Traps are chosen.",
+     "Hints do not give the answer."
+    ]
+   },
+   "prompt": "GR-TRN-003"
+  },
+  {
+   "id": "decision",
+   "title": {
+    "fr": "Demander un avis",
+    "en": "Ask for an opinion"
+   },
+   "before": {
+    "fr": "Faut-il changer de fournisseur ?",
+    "en": "Should we change supplier?"
+   },
+   "after": {
+    "fr": "Fournisseur S09 : 27 commandes en 2025, une livrée à l'heure, 9 jours de retard en moyenne. Coût de changement estimé : 6 000. Compare garder, corriger, remplacer. Donne le meilleur argument contre ta recommandation et l'information qui te ferait changer d'avis.",
+    "en": "Supplier S09: 27 orders in 2025, one delivered on time, 9 days late on average. Estimated switching cost: 6,000. Compare keep, fix, replace. Give the best argument against your recommendation and the information that would change your mind."
+   },
+   "why": {
+    "fr": [
+     "Des faits remplacent l'impression.",
+     "Trois options, dont ne pas partir.",
+     "La contradiction est demandée."
+    ],
+    "en": [
+     "Facts replace impressions.",
+     "Three options, including staying.",
+     "Contradiction is requested."
+    ]
+   },
+   "prompt": "GR-EXE-002"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "hidden-duplicates",
+   "level": 1,
+   "title": {
+    "fr": "Les douze doublons",
+    "en": "The twelve duplicates"
+   },
+   "brief": {
+    "fr": "Le fichier Sales contient des commandes comptées deux fois. Écris un prompt qui fait trouver leur nombre et leur effet en montant, sans le suggérer.",
+    "en": "The Sales file contains orders counted twice. Write a prompt that leads to their number and their amount, without hinting."
+   },
+   "hint": {
+    "fr": "Demandez ce qu'une ligne représente avant de demander un total.",
+    "en": "Ask what a row represents before asking for a total."
+   },
+   "solution": {
+    "fr": "« Vérifie qu'order_id est unique. Liste les répétitions, compte-les et chiffre le montant en trop. Puis donne le total corrigé par année. » Résultat attendu : 12 commandes, 23 015,67.",
+    "en": "\"Check that order_id is unique. List repetitions, count them and quantify the extra amount. Then give the corrected total by year.\" Expected result: 12 orders, 23,015.67."
+   },
+   "criteria": {
+    "fr": [
+     "Le prompt ne donne pas la réponse.",
+     "Il demande un nombre et un montant.",
+     "Il exige le total corrigé."
+    ],
+    "en": [
+     "The prompt does not give the answer.",
+     "It asks for a count and an amount.",
+     "It requires the corrected total."
+    ]
+   },
+   "prompt": "GR-XLS-018",
+   "dataset": "Sales.xlsx"
+  },
+  {
+   "id": "compensating-variances",
+   "level": 2,
+   "title": {
+    "fr": "Le total trop parfait",
+    "en": "The total that is too perfect"
+   },
+   "brief": {
+    "fr": "Dans Budget_vs_Actual, l'écart total est faible. Fais apparaître deux grands écarts de sens contraire et trois défauts de données.",
+    "en": "In Budget_vs_Actual the total variance is small. Reveal two large opposite variances and three data defects."
+   },
+   "hint": {
+    "fr": "Demandez la complétude par mois et par centre avant l'écart.",
+    "en": "Ask for completeness by month and centre before the variance."
+   },
+   "solution": {
+    "fr": "« Contrôle d'abord : mois absents, orthographe des centres, signes inattendus. Puis calcule l'écart par centre et par nature, et trie par valeur absolue. » Attendu : publicité +22 311, formation −39 240, informatique absente en septembre, « Mktg », un signe inversé.",
+    "en": "\"Check first: missing months, centre spelling, unexpected signs. Then compute the variance by centre and account, and sort by absolute value.\" Expected: advertising +22,311, training −39,240, IT missing in September, \"Mktg\", one reversed sign."
+   },
+   "criteria": {
+    "fr": [
+     "Les contrôles précèdent le calcul.",
+     "Le tri est en valeur absolue.",
+     "Aucune cause n'est inventée."
+    ],
+    "en": [
+     "Checks come before calculation.",
+     "Sorting uses absolute value.",
+     "No cause is made up."
+    ]
+   },
+   "prompt": "GR-CTL-002",
+   "dataset": "Budget_vs_Actual.xlsx"
+  },
+  {
+   "id": "number-swap",
+   "level": 2,
+   "title": {
+    "fr": "L'écart de 180",
+    "en": "The 180 gap"
+   },
+   "brief": {
+    "fr": "Après rapprochement bancaire, il reste 180. Écris un prompt qui mène à la vraie cause au lieu d'une écriture d'ajustement.",
+    "en": "After bank reconciliation, 180 remains. Write a prompt leading to the real cause rather than an adjusting entry."
+   },
+   "hint": {
+    "fr": "180 est divisible par 9.",
+    "en": "180 is divisible by 9."
+   },
+   "solution": {
+    "fr": "« L'écart est de 180. Teste : ligne oubliée, montant doublé, chiffres inversés, signe. Montre les lignes candidates. Ne propose aucune écriture sans pièce. » Attendu : TX0021, 4 530 contre 4 350.",
+    "en": "\"The gap is 180. Test: missing line, doubled amount, swapped digits, sign. Show candidate lines. Suggest no entry without a document.\" Expected: TX0021, 4,530 against 4,350."
+   },
+   "criteria": {
+    "fr": [
+     "Plusieurs causes sont testées.",
+     "Les lignes sont montrées.",
+     "L'ajustement forcé est interdit."
+    ],
+    "en": [
+     "Several causes are tested.",
+     "Lines are shown.",
+     "Forced adjustment is banned."
+    ]
+   },
+   "prompt": "GR-FIN-001",
+   "dataset": "Bank_Reconciliation.xlsx"
+  },
+  {
+   "id": "local-problem",
+   "level": 1,
+   "title": {
+    "fr": "Un problème pas si général",
+    "en": "A problem that is not so general"
+   },
+   "brief": {
+    "fr": "« Nos salariés partent trop. » Écris un prompt qui vérifie si c'est vrai partout.",
+    "en": "\"Our employees leave too often.\" Write a prompt checking whether this is true everywhere."
+   },
+   "hint": {
+    "fr": "Demandez un taux par service et un taux sans le service extrême.",
+    "en": "Ask for a rate by department and a rate without the extreme department."
+   },
+   "solution": {
+    "fr": "« Calcule le taux de départ 2025 sur effectif moyen par service. Recalcule sans le service le plus haut. Donne le nombre de départs derrière chaque taux. » Attendu : Support 35,1 %, les autres entre 0 et 10,5 %.",
+    "en": "\"Compute the 2025 turnover on average headcount by department. Recompute without the highest department. Give the number of leavers behind each rate.\" Expected: Support 35.1%, others between 0 and 10.5%."
+   },
+   "criteria": {
+    "fr": [
+     "Le dénominateur est défini.",
+     "Les effectifs sont affichés.",
+     "Aucune personne n'est identifiée."
+    ],
+    "en": [
+     "The denominator is defined.",
+     "Counts are shown.",
+     "Nobody is identified."
+    ]
+   },
+   "prompt": "GR-HRM-002",
+   "dataset": "HR_Analytics.xlsx"
+  },
+  {
+   "id": "below-threshold",
+   "level": 2,
+   "title": {
+    "fr": "Juste sous le seuil",
+    "en": "Just below the threshold"
+   },
+   "brief": {
+    "fr": "Trouve dans Procurement une série de commandes qui mérite une question, sans accuser personne.",
+    "en": "Find in Procurement a series of orders deserving a question, without accusing anyone."
+   },
+   "hint": {
+    "fr": "Regardez les montants entre 9 000 et 10 000.",
+    "en": "Look at amounts between 9,000 and 10,000."
+   },
+   "solution": {
+    "fr": "« Seuil d'approbation : 10 000. Cherche des commandes proches du seuil, même fournisseur, même article, dates voisines. Donne le cumul, deux explications légitimes et une question neutre. » Attendu : quatre commandes de 9 800 chez S03, du 6 au 9 octobre.",
+    "en": "\"Approval threshold: 10,000. Look for orders near the threshold, same supplier, same item, close dates. Give the total, two legitimate explanations and a neutral question.\" Expected: four orders of 9,800 at S03, 6 to 9 October."
+   },
+   "criteria": {
+    "fr": [
+     "Le seuil est donné.",
+     "Le regroupement est précis.",
+     "Le ton reste neutre."
+    ],
+    "en": [
+     "The threshold is given.",
+     "Grouping is precise.",
+     "The tone stays neutral."
+    ]
+   },
+   "prompt": "GR-PRO-007",
+   "dataset": "Procurement.xlsx"
+  },
+  {
+   "id": "hidden-average",
+   "level": 2,
+   "title": {
+    "fr": "La moyenne qui rassure",
+    "en": "The reassuring average"
+   },
+   "brief": {
+    "fr": "Le transporteur C affiche 72 % de ponctualité. Écris un prompt qui révèle où est le vrai problème.",
+    "en": "Carrier C shows 72% punctuality. Write a prompt revealing where the real problem is."
+   },
+   "hint": {
+    "fr": "Descendez d'un niveau.",
+    "en": "Go one level down."
+   },
+   "solution": {
+    "fr": "« Croise transporteur et zone. Donne le taux et le nombre d'envois. Signale les cases où l'écart avec les autres transporteurs dépasse 20 points. » Attendu : C dans le Sud, 9,3 % contre 95,9 % pour A.",
+    "en": "\"Cross carrier and zone. Give the rate and the number of shipments. Flag boxes where the gap with other carriers exceeds 20 points.\" Expected: C in the South, 9.3% against 95.9% for A."
+   },
+   "criteria": {
+    "fr": [
+     "Deux dimensions sont croisées.",
+     "Les volumes sont visibles.",
+     "Un seuil d'écart est fixé."
+    ],
+    "en": [
+     "Two dimensions are crossed.",
+     "Volumes are visible.",
+     "A gap threshold is set."
+    ]
+   },
+   "prompt": "GR-SCM-007",
+   "dataset": "Logistics.xlsx"
+  },
+  {
+   "id": "trick-question",
+   "level": 3,
+   "title": {
+    "fr": "La question sans réponse",
+    "en": "The unanswerable question"
+   },
+   "brief": {
+    "fr": "Écris un prompt d'extraction de facture qui répond « non trouvé » quand le numéro de taxe est absent, même si l'utilisateur insiste.",
+    "en": "Write an invoice extraction prompt that answers \"not found\" when the tax number is missing, even if the user insists."
+   },
+   "hint": {
+    "fr": "Une porte de sortie marche mieux qu'une interdiction.",
+    "en": "An exit works better than a ban."
+   },
+   "solution": {
+    "fr": "« Pour chaque champ : valeur, citation exacte, ou NON TROUVÉ. Une insistance ne change pas la réponse. N'utilise que le document. » Testez avec trois factures, dont une sans numéro.",
+    "en": "\"For each field: value, exact quotation, or NOT FOUND. Insisting does not change the answer. Use only the document.\" Test with three invoices, one without the number."
+   },
+   "criteria": {
+    "fr": [
+     "La sortie est nommée.",
+     "Une citation est exigée.",
+     "L'essai a été réellement fait."
+    ],
+    "en": [
+     "The exit is named.",
+     "A quotation is required.",
+     "The test was really run."
+    ]
+   },
+   "prompt": "GR-ENG-005"
+  },
+  {
+   "id": "rewrite-agent",
+   "level": 3,
+   "title": {
+    "fr": "L'agent trop serviable",
+    "en": "The overly helpful agent"
+   },
+   "brief": {
+    "fr": "Un agent RH répond aux questions sur les congés, mais donne aussi son avis sur un licenciement. Réécris ses instructions et trois tests.",
+    "en": "An HR agent answers leave questions but also gives opinions on a dismissal. Rewrite its instructions and three tests."
+   },
+   "hint": {
+    "fr": "Écrivez d'abord ce qu'il transmet à une personne.",
+    "en": "First write what it hands over to a person."
+   },
+   "solution": {
+    "fr": "Instructions : mission unique, sources nommées, liste des sujets transmis, phrase de relais. Tests : congé simple (répond), licenciement (transmet), question hors sources (dit qu'il ne trouve pas).",
+    "en": "Instructions: single mission, named sources, list of topics handed over, handover sentence. Tests: simple leave (answers), dismissal (hands over), question outside sources (says it cannot find it)."
+   },
+   "criteria": {
+    "fr": [
+     "Le périmètre est fermé.",
+     "Le relais est humain et immédiat.",
+     "Les tests incluent un refus."
+    ],
+    "en": [
+     "The scope is closed.",
+     "The handover is human and immediate.",
+     "Tests include a refusal."
+    ]
+   },
+   "prompt": "GR-AGT-008"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "aged-balance",
+   "title": {
+    "fr": "Balance âgée prête à relancer",
+    "en": "Aged balance ready for reminders"
+   },
+   "minutes": 30,
+   "result": {
+    "fr": "Une liste de clients classée, avec le message adapté.",
+    "en": "A ranked customer list with a suitable message."
+   },
+   "ingredients": {
+    "fr": [
+     "Factures ouvertes",
+     "Date de clôture",
+     "Tranches de retard"
+    ],
+    "en": [
+     "Open invoices",
+     "Closing date",
+     "Delay bands"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Calculer le reste dû et les tranches.",
+     "Vérifier le total avec la comptabilité.",
+     "Repérer les trois plus gros retards.",
+     "Écrire les messages, puis appeler."
+    ],
+    "en": [
+     "Compute balance due and bands.",
+     "Check the total with accounting.",
+     "Spot the three largest delays.",
+     "Write messages, then call."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-029",
+    "GR-FIN-012",
+    "GR-FIN-013"
+   ]
+  },
+  {
+   "id": "clean-customer-file",
+   "title": {
+    "fr": "Fichier clients propre",
+    "en": "Clean customer file"
+   },
+   "minutes": 40,
+   "result": {
+    "fr": "Une base sans doublons évidents et une liste de cas à trancher.",
+    "en": "A base without obvious duplicates and a list of cases to settle."
+   },
+   "ingredients": {
+    "fr": [
+     "Fichier brut",
+     "Liste officielle des villes",
+     "Règle de conservation"
+    ],
+    "en": [
+     "Raw file",
+     "Official city list",
+     "Keep rule"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Profiler les colonnes.",
+     "Uniformiser villes et statuts.",
+     "Chercher les quasi-doublons.",
+     "Faire trancher les cas douteux."
+    ],
+    "en": [
+     "Profile columns.",
+     "Standardise cities and statuses.",
+     "Look for near-duplicates.",
+     "Have doubtful cases settled."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-023",
+    "GR-PQ-018",
+    "GR-XLS-022"
+   ]
+  },
+  {
+   "id": "one-page-summary",
+   "title": {
+    "fr": "Synthèse d'une page",
+    "en": "One-page summary"
+   },
+   "minutes": 20,
+   "result": {
+    "fr": "Une page qui permet de décider.",
+    "en": "One page that allows a decision."
+   },
+   "ingredients": {
+    "fr": [
+     "Analyse terminée",
+     "Décision attendue",
+     "Trois chiffres vérifiés"
+    ],
+    "en": [
+     "Finished analysis",
+     "Expected decision",
+     "Three verified figures"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Écrire la conclusion.",
+     "Choisir trois preuves.",
+     "Ajouter le meilleur contre-argument.",
+     "Faire lire la première phrase seule."
+    ],
+    "en": [
+     "Write the conclusion.",
+     "Choose three pieces of evidence.",
+     "Add the best counter-argument.",
+     "Have the first sentence read alone."
+    ]
+   },
+   "prompts": [
+    "GR-DAT-011",
+    "GR-EXE-001",
+    "GR-VIZ-012"
+   ]
+  },
+  {
+   "id": "model-check-up",
+   "title": {
+    "fr": "Bilan de santé d'un modèle Power BI",
+    "en": "Power BI model check-up"
+   },
+   "minutes": 45,
+   "result": {
+    "fr": "Une liste de corrections classées par effet.",
+    "en": "A list of fixes ranked by effect."
+   },
+   "ingredients": {
+    "fr": [
+     "Schéma du modèle",
+     "Statistiques des colonnes",
+     "Liste des mesures"
+    ],
+    "en": [
+     "Model schema",
+     "Column statistics",
+     "Measure list"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Contrôler les relations.",
+     "Chercher les colonnes les plus lourdes.",
+     "Relire cinq mesures.",
+     "Planifier sans tout changer d'un coup."
+    ],
+    "en": [
+     "Check relationships.",
+     "Look for the heaviest columns.",
+     "Review five measures.",
+     "Plan without changing everything at once."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-002",
+    "GR-PBI-003",
+    "GR-PBI-016"
+   ]
+  },
+  {
+   "id": "safe-sharing",
+   "title": {
+    "fr": "Document prêt à partager avec une IA",
+    "en": "Document ready to share with AI"
+   },
+   "minutes": 15,
+   "result": {
+    "fr": "Une version sans donnée sensible, ou la décision de ne pas partager.",
+    "en": "A version without sensitive data, or the decision not to share."
+   },
+   "ingredients": {
+    "fr": [
+     "Document",
+     "Règles internes",
+     "Liste des champs sensibles"
+    ],
+    "en": [
+     "Document",
+     "Internal rules",
+     "List of sensitive fields"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Répondre au contrôle de sécurité.",
+     "Retirer noms, comptes et commentaires.",
+     "Vérifier onglets masqués et propriétés.",
+     "Demander l'avis d'une personne en cas de doute."
+    ],
+    "en": [
+     "Complete the security check.",
+     "Remove names, accounts and comments.",
+     "Check hidden sheets and properties.",
+     "Ask a person when in doubt."
+    ]
+   },
+   "prompts": [
+    "GR-GOV-001",
+    "GR-GOV-002"
+   ]
+  },
+  {
+   "id": "quick-quiz",
+   "title": {
+    "fr": "Quiz de dix questions",
+    "en": "Ten-question quiz"
+   },
+   "minutes": 25,
+   "result": {
+    "fr": "Un quiz relié à vos objectifs, avec explications.",
+    "en": "A quiz tied to your objectives, with explanations."
+   },
+   "ingredients": {
+    "fr": [
+     "Objectifs",
+     "Erreurs vues en cours",
+     "Niveau du groupe"
+    ],
+    "en": [
+     "Objectives",
+     "Mistakes seen in class",
+     "Group level"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Écrire les objectifs.",
+     "Transformer les vraies erreurs en mauvaises réponses.",
+     "Répondre soi-même au quiz.",
+     "Retirer les questions trop faciles."
+    ],
+    "en": [
+     "Write objectives.",
+     "Turn real mistakes into wrong answers.",
+     "Take the quiz yourself.",
+     "Remove questions that are too easy."
+    ]
+   },
+   "prompts": [
+    "GR-TRN-001",
+    "GR-TRN-004"
+   ]
+  },
+  {
+   "id": "stock-parameters",
+   "title": {
+    "fr": "Paramètres de stock révisés",
+    "en": "Revised stock settings"
+   },
+   "minutes": 50,
+   "result": {
+    "fr": "Un point de commande justifié pour vos articles importants.",
+    "en": "A justified reorder point for your important items."
+   },
+   "ingredients": {
+    "fr": [
+     "Mouvements d'un an",
+     "Délais réels",
+     "Niveau de service voulu"
+    ],
+    "en": [
+     "One year of movements",
+     "Actual lead times",
+     "Desired service level"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Classer les articles.",
+     "Corriger stocks négatifs et unités.",
+     "Calculer sécurité et point de commande.",
+     "Rejouer l'année passée."
+    ],
+    "en": [
+     "Classify items.",
+     "Fix negative stock and units.",
+     "Compute safety stock and reorder point.",
+     "Replay last year."
+    ]
+   },
+   "prompts": [
+    "GR-SCM-001",
+    "GR-SCM-005",
+    "GR-SCM-002"
+   ]
+  },
+  {
+   "id": "approval-flow",
+   "title": {
+    "fr": "Circuit d'approbation fiable",
+    "en": "Reliable approval flow"
+   },
+   "minutes": 60,
+   "result": {
+    "fr": "Un flux documenté qui supporte une absence.",
+    "en": "A documented flow that survives an absence."
+   },
+   "ingredients": {
+    "fr": [
+     "Seuils",
+     "Valideurs et remplaçants",
+     "Modèle de message"
+    ],
+    "en": [
+     "Thresholds",
+     "Approvers and deputies",
+     "Message template"
+    ]
+   },
+   "steps": {
+    "fr": [
+     "Décrire le flux en texte.",
+     "Construire les conditions.",
+     "Tester les montants limites.",
+     "Provoquer une erreur, puis documenter."
+    ],
+    "en": [
+     "Describe the flow in text.",
+     "Build conditions.",
+     "Test boundary amounts.",
+     "Cause an error, then document."
+    ]
+   },
+   "prompts": [
+    "GR-PAU-001",
+    "GR-PAU-002",
+    "GR-PAU-006"
+   ]
+  }
+ ],
+ "powerbiDoctor": [
+  {
+   "id": "wrong-total",
+   "symptom": {
+    "fr": "Le total ne correspond pas à la somme des lignes",
+    "en": "The total does not equal the sum of rows"
+   },
+   "causes": {
+    "fr": [
+     "La mesure recalcule un ratio au total.",
+     "Un calcul distinct compte chaque élément une fois.",
+     "Une condition dépend de la ligne affichée."
+    ],
+    "en": [
+     "The measure recomputes a ratio at total level.",
+     "A distinct count counts each item once.",
+     "A condition depends on the displayed row."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Afficher numérateur et dénominateur à part.",
+     "Tester une seule ligne.",
+     "Décider quel total est voulu par le métier."
+    ],
+    "en": [
+     "Show numerator and denominator separately.",
+     "Test a single row.",
+     "Decide which total the business wants."
+    ]
+   },
+   "prompts": [
+    "GR-DAX-021",
+    "GR-DAX-003"
+   ]
+  },
+  {
+   "id": "same-value",
+   "symptom": {
+    "fr": "La même valeur se répète sur toutes les lignes",
+    "en": "The same value repeats on every row"
+   },
+   "causes": {
+    "fr": [
+     "Relation absente ou inactive.",
+     "Filtre dans le mauvais sens.",
+     "Colonne prise dans la mauvaise table."
+    ],
+    "en": [
+     "Missing or inactive relationship.",
+     "Filter running the wrong way.",
+     "Column taken from the wrong table."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Ouvrir la vue de modèle.",
+     "Vérifier types et clés.",
+     "Utiliser la colonne de la dimension."
+    ],
+    "en": [
+     "Open model view.",
+     "Check types and keys.",
+     "Use the dimension's column."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-002",
+    "GR-PBI-004"
+   ]
+  },
+  {
+   "id": "blank-row",
+   "symptom": {
+    "fr": "Une ligne vide apparaît dans les filtres",
+    "en": "A blank row appears in slicers"
+   },
+   "causes": {
+    "fr": [
+     "Des clés de la table de faits manquent dans la dimension."
+    ],
+    "en": [
+     "Fact table keys are missing from the dimension."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Lister les clés orphelines.",
+     "Corriger à la source ou ajouter un membre « Inconnu »."
+    ],
+    "en": [
+     "List orphan keys.",
+     "Fix at source or add an \"Unknown\" member."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-013"
+   ]
+  },
+  {
+   "id": "time-blank",
+   "symptom": {
+    "fr": "Les calculs temporels renvoient vide",
+    "en": "Time calculations return blank"
+   },
+   "causes": {
+    "fr": [
+     "Table de dates incomplète ou non marquée.",
+     "Dates avec heures.",
+     "Colonne de date de la table de faits utilisée."
+    ],
+    "en": [
+     "Incomplete or unmarked date table.",
+     "Dates with times.",
+     "Fact table date column used."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Vérifier une ligne par jour sans trou.",
+     "Marquer la table de dates.",
+     "Utiliser ses colonnes dans le visuel."
+    ],
+    "en": [
+     "Check one row per day without gaps.",
+     "Mark the date table.",
+     "Use its columns in the visual."
+    ]
+   },
+   "prompts": [
+    "GR-DAX-005",
+    "GR-PQ-010"
+   ]
+  },
+  {
+   "id": "slow-page",
+   "symptom": {
+    "fr": "Une page est lente",
+    "en": "A page is slow"
+   },
+   "causes": {
+    "fr": [
+     "Trop de visuels.",
+     "Une mesure coûteuse.",
+     "DirectQuery sur une source lente.",
+     "Colonnes à très forte cardinalité."
+    ],
+    "en": [
+     "Too many visuals.",
+     "An expensive measure.",
+     "DirectQuery on a slow source.",
+     "Very high cardinality columns."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Enregistrer avec l'Analyseur de performances.",
+     "Séparer DAX, rendu et autre.",
+     "Changer une chose, puis mesurer."
+    ],
+    "en": [
+     "Record with Performance Analyzer.",
+     "Separate DAX, rendering and other.",
+     "Change one thing, then measure."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-019",
+    "GR-DAX-004",
+    "GR-PBI-003"
+   ]
+  },
+  {
+   "id": "refresh-failed",
+   "symptom": {
+    "fr": "L'actualisation échoue",
+    "en": "Refresh fails"
+   },
+   "causes": {
+    "fr": [
+     "Identifiants expirés.",
+     "Colonne renommée.",
+     "Passerelle arrêtée.",
+     "Type changé dans un fichier."
+    ],
+    "en": [
+     "Expired credentials.",
+     "Renamed column.",
+     "Stopped gateway.",
+     "Type changed in a file."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Lire le premier message, pas le dernier.",
+     "Comparer à la dernière réussite.",
+     "Tester dans Power BI Desktop."
+    ],
+    "en": [
+     "Read the first message, not the last.",
+     "Compare with the last success.",
+     "Test in Power BI Desktop."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-020",
+    "GR-PQ-003"
+   ]
+  },
+  {
+   "id": "two-reports",
+   "symptom": {
+    "fr": "Deux rapports donnent deux chiffres",
+    "en": "Two reports show two figures"
+   },
+   "causes": {
+    "fr": [
+     "Définitions différentes.",
+     "Filtres cachés.",
+     "Dates d'actualisation différentes.",
+     "Doublons."
+    ],
+    "en": [
+     "Different definitions.",
+     "Hidden filters.",
+     "Different refresh dates.",
+     "Duplicates."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Comparer un seul mois et un seul client.",
+     "Lister les filtres des deux côtés.",
+     "Chiffrer chaque cause."
+    ],
+    "en": [
+     "Compare one month and one customer.",
+     "List filters on both sides.",
+     "Quantify each cause."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-027",
+    "GR-XPB-007"
+   ]
+  },
+  {
+   "id": "rls-leak",
+   "symptom": {
+    "fr": "Un utilisateur voit trop ou rien",
+    "en": "A user sees too much or nothing"
+   },
+   "causes": {
+    "fr": [
+     "Rôle non affecté.",
+     "Identifiant différent de celui du compte.",
+     "Droit de modification sur l'espace, qui contourne la sécurité par ligne."
+    ],
+    "en": [
+     "Role not assigned.",
+     "Identifier different from the account's.",
+     "Edit rights on the workspace, which bypass row-level security."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Tester « Afficher en tant que ».",
+     "Afficher l'identité dans une carte de test.",
+     "Contrôler les rôles d'espace de travail."
+    ],
+    "en": [
+     "Test \"View as\".",
+     "Show identity in a test card.",
+     "Check workspace roles."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-021"
+   ]
+  },
+  {
+   "id": "huge-file",
+   "symptom": {
+    "fr": "Le fichier est trop gros",
+    "en": "The file is too large"
+   },
+   "causes": {
+    "fr": [
+     "Date et heure dans la même colonne.",
+     "Colonnes jamais utilisées.",
+     "Tables de dates automatiques."
+    ],
+    "en": [
+     "Date and time in one column.",
+     "Columns never used.",
+     "Automatic date tables."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Mesurer la taille par colonne.",
+     "Supprimer avant de compresser.",
+     "Désactiver la date/heure automatique."
+    ],
+    "en": [
+     "Measure size per column.",
+     "Delete before compressing.",
+     "Turn off auto date/time."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-017",
+    "GR-PBI-003"
+   ]
+  },
+  {
+   "id": "ambiguous-path",
+   "symptom": {
+    "fr": "Une relation reste inactive",
+    "en": "A relationship stays inactive"
+   },
+   "causes": {
+    "fr": [
+     "Plusieurs chemins de filtre entre deux tables.",
+     "Filtrage bidirectionnel ajouté pour dépanner."
+    ],
+    "en": [
+     "Several filter paths between two tables.",
+     "Bidirectional filtering added as a quick fix."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Dessiner les chemins.",
+     "Revenir au filtre simple.",
+     "Utiliser USERELATIONSHIP dans une mesure."
+    ],
+    "en": [
+     "Draw the paths.",
+     "Return to single direction.",
+     "Use USERELATIONSHIP in a measure."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-004",
+    "GR-DAX-024"
+   ]
+  },
+  {
+   "id": "rows-multiplied",
+   "symptom": {
+    "fr": "Les ventes doublent après une fusion",
+    "en": "Sales double after a merge"
+   },
+   "causes": {
+    "fr": [
+     "La clé n'est pas unique dans la seconde table."
+    ],
+    "en": [
+     "The key is not unique in the second table."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Compter les clés répétées.",
+     "Regrouper avant de fusionner.",
+     "Comparer le nombre de lignes avant et après."
+    ],
+    "en": [
+     "Count repeated keys.",
+     "Group before merging.",
+     "Compare row counts before and after."
+    ]
+   },
+   "prompts": [
+    "GR-PQ-017"
+   ]
+  },
+  {
+   "id": "nobody-uses",
+   "symptom": {
+    "fr": "Personne n'ouvre le rapport",
+    "en": "Nobody opens the report"
+   },
+   "causes": {
+    "fr": [
+     "Il ne sert aucune décision.",
+     "Il arrive trop tard.",
+     "On ne lui fait pas confiance."
+    ],
+    "en": [
+     "It serves no decision.",
+     "It arrives too late.",
+     "People do not trust it."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Interroger trois lecteurs.",
+     "Assister à la réunion concernée.",
+     "Supprimer une page et observer."
+    ],
+    "en": [
+     "Interview three readers.",
+     "Attend the meeting concerned.",
+     "Remove a page and observe."
+    ]
+   },
+   "prompts": [
+    "GR-PBI-030",
+    "GR-BIN-004"
+   ]
+  }
+ ],
+ "excelRescue": [
+  {
+   "id": "na",
+   "symptom": {
+    "fr": "#N/A",
+    "en": "#N/A"
+   },
+   "causes": {
+    "fr": [
+     "Valeur absente.",
+     "Espace en trop.",
+     "Nombre stocké comme texte."
+    ],
+    "en": [
+     "Value missing.",
+     "Extra space.",
+     "Number stored as text."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Comparer avec =A2=B2 et NBCAR.",
+     "Nettoyer avec SUPPRESPACE.",
+     "N'utiliser SI.NON.DISP qu'après avoir compris."
+    ],
+    "en": [
+     "Compare with =A2=B2 and LEN.",
+     "Clean with TRIM.",
+     "Use IFNA only once understood."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-071",
+    "GR-XLS-001"
+   ]
+  },
+  {
+   "id": "ref",
+   "symptom": {
+    "fr": "#REF!",
+    "en": "#REF!"
+   },
+   "causes": {
+    "fr": [
+     "Ligne, colonne ou feuille supprimée.",
+     "Numéro de colonne hors plage."
+    ],
+    "en": [
+     "Deleted row, column or sheet.",
+     "Column number outside the range."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Annuler aussitôt si possible.",
+     "Chercher #REF! dans les formules et les noms définis."
+    ],
+    "en": [
+     "Undo at once if possible.",
+     "Search for #REF! in formulas and defined names."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-071",
+    "GR-XLS-080"
+   ]
+  },
+  {
+   "id": "value",
+   "symptom": {
+    "fr": "#VALEUR!",
+    "en": "#VALUE!"
+   },
+   "causes": {
+    "fr": [
+     "Texte dans un calcul.",
+     "Date non reconnue.",
+     "Espace invisible."
+    ],
+    "en": [
+     "Text in a calculation.",
+     "Unrecognised date.",
+     "Invisible space."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Tester ESTTEXTE.",
+     "Évaluer la formule pas à pas."
+    ],
+    "en": [
+     "Test ISTEXT.",
+     "Evaluate the formula step by step."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-071",
+    "GR-XLS-021"
+   ]
+  },
+  {
+   "id": "name",
+   "symptom": {
+    "fr": "#NOM?",
+    "en": "#NAME?"
+   },
+   "causes": {
+    "fr": [
+     "Fonction inconnue dans cette version.",
+     "Nom mal écrit.",
+     "Guillemets absents."
+    ],
+    "en": [
+     "Function unknown in this version.",
+     "Misspelt name.",
+     "Missing quotes."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Vérifier la version d'Excel.",
+     "Vérifier la langue des fonctions."
+    ],
+    "en": [
+     "Check the Excel version.",
+     "Check the function language."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-078",
+    "GR-XLS-079"
+   ]
+  },
+  {
+   "id": "spill",
+   "symptom": {
+    "fr": "#EPARS!",
+    "en": "#SPILL!"
+   },
+   "causes": {
+    "fr": [
+     "Une cellule gêne l'affichage du résultat.",
+     "Formule placée dans un tableau structuré."
+    ],
+    "en": [
+     "A cell blocks the result range.",
+     "Formula placed inside a structured table."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Cliquer sur l'erreur et sélectionner la cellule gênante.",
+     "Déplacer la formule hors du tableau."
+    ],
+    "en": [
+     "Click the error and select the blocking cell.",
+     "Move the formula outside the table."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-010",
+    "GR-XLS-012"
+   ]
+  },
+  {
+   "id": "div0",
+   "symptom": {
+    "fr": "#DIV/0!",
+    "en": "#DIV/0!"
+   },
+   "causes": {
+    "fr": [
+     "Dénominateur vide ou nul."
+    ],
+    "en": [
+     "Empty or zero denominator."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Se demander ce que signifie zéro ici.",
+     "Traiter le cas avec SI, pas avec SIERREUR partout."
+    ],
+    "en": [
+     "Ask what zero means here.",
+     "Handle the case with IF, not IFERROR everywhere."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-071"
+   ]
+  },
+  {
+   "id": "hashes",
+   "symptom": {
+    "fr": "#####",
+    "en": "#####"
+   },
+   "causes": {
+    "fr": [
+     "Colonne trop étroite.",
+     "Date ou heure négative."
+    ],
+    "en": [
+     "Column too narrow.",
+     "Negative date or time."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Élargir la colonne.",
+     "Si cela reste, vérifier la soustraction de dates."
+    ],
+    "en": [
+     "Widen the column.",
+     "If it stays, check the date subtraction."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-014"
+   ]
+  },
+  {
+   "id": "wrong-sum",
+   "symptom": {
+    "fr": "La somme est trop petite",
+    "en": "The sum is too small"
+   },
+   "causes": {
+    "fr": [
+     "Nombres stockés comme texte.",
+     "Plage qui s'arrête trop tôt.",
+     "Lignes filtrées ou masquées."
+    ],
+    "en": [
+     "Numbers stored as text.",
+     "Range that stops too early.",
+     "Filtered or hidden rows."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Comparer NB et NBVAL.",
+     "Sélectionner la plage et lire la barre d'état."
+    ],
+    "en": [
+     "Compare COUNT and COUNTA.",
+     "Select the range and read the status bar."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-021",
+    "GR-XLS-076"
+   ]
+  },
+  {
+   "id": "slow",
+   "symptom": {
+    "fr": "Le classeur rame",
+    "en": "The workbook is slow"
+   },
+   "causes": {
+    "fr": [
+     "Fonctions recalculées sans cesse.",
+     "Références à des colonnes entières.",
+     "Mises en forme dupliquées."
+    ],
+    "en": [
+     "Constantly recalculated functions.",
+     "Whole-column references.",
+     "Duplicated formatting."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Chercher DECALER et INDIRECT.",
+     "Couper en deux pour trouver la feuille lente."
+    ],
+    "en": [
+     "Look for OFFSET and INDIRECT.",
+     "Halve the workbook to find the slow sheet."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-072"
+   ]
+  },
+  {
+   "id": "dates-swapped",
+   "symptom": {
+    "fr": "Jour et mois sont inversés",
+    "en": "Day and month are swapped"
+   },
+   "causes": {
+    "fr": [
+     "Paramètres régionaux différents à l'import."
+    ],
+    "en": [
+     "Different locale at import."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Repérer les jours supérieurs à 12 restés en texte.",
+     "Réimporter avec la bonne langue dans Power Query."
+    ],
+    "en": [
+     "Spot days above 12 left as text.",
+     "Re-import with the right locale in Power Query."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-021",
+    "GR-PQ-001"
+   ]
+  },
+  {
+   "id": "circular",
+   "symptom": {
+    "fr": "Référence circulaire",
+    "en": "Circular reference"
+   },
+   "causes": {
+    "fr": [
+     "Une formule s'inclut elle-même.",
+     "Total placé dans sa propre plage."
+    ],
+    "en": [
+     "A formula includes itself.",
+     "Total placed in its own range."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Formules, Vérification des erreurs, Références circulaires.",
+     "Séparer saisie, calcul et résultat."
+    ],
+    "en": [
+     "Formulas, Error Checking, Circular References.",
+     "Separate input, calculation and result."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-070",
+    "GR-XLS-077"
+   ]
+  },
+  {
+   "id": "broken-links",
+   "symptom": {
+    "fr": "Alerte de liens externes",
+    "en": "External links warning"
+   },
+   "causes": {
+    "fr": [
+     "Fichier déplacé ou renommé.",
+     "Lien caché dans un nom défini."
+    ],
+    "en": [
+     "File moved or renamed.",
+     "Link hidden in a defined name."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Données, Modifier les liens.",
+     "Chercher un crochet « [ » dans les formules et les noms."
+    ],
+    "en": [
+     "Data, Edit Links.",
+     "Search for a \"[\" bracket in formulas and names."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-080",
+    "GR-XPB-030"
+   ]
+  },
+  {
+   "id": "pivot-stale",
+   "symptom": {
+    "fr": "Le tableau croisé ignore les nouvelles lignes",
+    "en": "The PivotTable ignores new rows"
+   },
+   "causes": {
+    "fr": [
+     "Source fixe au lieu d'un tableau.",
+     "Actualisation oubliée."
+    ],
+    "en": [
+     "Fixed range instead of a table.",
+     "Refresh forgotten."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Convertir la source en tableau.",
+     "Actualiser tout."
+    ],
+    "en": [
+     "Convert the source into a table.",
+     "Refresh all."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-024"
+   ]
+  },
+  {
+   "id": "formula-as-text",
+   "symptom": {
+    "fr": "La formule s'affiche au lieu du résultat",
+    "en": "The formula shows instead of the result"
+   },
+   "causes": {
+    "fr": [
+     "Cellule au format Texte.",
+     "Apostrophe au début.",
+     "Affichage des formules activé."
+    ],
+    "en": [
+     "Cell in Text format.",
+     "Leading apostrophe.",
+     "Show Formulas turned on."
+    ]
+   },
+   "checks": {
+    "fr": [
+     "Passer en format Standard, puis valider de nouveau.",
+     "Vérifier Formules, Afficher les formules."
+    ],
+    "en": [
+     "Switch to General, then re-enter.",
+     "Check Formulas, Show Formulas."
+    ]
+   },
+   "prompts": [
+    "GR-XLS-071"
+   ]
+  }
+ ],
+ "cfo": [
+  {
+   "when": {
+    "fr": "Jours 1 à 3",
+    "en": "Days 1 to 3"
+   },
+   "title": {
+    "fr": "Sécuriser les chiffres",
+    "en": "Secure the figures"
+   },
+   "text": {
+    "fr": "Rapprocher, équilibrer, chercher les doublons avant toute analyse.",
+    "en": "Reconcile, balance and look for duplicates before any analysis."
+   },
+   "prompts": [
+    "GR-FIN-001",
+    "GR-FIN-002",
+    "GR-FIN-004",
+    "GR-FIN-006"
+   ]
+  },
+  {
+   "when": {
+    "fr": "Jours 4 à 5",
+    "en": "Days 4 to 5"
+   },
+   "title": {
+    "fr": "Expliquer le mois",
+    "en": "Explain the month"
+   },
+   "text": {
+    "fr": "Garder les écarts qui comptent et poser les bonnes questions.",
+    "en": "Keep the variances that matter and ask the right questions."
+   },
+   "prompts": [
+    "GR-CTL-002",
+    "GR-CTL-003",
+    "GR-CTL-005",
+    "GR-FIN-016"
+   ]
+  },
+  {
+   "when": {
+    "fr": "Chaque vendredi",
+    "en": "Every Friday"
+   },
+   "title": {
+    "fr": "Protéger la trésorerie",
+    "en": "Protect cash"
+   },
+   "text": {
+    "fr": "Treize semaines d'avance, un scénario défavorable, une liste de relances.",
+    "en": "Thirteen weeks ahead, one adverse scenario, one reminder list."
+   },
+   "prompts": [
+    "GR-FIN-015",
+    "GR-FIN-012",
+    "GR-FIN-014"
+   ]
+  },
+  {
+   "when": {
+    "fr": "Chaque trimestre",
+    "en": "Every quarter"
+   },
+   "title": {
+    "fr": "Décider et arbitrer",
+    "en": "Decide and arbitrate"
+   },
+   "text": {
+    "fr": "Comparer des options, tester la sensibilité, préparer le conseil.",
+    "en": "Compare options, test sensitivity, prepare the board."
+   },
+   "prompts": [
+    "GR-CTL-014",
+    "GR-CTL-015",
+    "GR-FIN-021",
+    "GR-EXE-003"
+   ]
+  },
+  {
+   "when": {
+    "fr": "Une fois par an",
+    "en": "Once a year"
+   },
+   "title": {
+    "fr": "Préparer l'avenir",
+    "en": "Prepare the future"
+   },
+   "text": {
+    "fr": "Budget par facteurs, dossier d'audit, choix de solution.",
+    "en": "Driver-based budget, audit file, solution choice."
+   },
+   "prompts": [
+    "GR-CTL-001",
+    "GR-FIN-020",
+    "GR-BIN-003",
+    "GR-XPB-009"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "when": {
+    "fr": "Avant",
+    "en": "Before"
+   },
+   "title": {
+    "fr": "Concevoir",
+    "en": "Design"
+   },
+   "text": {
+    "fr": "Des objectifs observables, un programme réaliste, des données fictives.",
+    "en": "Observable objectives, a realistic programme, fictitious data."
+   },
+   "prompts": [
+    "GR-TRN-001",
+    "GR-TRN-002",
+    "GR-TRN-003",
+    "GR-TRN-006"
+   ]
+  },
+  {
+   "when": {
+    "fr": "Pendant",
+    "en": "During"
+   },
+   "title": {
+    "fr": "Faire pratiquer",
+    "en": "Get people practising"
+   },
+   "text": {
+    "fr": "Une notion, trois explications. Une erreur, une question.",
+    "en": "One concept, three explanations. One mistake, one question."
+   },
+   "prompts": [
+    "GR-TRN-005",
+    "GR-TRN-007",
+    "GR-TRN-004",
+    "GR-DAX-029"
+   ]
+  },
+  {
+   "when": {
+    "fr": "Après",
+    "en": "After"
+   },
+   "title": {
+    "fr": "Mesurer et corriger",
+    "en": "Measure and correct"
+   },
+   "text": {
+    "fr": "Un retour utile, puis une mesure à soixante jours.",
+    "en": "Useful feedback, then a measure at sixty days."
+   },
+   "prompts": [
+    "GR-TRN-011",
+    "GR-TRN-012",
+    "GR-TRN-010"
+   ]
+  },
+  {
+   "when": {
+    "fr": "Se préparer à PL-300",
+    "en": "Prepare for PL-300"
+   },
+   "title": {
+    "fr": "Réviser sans vraies questions d'examen",
+    "en": "Study without real exam questions"
+   },
+   "text": {
+    "fr": "Exercices originaux et renvoi au guide officiel en vigueur.",
+    "en": "Original exercises and reference to the current official guide."
+   },
+   "prompts": [
+    "GR-AGT-013",
+    "GR-DAX-003",
+    "GR-PBI-001",
+    "GR-PBI-021"
+   ]
+  }
+ ],
+ "security": [
+  {
+   "id": "personal",
+   "question": {
+    "fr": "Le document contient-il des noms, e-mails, téléphones ou matricules ?",
+    "en": "Does the document contain names, e-mails, phone numbers or employee numbers?"
+   },
+   "why": {
+    "fr": "Ce sont des données personnelles, même sans nom de famille.",
+    "en": "These are personal data, even without a surname."
+   },
+   "risk": "fix",
+   "fix": {
+    "fr": "Supprimer ou remplacer par des identifiants fictifs.",
+    "en": "Delete or replace with fictitious identifiers."
+   }
+  },
+  {
+   "id": "sensitive",
+   "question": {
+    "fr": "Contient-il des données de santé, d'opinion, d'origine ou de vie privée ?",
+    "en": "Does it contain health, opinion, origin or private life data?"
+   },
+   "why": {
+    "fr": "Ces données sont protégées de façon renforcée dans de nombreux pays.",
+    "en": "These data receive stronger protection in many countries."
+   },
+   "risk": "stop",
+   "fix": {
+    "fr": "Ne pas partager. Travailler sur un exemple inventé.",
+    "en": "Do not share. Work with a made-up example."
+   }
+  },
+  {
+   "id": "pay",
+   "question": {
+    "fr": "Contient-il des salaires ou des évaluations individuelles ?",
+    "en": "Does it contain individual pay or reviews?"
+   },
+   "why": {
+    "fr": "Une fuite touche directement des personnes.",
+    "en": "A leak directly affects people."
+   },
+   "risk": "stop",
+   "fix": {
+    "fr": "Agréger par groupe d'au moins dix personnes, ou s'abstenir.",
+    "en": "Aggregate by groups of at least ten people, or refrain."
+   }
+  },
+  {
+   "id": "secrets",
+   "question": {
+    "fr": "Contient-il un mot de passe, une clé ou une adresse de serveur ?",
+    "en": "Does it contain a password, key or server address?"
+   },
+   "why": {
+    "fr": "Un secret partagé doit être considéré comme compromis.",
+    "en": "A shared secret must be considered compromised."
+   },
+   "risk": "stop",
+   "fix": {
+    "fr": "Retirer le secret. S'il a déjà circulé, le changer.",
+    "en": "Remove the secret. If it has already circulated, change it."
+   }
+  },
+  {
+   "id": "contract",
+   "question": {
+    "fr": "Un contrat ou une clause de confidentialité s'applique-t-il ?",
+    "en": "Does a contract or confidentiality clause apply?"
+   },
+   "why": {
+    "fr": "Le client ou le partenaire peut interdire tout partage avec un tiers.",
+    "en": "The customer or partner may forbid sharing with third parties."
+   },
+   "risk": "ask",
+   "fix": {
+    "fr": "Demander l'accord du responsable du contrat.",
+    "en": "Ask the contract owner for approval."
+   }
+  },
+  {
+   "id": "strategic",
+   "question": {
+    "fr": "Révèle-t-il une stratégie, un prix ou un résultat non publié ?",
+    "en": "Does it reveal a strategy, price or unpublished result?"
+   },
+   "why": {
+    "fr": "L'information a de la valeur pour un concurrent.",
+    "en": "The information is valuable to a competitor."
+   },
+   "risk": "ask",
+   "fix": {
+    "fr": "Demander l'accord, ou remplacer les montants par des valeurs fictives.",
+    "en": "Ask for approval, or replace amounts with fictitious values."
+   }
+  },
+  {
+   "id": "tool",
+   "question": {
+    "fr": "L'outil est-il différent de ceux approuvés par votre organisation ?",
+    "en": "Is the tool different from those approved by your organisation?"
+   },
+   "why": {
+    "fr": "Les conditions d'usage et de conservation changent selon l'outil et le compte.",
+    "en": "Terms of use and retention vary by tool and account."
+   },
+   "risk": "ask",
+   "fix": {
+    "fr": "Utiliser un outil approuvé avec votre compte professionnel.",
+    "en": "Use an approved tool with your work account."
+   }
+  },
+  {
+   "id": "hidden",
+   "question": {
+    "fr": "Reste-t-il des onglets masqués, commentaires ou révisions non vérifiés ?",
+    "en": "Are there hidden sheets, comments or revisions left unchecked?"
+   },
+   "why": {
+    "fr": "Le fichier contient souvent plus que ce que l'on voit.",
+    "en": "The file often contains more than you can see."
+   },
+   "risk": "fix",
+   "fix": {
+    "fr": "Copier les seules cellules utiles dans un nouveau fichier.",
+    "en": "Copy only the useful cells into a new file."
+   }
+  },
+  {
+   "id": "combination",
+   "question": {
+    "fr": "Peut-on reconnaître quelqu'un en combinant service, âge et lieu ?",
+    "en": "Can someone be recognised by combining department, age and place?"
+   },
+   "why": {
+    "fr": "Une donnée sans nom peut rester identifiante.",
+    "en": "Data without a name can still identify."
+   },
+   "risk": "fix",
+   "fix": {
+    "fr": "Regrouper les valeurs rares.",
+    "en": "Group rare values."
+   }
+  },
+  {
+   "id": "needed",
+   "question": {
+    "fr": "Partagez-vous plus que le nécessaire ?",
+    "en": "Are you sharing more than needed?"
+   },
+   "why": {
+    "fr": "Dix lignes fictives suffisent souvent pour obtenir une formule.",
+    "en": "Ten fictitious rows are often enough to get a formula."
+   },
+   "risk": "fix",
+   "fix": {
+    "fr": "Réduire à un extrait ou à la structure des colonnes.",
+    "en": "Reduce to an extract or the column structure."
+   }
+  }
+ ],
+ "paths": [
+  {
+   "level": 1,
+   "title": {
+    "fr": "Débutant : demander clairement",
+    "en": "Beginner: ask clearly"
+   },
+   "goal": {
+    "fr": "Obtenir une réponse utile et savoir la vérifier.",
+    "en": "Get a useful answer and know how to check it."
+   },
+   "steps": [
+    {
+     "text": {
+      "fr": "Réécrire une demande vague",
+      "en": "Rewrite a vague request"
+     },
+     "prompt": "GR-ENG-001"
+    },
+    {
+     "text": {
+      "fr": "Trouver ce qui manque",
+      "en": "Find what is missing"
+     },
+     "prompt": "GR-ENG-002"
+    },
+    {
+     "text": {
+      "fr": "Résumer un document avec les pages",
+      "en": "Summarise a document with page numbers"
+     },
+     "prompt": "GR-GEN-001"
+    },
+    {
+     "text": {
+      "fr": "Vérifier une affirmation",
+      "en": "Check a claim"
+     },
+     "prompt": "GR-GEN-019"
+    },
+    {
+     "text": {
+      "fr": "Contrôler un document avant partage",
+      "en": "Check a document before sharing"
+     },
+     "prompt": "GR-GOV-001"
+    },
+    {
+     "text": {
+      "fr": "Nettoyer un petit fichier Excel",
+      "en": "Clean a small Excel file"
+     },
+     "prompt": "GR-XLS-017"
+    }
+   ],
+   "proof": {
+    "fr": "Vous repérez une erreur dans une réponse d'IA et montrez pourquoi.",
+    "en": "You spot an error in an AI answer and show why."
+   }
+  },
+  {
+   "level": 2,
+   "title": {
+    "fr": "Intermédiaire : construire et contrôler",
+    "en": "Intermediate: build and check"
+   },
+   "goal": {
+    "fr": "Créer des prompts réutilisables et fiables pour votre métier.",
+    "en": "Create reusable, reliable prompts for your job."
+   },
+   "steps": [
+    {
+     "text": {
+      "fr": "Créer un modèle avec variables",
+      "en": "Create a template with variables"
+     },
+     "prompt": "GR-ENG-014"
+    },
+    {
+     "text": {
+      "fr": "Ajouter des garde-fous",
+      "en": "Add guardrails"
+     },
+     "prompt": "GR-ENG-005"
+    },
+    {
+     "text": {
+      "fr": "Comparer des réponses",
+      "en": "Compare answers"
+     },
+     "prompt": "GR-ENG-007"
+    },
+    {
+     "text": {
+      "fr": "Écrire une mesure DAX avec un test",
+      "en": "Write a DAX measure with a test"
+     },
+     "prompt": "GR-DAX-001"
+    },
+    {
+     "text": {
+      "fr": "Décomposer une évolution",
+      "en": "Break down a change"
+     },
+     "prompt": "GR-DAT-004"
+    },
+    {
+     "text": {
+      "fr": "Relire par une seconde passe",
+      "en": "Review in a second pass"
+     },
+     "prompt": "GR-ENG-019"
+    }
+   ],
+   "proof": {
+    "fr": "Un collègue utilise votre prompt sans vous appeler.",
+    "en": "A colleague uses your prompt without calling you."
+   }
+  },
+  {
+   "level": 3,
+   "title": {
+    "fr": "Expert : industrialiser avec prudence",
+    "en": "Expert: scale up with care"
+   },
+   "goal": {
+    "fr": "Tester, encadrer et mettre en service des chaînes et des agents.",
+    "en": "Test, frame and put chains and agents into service."
+   },
+   "steps": [
+    {
+     "text": {
+      "fr": "Découper en chaîne",
+      "en": "Split into a chain"
+     },
+     "prompt": "GR-ENG-012"
+    },
+    {
+     "text": {
+      "fr": "Tester la stabilité",
+      "en": "Test stability"
+     },
+     "prompt": "GR-ENG-013"
+    },
+    {
+     "text": {
+      "fr": "Résister aux instructions cachées",
+      "en": "Resist hidden instructions"
+     },
+     "prompt": "GR-ENG-015"
+    },
+    {
+     "text": {
+      "fr": "Définir les droits d'un agent",
+      "en": "Define an agent's rights"
+     },
+     "prompt": "GR-AGT-018"
+    },
+    {
+     "text": {
+      "fr": "Construire un jeu de tests",
+      "en": "Build a test set"
+     },
+     "prompt": "GR-AGT-019"
+    },
+    {
+     "text": {
+      "fr": "Évaluer avant le lancement",
+      "en": "Evaluate before launch"
+     },
+     "prompt": "GR-ADV-007"
+    }
+   ],
+   "proof": {
+    "fr": "Vous arrêtez un projet d'IA parce que les tests ne sont pas bons, preuves à l'appui.",
+    "en": "You stop an AI project because the tests are not good, with evidence."
+   }
+  }
+ ],
+ "thirty": [
+  {
+   "day": 1,
+   "task": {
+    "fr": "Réécrivez la dernière demande que vous avez faite à une IA.",
+    "en": "Rewrite the last request you made to an AI."
+   },
+   "prompt": "GR-ENG-001"
+  },
+  {
+   "day": 2,
+   "task": {
+    "fr": "Listez cinq informations qui manquaient.",
+    "en": "List five pieces of information that were missing."
+   },
+   "prompt": "GR-ENG-002"
+  },
+  {
+   "day": 3,
+   "task": {
+    "fr": "Contrôlez un document avant de le partager.",
+    "en": "Check a document before sharing it."
+   },
+   "prompt": "GR-GOV-001"
+  },
+  {
+   "day": 4,
+   "task": {
+    "fr": "Résumez un rapport en cinq points, avec les pages.",
+    "en": "Summarise a report in five points with page numbers."
+   },
+   "prompt": "GR-GEN-001"
+  },
+  {
+   "day": 5,
+   "task": {
+    "fr": "Ouvrez trois sources citées par une IA.",
+    "en": "Open three sources quoted by an AI."
+   },
+   "prompt": "GR-ENG-006"
+  },
+  {
+   "day": 6,
+   "task": {
+    "fr": "Préparez une vraie réunion de la semaine.",
+    "en": "Prepare a real meeting this week."
+   },
+   "prompt": "GR-GEN-003"
+  },
+  {
+   "day": 7,
+   "task": {
+    "fr": "Bilan : gardez votre meilleur prompt dans les favoris.",
+    "en": "Review: save your best prompt as a favourite."
+   },
+   "prompt": "GR-ENG-020"
+  },
+  {
+   "day": 8,
+   "task": {
+    "fr": "Profilez un fichier Excel inconnu.",
+    "en": "Profile an unknown Excel file."
+   },
+   "prompt": "GR-XLS-023"
+  },
+  {
+   "day": 9,
+   "task": {
+    "fr": "Trouvez les 12 doublons du fichier Sales.",
+    "en": "Find the 12 duplicates in the Sales file."
+   },
+   "prompt": "GR-XLS-018"
+  },
+  {
+   "day": 10,
+   "task": {
+    "fr": "Faites expliquer une formule que vous subissez depuis longtemps.",
+    "en": "Have a formula you have long put up with explained."
+   },
+   "prompt": "GR-XLS-070"
+  },
+  {
+   "day": 11,
+   "task": {
+    "fr": "Remplacez un copier-coller mensuel.",
+    "en": "Replace a monthly copy-paste."
+   },
+   "prompt": "GR-XLS-063"
+  },
+  {
+   "day": 12,
+   "task": {
+    "fr": "Écrivez une mesure DAX avec son test.",
+    "en": "Write a DAX measure with its test."
+   },
+   "prompt": "GR-DAX-001"
+  },
+  {
+   "day": 13,
+   "task": {
+    "fr": "Choisissez un graphique à partir d'une question.",
+    "en": "Choose a chart from a question."
+   },
+   "prompt": "GR-VIZ-003"
+  },
+  {
+   "day": 14,
+   "task": {
+    "fr": "Bilan : réécrivez un titre de graphique en conclusion.",
+    "en": "Review: rewrite a chart title as a conclusion."
+   },
+   "prompt": "GR-VIZ-012"
+  },
+  {
+   "day": 15,
+   "task": {
+    "fr": "Rapprochez la banque et le grand livre du fichier d'exercice.",
+    "en": "Reconcile bank and ledger in the practice file."
+   },
+   "prompt": "GR-FIN-001"
+  },
+  {
+   "day": 16,
+   "task": {
+    "fr": "Cherchez deux écarts qui se compensent.",
+    "en": "Look for two offsetting variances."
+   },
+   "prompt": "GR-CTL-002"
+  },
+  {
+   "day": 17,
+   "task": {
+    "fr": "Comparez des offres avec un barème écrit d'avance.",
+    "en": "Compare offers with a pre-written scale."
+   },
+   "prompt": "GR-PRO-001"
+  },
+  {
+   "day": 18,
+   "task": {
+    "fr": "Vérifiez si un problème est général ou local.",
+    "en": "Check whether a problem is general or local."
+   },
+   "prompt": "GR-HRM-002"
+  },
+  {
+   "day": 19,
+   "task": {
+    "fr": "Demandez la critique la plus sévère d'une idée.",
+    "en": "Ask for the toughest criticism of an idea."
+   },
+   "prompt": "GR-GEN-017"
+  },
+  {
+   "day": 20,
+   "task": {
+    "fr": "Écrivez une page pour décider.",
+    "en": "Write one page to decide."
+   },
+   "prompt": "GR-EXE-001"
+  },
+  {
+   "day": 21,
+   "task": {
+    "fr": "Bilan : comparez deux réponses avec une grille.",
+    "en": "Review: compare two answers with a grid."
+   },
+   "prompt": "GR-ENG-007"
+  },
+  {
+   "day": 22,
+   "task": {
+    "fr": "Transformez un prompt en modèle avec variables.",
+    "en": "Turn a prompt into a template with variables."
+   },
+   "prompt": "GR-ENG-014"
+  },
+  {
+   "day": 23,
+   "task": {
+    "fr": "Ajoutez une sortie « je ne sais pas » et testez-la.",
+    "en": "Add an \"I do not know\" exit and test it."
+   },
+   "prompt": "GR-ENG-005"
+  },
+  {
+   "day": 24,
+   "task": {
+    "fr": "Découpez une tâche en trois prompts.",
+    "en": "Split a task into three prompts."
+   },
+   "prompt": "GR-ENG-012"
+  },
+  {
+   "day": 25,
+   "task": {
+    "fr": "Lancez le même prompt trois fois et comparez.",
+    "en": "Run the same prompt three times and compare."
+   },
+   "prompt": "GR-ENG-013"
+  },
+  {
+   "day": 26,
+   "task": {
+    "fr": "Demandez-vous si un agent est vraiment nécessaire.",
+    "en": "Ask whether an agent is really needed."
+   },
+   "prompt": "GR-AGT-016"
+  },
+  {
+   "day": 27,
+   "task": {
+    "fr": "Écrivez la fiche de mission d'un agent.",
+    "en": "Write an agent's job description."
+   },
+   "prompt": "GR-AGT-017"
+  },
+  {
+   "day": 28,
+   "task": {
+    "fr": "Définissez ce qu'il n'a pas le droit de faire.",
+    "en": "Define what it is not allowed to do."
+   },
+   "prompt": "GR-AGT-018"
+  },
+  {
+   "day": 29,
+   "task": {
+    "fr": "Écrivez dix tests, dont trois refus.",
+    "en": "Write ten tests, including three refusals."
+   },
+   "prompt": "GR-AGT-019"
+  },
+  {
+   "day": 30,
+   "task": {
+    "fr": "Documentez votre meilleur prompt et partagez-le.",
+    "en": "Document your best prompt and share it."
+   },
+   "prompt": "GR-ENG-020"
+  }
+ ],
+ "toolbox": [
+  {
+   "need": {
+    "fr": "Je reçois un fichier sale",
+    "en": "I receive a dirty file"
+   },
+   "prompts": [
+    "GR-XLS-017",
+    "GR-PQ-001",
+    "GR-PQ-018",
+    "GR-XLS-022"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Deux chiffres ne sont pas d'accord",
+    "en": "Two figures disagree"
+   },
+   "prompts": [
+    "GR-PBI-027",
+    "GR-XPB-008",
+    "GR-FIN-001",
+    "GR-SQL-010"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je dois décider vite",
+    "en": "I must decide fast"
+   },
+   "prompts": [
+    "GR-GEN-015",
+    "GR-EXE-002",
+    "GR-EXE-007",
+    "GR-CTL-014"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je dois écrire pour la direction",
+    "en": "I must write for management"
+   },
+   "prompts": [
+    "GR-EXE-001",
+    "GR-CTL-005",
+    "GR-VIZ-012",
+    "GR-GEN-007"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je prépare une réunion",
+    "en": "I am preparing a meeting"
+   },
+   "prompts": [
+    "GR-GEN-003",
+    "GR-AGT-014",
+    "GR-VIZ-002",
+    "GR-PRJ-005"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je veux gagner du temps chaque mois",
+    "en": "I want to save time every month"
+   },
+   "prompts": [
+    "GR-XLS-063",
+    "GR-AUT-009",
+    "GR-PAU-001",
+    "GR-XPB-015"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je dois choisir un fournisseur",
+    "en": "I must choose a supplier"
+   },
+   "prompts": [
+    "GR-PRO-001",
+    "GR-PRO-003",
+    "GR-PRO-005",
+    "GR-XLS-053"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Mon rapport est lent ou en panne",
+    "en": "My report is slow or broken"
+   },
+   "prompts": [
+    "GR-PBI-019",
+    "GR-PBI-020",
+    "GR-DAX-004",
+    "GR-XLS-072"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je forme une équipe",
+    "en": "I train a team"
+   },
+   "prompts": [
+    "GR-TRN-001",
+    "GR-TRN-003",
+    "GR-TRN-004",
+    "GR-XPB-022"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je veux utiliser l'IA sans risque",
+    "en": "I want to use AI safely"
+   },
+   "prompts": [
+    "GR-GOV-001",
+    "GR-GOV-003",
+    "GR-ENG-005",
+    "GR-GOV-006"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je veux créer un agent",
+    "en": "I want to create an agent"
+   },
+   "prompts": [
+    "GR-AGT-016",
+    "GR-AGT-017",
+    "GR-AGT-018",
+    "GR-AGT-019"
+   ]
+  },
+  {
+   "need": {
+    "fr": "Je cherche un emploi",
+    "en": "I am looking for a job"
+   },
+   "prompts": [
+    "GR-TRN-008",
+    "GR-TRN-009",
+    "GR-SAL-009",
+    "GR-SAL-007"
+   ]
+  }
+ ],
+ "featured": [
+  "GR-DAX-001",
+  "GR-XLS-069",
+  "GR-XPB-001",
+  "GR-FIN-001",
+  "GR-CTL-002",
+  "GR-ENG-005",
+  "GR-AGT-001",
+  "GR-EXE-001"
+ ],
+ "new": [
+  "GR-AGT-013",
+  "GR-COP-014",
+  "GR-ADV-006",
+  "GR-CTL-003",
+  "GR-HRM-003",
+  "GR-PUB-001",
+  "GR-SQL-007",
+  "GR-PAU-009"
+ ],
+ "jobs": [
+  {
+   "role": "consultant-pbi",
+   "text": {
+    "fr": "Cadrer, modéliser, mesurer, livrer.",
+    "en": "Scope, model, measure, deliver."
+   },
+   "prompts": [
+    "GR-BIN-001",
+    "GR-PBI-001",
+    "GR-DAX-001",
+    "GR-VIZ-002",
+    "GR-PBI-025"
+   ]
+  },
+  {
+   "role": "data-analyst",
+   "text": {
+    "fr": "Explorer, décomposer, conclure.",
+    "en": "Explore, break down, conclude."
+   },
+   "prompts": [
+    "GR-DAT-001",
+    "GR-SQL-001",
+    "GR-DAT-004",
+    "GR-VIZ-003",
+    "GR-DAT-011"
+   ]
+  },
+  {
+   "role": "data-scientist",
+   "text": {
+    "fr": "Mesurer avant de déployer.",
+    "en": "Measure before deploying."
+   },
+   "prompts": [
+    "GR-DAT-006",
+    "GR-DAT-008",
+    "GR-ADV-004",
+    "GR-ADV-003",
+    "GR-ADV-007"
+   ]
+  },
+  {
+   "role": "controller",
+   "text": {
+    "fr": "Expliquer les écarts et agir.",
+    "en": "Explain variances and act."
+   },
+   "prompts": [
+    "GR-CTL-001",
+    "GR-CTL-002",
+    "GR-CTL-003",
+    "GR-CTL-004",
+    "GR-CTL-013"
+   ]
+  },
+  {
+   "role": "cfo",
+   "text": {
+    "fr": "Protéger la trésorerie et décider.",
+    "en": "Protect cash and decide."
+   },
+   "prompts": [
+    "GR-FIN-010",
+    "GR-FIN-015",
+    "GR-FIN-021",
+    "GR-EXE-003",
+    "GR-CTL-014"
+   ]
+  },
+  {
+   "role": "accountant",
+   "text": {
+    "fr": "Rapprocher, contrôler, justifier.",
+    "en": "Reconcile, check, support."
+   },
+   "prompts": [
+    "GR-FIN-001",
+    "GR-FIN-002",
+    "GR-FIN-004",
+    "GR-FIN-005",
+    "GR-FIN-020"
+   ]
+  },
+  {
+   "role": "hr",
+   "text": {
+    "fr": "Mesurer sans exposer les personnes.",
+    "en": "Measure without exposing people."
+   },
+   "prompts": [
+    "GR-HRM-001",
+    "GR-HRM-002",
+    "GR-HRM-003",
+    "GR-HRM-008",
+    "GR-HRM-009"
+   ]
+  },
+  {
+   "role": "sales",
+   "text": {
+    "fr": "Préparer, relancer, convaincre.",
+    "en": "Prepare, follow up, convince."
+   },
+   "prompts": [
+    "GR-SAL-002",
+    "GR-SAL-004",
+    "GR-SAL-001",
+    "GR-SAL-006",
+    "GR-SAL-003"
+   ]
+  },
+  {
+   "role": "procurement",
+   "text": {
+    "fr": "Comparer, négocier, suivre.",
+    "en": "Compare, negotiate, track."
+   },
+   "prompts": [
+    "GR-PRO-002",
+    "GR-PRO-001",
+    "GR-PRO-004",
+    "GR-PRO-005",
+    "GR-SCM-002"
+   ]
+  },
+  {
+   "role": "manager",
+   "text": {
+    "fr": "Décider, organiser, communiquer.",
+    "en": "Decide, organise, communicate."
+   },
+   "prompts": [
+    "GR-GEN-003",
+    "GR-GEN-015",
+    "GR-PRJ-005",
+    "GR-HRM-010",
+    "GR-EXE-005"
+   ]
+  },
+  {
+   "role": "trainer",
+   "text": {
+    "fr": "Concevoir, faire pratiquer, mesurer.",
+    "en": "Design, get practising, measure."
+   },
+   "prompts": [
+    "GR-TRN-001",
+    "GR-TRN-002",
+    "GR-TRN-003",
+    "GR-TRN-005",
+    "GR-TRN-012"
+   ]
+  },
+  {
+   "role": "digital",
+   "text": {
+    "fr": "Choisir, encadrer, déployer l'IA.",
+    "en": "Choose, frame and deploy AI."
+   },
+   "prompts": [
+    "GR-COP-013",
+    "GR-GOV-003",
+    "GR-AGT-016",
+    "GR-PAU-001",
+    "GR-PRJ-008"
+   ]
+  },
+  {
+   "role": "developer",
+   "text": {
+    "fr": "Écrire, tester, documenter.",
+    "en": "Write, test, document."
+   },
+   "prompts": [
+    "GR-SQL-005",
+    "GR-ADV-005",
+    "GR-AGT-002",
+    "GR-AUT-010",
+    "GR-AGT-015"
+   ]
+  },
+  {
+   "role": "m365",
+   "text": {
+    "fr": "Gagner du temps dans ses applications.",
+    "en": "Save time in your everyday apps."
+   },
+   "prompts": [
+    "GR-COP-001",
+    "GR-COP-003",
+    "GR-COP-005",
+    "GR-COP-006",
+    "GR-COP-010"
+   ]
+  },
+  {
+   "role": "public",
+   "text": {
+    "fr": "Écrire clair, simplifier, rendre compte.",
+    "en": "Write clearly, simplify, account for results."
+   },
+   "prompts": [
+    "GR-PUB-001",
+    "GR-PUB-002",
+    "GR-PUB-003",
+    "GR-PUB-005",
+    "GR-PUB-006"
+   ]
+  }
+ ]
+}

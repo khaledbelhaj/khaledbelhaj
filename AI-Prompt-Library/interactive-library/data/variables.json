@@ -11,8 +11,8 @@
   "fr": "Contraintes",
   "en": "Constraints",
   "example": {
-   "fr": "Excel 2016 seulement, réponse avant vendredi",
-   "en": "Excel 2016 only, answer before Friday"
+   "fr": "Une page au plus, aucune donnée nominative",
+   "en": "One page at most, no personal data"
   }
  },
  "ABSENCE_DATA": {
@@ -2661,6 +2661,14 @@
   "example": {
    "fr": "Lundi à vendredi, 8 h à 18 h",
    "en": "Monday to Friday, 8 am to 6 pm"
+  }
+ },
+ "ORDER_LINES": {
+  "fr": "Lignes de commande",
+  "en": "Order lines",
+  "example": {
+   "fr": "Commande, article, quantité, prix unitaire",
+   "en": "Order, item, quantity, unit price"
   }
  }
 }

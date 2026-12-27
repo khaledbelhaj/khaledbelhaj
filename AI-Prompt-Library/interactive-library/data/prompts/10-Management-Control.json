@@ -549,8 +549,8 @@
    "en": "Costs and profitability"
   },
   "title": {
-   "fr": "Répartir des coûts partagés équitablement",
-   "en": "Allocate shared costs fairly"
+   "fr": "Mesurer la productivité d'une activité",
+   "en": "Measure the productivity of an activity"
   },
   "level": 2,
   "minutes": 7,
@@ -566,57 +566,62 @@
    "manager"
   ],
   "objective": {
-   "fr": "Choisir une clé de répartition compréhensible et mesurer son effet.",
-   "en": "Choose an understandable allocation key and measure its effect."
+   "fr": "Savoir si une hausse de coût vient du volume traité ou d'une perte d'efficacité.",
+   "en": "Know whether a cost increase comes from volume handled or from lost efficiency."
   },
   "variables": [
-   "SHARED_COSTS",
-   "ALLOCATION_KEYS",
-   "DEPARTMENT_NEEDS"
+   "ACTUAL_DATA",
+   "ACTIVITY_DRIVERS",
+   "PERIOD_REFERENCE"
   ],
   "steps": {
    "fr": [
-    "Cherche ce qui cause réellement chaque coût.",
-    "Compare deux clés sur les mêmes montants.",
-    "Montre qui gagne et qui perd selon la clé.",
-    "Propose règle, fréquence et exception."
+    "Choisis dans {{ACTIVITY_DRIVERS}} une unité de production simple.",
+    "Calcule unités par heure pour les deux périodes.",
+    "Sépare heures dues au volume et heures dues à l'efficacité.",
+    "Cherche ce qui a changé dans le travail : complexité, outil, équipe."
    ],
    "en": [
-    "Look for what really causes each cost.",
-    "Compare two keys on the same amounts.",
-    "Show who gains and loses with each key.",
-    "Suggest rule, frequency and exception."
+    "Choose one simple output unit from {{ACTIVITY_DRIVERS}}.",
+    "Compute units per hour for both periods.",
+    "Split hours due to volume from hours due to efficiency.",
+    "Look for what changed in the work: complexity, tool, team."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Analyse l'activité, jamais la productivité d'une personne."
+   ],
+   "en": [
+    "Analyse the activity, never one person's productivity."
    ]
   },
   "output": {
-   "fr": "Comparaison des clés, effet par service, règle écrite.",
-   "en": "Key comparison, effect by department, written rule."
+   "fr": "Tableau des deux périodes, décomposition des heures, questions à l'équipe.",
+   "en": "Two-period table, hours breakdown, questions for the team."
   },
   "example": {
-   "fr": "Informatique 372 000 : par effectif, Production paie 35 % ; par poste équipé, 14 %.",
-   "en": "IT 372,000: by headcount, Production pays 35%; by equipped workstation, 14%."
+   "fr": "12 000 commandes en 3 000 h, puis 12 600 en 3 360 h : de 4,00 à 3,75 par heure. Volume : +150 h. Efficacité : +210 h.",
+   "en": "12,000 orders in 3,000 h, then 12,600 in 3,360 h: from 4.00 to 3.75 an hour. Volume: +150 h. Efficiency: +210 h."
   },
   "validation": {
-   "fr": "Montant réparti = montant à répartir.",
-   "en": "Allocated amount = amount to allocate."
+   "fr": "Volume + efficacité = variation totale des heures.",
+   "en": "Volume + efficiency = total change in hours."
   },
   "mistakes": {
    "fr": [
-    "Changer de clé chaque année.",
-    "Répartir ce que personne ne peut influencer."
+    "Comparer des coûts sans regarder le volume.",
+    "Choisir une unité qui change de sens d'un mois à l'autre."
    ],
    "en": [
-    "Changing key every year.",
-    "Allocating what nobody can influence."
+    "Comparing costs without looking at volume.",
+    "Choosing a unit whose meaning changes from month to month."
    ]
   },
   "tip": {
-   "fr": "Une clé un peu fausse mais stable vaut mieux qu'une clé parfaite et contestée.",
-   "en": "A slightly wrong but stable key beats a perfect, disputed one."
-  },
-  "datasets": [
-   "Budget_vs_Actual.xlsx"
-  ]
+   "fr": "Demandez à l'équipe ce qui la ralentit avant de montrer le chiffre.",
+   "en": "Ask the team what slows them down before showing the figure."
+  }
  },
  {
   "id": "GR-CTL-009",
@@ -627,11 +632,11 @@
    "en": "Costs and profitability"
   },
   "title": {
-   "fr": "Calculer un seuil de rentabilité",
-   "en": "Compute a break-even point"
+   "fr": "Calculer la rentabilité réelle d'un client",
+   "en": "Compute a customer's real profitability"
   },
-  "level": 2,
-  "minutes": 7,
+  "level": 3,
+  "minutes": 9,
   "tools": [
    "chatgpt",
    "claude",
@@ -644,53 +649,53 @@
    "manager"
   ],
   "objective": {
-   "fr": "Déterminer l'activité minimale et la marge de sécurité.",
-   "en": "Determine minimum activity and the safety margin."
+   "fr": "Voir ce qu'il reste d'une marge après remises, livraisons, retours et délais de paiement.",
+   "en": "See what is left of a margin after rebates, deliveries, returns and payment delays."
   },
   "variables": [
+   "SALES_DATA",
    "COST_STRUCTURE",
-   "PRICE_ASSUMPTIONS",
-   "SALES_DATA"
+   "ACTIVITY_DRIVERS"
   ],
   "steps": {
    "fr": [
-    "Sépare coûts fixes et variables, avec justification.",
-    "Calcule la marge unitaire et le seuil.",
-    "Compare avec l'activité réelle : marge de sécurité.",
-    "Montre l'effet d'un prix ou d'un coût modifié de 5 %."
+    "Pars de la marge brute de chaque client.",
+    "Retire remises, livraisons, retours, temps passé et coût du délai de paiement.",
+    "Classe les clients avant et après ces coûts.",
+    "Propose une action par client perdant, sans commencer par la rupture."
    ],
    "en": [
-    "Separate fixed and variable costs with reasons.",
-    "Compute unit margin and break-even.",
-    "Compare with real activity: safety margin.",
-    "Show the effect of a 5% change in price or cost."
+    "Start from each customer's gross margin.",
+    "Deduct rebates, deliveries, returns, time spent and the cost of payment delay.",
+    "Rank customers before and after these costs.",
+    "Suggest one action per loss-making customer, without starting with termination."
    ]
   },
   "output": {
-   "fr": "Calcul, marge de sécurité, sensibilité.",
-   "en": "Calculation, safety margin, sensitivity."
+   "fr": "Cascade par client, classement avant et après, actions.",
+   "en": "Waterfall by customer, ranking before and after, actions."
   },
   "example": {
-   "fr": "Fixes 60 000, prix 40, variable 25 : 4 000 unités. Prix −5 % : 4 616 unités.",
-   "en": "Fixed 60,000, price 40, variable 25: 4,000 units. Price −5%: 4,616 units."
+   "fr": "Client à 48 000 : marge 14 400, remise 2 400, 96 livraisons à 75, délai de 90 jours à 8 % (947). Reste 3 853, soit 8,0 %.",
+   "en": "Customer at 48,000: margin 14,400, rebate 2,400, 96 deliveries at 75, 90-day delay at 8% (947). What is left: 3,853, or 8.0%."
   },
   "validation": {
-   "fr": "Au seuil calculé, le résultat est nul.",
-   "en": "At the computed threshold, profit is zero."
+   "fr": "La somme des coûts attribués correspond aux coûts réels.",
+   "en": "The sum of assigned costs matches actual costs."
   },
   "mistakes": {
    "fr": [
-    "Classer un salaire en coût variable par habitude.",
-    "Oublier le changement de palier."
+    "Condamner un client sur un coût moyen.",
+    "Oublier ce qu'il apporte aux volumes d'achat."
    ],
    "en": [
-    "Classing a salary as variable by habit.",
-    "Forgetting the step change."
+    "Condemning a customer on an average cost.",
+    "Forgetting what they add to purchasing volumes."
    ]
   },
   "tip": {
-   "fr": "Traduisez le seuil en date : « nous gagnons de l'argent à partir du 8 septembre ».",
-   "en": "Translate the threshold into a date: \"we make money from 8 September\"."
+   "fr": "Proposez d'abord un minimum de commande. C'est souvent la livraison qui mange la marge.",
+   "en": "Offer a minimum order first. Delivery is often what eats the margin."
   }
  },
  {

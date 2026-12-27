@@ -2345,8 +2345,8 @@
    "en": "Accounting and finance in Excel"
   },
   "title": {
-   "fr": "Automatiser un rapprochement bancaire",
-   "en": "Automate a bank reconciliation"
+   "fr": "Retrouver les factures payées par un seul virement",
+   "en": "Find which invoices one payment covers"
   },
   "level": 3,
   "minutes": 10,
@@ -2363,68 +2363,56 @@
    "cfo"
   ],
   "objective": {
-   "fr": "Pointer relevé et comptabilité, puis expliquer chaque écart restant.",
-   "en": "Match statement and ledger, then explain every remaining gap."
+   "fr": "Identifier la combinaison de factures ouvertes qui explique un encaissement groupé.",
+   "en": "Identify the combination of open invoices that explains a grouped receipt."
   },
   "variables": [
    "BANK_LINES",
-   "LEDGER_LINES",
-   "OPENING_BALANCE"
+   "INVOICE_LINES",
+   "TOLERANCE"
   ],
   "steps": {
    "fr": [
-    "Rapproche d'abord sur référence et montant, puis sur montant et date proche.",
-    "Écris les formules de pointage dans {{BANK_LINES}} et {{LEDGER_LINES}}.",
-    "Classe les restes : frais, décalage, inversion, regroupement.",
-    "Dresse l'état de rapprochement depuis {{OPENING_BALANCE}}."
+    "Isole le virement et les factures ouvertes du même client.",
+    "Crée une colonne de choix 0 ou 1 et la somme des factures retenues.",
+    "Règle le Solveur : variables binaires, écart le plus proche de zéro.",
+    "Si plusieurs combinaisons marchent, liste-les au lieu de choisir."
    ],
    "en": [
-    "Match on reference and amount first, then on amount and close date.",
-    "Write matching formulas in {{BANK_LINES}} and {{LEDGER_LINES}}.",
-    "Sort leftovers: fees, timing, transposition, grouping.",
-    "Draw up the reconciliation from {{OPENING_BALANCE}}."
-   ]
-  },
-  "rules": {
-   "fr": [
-    "Ne passe aucune écriture : propose-la pour validation."
-   ],
-   "en": [
-    "Do not post any entry: propose it for approval."
+    "Isolate the payment and the same customer's open invoices.",
+    "Create a 0 or 1 choice column and the sum of selected invoices.",
+    "Set Solver: binary variables, difference as close to zero as possible.",
+    "If several combinations work, list them instead of choosing."
    ]
   },
   "output": {
-   "fr": "Formules, état de rapprochement, écritures proposées.",
-   "en": "Formulas, reconciliation statement, proposed entries."
+   "fr": "Mise en place, formule, combinaisons possibles, question au client.",
+   "en": "Setup, formula, possible combinations, question for the customer."
   },
   "example": {
-   "fr": "Écart de 180, multiple de 9 : cherchez une inversion. Ici, 4 530 saisi pour 4 350.",
-   "en": "Gap of 180, a multiple of 9: look for a transposition. Here, 4,530 typed for 4,350."
+   "fr": "Virement de 4 510 : factures de 1 240, 860 et 2 410 parmi sept. `=SOMMEPROD(B2:B8;C2:C8)` avec C en 0 ou 1.",
+   "en": "Payment of 4,510: invoices of 1,240, 860 and 2,410 out of seven. `=SUMPRODUCT(B2:B8,C2:C8)` with C as 0 or 1."
   },
   "validation": {
-   "fr": "Les deux soldes corrigés sont identiques au centime.",
-   "en": "Both adjusted balances match to the cent."
+   "fr": "La somme retenue égale le virement, à {{TOLERANCE}} près.",
+   "en": "The selected sum equals the payment, within {{TOLERANCE}}."
   },
   "mistakes": {
    "fr": [
-    "Rapprocher sur le seul montant quand il est fréquent.",
-    "Créer une ligne « divers » pour solder."
+    "Accepter la première combinaison trouvée.",
+    "Oublier un avoir ou un escompte."
    ],
    "en": [
-    "Matching on amount alone when it is frequent.",
-    "Creating a \"miscellaneous\" line to close the gap."
+    "Accepting the first combination found.",
+    "Forgetting a credit note or a discount."
    ]
   },
   "tip": {
-   "fr": "Une ligne « écart divers » n'est pas un rapprochement. C'est un renoncement.",
-   "en": "A \"sundry difference\" line is not a reconciliation. It is giving up."
+   "fr": "Au-delà de vingt factures, demandez l'avis de paiement au client. C'est plus rapide que le Solveur.",
+   "en": "Beyond twenty invoices, ask the customer for the remittance advice. It is faster than Solver."
   },
   "functions": [
-   "COUNTIFS",
-   "XLOOKUP"
-  ],
-  "datasets": [
-   "Bank_Reconciliation.xlsx"
+   "SUMPRODUCT"
   ]
  },
  {
@@ -2692,11 +2680,11 @@
    "en": "Accounting and finance in Excel"
   },
   "title": {
-   "fr": "Construire une prévision de trésorerie à 13 semaines",
-   "en": "Build a 13-week cash forecast"
+   "fr": "Mesurer la fiabilité d'une prévision de trésorerie",
+   "en": "Measure how reliable a cash forecast is"
   },
-  "level": 3,
-  "minutes": 10,
+  "level": 2,
+  "minutes": 8,
   "tools": [
    "chatgpt",
    "claude",
@@ -2710,60 +2698,56 @@
    "cfo"
   ],
   "objective": {
-   "fr": "Anticiper le point bas de trésorerie et le moment où agir.",
-   "en": "Anticipate the lowest cash point and when to act."
+   "fr": "Comparer chaque semaine le prévu et le réel pour corriger les prochaines prévisions.",
+   "en": "Compare forecast and actual every week to correct the next forecasts."
   },
   "variables": [
-   "OPENING_BALANCE",
-   "CASH_INFLOWS",
-   "CASH_OUTFLOWS"
+   "FORECAST_VALUES",
+   "ACTUAL_DATA"
   ],
   "steps": {
    "fr": [
-    "Classe {{CASH_INFLOWS}} et {{CASH_OUTFLOWS}} par semaine et par certitude.",
-    "Construis la grille : ouverture, entrées, sorties, clôture.",
-    "Applique un retard aux encaissements incertains.",
-    "Repère la semaine la plus basse et trois leviers."
+    "Garde une copie datée de chaque prévision.",
+    "Calcule l'écart par semaine et par nature de flux.",
+    "Sépare décalage de date et vraie erreur de montant.",
+    "Propose une correction pour les flux toujours trop optimistes."
    ],
    "en": [
-    "Sort {{CASH_INFLOWS}} and {{CASH_OUTFLOWS}} by week and certainty.",
-    "Build the grid: opening, receipts, payments, closing.",
-    "Apply a delay to uncertain receipts.",
-    "Find the lowest week and three levers."
+    "Keep a dated copy of each forecast.",
+    "Compute the variance by week and by type of flow.",
+    "Separate timing shift from a real amount error.",
+    "Suggest a correction for flows that are always too optimistic."
    ]
   },
   "output": {
-   "fr": "Grille de 13 colonnes, formules, point bas, leviers classés.",
-   "en": "13-column grid, formulas, low point, ranked levers."
+   "fr": "Tableau prévu, réel, écart, cause ; correction par nature de flux.",
+   "en": "Table of forecast, actual, variance, cause; correction by type of flow."
   },
   "example": {
-   "fr": "Ouverture 46 000 ; point bas en semaine 6 à -8 500 à cause de la paie et du loyer. Relancer C007 suffit à le couvrir.",
-   "en": "Opening 46,000; low point in week 6 at -8,500 due to payroll and rent. Collecting from C007 is enough to cover it."
+   "fr": "Encaissements prévus 80 000, reçus 62 000. 15 000 arrivent la semaine suivante : décalage. 3 000 restent contestés : erreur.",
+   "en": "Receipts forecast 80,000, received 62,000. 15,000 arrive the following week: timing. 3,000 is disputed: error."
   },
   "validation": {
-   "fr": "Rejouez les quatre dernières semaines et mesurez l'écart au réel.",
-   "en": "Replay the last four weeks and measure the gap to actuals."
+   "fr": "Décalage + erreur = écart total.",
+   "en": "Timing + error = total variance."
   },
   "mistakes": {
    "fr": [
-    "Prendre la date d'échéance comme date d'encaissement.",
-    "Oublier taxes et charges trimestrielles."
+    "Écraser la prévision précédente.",
+    "Compenser un retard client par une bonne surprise."
    ],
    "en": [
-    "Using the due date as the receipt date.",
-    "Forgetting taxes and quarterly charges."
+    "Overwriting the previous forecast.",
+    "Offsetting a late customer with a good surprise."
    ]
   },
   "tip": {
-   "fr": "Utilisez le délai réel de chaque client, pas celui du contrat.",
-   "en": "Use each customer's real payment delay, not the contractual one."
+   "fr": "Notez la date de chaque prévision dans le nom de l'onglet. Sans cela, on n'apprend rien.",
+   "en": "Put the date of each forecast in the sheet name. Without it, nobody learns anything."
   },
   "functions": [
    "SUMIFS",
-   "SEQUENCE"
-  ],
-  "datasets": [
-   "Finance.xlsx"
+   "ABS"
   ]
  },
  {
@@ -3666,8 +3650,8 @@
    "en": "Accounting and finance in Excel"
   },
   "title": {
-   "fr": "Projeter un résultat de fin d'année",
-   "en": "Project the year-end result"
+   "fr": "Répartir un budget annuel par mois",
+   "en": "Spread an annual budget by month"
   },
   "level": 2,
   "minutes": 7,
@@ -3684,60 +3668,57 @@
    "cfo"
   ],
   "objective": {
-   "fr": "Estimer l'atterrissage à partir du réalisé, de la saisonnalité et des événements connus.",
-   "en": "Estimate the landing from actuals, seasonality and known events."
+   "fr": "Transformer un montant annuel en douze mois réalistes dont la somme reste exacte.",
+   "en": "Turn an annual amount into twelve realistic months whose sum stays exact."
   },
   "variables": [
-   "ACTUAL_DATA",
    "BUDGET_DATA",
+   "SALES_DATA",
    "KNOWN_EVENTS"
   ],
   "steps": {
    "fr": [
-    "Compare trois méthodes : rythme constant, saisonnalité N-1, réalisé + reste du budget.",
-    "Ajoute {{KNOWN_EVENTS}} ligne par ligne.",
-    "Présente une fourchette et la méthode retenue.",
-    "Dis ce qui ferait changer d'avis."
+    "Calcule le poids de chaque mois sur deux années de {{SALES_DATA}}.",
+    "Corrige les mois touchés par un fait exceptionnel.",
+    "Applique les poids au budget et arrondis.",
+    "Place la différence d'arrondi sur un mois annoncé, puis ajoute {{KNOWN_EVENTS}}."
    ],
    "en": [
-    "Compare three methods: constant pace, last year's seasonality, actuals + remaining budget.",
-    "Add {{KNOWN_EVENTS}} line by line.",
-    "Present a range and the chosen method.",
-    "Say what would change the conclusion."
+    "Compute the weight of each month over two years of {{SALES_DATA}}.",
+    "Correct months affected by an exceptional event.",
+    "Apply weights to the budget and round.",
+    "Put the rounding difference in a stated month, then add {{KNOWN_EVENTS}}."
    ]
   },
   "output": {
-   "fr": "Tableau des trois méthodes, événements, fourchette, hypothèses.",
-   "en": "Three-method table, events, range, assumptions."
+   "fr": "Poids mensuels, budget par mois, contrôle de la somme, hypothèses.",
+   "en": "Monthly weights, budget by month, sum check, assumptions."
   },
   "example": {
-   "fr": "Fin août : rythme 1 020, saisonnalité 1 090, budget restant 1 110. Fourchette 1 040 à 1 110.",
-   "en": "End of August: pace 1,020, seasonality 1,090, remaining budget 1,110. Range 1,040 to 1,110."
+   "fr": "Budget 1 200 000, mars pèse 9,4 % : `=ARRONDI(1200000*9,4%;0)` = 112 800. Réparti par douze, mars aurait reçu 100 000.",
+   "en": "Budget 1,200,000, March weighs 9.4%: `=ROUND(1200000*9.4%,0)` = 112,800. Divided by twelve, March would have received 100,000."
   },
   "validation": {
-   "fr": "Appliquez la méthode à l'an passé, arrêté à la même date.",
-   "en": "Apply the method to last year, stopped at the same date."
+   "fr": "La somme des douze mois est égale au budget, sans écart.",
+   "en": "The sum of the twelve months equals the budget exactly."
   },
   "mistakes": {
    "fr": [
-    "Annualiser un mois exceptionnel.",
-    "Donner un seul chiffre sans hypothèse."
+    "Diviser par douze.",
+    "Copier la saisonnalité d'une année anormale."
    ],
    "en": [
-    "Annualising an exceptional month.",
-    "Giving a single figure without assumptions."
+    "Dividing by twelve.",
+    "Copying the seasonality of an abnormal year."
    ]
   },
   "tip": {
-   "fr": "Gardez vos atterrissages précédents. Leur dérive en dit plus que le dernier chiffre.",
-   "en": "Keep your previous landings. Their drift says more than the latest figure."
+   "fr": "Un budget divisé par douze crée de faux écarts chaque mois. Vous passerez l'année à les expliquer.",
+   "en": "A budget divided by twelve creates false variances every month. You will spend the year explaining them."
   },
   "functions": [
    "SUMIFS",
-   "FORECAST.LINEAR"
-  ],
-  "datasets": [
-   "Budget_vs_Actual.xlsx"
+   "ROUND"
   ]
  },
  {
@@ -3749,11 +3730,11 @@
    "en": "Accounting and finance in Excel"
   },
   "title": {
-   "fr": "Vérifier des factures fournisseurs en double",
-   "en": "Check for duplicate supplier invoices"
+   "fr": "Rapprocher commande, réception et facture",
+   "en": "Match order, receipt and invoice"
   },
   "level": 2,
-  "minutes": 6,
+  "minutes": 8,
   "tools": [
    "chatgpt",
    "claude",
@@ -3767,58 +3748,57 @@
    "cfo"
   ],
   "objective": {
-   "fr": "Repérer une facture payée ou saisie deux fois, même avec une référence modifiée.",
-   "en": "Spot an invoice paid or entered twice, even with an altered reference."
+   "fr": "Bloquer avant paiement une facture qui ne correspond pas à ce qui a été commandé et reçu.",
+   "en": "Stop an invoice before payment when it does not match what was ordered and received."
   },
   "variables": [
-   "INVOICE_LINES"
+   "ORDER_LINES",
+   "STOCK_MOVEMENTS",
+   "INVOICE_LINES",
+   "TOLERANCE"
   ],
   "steps": {
    "fr": [
-    "Nettoie les références : espaces, tirets, zéros, casse.",
-    "Teste trois clés : même référence, même fournisseur et montant, même montant à moins de 30 jours.",
-    "Classe par probabilité.",
-    "Prépare la demande de vérification."
+    "Regroupe les trois sources par numéro de commande et article.",
+    "Compare quantité facturée et reçue, puis prix facturé et commandé.",
+    "Classe : à payer, à payer en partie, à bloquer.",
+    "Écris le montant contesté et la question au fournisseur."
    ],
    "en": [
-    "Clean references: spaces, hyphens, zeros, case.",
-    "Test three keys: same reference, same supplier and amount, same amount within 30 days.",
-    "Rank by likelihood.",
-    "Prepare the verification request."
+    "Group the three sources by order number and item.",
+    "Compare invoiced and received quantity, then invoiced and ordered price.",
+    "Classify: pay, pay in part, block.",
+    "Write the disputed amount and the question for the supplier."
    ]
   },
   "output": {
-   "fr": "Formules, liste classée, message type.",
-   "en": "Formulas, ranked list, template message."
+   "fr": "Tableau à trois colonnes de quantités et deux de prix, statut, montant contesté.",
+   "en": "Table with three quantity columns and two price columns, status, disputed amount."
   },
   "example": {
-   "fr": "FF-S08-2291, 7 310,40, saisie le 8 puis le 22 juillet 2025 : certaine.",
-   "en": "FF-S08-2291, 7,310.40, entered on 8 then 22 July 2025: certain."
+   "fr": "Commandé 100 à 12,50, reçu 96, facturé 100 : payer 1 200, contester 50.",
+   "en": "Ordered 100 at 12.50, received 96, invoiced 100: pay 1,200, dispute 50."
   },
   "validation": {
-   "fr": "Les abonnements mensuels identiques n'apparaissent pas en « certain ».",
-   "en": "Identical monthly subscriptions do not appear as \"certain\"."
+   "fr": "Montant à payer + montant contesté = total des factures.",
+   "en": "Amount to pay + disputed amount = invoice total."
   },
   "mistakes": {
    "fr": [
-    "Chercher seulement la référence exacte.",
-    "Bloquer un fournisseur sans lui demander."
+    "Comparer seulement les totaux.",
+    "Oublier les réceptions en plusieurs fois."
    ],
    "en": [
-    "Searching the exact reference only.",
-    "Blocking a supplier without asking."
+    "Comparing totals only.",
+    "Forgetting partial receipts."
    ]
   },
   "tip": {
-   "fr": "Regardez aussi « 0 » et « O ». Une lettre suffit à contourner le contrôle du logiciel.",
-   "en": "Also look at \"0\" and \"O\". One letter is enough to bypass the software check."
+   "fr": "Commencez par les écarts de prix. Ils reviennent à chaque commande tant que personne ne les voit.",
+   "en": "Start with price differences. They come back with every order until someone notices."
   },
   "functions": [
-   "COUNTIFS",
-   "SUBSTITUTE"
-  ],
-  "datasets": [
-   "Finance.xlsx"
+   "SUMIFS"
   ]
  },
  {
@@ -4581,8 +4561,8 @@
    "en": "Operational management"
   },
   "title": {
-   "fr": "Prévoir une série mensuelle",
-   "en": "Forecast a monthly series"
+   "fr": "Calculer des indices saisonniers",
+   "en": "Compute seasonal indices"
   },
   "level": 2,
   "minutes": 7,
@@ -4598,58 +4578,54 @@
    "manager"
   ],
   "objective": {
-   "fr": "Obtenir une prévision simple, sa marge d'erreur et ses limites.",
-   "en": "Get a simple forecast, its margin of error and its limits."
+   "fr": "Savoir si un mois est vraiment bon, une fois l'effet de saison retiré.",
+   "en": "Know whether a month is really good once the seasonal effect is removed."
   },
   "variables": [
-   "MONTHLY_SERIES",
-   "FORECAST_HORIZON"
+   "MONTHLY_SERIES"
   ],
   "steps": {
    "fr": [
-    "Décris tendance, saisonnalité et ruptures de {{MONTHLY_SERIES}}.",
-    "Teste trois méthodes sur les six derniers mois connus.",
-    "Garde la moins mauvaise et prévois {{FORECAST_HORIZON}}.",
-    "Compare à une prévision naïve."
+    "Vérifie qu'il y a au moins deux années complètes.",
+    "Divise la moyenne de chaque mois par la moyenne générale.",
+    "Ramène la moyenne des douze indices à 1.",
+    "Divise chaque valeur par son indice et relis la tendance."
    ],
    "en": [
-    "Describe trend, seasonality and breaks in {{MONTHLY_SERIES}}.",
-    "Test three methods on the last six known months.",
-    "Keep the least bad and forecast {{FORECAST_HORIZON}}.",
-    "Compare with a naive forecast."
+    "Check that there are at least two full years.",
+    "Divide each month's average by the overall average.",
+    "Bring the average of the twelve indices back to 1.",
+    "Divide each value by its index and read the trend again."
    ]
   },
   "output": {
-   "fr": "Tableau d'erreurs, formule retenue, prévision avec bornes.",
-   "en": "Error table, chosen formula, forecast with bounds."
+   "fr": "Douze indices, série corrigée, lecture en trois phrases, limites.",
+   "en": "Twelve indices, adjusted series, three-sentence reading, limits."
   },
   "example": {
-   "fr": "`=PREVISION.ETS(A26;B2:B25;A2:A25;12)` ; erreur moyenne 6 % contre 9 % pour « même mois l'an passé ».",
-   "en": "`=FORECAST.ETS(A26,B2:B25,A2:A25,12)`; average error 6% against 9% for \"same month last year\"."
+   "fr": "Août : moyenne 62 pour une moyenne générale de 100, indice 0,62. Un août à 68 vaut 109,7 après correction : c'est un bon mois.",
+   "en": "August: average 62 against an overall average of 100, index 0.62. An August at 68 is worth 109.7 once adjusted: a good month."
   },
   "validation": {
-   "fr": "La méthode bat la prévision naïve sur des mois non utilisés.",
-   "en": "The method beats the naive forecast on unused months."
+   "fr": "La moyenne des douze indices vaut 1.",
+   "en": "The average of the twelve indices is 1."
   },
   "mistakes": {
    "fr": [
-    "Prévoir 12 mois avec 10 mois d'historique.",
-    "Garder un mois de grève dans la saisonnalité."
+    "Calculer sur une seule année.",
+    "Garder un mois de crise dans la moyenne."
    ],
    "en": [
-    "Forecasting 12 months from 10 months of history.",
-    "Keeping a strike month in the seasonality."
+    "Computing from a single year.",
+    "Keeping a crisis month in the average."
    ]
   },
   "tip": {
-   "fr": "Si « même mois l'an passé » fait aussi bien, gardez-le. Tout le monde le comprend.",
-   "en": "If \"same month last year\" does as well, keep it. Everyone understands it."
+   "fr": "Écrivez l'indice sous le nom du mois dans vos rapports. Les faux débats sur le mois d'août s'arrêtent.",
+   "en": "Write the index under the month name in your reports. False debates about August will stop."
   },
   "functions": [
-   "FORECAST.ETS"
-  ],
-  "datasets": [
-   "Sales.xlsx"
+   "AVERAGEIFS"
   ]
  },
  {

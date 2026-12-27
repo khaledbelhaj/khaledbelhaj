@@ -164,11 +164,11 @@
    "en": "Accounting controls"
   },
   "title": {
-   "fr": "Détecter des écritures inhabituelles",
-   "en": "Detect unusual journal entries"
+   "fr": "Vérifier la séparation des exercices",
+   "en": "Test the year-end cut-off"
   },
-  "level": 3,
-  "minutes": 9,
+  "level": 2,
+  "minutes": 8,
   "tools": [
    "chatgpt",
    "claude",
@@ -181,65 +181,63 @@
    "controller"
   ],
   "objective": {
-   "fr": "Sélectionner des écritures à examiner selon date, heure, auteur et montant.",
-   "en": "Select entries to review by date, time, author and amount."
+   "fr": "S'assurer que chaque vente et chaque achat est enregistré dans la bonne période.",
+   "en": "Make sure each sale and purchase is recorded in the right period."
   },
   "variables": [
-   "JOURNAL_LINES",
-   "WORK_RULES",
+   "INVOICE_LINES",
+   "SHIPMENT_DATA",
+   "CLOSING_DATE",
    "MATERIALITY"
   ],
   "steps": {
    "fr": [
-    "Applique des tests simples : week-end, nuit, montant rond, juste sous un seuil, auteur rare.",
-    "Donne un point par test réussi.",
-    "Trie et explique chaque sélection.",
-    "Écris une question neutre par cas."
+    "Isole factures et livraisons des quinze jours autour de {{CLOSING_DATE}}.",
+    "Compare la date de livraison, pas seulement la date de facture.",
+    "Classe chaque cas : bonne période, à rattacher à l'exercice clos, à reporter.",
+    "Chiffre l'effet sur le résultat et retiens les cas au-dessus de {{MATERIALITY}}."
    ],
    "en": [
-    "Apply simple tests: weekend, night, round amount, just below a threshold, rare author.",
-    "Give one point per test met.",
-    "Sort and explain each selection.",
-    "Write one neutral question per case."
+    "Isolate invoices and deliveries in the fifteen days around {{CLOSING_DATE}}.",
+    "Compare the delivery date, not just the invoice date.",
+    "Classify each case: right period, belongs to the closed year, to defer.",
+    "Quantify the effect on profit and keep cases above {{MATERIALITY}}."
    ]
   },
   "rules": {
    "fr": [
-    "Parle d'« écriture à examiner », jamais de fraude. Aucune conclusion sur une personne."
+    "Le fait générateur dépend du contrat et des règles comptables locales : demande-les si elles manquent."
    ],
    "en": [
-    "Say \"entry to review\", never fraud. No conclusion about a person."
+    "The recognition event depends on the contract and local accounting rules: ask for them if missing."
    ]
   },
   "output": {
-   "fr": "Table des cas, tests déclenchés, question, pièce attendue.",
-   "en": "Case table, triggered tests, question, document expected."
+   "fr": "Table des cas, pièce manquante, effet sur le résultat, écritures à faire valider.",
+   "en": "Case table, missing document, effect on profit, entries to be approved."
   },
   "example": {
-   "fr": "E0177 à E0179 : trois écritures de 9 900 un samedi à 23 h, même utilisateur U04.",
-   "en": "E0177 to E0179: three entries of 9,900 on a Saturday at 11 pm, same user U04."
+   "fr": "Livraison le 30 décembre, facture le 4 janvier, 8 400 : la vente revient à l'exercice clos. Effet : +8 400 de ventes, moins le coût des articles.",
+   "en": "Delivered 30 December, invoiced 4 January, 8,400: the sale belongs to the closed year. Effect: +8,400 of sales, less the cost of goods."
   },
   "validation": {
-   "fr": "Un cas normal connu ne sort pas en tête de liste.",
-   "en": "A known normal case does not top the list."
+   "fr": "Prenez trois livraisons de fin décembre et retrouvez leur facture.",
+   "en": "Take three late-December deliveries and find their invoice."
   },
   "mistakes": {
    "fr": [
-    "Envoyer la liste à toute l'équipe.",
-    "Oublier que la clôture explique des saisies tardives."
+    "Se fier à la seule date de facture.",
+    "Corriger la vente et oublier le stock."
    ],
    "en": [
-    "Sending the list to the whole team.",
-    "Forgetting that closing explains late entries."
+    "Relying on the invoice date alone.",
+    "Correcting the sale and forgetting the inventory."
    ]
   },
   "tip": {
-   "fr": "Demandez « pouvez-vous m'expliquer ? » avant toute supposition.",
-   "en": "Ask \"can you explain this to me?\" before any assumption."
-  },
-  "datasets": [
-   "Finance.xlsx"
-  ]
+   "fr": "Commencez par le bon de livraison. La facture raconte quand on a écrit, pas quand on a livré.",
+   "en": "Start with the delivery note. The invoice tells when we wrote, not when we delivered."
+  }
  },
  {
   "id": "GR-FIN-004",
@@ -799,11 +797,11 @@
    "en": "Financial analysis"
   },
   "title": {
-   "fr": "Calculer et interpréter des ratios financiers",
-   "en": "Compute and interpret financial ratios"
+   "fr": "Surveiller les engagements pris envers la banque",
+   "en": "Monitor bank covenants"
   },
-  "level": 2,
-  "minutes": 7,
+  "level": 3,
+  "minutes": 9,
   "tools": [
    "chatgpt",
    "claude",
@@ -816,65 +814,64 @@
    "controller"
   ],
   "objective": {
-   "fr": "Choisir quelques ratios utiles, les calculer et les relier entre eux.",
-   "en": "Choose a few useful ratios, compute and link them."
+   "fr": "Mesurer la marge restante avant de dépasser un ratio imposé par un contrat de prêt.",
+   "en": "Measure the headroom before breaching a ratio set by a loan agreement."
   },
   "variables": [
    "FINANCIAL_STATEMENTS",
-   "SECTOR",
-   "DECISION_NEEDED"
+   "THRESHOLD_TABLE",
+   "SCENARIO_ASSUMPTIONS"
   ],
   "steps": {
    "fr": [
-    "Choisis huit ratios au plus selon {{DECISION_NEEDED}}.",
-    "Montre formule, données et résultat.",
-    "Explique les variations par leurs composantes.",
-    "Relie deux ratios qui racontent la même histoire."
+    "Recopie la définition exacte de chaque ratio dans {{THRESHOLD_TABLE}}.",
+    "Calcule chaque ratio et la marge avant le seuil.",
+    "Applique {{SCENARIO_ASSUMPTIONS}} et repère le premier ratio franchi.",
+    "Dis quand prévenir la banque et avec quelles pièces."
    ],
    "en": [
-    "Choose eight ratios at most based on {{DECISION_NEEDED}}.",
-    "Show formula, data and result.",
-    "Explain changes through their components.",
-    "Link two ratios telling the same story."
+    "Copy the exact definition of each ratio from {{THRESHOLD_TABLE}}.",
+    "Compute each ratio and its headroom.",
+    "Apply {{SCENARIO_ASSUMPTIONS}} and spot the first ratio to be breached.",
+    "Say when to inform the bank and with which documents."
    ]
   },
   "rules": {
    "fr": [
-    "Ne cite aucune moyenne de secteur sans source fournie."
+    "N'utilise que les définitions du contrat, même si une formule courante diffère.",
+    "L'interprétation du contrat revient à un juriste."
    ],
    "en": [
-    "Do not quote any sector average without a supplied source."
+    "Use only the agreement's definitions, even when a common formula differs.",
+    "Interpreting the agreement is a lawyer's job."
    ]
   },
   "output": {
-   "fr": "Tableau formule, N-1, N, sens ; lecture en cinq phrases.",
-   "en": "Table of formula, prior year, current year, direction; five-sentence reading."
+   "fr": "Tableau ratio, définition, valeur, seuil, marge ; scénario de rupture ; alerte.",
+   "en": "Table of ratio, definition, value, threshold, headroom; breach scenario; alert."
   },
   "example": {
-   "fr": "Marge brute : 34,1 % puis 31,5 %. Délai clients : 45 puis 59 jours. Couverture des intérêts : 6,1 puis 3,0.",
-   "en": "Gross margin: 34.1% then 31.5%. Collection period: 45 then 59 days. Interest cover: 6.1 then 3.0."
+   "fr": "Couverture des intérêts : 3,0 pour un minimum de 2,5. À intérêts constants, le résultat d'exploitation peut baisser de 16,7 % avant rupture.",
+   "en": "Interest cover: 3.0 against a minimum of 2.5. With constant interest, operating profit can fall 16.7% before a breach."
   },
   "validation": {
-   "fr": "Refaites un ratio à la main à partir des états.",
-   "en": "Redo one ratio by hand from the statements."
+   "fr": "Refaites un ratio avec la définition du contrat sous les yeux.",
+   "en": "Redo one ratio with the agreement's definition in front of you."
   },
   "mistakes": {
    "fr": [
-    "Calculer trente ratios.",
-    "Mélanger stock de fin d'année et flux annuel sans le dire."
+    "Calculer avec une formule de manuel.",
+    "Découvrir le dépassement après la clôture."
    ],
    "en": [
-    "Computing thirty ratios.",
-    "Mixing year-end balances and annual flows without saying so."
+    "Calculating with a textbook formula.",
+    "Discovering the breach after closing."
    ]
   },
   "tip": {
-   "fr": "Un ratio seul ne dit rien. Il lui faut une année de plus ou un voisin.",
-   "en": "A ratio alone says nothing. It needs another year or a neighbour."
-  },
-  "datasets": [
-   "Finance.xlsx"
-  ]
+   "fr": "Prévenez la banque avant le dépassement. Après, la discussion n'a plus le même ton.",
+   "en": "Tell the bank before the breach. Afterwards, the conversation has a different tone."
+  }
  },
  {
   "id": "GR-FIN-012",
