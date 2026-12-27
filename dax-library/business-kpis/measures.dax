@@ -1,0 +1,101 @@
+// Business KPIs | Medivia Analytics model | Create each measure separately
+// Result = value returned by Power BI Desktop with the filter Année = 2025
+
+// 086 | Beginner | Invoices per active customer.
+// Format: 0.0 | Result: 53.0
+// Watch out: Compare only periods of equal length.
+Purchase Frequency = DIVIDE ( [Invoices], [Active Customers] )
+
+// 087 | Intermediate | Share of last year's customers who came back.
+// Format: 0.0% | Result: 98.5%
+// Watch out: Customer count retention hides value retention.
+Retention % = DIVIDE ( [Retained Customers], [Retained Customers] + [Lost Customers] )
+
+// 088 | Beginner | Stock on hand, independent of the date slicer.
+// Format: #,##0 | Result: 533,680
+// Watch out: It is a snapshot: do not plot it by month.
+Stock Units = CALCULATE ( SUM ( 'FACT STOCK'[Remaining Quantity] ), REMOVEFILTERS ( 'DIM DATES' ) )
+
+// 089 | Advanced | Stock of articles without movement for six months.
+// Format: #,##0 | Result: 42,898
+// Watch out: DATEDIFF counts month boundaries, not full months.
+Dormant Stock Units =
+VAR RefDate = [Last Sale Date]
+RETURN
+    SUMX (
+        VALUES ( 'Dim Articles'[CODE A] ),
+        VAR LastMove = CALCULATE ( MAX ( 'FACT STOCK'[Posting Date] ), REMOVEFILTERS ( 'DIM DATES' ) )
+        RETURN
+            IF ( NOT ISBLANK ( LastMove ) && DATEDIFF ( LastMove, RefDate, MONTH ) >= 6, [Stock Units] )
+    )
+
+// 090 | Intermediate | Weight of dormant stock.
+// Format: 0.0% | Result: 8.0%
+// Watch out: Units mix cheap and expensive items. Value it when cost is known.
+Dormant Stock % = DIVIDE ( [Dormant Stock Units], [Stock Units] )
+
+// 091 | Intermediate | Catalogue articles not sold in the period.
+// Format: #,##0 | Result: 3
+// Watch out: EXCEPT compares values: both columns must have the same type.
+Articles without Sales = COUNTROWS ( EXCEPT ( VALUES ( 'Dim Articles'[CODE A] ), VALUES ( 'FACT Value Entry Compta'[Item No_] ) ) ) + 0
+
+// 092 | Beginner | Share of the catalogue that sold.
+// Format: 0.0% | Result: 97.1%
+// Watch out: Seasonal articles need a full-year view.
+Catalogue Coverage = DIVIDE ( [Articles Sold], COUNTROWS ( 'Dim Articles' ) )
+
+// 093 | Beginner | Weight of export customers.
+// Format: 0.0% | Result: 6.0%
+// Watch out: Currency effects are not isolated here.
+Export Share = DIVIDE ( CALCULATE ( [Revenue], KEEPFILTERS ( 'DIM Customer'[GROUPE CLIENT] = "EXPORT" ) ), [Revenue] )
+
+// 094 | Intermediate | Data quality: revenue of customers without a segment.
+// Format: 0.00% | Result: 0.21%
+// Watch out: Track it. Do not hide it with a report filter.
+Unclassified Revenue % = DIVIDE ( CALCULATE ( [Revenue], KEEPFILTERS ( 'DIM Customer'[GROUPE CLIENT] = "A DETERMINER" ) ), [Revenue] )
+
+// 095 | Advanced | Customers without a purchase for more than three months.
+// Format: #,##0 | Result: 9
+// Watch out: Set the threshold per segment: hospitals and pharmacies buy at different rhythms.
+Inactive over 3 Months =
+VAR RefDate = [Last Sale Date]
+RETURN
+    COUNTROWS (
+        FILTER (
+            VALUES ( 'DIM Customer'[ID CLIENTS] ),
+            VAR LastBuy = CALCULATE ( MAX ( 'FACT Value Entry Compta'[Posting Date] ), REMOVEFILTERS ( 'DIM DATES' ) )
+            RETURN NOT ISBLANK ( LastBuy ) && DATEDIFF ( LastBuy, RefDate, DAY ) > 90
+        )
+    ) + 0
+
+// 096 | Advanced | Points of total growth explained by the row.
+// Format: 0.00 | Result: 3.71
+// Watch out: Contributions add up. Growth rates do not.
+Growth Contribution = DIVIDE ( [Revenue YoY], CALCULATE ( [Revenue PY Comparable], REMOVEFILTERS ( 'DIM Customer' ), REMOVEFILTERS ( 'Dim Articles' ) ) ) * 100
+
+// 097 | Beginner | Average margin of an invoice.
+// Format: #,##0.00 | Result: 983.37
+// Watch out: Credit notes reduce the numerator, not the count.
+Margin per Invoice = DIVIDE ( [Gross Margin], [Invoices] )
+
+// 098 | Advanced | Revenue share of articles below a 15 % margin.
+// Format: 0.0% | Result: 9.9%
+// Watch out: BLANK < 0.15 is true in DAX. Test for blank first.
+Low-margin Revenue % =
+DIVIDE (
+    SUMX ( FILTER ( VALUES ( 'Dim Articles'[CODE A] ), NOT ISBLANK ( [Revenue] ) && [Margin %] < 0.15 ), [Revenue] ),
+    [Revenue]
+)
+
+// 099 | Intermediate | Hospital margin rate against the company average.
+// Format: 0.00 | Result: -5.24
+// Watch out: A lower rate can come from product mix rather than price.
+Hospital Margin Gap (pts) = ( CALCULATE ( [Margin %], 'DIM Customer'[GROUPE CLIENT] = "HOPITAUX" ) - CALCULATE ( [Margin %], REMOVEFILTERS ( 'DIM Customer' ) ) ) * 100
+
+// 100 | Advanced | Standard deviation of monthly revenue over its mean.
+// Format: 0.0% | Result: 14.0%
+// Watch out: STDEVX.S and STDEVX.P differ on 12 points. Pick one and document it.
+Monthly Volatility =
+VAR M = ADDCOLUMNS ( VALUES ( 'DIM DATES'[Année-Mois] ), "@rev", [Revenue] )
+RETURN
+    DIVIDE ( STDEVX.P ( M, [@rev] ), AVERAGEX ( M, [@rev] ) )

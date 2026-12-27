@@ -1,0 +1,125 @@
+// Time intelligence | Medivia Analytics model | Create each measure separately
+// Result = value returned by Power BI Desktop with the filter Année = 2025
+
+// 019 | Beginner | Latest date with a sale, all filters removed.
+// Format: dd/mm/yyyy | Result: 21/10/2026
+// Watch out: MAX of the calendar returns 31/12/2027, not the last sale.
+Last Sale Date = CALCULATE ( MAX ( 'FACT Value Entry Compta'[Posting Date] ), REMOVEFILTERS () )
+
+// 020 | Beginner | Same period last year.
+// Format: #,##0 | Result: 14,655,616
+// Watch out: On a running year it returns the full prior year. See Revenue PY Comparable.
+Revenue PY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) )
+
+// 021 | Intermediate | Prior year cut at the last sale date.
+// Format: #,##0 | Result: 14,655,616
+// Watch out: Compute the cut-off before CALCULATE changes the context.
+Revenue PY Comparable =
+VAR LastSale = [Last Sale Date]
+RETURN
+    CALCULATE (
+        CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) ),
+        KEEPFILTERS ( 'DIM DATES'[Date] <= LastSale )
+    )
+
+// 022 | Beginner | Absolute change against last year.
+// Format: #,##0 | Result: 544,386
+// Watch out: Without the blank test, the first year shows growth equal to revenue.
+Revenue YoY = IF ( NOT ISBLANK ( [Revenue PY Comparable] ), [Revenue] - [Revenue PY Comparable] )
+
+// 023 | Beginner | Relative change against last year.
+// Format: 0.0% | Result: 3.7%
+// Watch out: A negative base makes the percentage meaningless.
+Revenue YoY % = DIVIDE ( [Revenue YoY], [Revenue PY Comparable] )
+
+// 024 | Beginner | Cumulative revenue since 1 January.
+// Format: #,##0 | Result: 15,200,002
+// Watch out: Requires a complete date table marked as such.
+Revenue YTD = TOTALYTD ( [Revenue], 'DIM DATES'[Date] )
+
+// 025 | Intermediate | Year to date, shifted one year.
+// Format: #,##0 | Result: 14,655,616
+// Watch out: Nest in this order: shift first, then accumulate.
+Revenue YTD PY = CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) )
+
+// 026 | Beginner | Quarter to date. In a full year, the last quarter.
+// Format: #,##0 | Result: 4,378,412
+// Watch out: At year level it shows Q4 only. Label it.
+Revenue QTD = TOTALQTD ( [Revenue], 'DIM DATES'[Date] )
+
+// 027 | Beginner | Month to date. In a full year, December.
+// Format: #,##0 | Result: 1,653,795
+// Watch out: Do not place it on a card without a date context.
+Revenue MTD = TOTALMTD ( [Revenue], 'DIM DATES'[Date] )
+
+// 028 | Intermediate | Year to date for a fiscal year closing on 30 June.
+// Format: #,##0 | Result: 7,859,303
+// Watch out: The year-end is a text literal: a measure is not accepted.
+Revenue Fiscal YTD June = TOTALYTD ( [Revenue], 'DIM DATES'[Date], "06-30" )
+
+// 029 | Intermediate | Month before the first date in context.
+// Format: #,##0 | Result: 1,599,549
+// Watch out: In a year context it returns December of the prior year.
+Revenue Previous Month = CALCULATE ( [Revenue], PREVIOUSMONTH ( 'DIM DATES'[Date] ) )
+
+// 030 | Intermediate | Quarter before the first date in context.
+// Format: #,##0 | Result: 4,178,421
+// Watch out: Use DATEADD to shift the whole selection instead.
+Revenue Previous Quarter = CALCULATE ( [Revenue], PREVIOUSQUARTER ( 'DIM DATES'[Date] ) )
+
+// 031 | Intermediate | Shift the selection by two years.
+// Format: #,##0 | Result: 14,319,155
+// Watch out: DATEADD needs contiguous dates in the selection.
+Revenue Two Years Ago = CALCULATE ( [Revenue], DATEADD ( 'DIM DATES'[Date], -2, YEAR ) )
+
+// 032 | Intermediate | Last twelve months up to the last visible date.
+// Format: #,##0 | Result: 15,200,002
+// Watch out: With future dates in the calendar, cap MAX with the last sale.
+Revenue Rolling 12M = CALCULATE ( [Revenue], DATESINPERIOD ( 'DIM DATES'[Date], MAX ( 'DIM DATES'[Date] ), -12, MONTH ) )
+
+// 033 | Intermediate | Monthly average over three months.
+// Format: #,##0 | Result: 1,459,471
+// Watch out: Divides by 3 even when fewer months exist.
+Revenue Rolling 3M Avg = DIVIDE ( CALCULATE ( [Revenue], DATESINPERIOD ( 'DIM DATES'[Date], MAX ( 'DIM DATES'[Date] ), -3, MONTH ) ), 3 )
+
+// 034 | Intermediate | Thirty days ending on the last sale.
+// Format: #,##0 | Result: 1,454,375
+// Watch out: Uses the data date, so the demo stays stable. In production, use TODAY() on purpose.
+Revenue Last 30 Days =
+VAR LastSale = [Last Sale Date]
+RETURN
+    CALCULATE ( [Revenue], REMOVEFILTERS ( 'DIM DATES' ), 'DIM DATES'[Date] > LastSale - 30, 'DIM DATES'[Date] <= LastSale )
+
+// 035 | Intermediate | Weight of the period in its year.
+// Format: 0.0% | Result: 100.0%
+// Watch out: REMOVEFILTERS on one column is not enough when several date columns are filtered.
+Revenue Share of Year = DIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( 'DIM DATES' ), VALUES ( 'DIM DATES'[Année] ) ) )
+
+// 036 | Intermediate | Highest monthly revenue in the selection.
+// Format: #,##0 | Result: 1,653,795
+// Watch out: Iterate months, not dates.
+Best Month Revenue = MAXX ( VALUES ( 'DIM DATES'[Année-Mois] ), [Revenue] )
+
+// 037 | Intermediate | Name of that month.
+// Format: text | Result: `2025-12`
+// Watch out: TOPN returns all ties. CONCATENATEX avoids the resulting error.
+Best Month Name = CONCATENATEX ( TOPN ( 1, VALUES ( 'DIM DATES'[Année-Mois] ), [Revenue] ), 'DIM DATES'[Année-Mois], ", " )
+
+// 038 | Advanced | Month against the average month of the year. 1.00 is average.
+// Format: #,##0.00 | Result: 1.00
+// Watch out: One year is not enough to conclude on seasonality.
+Seasonality Index =
+VAR MonthAverage =
+    CALCULATE ( AVERAGEX ( VALUES ( 'DIM DATES'[Année-Mois] ), [Revenue] ), REMOVEFILTERS ( 'DIM DATES' ), VALUES ( 'DIM DATES'[Année] ) )
+RETURN
+    DIVIDE ( AVERAGEX ( VALUES ( 'DIM DATES'[Année-Mois] ), [Revenue] ), MonthAverage )
+
+// 039 | Beginner | Days with at least one posting.
+// Format: #,##0 | Result: 317
+// Watch out: Not the same as working days.
+Days with Sales = DISTINCTCOUNT ( 'FACT Value Entry Compta'[Posting Date] )
+
+// 040 | Intermediate | Compare months with different numbers of days.
+// Format: #,##0 | Result: 47,950
+// Watch out: A single weekend posting lowers the average.
+Revenue per Selling Day = DIVIDE ( [Revenue], [Days with Sales] )
