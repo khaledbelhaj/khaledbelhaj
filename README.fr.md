@@ -6,7 +6,7 @@
 
 Je suis **Khaled Belhaj**, fondateur et consultant principal de **GOLD REPORT Consulting**. Je construis des modèles Power BI vérifiables. Je forme les équipes finance, achats et secteur public à utiliser Power BI et l'IA avec discernement.
 
-![Power BI](https://img.shields.io/badge/Power_BI-B8860B?style=flat-square) ![DAX](https://img.shields.io/badge/DAX-0B5CAD?style=flat-square) ![Power Query](https://img.shields.io/badge/Power_Query-1B7F79?style=flat-square) ![SQL](https://img.shields.io/badge/SQL-40566B?style=flat-square) ![Python](https://img.shields.io/badge/Python-30638E?style=flat-square&logo=python&logoColor=white) ![Copilot](https://img.shields.io/badge/Copilot-5C4B8A?style=flat-square) ![AI agents](https://img.shields.io/badge/AI_agents-0F2340?style=flat-square)
+![Power BI, DAX, Power Query, SQL, Python, Copilot, AI agents](assets/icons/skills.svg)
 
 **Sommaire :** [Projets](#projets) · [Bibliothèques](#des-bibliothèques-avec-les-réponses) · [Formation](#microsoft-certified-trainer) · [Conseil](#gold-report-consulting) · [Certifications](#certifications) · [Contact](#contact)
 
