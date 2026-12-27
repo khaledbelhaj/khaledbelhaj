@@ -1,0 +1,20 @@
+// Power BI Desktop | Create each measure separately in expenses
+Budget Total = SUM ( expenses[Budget] )
+
+Spend = SUM ( expenses[Actual] )
+
+Variance = [Spend] - [Budget Total]
+
+Variance % = DIVIDE ( [Variance], [Budget Total] )
+
+Unbudgeted Spend =
+SUMX ( FILTER ( expenses, expenses[Budget] == 0 ), expenses[Actual] )
+
+Gross Overrun =
+SUMX ( expenses, MAX ( 0, expenses[Actual] - expenses[Budget] ) )
+
+Savings =
+SUMX ( expenses, MAX ( 0, expenses[Budget] - expenses[Actual] ) )
+
+Reconciliation = [Gross Overrun] - [Savings] - [Variance]
+// Expected result for every filter context = 0
