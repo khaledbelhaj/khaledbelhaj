@@ -46,6 +46,8 @@ Question posée : **mes chambres se vendent-elles au bon prix, et suis-je payé 
 - Les pages HTML ne filtrent pas les autres visuels par clic ; la navigation passe par les boutons.
 
 ---
+<img src="design/gold_report.png" alt="GOLD REPORT Consulting" height="70">
+
 Khaled Belhaj · Microsoft Certified Trainer · GOLD REPORT Consulting
 
 [Retour au profil](../../README.md)

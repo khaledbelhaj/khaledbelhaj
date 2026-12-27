@@ -17,6 +17,7 @@ Photos libres de droits : usage gratuit, y compris commercial, sans autorisation
 | Tozeur | Karim Ben Van | Dunes |
 
 ## Autres éléments
+- Conception et réalisation : GOLD Report, https://www.goldreport.tn. Le logo Gold Report (`design/gold_report.png`) reste sa propriété.
 - Logo, menu et icônes : créations originales pour ce projet, dessinées en SVG.
 - Visuel personnalisé HTML Content : Daniel Marsh-Patrick, licence MIT.
 - Police : Segoe UI et Georgia (fournies avec Windows).
