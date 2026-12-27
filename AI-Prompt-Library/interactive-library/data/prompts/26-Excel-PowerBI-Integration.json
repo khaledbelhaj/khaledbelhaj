@@ -3741,8 +3741,8 @@
    "en": "One sheet per KPI, conflict table, agenda."
   },
   "example": {
-   "fr": "Taux à l'heure : livré au plus tard le jour promis. Excel : `=MOYENNE([a_l_heure])`. DAX : `AVERAGE(Shipments[on_time])`.",
-   "en": "On-time rate: delivered by the promised day. Excel: `=AVERAGE([on_time])`. DAX: `AVERAGE(Shipments[on_time])`."
+   "fr": "Taux à l'heure : livré au plus tard le jour promis (colonne à 1 ou 0). Excel : `=MOYENNE([a_l_heure])`. DAX : `AVERAGE(Shipments[on_time])`.",
+   "en": "On-time rate: delivered by the promised day (column set to 1 or 0). Excel: `=AVERAGE([on_time])`. DAX: `AVERAGE(Shipments[on_time])`."
   },
   "validation": {
    "fr": "Deux personnes calculent l'indicateur séparément et trouvent la même valeur.",

@@ -408,8 +408,8 @@
    "en": "Advanced cases"
   },
   "title": {
-   "fr": "Automatiser un rapport narratif sans erreur de chiffre",
-   "en": "Automate a narrative report without wrong figures"
+   "fr": "Automatiser un rapport narratif en contrôlant chaque chiffre",
+   "en": "Automate a narrative report and check every figure"
   },
   "level": 3,
   "minutes": 11,
