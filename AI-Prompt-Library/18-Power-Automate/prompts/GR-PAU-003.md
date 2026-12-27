@@ -149,7 +149,7 @@ Contrôler, renommer et classer des fichiers sans en perdre.
 
 - [GR-PQ-002](../../05-Power-Query/prompts/GR-PQ-002.md) · Consolidate a folder of inconsistent Excel files · Consolider un dossier de fichiers Excel hétérogènes
 - [GR-AUT-010](../../17-Automation/prompts/GR-AUT-010.md) · Write a Python script to process files · Écrire un script Python pour traiter des fichiers
-- [GR-AUT-007](../../17-Automation/prompts/GR-AUT-007.md) · Automate report generation per customer · Automatiser la génération de rapports par client
+- [GR-XPB-035](../../26-Excel-PowerBI-Integration/prompts/GR-XPB-035.md) · Version files and rules · Versionner les fichiers et les règles
 
 ---
 

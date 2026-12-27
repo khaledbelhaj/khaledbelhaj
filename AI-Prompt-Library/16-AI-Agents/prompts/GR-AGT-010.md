@@ -231,7 +231,7 @@ Rapport en brouillon, liste des contrôles, blocages, lien pour valider.
 
 ## RELATED PROMPTS · PROMPTS LIÉS
 
-- [GR-ADV-006](../../27-Advanced-Use-Cases/prompts/GR-ADV-006.md) · Automate a narrative report without wrong figures · Automatiser un rapport narratif sans erreur de chiffre
+- [GR-ADV-006](../../27-Advanced-Use-Cases/prompts/GR-ADV-006.md) · Automate a narrative report and check every figure · Automatiser un rapport narratif en contrôlant chaque chiffre
 - [GR-XPB-015](../../26-Excel-PowerBI-Integration/prompts/GR-XPB-015.md) · Design a fully automated reporting solution · Concevoir un reporting entièrement automatisé
 - [GR-AUT-011](../../17-Automation/prompts/GR-AUT-011.md) · Plan an automated monthly close · Planifier une clôture mensuelle automatisée
 

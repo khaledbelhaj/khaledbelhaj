@@ -155,7 +155,7 @@ Prompt de relecture, rapport d'erreurs avec preuves.
 
 - [GR-XPB-043](../../26-Excel-PowerBI-Integration/prompts/GR-XPB-043.md) · Have a second AI review a migration · Faire relire une migration par une seconde IA
 - [GR-ENG-005](GR-ENG-005.md) · Reduce the hallucination risk of a prompt · Réduire le risque d'hallucination d'un prompt
-- [GR-ADV-006](../../27-Advanced-Use-Cases/prompts/GR-ADV-006.md) · Automate a narrative report without wrong figures · Automatiser un rapport narratif sans erreur de chiffre
+- [GR-ADV-006](../../27-Advanced-Use-Cases/prompts/GR-ADV-006.md) · Automate a narrative report and check every figure · Automatiser un rapport narratif en contrôlant chaque chiffre
 
 ---
 

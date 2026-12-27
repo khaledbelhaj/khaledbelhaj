@@ -1,6 +1,6 @@
-# GR-ADV-006 · Automate a narrative report without wrong figures
+# GR-ADV-006 · Automate a narrative report and check every figure
 
-### Automatiser un rapport narratif sans erreur de chiffre
+### Automatiser un rapport narratif en contrôlant chaque chiffre
 
 [Advanced Use Cases](../README.md) · [Cas avancés](../README.fr.md) · [Open in AI Prompt Studio](https://khaledbelhaj.github.io/khaledbelhaj/AI-Prompt-Library/#/p/GR-ADV-006)
 
@@ -148,8 +148,8 @@ Architecture, prompt, contrôle automatique, exemple.
 ## RELATED PROMPTS · PROMPTS LIÉS
 
 - [GR-AGT-010](../../16-AI-Agents/prompts/GR-AGT-010.md) · Automated reporting agent · Agent de reporting automatisé
-- [GR-EXE-004](../../25-Executive-Management/prompts/GR-EXE-004.md) · Analyse monthly performance · Analyser une performance mensuelle
-- [GR-XLS-085](../../04-Excel/prompts/GR-XLS-085.md) · Write the monthly comment for an Excel report · Rédiger le commentaire mensuel d'un reporting Excel
+- [GR-XPB-045](../../26-Excel-PowerBI-Integration/prompts/GR-XPB-045.md) · Write one comment for a report and a workbook · Écrire le commentaire commun d'un rapport et d'un classeur
+- [GR-XLS-003](../../04-Excel/prompts/GR-XLS-003.md) · Return every match, not just the first · Renvoyer toutes les correspondances, pas seulement la première
 
 ---
 

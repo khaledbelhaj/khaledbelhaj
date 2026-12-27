@@ -148,7 +148,7 @@ Table des thèmes, comptes, citations, inclassables.
 
 - [GR-XLS-059](../../04-Excel/prompts/GR-XLS-059.md) · Analyse a survey · Analyser une enquête
 - [GR-CTL-005](../../10-Management-Control/prompts/GR-CTL-005.md) · Write a useful management comment · Écrire un commentaire de gestion utile
-- [GR-ADV-006](../../27-Advanced-Use-Cases/prompts/GR-ADV-006.md) · Automate a narrative report without wrong figures · Automatiser un rapport narratif sans erreur de chiffre
+- [GR-ADV-006](../../27-Advanced-Use-Cases/prompts/GR-ADV-006.md) · Automate a narrative report and check every figure · Automatiser un rapport narratif en contrôlant chaque chiffre
 
 ---
 

@@ -150,7 +150,7 @@ Version courte, version longue, table de concordance des chiffres.
 
 - [GR-XLS-085](../../04-Excel/prompts/GR-XLS-085.md) · Write the monthly comment for an Excel report · Rédiger le commentaire mensuel d'un reporting Excel
 - [GR-XLS-078](../../04-Excel/prompts/GR-XLS-078.md) · Adapt a workbook to an older Excel version · Adapter un classeur à une ancienne version d'Excel
-- [GR-VIZ-005](../../20-Data-Visualization/prompts/GR-VIZ-005.md) · Design an executive summary page · Dessiner une page de synthèse pour dirigeants
+- [GR-ADV-006](../../27-Advanced-Use-Cases/prompts/GR-ADV-006.md) · Automate a narrative report and check every figure · Automatiser un rapport narratif en contrôlant chaque chiffre
 
 ---
 

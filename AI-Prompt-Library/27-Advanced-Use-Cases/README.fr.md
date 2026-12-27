@@ -17,7 +17,7 @@ Recherche documentaire, extraction, classification et évaluation à grande éch
 | [GR-ADV-003](prompts/GR-ADV-003.md) | **Classer des tickets de support à grande échelle**<br>Attribuer catégorie et priorité avec une qualité mesurée. | ChatGPT, Claude, Gemini | 10 min |
 | [GR-ADV-004](prompts/GR-ADV-004.md) | **Concevoir un modèle prédictif simple et explicable**<br>Prévoir un résultat métier avec un modèle compris par ses utilisateurs. | ChatGPT, Claude, Gemini | 12 min |
 | [GR-ADV-005](prompts/GR-ADV-005.md) | **Écrire un script Python reproductible d'analyse**<br>Obtenir un script lisible, vérifié et réexécutable. | ChatGPT, Claude, Gemini | 10 min |
-| [GR-ADV-006](prompts/GR-ADV-006.md) | **Automatiser un rapport narratif sans erreur de chiffre**<br>Générer un commentaire mensuel où chaque nombre vient d'un calcul. | ChatGPT, Claude, Gemini | 11 min |
+| [GR-ADV-006](prompts/GR-ADV-006.md) | **Automatiser un rapport narratif en contrôlant chaque chiffre**<br>Générer un commentaire mensuel où chaque nombre vient d'un calcul. | ChatGPT, Claude, Gemini | 11 min |
 | [GR-ADV-007](prompts/GR-ADV-007.md) | **Évaluer un assistant IA avant sa mise en service**<br>Décider d'une mise en service sur la base de tests écrits. | ChatGPT, Claude, Gemini | 11 min |
 | [GR-ADV-008](prompts/GR-ADV-008.md) | **Combiner plusieurs sources pour enquêter sur un écart**<br>Mener une enquête chiffrée à travers plusieurs fichiers. | ChatGPT, Claude, Gemini | 10 min |
 

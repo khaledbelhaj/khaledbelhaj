@@ -114,9 +114,9 @@ Fiche par indicateur, tableau des conflits, ordre du jour.
 
 ## EXAMPLE (fictitious data) · EXEMPLE (données fictives)
 
-**EN.** On-time rate: delivered by the promised day. Excel: `=AVERAGE([on_time])`. DAX: `AVERAGE(Shipments[on_time])`.
+**EN.** On-time rate: delivered by the promised day (column set to 1 or 0). Excel: `=AVERAGE([on_time])`. DAX: `AVERAGE(Shipments[on_time])`.
 
-**FR.** Taux à l'heure : livré au plus tard le jour promis. Excel : `=MOYENNE([a_l_heure])`. DAX : `AVERAGE(Shipments[on_time])`.
+**FR.** Taux à l'heure : livré au plus tard le jour promis (colonne à 1 ou 0). Excel : `=MOYENNE([a_l_heure])`. DAX : `AVERAGE(Shipments[on_time])`.
 
 ## VALIDATION · VALIDATION
 

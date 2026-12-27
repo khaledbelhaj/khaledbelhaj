@@ -117,9 +117,9 @@ Inventaire, décision par lien, étapes, contrôle final.
 
 ## EXAMPLE (fictitious data) · EXEMPLE (données fictives)
 
-**EN.** `'C:\Users\paul\Desktop\[rates.xlsx]Q1'!B4`: link to a personal computer, broken as soon as Paul leaves.
+**EN.** `'D:\Paul\Desktop\[rates.xlsx]Q1'!B4`: link to a personal computer, broken as soon as Paul leaves.
 
-**FR.** `'C:\Users\paul\Bureau\[taux.xlsx]T1'!B4` : lien vers un poste personnel, rompu dès le départ de Paul.
+**FR.** `'D:\Paul\Bureau\[taux.xlsx]T1'!B4` : lien vers un poste personnel, rompu dès le départ de Paul.
 
 ## VALIDATION · VALIDATION
 
