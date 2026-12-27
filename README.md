@@ -1,34 +1,69 @@
-![Khaled Belhaj · Microsoft Certified Trainer · Monthly variance in TND, January +400, February +1500, March −600](finance.svg)
+![Khaled Belhaj, Power BI and applied AI consultant, Microsoft Certified Trainer](assets/banners/profile-banner.svg)
 
-# I teach Power BI through business decisions
+**English** · [Français](README.fr.md) · [Portfolio website](https://khaledbelhaj.github.io/khaledbelhaj/) · [LinkedIn](https://www.linkedin.com/in/khaled-belhaj-65252442)
 
-**Khaled Belhaj** · Microsoft Certified Trainer (MCT) · Founder, GOLD REPORT Consulting · Tunisia
+# I help teams trust the number, then act on it
 
-I help finance teams and public-sector professionals turn reporting questions into Power BI models they can test and explain. I teach in French, English and Arabic.
+I am **Khaled Belhaj**, founder and principal consultant at **GOLD REPORT Consulting**. I build Power BI models that can be checked, and I train finance, procurement and public-sector teams to use Power BI and AI with judgement.
 
-[Start the workshop](WORKSHOP.md) · [View the dataset](expenses.csv) · [Explore DAX](measures.dax) · [Power BI portfolio](powerbi-reports/)
+![Power BI, DAX, Power Query, SQL, Python, Copilot, AI agents](assets/icons/skills.svg)
 
-## Can a team overspend in a month that finishes under budget?
+**Contents:** [Projects](#featured-projects) · [Libraries](#libraries-with-the-answers) · [Training](#microsoft-certified-trainer) · [Consulting](#gold-report-consulting) · [Credentials](#credentials) · [Contact](#contact)
 
-March closed **600 TND under budget**. One team still spent **500 TND without a budget**. Use the six fictional records in this repository to find out how both statements can be true.
+## Featured projects
 
-| Learning path | Hands-on challenge | Evidence of success |
+| [![Executive summary of Medivia Analytics](assets/thumbnails/medivia.png)](portfolios/medivia-analytics/README.md) | [![Architecture of Tunisia Market Intelligence](assets/thumbnails/tunisia-market.svg)](portfolios/tunisia-market-intelligence/README.md) |
+|---|---|
+| **[Medivia Analytics](portfolios/medivia-analytics/README.md)**<br>Revenue is up 6%. Volumes are down 4%. A five-page report for a pharmaceutical distributor, with 155 measures, full source and a list of its own weaknesses. | **[Tunisia Market Intelligence](portfolios/tunisia-market-intelligence/README.md)**<br>Ask a question in French or Arabic. Every number in the answer is checked against the Power BI model before it is shown. |
+
+Medivia uses synthetic data. The market project publishes its code and method, not its company figures, which are still being verified.
+
+## Libraries with the answers
+
+Code is easy to find. Code with a verified result is rarer.
+
+| Library | Content | How it was checked |
 |---|---|---|
-| Power Query | Check the grain of [expenses.csv](expenses.csv) | Six unique month–team pairs |
-| DAX | Compare [eight measures](measures.dax) across filters | Gross overruns minus savings equal net variance |
-| Data storytelling | Rebuild the [chart](finance.svg) | Explain why March needs a drill-down |
-| Applied AI | [Review an AI-generated briefing](AI-REVIEW.md) | Separate facts from unsupported explanations |
+| **[DAX](dax-library/README.md)** | 100 measures in six themes | Executed in Power BI Desktop, 98 values reconciled with SQL |
+| **[SQL](sql-library/README.md)** | 30 analytical queries | Executed, results shown |
+| **[Power Query](power-query-library/README.md)** | 30 reusable functions | Parsed with Microsoft's parser |
+| **[Business cases](powerbi-reports/README.md)** | 10 domains, 50 exercises (FR) | Answers computed from the data |
+| **[AI and Copilot](ai-and-copilot/README.md)** | 50 prompts, 5 agent workshops (FR) | Each prompt comes with a check |
+| **[Themes](power-bi-themes/README.md)** | 10 Power BI themes | Validated against the official schema |
+| **[Architecture](architecture/README.md)** | 10 editable diagrams | Rendered |
 
-## Espace formateur · Français
+The [quality report](documentation/quality-report.md) says what was tested, and what was not.
 
-J’accompagne les équipes finance, contrôle de gestion et secteur public dans la conception de rapports Power BI et l’utilisation responsable de l’IA. En formation, je demande aux participants de prédire le résultat avant de modifier un filtre, puis de justifier les écarts.
+## Microsoft Certified Trainer
 
-**[Animer l’atelier en 45 minutes](WORKSHOP.md)** · Déroulé, matrice Power BI, corrigé et grille d’évaluation sur cinq points.
+**Learning Hub.** Participants predict the result before they click. A wrong prediction is where learning starts.
 
-> **Question de débriefing** — Que risque de manquer un directeur qui consulte uniquement le solde trimestriel ?
+- **For training managers:** [eight programmes](training-materials/workshops/README.md), from one to four days, in French, English or Arabic
+- **For learners:** [Power BI Academy](power-bi-academy/README.md), three free paths
+- **For PL-300 candidates:** [four-week plan](power-bi-academy/pl-300/README.md) and [50 original questions](power-bi-academy/pl-300/practice-questions.md)
+- **For trainers:** [facilitation guide](training-materials/trainer-guides/guide-animation.md) and a [ready-to-run 45-minute workshop](WORKSHOP.md)
 
-## Microsoft credentials
+**Try it now.** March closed 600 TND under budget, yet one team spent 500 TND without any budget. [Find out how both can be true](WORKSHOP.md).
 
-Microsoft Certified Trainer (MCT) · Power BI Data Analyst Associate · Azure Data Fundamentals · Power Platform Fundamentals
+## GOLD REPORT Consulting
 
-Independent teaching material by GOLD REPORT Consulting. The finance exercise uses synthetic data. No client figures or official exam questions are included in the exercise.
+| You need to | I can |
+|---|---|
+| Decide with one trusted figure | Audit your model, define the KPIs, reconcile the totals |
+| Replace manual Excel reporting | Design the Power BI model, the refresh and the handover |
+| Use Copilot or an AI agent safely | Choose the use case, set the limits, build the test set |
+| Make a team autonomous | Train on your business questions, then follow up at 30 days |
+
+A typical first step is a short review of one report: what is right, what is risky, what to fix first.
+
+## Credentials
+
+Microsoft Certified Trainer (MCT) · Power BI Data Analyst Associate · Azure Data Fundamentals · Power Platform Fundamentals · Accredited trainer, CNFCPP (Tunisia)
+
+[Details and verification](certifications/README.md)
+
+## Contact
+
+Training, consulting or a second opinion on a report: **[write to me on LinkedIn](https://www.linkedin.com/in/khaled-belhaj-65252442)**. Tell me the decision you are trying to make. It is the best place to start.
+
+<sub>All data in this repository is synthetic unless stated otherwise. No client data. No exam content. Microsoft, Power BI and Copilot are trademarks of Microsoft; this is an independent site.</sub>

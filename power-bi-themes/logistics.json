@@ -1,0 +1,112 @@
+{
+  "name": "Logistics",
+  "dataColors": [
+    "#25633D",
+    "#C77700",
+    "#1C5D99",
+    "#8E3B46",
+    "#6A5ACD",
+    "#4F6D7A",
+    "#7A6C00",
+    "#A64B2A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#14281D",
+  "tableAccent": "#25633D",
+  "good": "#1E8E5A",
+  "neutral": "#B8860B",
+  "bad": "#C0392B",
+  "maximum": "#25633D",
+  "center": "#B8860B",
+  "minimum": "#F4F7F4",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#14281D"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#14281D"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#14281D"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#14281D"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DDE3EC"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#14281D"
+              }
+            },
+            "fontSize": 13,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F7F4"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#56647A"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

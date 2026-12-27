@@ -1,0 +1,112 @@
+{
+  "name": "Healthcare",
+  "dataColors": [
+    "#0E7C86",
+    "#1B4965",
+    "#C65D3B",
+    "#5B8E3E",
+    "#7D5BA6",
+    "#A67C00",
+    "#4C6A92",
+    "#A23E64"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#12303B",
+  "tableAccent": "#0E7C86",
+  "good": "#1E8E5A",
+  "neutral": "#B8860B",
+  "bad": "#C0392B",
+  "maximum": "#0E7C86",
+  "center": "#B8860B",
+  "minimum": "#F1F7F8",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#12303B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#12303B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#12303B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#12303B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DDE3EC"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#12303B"
+              }
+            },
+            "fontSize": 13,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F1F7F8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#56647A"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

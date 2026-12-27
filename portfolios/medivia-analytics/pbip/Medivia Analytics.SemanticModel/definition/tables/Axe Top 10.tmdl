@@ -1,0 +1,54 @@
+table 'Axe Top 10'
+	lineageTag: fp-axe-top10
+
+	column 'Axe Top 10'
+		dataType: string
+		lineageTag: 7b130e18-c296-4bc2-b3bd-c5ca98cc447f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Axe Top 10 Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Axe Top 10 Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Axe Top 10 Fields'
+		dataType: string
+		isHidden
+		lineageTag: b1f6683c-505c-4c10-a3bf-31f0666ad7fd
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Axe Top 10 Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Axe Top 10 Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9e8a7b02-feb5-49c8-b440-4c404f108edc
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Axe Top 10' = calculated
+		mode: import
+		source =
+				{
+				    ("Groupe client", NAMEOF('DIM Customer'[GROUPE CLIENT]), 0),
+				    ("Client", NAMEOF('DIM Customer'[Name]), 1),
+				    ("Famille article", NAMEOF('DIM Grande Famille'[Désignation GF]), 2),
+				    ("Groupe articles", NAMEOF('DIM Famille Article'[Désignation F]), 3),
+				    ("Article", NAMEOF('Dim Articles'[Description A]), 4)
+				}
+
+	annotation PBI_Id = fp-axe-top10
+

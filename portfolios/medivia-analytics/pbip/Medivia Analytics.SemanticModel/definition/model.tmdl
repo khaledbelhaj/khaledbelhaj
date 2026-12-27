@@ -1,0 +1,42 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'FACT TABLES'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Table Jointures'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup SAUVGARDE
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DIM Customer","FACT Value Entry Compta","FACT Customer Montant DS","FACT STOCK","Dim Articles","Dim Catégorie","DIM Grande Famille","DIM Famille Article","_Mesures","FACT Payment Line","FACT Detailed Cust_ Ledg_ Entry","FACT G_L Entry 2","FACT G /L ENTRY","DIM Famille Article (2)","FACT STOCK (2)"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table 'DIM Customer'
+ref table 'FACT Value Entry Compta'
+ref table 'Dim Articles'
+ref table 'DIM Grande Famille'
+ref table 'DIM DATES'
+ref table _Mesures
+ref table 'FACT Customer Montant DS'
+ref table 'FACT Payment Line'
+ref table 'DIM Famille Article'
+ref table 'FACT STOCK'
+ref table 'FACT G /L ENTRY'
+ref table 'Axe Top 10'
+ref table 'Dim Catégorie'
+
+ref cultureInfo fr-FR
+

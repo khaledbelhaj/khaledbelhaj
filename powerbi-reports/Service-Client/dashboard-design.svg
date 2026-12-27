@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Maquette de tableau de bord Service-Client, données fictives" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1280" height="720" fill="#F4F6FA"/><rect width="1280" height="76" fill="#071426"/><rect y="76" width="1280" height="3" fill="#D4AF37"/>
+<text x="32" y="36" font-size="24" fill="#fff" font-weight="700" text-anchor="start">Service-Client</text>
+<text x="32" y="60" font-size="14" fill="#B9C7DA" font-weight="400" text-anchor="start">Respect du SLA · année 2025 · données fictives</text>
+<rect x="1096" y="22" width="152" height="32" rx="16" fill="none" stroke="#D4AF37"/>
+<text x="1172" y="43" font-size="13" fill="#D4AF37" font-weight="700" text-anchor="middle">MAQUETTE</text>
+<rect x="32" y="100" width="292" height="112" rx="10" fill="#fff" stroke="#DDE3EC"/>
+<text x="50" y="128" font-size="14" fill="#5B6B82" font-weight="400" text-anchor="start">Respect du SLA</text>
+<text x="50" y="166" font-size="30" fill="#0F2340" font-weight="700" text-anchor="start">86,04 %</text>
+<text x="50" y="194" font-size="14" fill="#C0392B" font-weight="600" text-anchor="start">▼ 1,27 pt vs 2024</text>
+<rect x="340" y="100" width="292" height="112" rx="10" fill="#fff" stroke="#DDE3EC"/>
+<text x="358" y="128" font-size="14" fill="#5B6B82" font-weight="400" text-anchor="start">Cible</text>
+<text x="358" y="166" font-size="30" fill="#0F2340" font-weight="700" text-anchor="start">85 %</text>
+<text x="358" y="194" font-size="14" fill="#1E8E5A" font-weight="600" text-anchor="start">✓ tenue</text>
+<rect x="648" y="100" width="292" height="112" rx="10" fill="#fff" stroke="#DDE3EC"/>
+<text x="666" y="128" font-size="14" fill="#5B6B82" font-weight="400" text-anchor="start">Temps moyen par ticket (min)</text>
+<text x="666" y="166" font-size="30" fill="#0F2340" font-weight="700" text-anchor="start">10,48</text>
+<text x="666" y="194" font-size="14" fill="#5B6B82" font-weight="600" text-anchor="start">année 2025</text>
+<rect x="956" y="100" width="292" height="112" rx="10" fill="#fff" stroke="#DDE3EC"/>
+<text x="974" y="128" font-size="14" fill="#5B6B82" font-weight="400" text-anchor="start">Satisfaits sur tickets</text>
+<text x="974" y="166" font-size="30" fill="#0F2340" font-weight="700" text-anchor="start">72,55 %</text>
+<text x="974" y="194" font-size="14" fill="#5B6B82" font-weight="600" text-anchor="start">année 2025</text>
+<rect x="32" y="232" width="724" height="456" rx="10" fill="#fff" stroke="#DDE3EC"/>
+<text x="50" y="262" font-size="16" fill="#0F2340" font-weight="700" text-anchor="start">Depuis quand le taux change-t-il ?</text>
+<path d="M92 620.0H720" stroke="#EDF0F5"/>
+<text x="84" y="624.0" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="end">84,1 %</text>
+<path d="M92 542.5H720" stroke="#EDF0F5"/>
+<text x="84" y="546.5000000000002" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="end">85,1 %</text>
+<path d="M92 465.0H720" stroke="#EDF0F5"/>
+<text x="84" y="469.00000000000045" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="end">86,1 %</text>
+<path d="M92 387.5H720" stroke="#EDF0F5"/>
+<text x="84" y="391.4999999999998" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="end">87,1 %</text>
+<path d="M92 310.0H720" stroke="#EDF0F5"/>
+<text x="84" y="314.0" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="end">88,1 %</text>
+<path d="M92 549.7H720" stroke="#B8860B" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline fill="none" stroke="#A9B6C8" stroke-width="2" stroke-linejoin="round" points="100,389.0 154,389.6 208,345.8 262,377.8 316,356.3 370,363.3 424,370.1 478,359.3 532,366.2 586,366.5 640,362.7 694,403.5"/>
+<polyline fill="none" stroke="#0B5CAD" stroke-width="3" stroke-linejoin="round" points="100,368.1 154,378.7 208,384.9 262,379.4 316,378.3 370,371.6 424,562.8 478,562.9 532,537.3 586,584.2 640,573.6 694,549.3"/>
+<text x="100" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Jan</text>
+<text x="154" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Fév</text>
+<text x="208" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Mar</text>
+<text x="262" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Avr</text>
+<text x="316" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Mai</text>
+<text x="370" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Juin</text>
+<text x="424" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Juil</text>
+<text x="478" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Août</text>
+<text x="532" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Sep</text>
+<text x="586" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Oct</text>
+<text x="640" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Nov</text>
+<text x="694" y="646" font-size="12" fill="#5B6B82" font-weight="400" text-anchor="middle">Déc</text>
+<rect x="100" y="282" width="18" height="4" fill="#0B5CAD"/>
+<text x="124" y="289" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">2025</text>
+<rect x="192" y="282" width="18" height="4" fill="#A9B6C8"/>
+<text x="216" y="289" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">2024</text>
+<rect x="284" y="282" width="18" height="4" fill="#B8860B"/>
+<text x="308" y="289" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Cible</text>
+<rect x="772" y="232" width="476" height="216" rx="10" fill="#fff" stroke="#DDE3EC"/>
+<text x="790" y="262" font-size="16" fill="#0F2340" font-weight="700" text-anchor="start">Canal : du plus préoccupant au meilleur</text>
+<text x="790" y="298" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Email</text>
+<rect x="894" y="282" width="232" height="22" rx="3" fill="#C0392B"/>
+<text x="1133.7286204724508" y="298" font-size="13" fill="#0F2340" font-weight="600" text-anchor="start">82,26 %</text>
+<text x="790" y="336" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Chat</text>
+<rect x="894" y="320" width="244" height="22" rx="3" fill="#0B5CAD"/>
+<text x="1146.3210392809772" y="336" font-size="13" fill="#0F2340" font-weight="600" text-anchor="start">86,73 %</text>
+<text x="790" y="374" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Réseaux</text>
+<rect x="894" y="358" width="245" height="22" rx="3" fill="#0B5CAD"/>
+<text x="1147.195374707504" y="374" font-size="13" fill="#0F2340" font-weight="600" text-anchor="start">87,04 %</text>
+<text x="790" y="412" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Téléphone</text>
+<rect x="894" y="396" width="250" height="22" rx="3" fill="#0B5CAD"/>
+<text x="1152.0" y="412" font-size="13" fill="#0F2340" font-weight="600" text-anchor="start">88,74 %</text>
+<rect x="772" y="464" width="476" height="224" rx="10" fill="#fff" stroke="#DDE3EC"/>
+<text x="790" y="494" font-size="16" fill="#0F2340" font-weight="700" text-anchor="start">Où agir ? Second semestre 2025</text>
+<text x="930" y="518" font-size="12" fill="#5B6B82" font-weight="600" text-anchor="middle">Email</text>
+<text x="1018" y="518" font-size="12" fill="#5B6B82" font-weight="600" text-anchor="middle">Chat</text>
+<text x="1106" y="518" font-size="12" fill="#5B6B82" font-weight="600" text-anchor="middle">Téléphone</text>
+<text x="1194" y="518" font-size="12" fill="#5B6B82" font-weight="600" text-anchor="middle">Réseaux</text>
+<text x="790" y="556" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Facturation</text>
+<rect x="889" y="530" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="930" y="555" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">87,1 %</text>
+<rect x="977" y="530" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1018" y="555" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">87,0 %</text>
+<rect x="1065" y="530" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1106" y="555" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">89,2 %</text>
+<rect x="1153" y="530" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1194" y="555" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">87,2 %</text>
+<text x="790" y="604" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Livraison</text>
+<rect x="889" y="578" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="930" y="603" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">87,5 %</text>
+<rect x="977" y="578" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1018" y="603" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">86,8 %</text>
+<rect x="1065" y="578" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1106" y="603" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">88,8 %</text>
+<rect x="1153" y="578" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1194" y="603" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">87,5 %</text>
+<text x="790" y="652" font-size="13" fill="#0F2340" font-weight="400" text-anchor="start">Technique</text>
+<rect x="889" y="626" width="82" height="40" rx="4" fill="#C0392B"/>
+<text x="930" y="651" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">60,8 %</text>
+<rect x="977" y="626" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1018" y="651" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">86,9 %</text>
+<rect x="1065" y="626" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1106" y="651" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">89,0 %</text>
+<rect x="1153" y="626" width="82" height="40" rx="4" fill="#E8EEF6"/>
+<text x="1194" y="651" font-size="13" fill="#0F2340" font-weight="400" text-anchor="middle">86,8 %</text>
+</svg>

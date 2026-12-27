@@ -1,0 +1,33 @@
+// Qualité | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 7 147
+PiecesNC total = SUM ( Faits[PiecesNC] )
+
+// Total : 323 530
+PiecesControlees total = SUM ( Faits[PiecesControlees] )
+
+// Résultat : 2,21 % | Format : 0.00%
+Taux de non-conformité = DIVIDE ( [PiecesNC total], [PiecesControlees total] )
+
+// Résultat : 2,12 % | Même période de 2024
+Taux de non-conformité N-1 = CALCULATE ( [Taux de non-conformité], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : 0,09 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Taux de non-conformité N-1] ), ( [Taux de non-conformité] - [Taux de non-conformité N-1] ) * 100 )
+
+// Référence insensible au segment Ligne
+Taux de non-conformité tous Ligne = CALCULATE ( [Taux de non-conformité], REMOVEFILTERS ( Faits[Ligne] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.025
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Taux de non-conformité] <= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 13,02 TND
+Coût par pièce non conforme = DIVIDE ( SUM ( Faits[CoutNC] ), SUM ( Faits[PiecesNC] ) )
+
+// Résultat : 59,14 %
+Taux de retouche = DIVIDE ( SUM ( Faits[PiecesRetouchees] ), SUM ( Faits[PiecesNC] ) )

@@ -1,0 +1,1292 @@
+table _Mesures
+	lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
+	measure 'CA HT' = SUM('FACT Value Entry Compta'[Sales Amount (Actual)])
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: m001-caht
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'CA HT N-1' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [CA HT],
+			        SAMEPERIODLASTYEAR('DIM DATES'[Date])
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: m002-cahtn1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Evolution CA %' =
+			VAR _cur = [CA HT]
+			VAR _prv = [CA HT N-1]
+			RETURN
+			IF(
+			    _prv = 0 || ISBLANK(_prv),
+			    BLANK(),
+			    DIVIDE(_cur - _prv, ABS(_prv))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: m003-evoca
+
+	measure 'Card Reference Label CA' =
+			VAR _evo = [Evolution CA %]
+			VAR _ar = IF(_evo >= 0, "▲", "▼")
+			RETURN
+			IF(
+			    ISBLANK(_evo),
+			    "Pas de données N-1",
+			    _ar & " " & FORMAT(ABS(_evo), "0.0%") & " vs. période N-1"
+			)
+		displayFolder: 01. Chiffre d'Affaires\Badges KPI
+		lineageTag: m004-lblca
+
+	measure 'Card Detail Custom Font Color CA' = IF([Evolution CA %] >= 0, "#27AE60", "#E74C3C")
+		displayFolder: 01. Chiffre d'Affaires\Badges KPI
+		lineageTag: m005-colca
+
+	measure 'CA HT YTD' = [CA YTD Cmp]
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif
+		lineageTag: m130-caytd
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'CA HT YTD N-1' = [CA YTD N-1 Cmp]
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif
+		lineageTag: m131-caytdn1
+
+	measure 'CA HT MTD' =
+			VAR _end = [Date Arrêté]
+			VAR _start = DATE(YEAR(_end), MONTH(_end), 1)
+			RETURN CALCULATE([CA HT], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif
+		lineageTag: m133-camtd
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Nb Clients' = DISTINCTCOUNT('FACT Value Entry Compta'[ID CLIENTS])
+		formatString: #,##0
+		displayFolder: 04. Activité Commerciale
+		lineageTag: m030-nbcli
+
+	measure 'Nb Clients N-1' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [Nb Clients],
+			        SAMEPERIODLASTYEAR('DIM DATES'[Date])
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,##0
+		displayFolder: 04. Activité Commerciale
+		lineageTag: m031-nbclin1
+
+	measure 'Evolution Nb Clients %' =
+			VAR _cur = [Nb Clients]
+			VAR _prv = [Nb Clients N-1]
+			RETURN
+			IF(
+			    _prv = 0 || ISBLANK(_prv),
+			    BLANK(),
+			    DIVIDE(_cur - _prv, ABS(_prv))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Activité Commerciale
+		lineageTag: m032-evocli
+
+	measure 'Card Reference Label Clients' =
+			VAR _evo = [Evolution Nb Clients %]
+			VAR _ar = IF(_evo >= 0, "▲", "▼")
+			RETURN
+			IF(
+			    ISBLANK(_evo),
+			    "Pas de données N-1",
+			    _ar & " " & FORMAT(ABS(_evo), "0.0%") & " vs. période N-1"
+			)
+		displayFolder: 04. Activité Commerciale\Badges KPI
+		lineageTag: m033-lblcli
+
+	measure 'Card Detail Custom Font Color Clients' = IF([Evolution Nb Clients %] >= 0, "#27AE60", "#E74C3C")
+		displayFolder: 04. Activité Commerciale\Badges KPI
+		lineageTag: m034-colcli
+
+	measure 'Nb Factures' =
+			// Factures de vente uniquement (les avoirs AV sont exclus du comptage)
+			CALCULATE(DISTINCTCOUNT('FACT Value Entry Compta'[Document No_]), LEFT('FACT Value Entry Compta'[Document No_], 2) = "FV")
+		formatString: #,0
+		displayFolder: 04. Activité Commerciale
+		lineageTag: m050-nbfact
+
+	measure 'Nb Factures N-1' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [Nb Factures],
+			        SAMEPERIODLASTYEAR('DIM DATES'[Date])
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,##0
+		displayFolder: 04. Activité Commerciale
+		lineageTag: m051-nbfactn1
+
+	measure 'Evolution Nb Factures %' =
+			VAR _cur = [Nb Factures]
+			VAR _prv = [Nb Factures N-1]
+			RETURN
+			IF(
+			    _prv = 0 || ISBLANK(_prv),
+			    BLANK(),
+			    DIVIDE(_cur - _prv, ABS(_prv))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Activité Commerciale
+		lineageTag: m052-evofact
+
+	measure 'Card Reference Label Factures' =
+			VAR _evo = [Evolution Nb Factures %]
+			VAR _ar = IF(_evo >= 0, "▲", "▼")
+			RETURN
+			IF(
+			    ISBLANK(_evo),
+			    "Pas de données N-1",
+			    _ar & " " & FORMAT(ABS(_evo), "0.0%") & " vs. période N-1"
+			)
+		displayFolder: 04. Activité Commerciale\Badges KPI
+		lineageTag: m053-lblfact
+
+	measure 'Card Detail Custom Font Color Factures' = IF([Evolution Nb Factures %] >= 0, "#27AE60", "#E74C3C")
+		displayFolder: 04. Activité Commerciale\Badges KPI
+		lineageTag: m054-colfact
+
+	measure 'Quantité Vendue' = SUM('FACT Value Entry Compta'[Invoiced Quantity]) * -1
+		formatString: #,0
+		displayFolder: 05. Volumes
+		lineageTag: m040-qty
+
+	measure 'Quantité Vendue N-1' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [Quantité Vendue],
+			        SAMEPERIODLASTYEAR('DIM DATES'[Date])
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,0
+		displayFolder: 05. Volumes
+		lineageTag: m041-qtyn1
+
+	measure 'Evolution Quantité %' =
+			VAR _cur = [Quantité Vendue]
+			VAR _prv = [Quantité Vendue N-1]
+			RETURN
+			IF(
+			    _prv = 0 || ISBLANK(_prv),
+			    BLANK(),
+			    DIVIDE(_cur - _prv, ABS(_prv))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05. Volumes
+		lineageTag: m042-evoqty
+
+	measure 'Stock Actuel (Qté)' =
+			// Stock actuel : photo des quantités restantes, indépendante de la période sélectionnée
+			CALCULATE(SUM('FACT STOCK'[Remaining Quantity]), REMOVEFILTERS('DIM DATES'))
+		formatString: #,0
+		displayFolder: 06. Stock
+		lineageTag: m080-stock
+
+	measure 'Qté Restante Entrées N-1' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [Stock Qté Période],
+			        SAMEPERIODLASTYEAR('DIM DATES'[Date])
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,0
+		displayFolder: 06. Stock
+		lineageTag: m081-stockn1
+
+	measure 'Evolution Stock %' =
+			VAR _cur = [Stock Qté Période]
+			VAR _prv = [Qté Restante Entrées N-1]
+			RETURN
+			IF(
+			    _prv = 0 || ISBLANK(_prv),
+			    BLANK(),
+			    DIVIDE(_cur - _prv, ABS(_prv))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 06. Stock
+		lineageTag: m082-evostock
+
+	measure 'Card Reference Label Stock' =
+			VAR _evo = [Evolution Stock %]
+			VAR _ar = IF(_evo >= 0, "▲", "▼")
+			RETURN
+			IF(
+			    ISBLANK(_evo),
+			    "Pas de données N-1",
+			    _ar & " " & FORMAT(ABS(_evo), "0.0%") & " vs. période N-1"
+			)
+		displayFolder: 06. Stock\Badges KPI
+		lineageTag: m083-lblstock
+
+	measure 'Card Detail Custom Font Color Stock' = IF([Evolution Stock %] >= 0, "#27AE60", "#E74C3C")
+		displayFolder: 06. Stock\Badges KPI
+		lineageTag: m084-colstock
+
+	measure 'Effets Impayés Total' = SUM('DIM Customer'[Effets impayés])
+		formatString: #,##0 " TND"
+		displayFolder: 07. Alertes
+		lineageTag: m090-impayes
+
+	measure 'CA HT N-2' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [CA HT],
+			        DATEADD('DIM DATES'[Date], -2, YEAR)
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: m200-cahtn2
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'CA HT N-3' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [CA HT],
+			        DATEADD('DIM DATES'[Date], -3, YEAR)
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: m201-cahtn3
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Quantité Vendue N-2' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [Quantité Vendue],
+			        DATEADD('DIM DATES'[Date], -2, YEAR)
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,0
+		displayFolder: 05. Volumes
+		lineageTag: m205-qtyn2
+
+	measure 'Quantité Vendue N-3' =
+			VAR __last = [Date Dernière Vente]
+			RETURN
+			CALCULATE(
+			    CALCULATE(
+			        [Quantité Vendue],
+			        DATEADD('DIM DATES'[Date], -3, YEAR)
+			    ),
+			    KEEPFILTERS('DIM DATES'[Date] <= __last)
+			)
+		formatString: #,0
+		displayFolder: 05. Volumes
+		lineageTag: m206-qtyn3
+
+	measure 'Dernière Date Achat Client' = MAX('FACT Value Entry Compta'[Posting Date])
+		formatString: Short Date
+		displayFolder: 10. Créances Clients
+		lineageTag: m302-lastdate
+
+	measure 'Nb Mois Sans Achat' =
+			VAR _last = CALCULATE(MAX('FACT Value Entry Compta'[Posting Date]), REMOVEFILTERS('DIM DATES'))
+			RETURN IF(ISBLANK(_last), BLANK(), DATEDIFF(_last, [Date Référence], MONTH))
+		formatString: #,##0
+		displayFolder: 10. Créances Clients
+		lineageTag: m303-nbmois
+
+	measure 'Couleur Inactivité Client' =
+			VAR _m = [Nb Mois Sans Achat]
+			RETURN
+			IF(ISBLANK(_m), BLANK(),
+			SWITCH(
+			    TRUE(),
+			    _m <= 3,   "#27AE60",
+			    _m <= 6,   "#E67E22",
+			    _m <= 12,  "#F1C40F",
+			    "#E74C3C"
+			)
+			)
+		displayFolder: 10. Créances Clients\Badges
+		lineageTag: m304-colcli
+
+	measure 'Statut Inactivité Client' =
+			VAR _m = [Nb Mois Sans Achat]
+			RETURN
+			IF(ISBLANK(_m), BLANK(),
+			SWITCH(
+			    TRUE(),
+			    _m <= 3,   "Actif (< 3 mois)",
+			    _m <= 6,   "Inactif 3-6 mois",
+			    _m <= 12,  "Inactif 6-12 mois",
+			    "Inactif > 12 mois"
+			)
+			)
+		displayFolder: 10. Créances Clients
+		lineageTag: m305-statcli
+
+	measure 'Traites Acceptées Échues' = SUM('DIM Customer'[Traites acceptées échues])
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: m306-traechu
+
+	measure 'Traites Acceptées Non Échues' = SUM('DIM Customer'[Traites acceptées non échues])
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: m307-tranechu
+
+	measure 'Dernière Date Mouvement Stock' = MAX('FACT STOCK'[Posting Date])
+		formatString: dd/mm/yyyy
+		displayFolder: 06. Stock
+		lineageTag: m400-lastmvt
+
+	measure 'Nb Mois Sans Mouvement' =
+			VAR _last = CALCULATE(MAX('FACT STOCK'[Posting Date]), REMOVEFILTERS('DIM DATES'))
+			RETURN IF(ISBLANK(_last), BLANK(), DATEDIFF(_last, [Date Référence], MONTH))
+		formatString: #,##0
+		displayFolder: 06. Stock
+		lineageTag: m401-nbmoisstock
+
+	measure 'Statut Stock Non Mouvementé' =
+			VAR _m = [Nb Mois Sans Mouvement]
+			RETURN
+			IF(ISBLANK(_m), BLANK(),
+			SWITCH(
+			    TRUE(),
+			    _m <= 3,   "Récent (< 3 mois)",
+			    _m <= 6,   "Attention 3-6 mois",
+			    _m <= 12,  "Risque 6-12 mois",
+			    "Critique > 12 mois"
+			)
+			)
+		displayFolder: 06. Stock
+		lineageTag: m403-statstock
+
+	measure 'Stock Non Mouvementé (Qté)' =
+			VAR __q = CALCULATE(
+			    [Stock Actuel (Qté)],
+			    FILTER(
+			        VALUES('Dim Articles'[CODE A]),
+			        [Nb Mois Sans Mouvement] >= 6
+			    )
+			)
+			RETURN IF(__q = 0, BLANK(), __q)
+		formatString: #,0
+		displayFolder: 06. Stock
+		lineageTag: m404-stocknmqty
+
+	measure 'Rank Client CA' = RANKX(ALLSELECTED('DIM Customer'[Name]), CALCULATE([CA HT]), , DESC, DENSE)
+		displayFolder: 11. Top 10
+		lineageTag: m500-rankcli
+
+	measure 'Rank Article CA' = RANKX(ALLSELECTED('Dim Articles'[Description A]), CALCULATE([CA HT]), , DESC, DENSE)
+		displayFolder: 11. Top 10
+		lineageTag: m501-rankart
+
+	measure 'Top 10 Client CA' = IF([Rank Client CA] <= 10, [CA HT], BLANK())
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10
+		lineageTag: m502-top10cli
+
+	measure 'Top 10 Article CA' = IF([Rank Article CA] <= 10, [CA HT], BLANK())
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10
+		lineageTag: m503-top10art
+
+	measure 'Top 10 Client Croissance CA' =
+			VAR _v = [Var CA YTD Cmp]
+			VAR _rank = RANKX(
+			    FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE([Var CA YTD Cmp]) > 0),
+			    CALCULATE([Var CA YTD Cmp]), , DESC, DENSE
+			)
+			RETURN IF(_v > 0 && _rank <= 10, _v, BLANK())
+		formatString: +#,##0 " TND";-#,##0 " TND";0 " TND"
+		displayFolder: 11. Top 10
+		lineageTag: m504-top10crogross
+
+	measure 'CA HT MTD N-1' =
+			VAR _end = EDATE([Date Arrêté], -12)
+			VAR _start = DATE(YEAR(_end), MONTH(_end), 1)
+			RETURN CALCULATE([CA HT], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif
+		lineageTag: e25184f1-c276-425e-a9d3-04962933a8b5
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Variation CA MTD %' = DIVIDE([CA HT MTD] - [CA HT MTD N-1], ABS([CA HT MTD N-1]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif
+		lineageTag: 354f0ccd-070a-44e0-bf38-4468abfa0f19
+
+	measure 'Nb Articles Stock' = DISTINCTCOUNT('FACT STOCK'[Item No_])
+		formatString: #,##0
+		displayFolder: 06. Stock
+		lineageTag: 47c6b599-303e-4040-98ea-5ee067ed23c1
+
+	measure 'Solde DS' = CALCULATE(sum('FACT Customer Montant DS'[Montant DS] ), REMOVEFILTERS('DIM DATES'))
+		formatString: #,##0 " TND"
+		lineageTag: 89a2b7a1-b44f-4005-8e2e-a84f126ffeb0
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-TN"}
+
+	measure 'Effet Encaissement' =
+			// Effet remis à l'encaissement : documents BREN dont l'échéance est supérieure à la date du jour
+			VAR _ref = [Date Référence]
+			RETURN
+			CALCULATE(
+			    SUM('FACT G /L ENTRY'[Debit Amount]),
+			    REMOVEFILTERS('DIM DATES'),
+			    LEFT('FACT G /L ENTRY'[Document No_], 4) = "BREN",
+			    'FACT G /L ENTRY'[Due Date] >= _ref
+			)
+		formatString: #,##0 " TND"
+		lineageTag: 2899d115-91f8-48f0-b24a-9802f2421b80
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-TN"}
+
+	measure 'Effet Recu coffre' =
+			VAR _ref = [Date Référence]
+			RETURN
+			CALCULATE(
+			    SUM('FACT Payment Line'[Effet en Coffre]),
+			    REMOVEFILTERS('DIM DATES'),
+			    LEFT('FACT Payment Line'[No_], 2) = "TC",
+			    'FACT Payment Line'[Due Date] >= _ref
+			) * -1
+		formatString: #,##0 " TND"
+		lineageTag: 7180f6fb-3d24-4201-a9c1-f262ed115b82
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-TN"}
+
+	measure 'Effet En Coffre' = [Effet Recu coffre] - [Effet Encaissement] - [Effet Escompté]
+		formatString: #,##0 " TND"
+		lineageTag: 0bda9407-b487-4cba-bf93-6ee57782db2d
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-TN"}
+
+	measure 'Evolution CA YTD %' =
+			VAR _cur = [CA HT YTD]
+			VAR _prv = [CA HT YTD N-1]
+			RETURN
+			IF(
+			    _prv = 0 || ISBLANK(_prv),
+			    BLANK(),
+			    DIVIDE(_cur - _prv, ABS(_prv))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif
+		lineageTag: 9df76641-b01e-400a-ade3-e599416eedef
+
+	measure 'Card Reference Label CA YTD' =
+			VAR _evo = [Evolution CA YTD %]
+			VAR _ar = IF(_evo >= 0, "▲", "▼")
+			RETURN
+			IF(
+			    ISBLANK(_evo),
+			    "Pas de données N-1",
+			    _ar & " " & FORMAT(ABS(_evo), "0.0%") & " vs. période N-1"
+			)
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif\Badges KPI
+		lineageTag: 56e21a97-f027-4732-9866-414b31f30c44
+
+	measure 'Card Detail Custom Font Color CA YTD' = IF([Evolution CA YTD %] >= 0, "#27AE60", "#E74C3C")
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif\Badges KPI
+		lineageTag: 475e6b0a-4ff8-4416-86ed-d67780b4a302
+
+	measure 'Card Reference Label CA MTD' =
+			VAR _evo = [Variation CA MTD %]
+			VAR _ar = IF(_evo >= 0, "▲", "▼")
+			RETURN
+			IF(
+			    ISBLANK(_evo),
+			    "Pas de données N-1",
+			    _ar & " " & FORMAT(ABS(_evo), "0.0%") & " vs. période N-1"
+			)
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif\Badges KPI
+		lineageTag: a488745c-6ee3-4f45-8d2a-422976105de2
+
+	measure 'Card Detail Custom Font Color CA MTD' = IF([Variation CA MTD %] >= 0, "#27AE60", "#E74C3C")
+		displayFolder: 01. Chiffre d'Affaires\Cumulatif\Badges KPI
+		lineageTag: a23a1325-f1a5-46d9-be12-39f5eca2d5f0
+
+	measure 'Flop 10 Article CA' =
+			VAR _rank = RANKX(
+			    FILTER(ALLSELECTED('Dim Articles'[Description A]), NOT ISBLANK(CALCULATE([CA HT]))),
+			    CALCULATE([CA HT]), , ASC, DENSE
+			)
+			RETURN IF(NOT ISBLANK([CA HT]) && _rank <= 10, [CA HT], BLANK())
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: m506-coltop
+
+	measure 'Top 10 Client Baisse CA' =
+			VAR _v = [Var CA YTD Cmp]
+			VAR _rank = RANKX(
+			    FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE([Var CA YTD Cmp]) < 0),
+			    CALCULATE([Var CA YTD Cmp]), , ASC, DENSE
+			)
+			RETURN IF(_v < 0 && _rank <= 10, _v, BLANK())
+		formatString: +#,##0 " TND";-#,##0 " TND";0 " TND"
+		displayFolder: 11. Top 10
+		lineageTag: fc35432e-a3ed-44ac-9b24-9cc88de7d7c2
+
+	measure 'Date Dernière Vente' = CALCULATE(MAX('FACT Value Entry Compta'[Posting Date]), REMOVEFILTERS())
+		formatString: dd/mm/yyyy
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-001
+
+	measure 'Date Arrêté' =
+			VAR _last = [Date Dernière Vente]
+			VAR _ctx = MAX('DIM DATES'[Date])
+			RETURN IF(ISBLANK(_ctx), _last, MIN(_ctx, _last))
+		formatString: dd/mm/yyyy
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-002
+
+	measure 'CA YTD Cmp' =
+			VAR _end = [Date Arrêté]
+			VAR _start = [Date Début Période]
+			RETURN CALCULATE([CA HT], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0 " TND"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-003
+
+	measure 'CA YTD N-1 Cmp' =
+			VAR _end = EDATE([Date Arrêté], -12)
+			VAR _start = EDATE([Date Début Période], -12)
+			RETURN CALCULATE([CA HT], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0 " TND"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-004
+
+	measure 'Var CA YTD Cmp' = [CA YTD Cmp] - [CA YTD N-1 Cmp]
+		formatString: +#,##0 " TND";-#,##0 " TND";0 " TND"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-005
+
+	measure 'Evol CA YTD Cmp %' = DIVIDE([CA YTD Cmp] - [CA YTD N-1 Cmp], ABS([CA YTD N-1 Cmp]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-006
+
+	measure 'Clients Facturés' = DISTINCTCOUNT('FACT Value Entry Compta'[ID CLIENTS])
+		formatString: #,##0
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-013
+
+	measure 'Clients Facturés YTD Cmp' =
+			VAR _end = [Date Arrêté]
+			VAR _start = [Date Début Période]
+			RETURN CALCULATE([Clients Facturés], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-014
+
+	measure 'Clients Facturés YTD N-1 Cmp' =
+			VAR _end = EDATE([Date Arrêté], -12)
+			VAR _start = EDATE([Date Début Période], -12)
+			RETURN CALCULATE([Clients Facturés], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-015
+
+	measure 'Evol Clients YTD %' = DIVIDE([Clients Facturés YTD Cmp] - [Clients Facturés YTD N-1 Cmp], [Clients Facturés YTD N-1 Cmp])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-016
+
+	measure 'Part Top 10 Clients YTD %' =
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('DIM Customer'[ID CLIENTS]), "@ca", [CA YTD Cmp]), [@ca] > 0)
+			RETURN DIVIDE(SUMX(TOPN(10, _t, [@ca]), [@ca]), SUMX(_t, [@ca]))
+		formatString: 0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-020
+
+	measure 'CA Mois 12M' =
+			VAR _last = [Date Dernière Vente]
+			VAR _mn = MIN('DIM DATES'[Date])
+			RETURN IF(_mn <= _last && _mn > EOMONTH(_last, -12), CALCULATE([CA HT], KEEPFILTERS('DIM DATES'[Date] <= _last)))
+		formatString: #,##0 " TND"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-021
+
+	measure 'CA Mois N-1 12M' =
+			VAR _last = [Date Dernière Vente]
+			VAR _mn = MIN('DIM DATES'[Date])
+			RETURN IF(_mn <= _last && _mn > EOMONTH(_last, -12), CALCULATE([CA HT N-1], KEEPFILTERS('DIM DATES'[Date] <= _last)))
+		formatString: #,##0 " TND"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-022
+
+	measure 'Lbl Evol CA YTD' =
+			VAR _e = [Evol CA YTD Cmp %]
+			RETURN IF(ISBLANK(_e), "Pas de base N-1", IF(_e >= 0, "▲ ", "▼ ") & FORMAT(ABS(_e), "0.0%") & " vs N-1")
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-023
+
+	measure 'Lbl Evol Clients YTD' =
+			VAR _e = [Evol Clients YTD %]
+			RETURN IF(ISBLANK(_e), "Pas de base N-1", IF(_e >= 0, "▲ ", "▼ ") & FORMAT(ABS(_e), "0.0%") & " vs N-1")
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-025
+
+	measure 'Lbl Concentration' = "Top 10 clients = " & FORMAT([Part Top 10 Clients YTD %], "0%") & " du CA"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-028
+
+	measure 'Couleur Evol CA YTD' = IF([Evol CA YTD Cmp %] >= 0, "#1E8E5A", "#C0392B")
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-029
+
+	measure 'Couleur Evol Clients YTD' = IF([Evol Clients YTD %] >= 0, "#1E8E5A", "#C0392B")
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-032
+
+	measure 'Couleur Concentration' = IF([Part Top 10 Clients YTD %] > 0.6, "#C0392B", IF([Part Top 10 Clients YTD %] > 0.4, "#D68910", "#1E8E5A"))
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-034
+
+	measure 'Titre Prototype DG' =
+			VAR _end = [Date Arrêté]
+			VAR _start = [Date Début Période]
+			RETURN "Synthèse — du " & FORMAT(_start, "dd/mm/yyyy") & " au " & FORMAT(_end, "dd/mm/yyyy") & " vs même période un an avant" & IF(ISFILTERED('DIM DATES'[Date]), "", " cumul annuel")
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-035
+
+	measure 'Sous-titre Alerte' =
+			VAR _v = [Var CA YTD Cmp]
+			RETURN "Variation CA cumulée : " & IF(_v >= 0, "+", "−") & FORMAT(ABS(_v) / 1000, "#,##0") & " k TND (" & FORMAT([Evol CA YTD Cmp %], "+0.0%;-0.0%") & ")"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-dg-036
+
+	measure 'CA YTD N-2 Cmp' =
+			VAR _end = EDATE([Date Arrêté], -24)
+			VAR _start = EDATE([Date Début Période], -24)
+			RETURN CALCULATE([CA HT], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0 " TND"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-cmp-n2a
+
+	measure 'Evol CA YTD N-2 Cmp %' = DIVIDE([CA YTD Cmp] - [CA YTD N-2 Cmp], ABS([CA YTD N-2 Cmp]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-cmp-n2b
+
+	measure 'Couleur Evol CA YTD N-2' = IF([Evol CA YTD N-2 Cmp %] >= 0, "#1E8E5A", "#C0392B")
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-cmp-n2c
+
+	measure 'CA YTD N-3 Cmp' =
+			VAR _end = EDATE([Date Arrêté], -36)
+			VAR _start = EDATE([Date Début Période], -36)
+			RETURN CALCULATE([CA HT], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0 " TND"
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-cmp-n3a
+
+	measure 'Evol CA YTD N-3 Cmp %' = DIVIDE([CA YTD Cmp] - [CA YTD N-3 Cmp], ABS([CA YTD N-3 Cmp]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-cmp-n3b
+
+	measure 'Couleur Evol CA YTD N-3' = IF([Evol CA YTD N-3 Cmp %] >= 0, "#1E8E5A", "#C0392B")
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-cmp-n3c
+
+	measure 'Titre Comparatif CA' =
+			VAR _end = [Date Arrêté]
+			VAR _start = [Date Début Période]
+			RETURN "Performance par segment — CA du " & FORMAT(_start, "dd/mm") & " au " & FORMAT(_end, "dd/mm") & " : " & YEAR(_end) & " vs " & (YEAR(_end) - 1) & ", " & (YEAR(_end) - 2) & ", " & (YEAR(_end) - 3)
+		displayFolder: 12. Prototype DG
+		lineageTag: proto-cmp-title
+
+	measure 'Ecart CA N/N-2 %' = DIVIDE([CA HT] - [CA HT N-2], ABS([CA HT N-2]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: hist-ecca2
+
+	measure 'Ecart Qté N/N-2 %' = DIVIDE([Quantité Vendue] - [Quantité Vendue N-2], ABS([Quantité Vendue N-2]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: hist-ecqt2
+
+	measure 'Ecart CA N/N-3 %' = DIVIDE([CA HT] - [CA HT N-3], ABS([CA HT N-3]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: hist-ecca3
+
+	measure 'Ecart Qté N/N-3 %' = DIVIDE([Quantité Vendue] - [Quantité Vendue N-3], ABS([Quantité Vendue N-3]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: hist-ecqt3
+
+	measure 'Titre Historique' =
+			VAR _y = YEAR([Date Arrêté])
+			RETURN "Historique CA et quantités — N = " & _y & " · N-1 = " & (_y - 1) & " · N-2 = " & (_y - 2) & " · N-3 = " & (_y - 3)
+		displayFolder: 12. Prototype DG
+		lineageTag: hist-title
+
+	measure 'Top 10 CA Grp Grossistes' =
+			VAR _grp = {"GROSSISTE", "CENTRALE"}
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] IN _grp) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] IN _grp) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , DESC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-top-grossistes
+
+	measure 'Flop 10 CA Grp Grossistes' =
+			VAR _grp = {"GROSSISTE", "CENTRALE"}
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] IN _grp) > 0 && CALCULATE([CA HT]) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] IN _grp) > 0 && CALCULATE([CA HT]) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , ASC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-flop-grossistes
+
+	measure 'Top 10 CA Grp Officinaux' =
+			VAR _grp = "OFFICINES"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , DESC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-top-officinaux
+
+	measure 'Flop 10 CA Grp Officinaux' =
+			VAR _grp = "OFFICINES"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , ASC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-flop-officinaux
+
+	measure 'Top 10 CA Grp Export' =
+			VAR _grp = "EXPORT"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , DESC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-top-export
+
+	measure 'Flop 10 CA Grp Export' =
+			VAR _grp = "EXPORT"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , ASC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-flop-export
+
+	measure 'Top 10 CA Grp Cliniques' =
+			VAR _grp = "CLINIQUES"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , DESC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-top-cliniques
+
+	measure 'Flop 10 CA Grp Cliniques' =
+			VAR _grp = "CLINIQUES"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , ASC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-flop-cliniques
+
+	measure 'Top 10 CA Grp Hopitaux' =
+			VAR _grp = "HOPITAUX"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , DESC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-top-hopitaux
+
+	measure 'Flop 10 CA Grp Hopitaux' =
+			VAR _grp = "HOPITAUX"
+			VAR _t = FILTER(ALLSELECTED('DIM Customer'[Name]), CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0)
+			VAR _ok = CALCULATE(COUNTROWS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = _grp) > 0 && CALCULATE([CA HT]) > 0
+			VAR _rank = RANKX(_t, CALCULATE([CA HT]), , ASC, DENSE)
+			RETURN IF(_ok && _rank <= 10, [CA HT])
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: grp-flop-hopitaux
+
+	measure 'Total Traites Acceptées' = [Traites Acceptées Échues] + [Traites Acceptées Non Échues]
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: cre-tottraites
+
+	measure 'Part Traites Échues %' = DIVIDE([Traites Acceptées Échues], [Total Traites Acceptées])
+		formatString: 0.0%
+		displayFolder: 10. Créances Clients
+		lineageTag: cre-partechues
+
+	measure 'Titre Créances' = "Créances et suivi des échéances par client (situation actuelle, hors filtre de dates)"
+		displayFolder: 10. Créances Clients
+		lineageTag: cre-titre
+
+	measure 'Qté YTD Cmp' =
+			VAR _end = [Date Arrêté]
+			VAR _start = [Date Début Période]
+			RETURN CALCULATE([Quantité Vendue], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-qty-ytd
+
+	measure 'Qté YTD N-1 Cmp' =
+			VAR _end = EDATE([Date Arrêté], -12)
+			VAR _start = EDATE([Date Début Période], -12)
+			RETURN CALCULATE([Quantité Vendue], REMOVEFILTERS('DIM DATES'), 'DIM DATES'[Date] >= _start, 'DIM DATES'[Date] <= _end)
+		formatString: #,##0
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-qty-ytd-n1
+
+	measure 'Evol Qté YTD Cmp %' = DIVIDE([Qté YTD Cmp] - [Qté YTD N-1 Cmp], ABS([Qté YTD N-1 Cmp]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-qty-evol
+
+	measure 'Lbl Evol Qté YTD' =
+			VAR _e = [Evol Qté YTD Cmp %]
+			RETURN IF(ISBLANK(_e), "Pas de base N-1", IF(_e >= 0, "▲ ", "▼ ") & FORMAT(ABS(_e), "0.0%") & " vs N-1")
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-qty-lbl
+
+	measure 'Couleur Evol Qté YTD' = IF([Evol Qté YTD Cmp %] >= 0, "#1E8E5A", "#C0392B")
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-qty-col
+
+	measure 'Lbl Croissance CA N-2' =
+			VAR _e = [Evol CA YTD N-2 Cmp %]
+			RETURN IF(ISBLANK(_e), "Pas de base N-2", IF(_e >= 0, "▲ ", "▼ ") & FORMAT(ABS(_e), "0.0%") & " vs N-2")
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-croiss-lbl
+
+	measure 'Lbl Evol CA MTD' =
+			VAR _e = [Variation CA MTD %]
+			RETURN IF(ISBLANK(_e), "Pas de base N-1", IF(_e >= 0, "▲ ", "▼ ") & FORMAT(ABS(_e), "0.0%") & " vs même mois N-1")
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-mtd-lbl
+
+	measure 'Couleur Evol CA MTD' = IF([Variation CA MTD %] >= 0, "#1E8E5A", "#C0392B")
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-mtd-col
+
+	measure 'Lbl Créances' = FORMAT([Nb Factures Ouvertes], "#,##0") & " factures ouvertes"
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-cre-lbl
+
+	measure 'Couleur Créances' = "#4A5568"
+		displayFolder: 12. Prototype DG
+		lineageTag: kpi-cre-col
+
+	measure 'Créances Ouvertes' = CALCULATE([Solde DS], REMOVEFILTERS('DIM DATES'))
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: cre-ouvertes
+
+	measure 'Nb Factures Ouvertes' = CALCULATE(DISTINCTCOUNT('FACT Customer Montant DS'[Document No_]), REMOVEFILTERS('DIM DATES'))
+		formatString: #,##0
+		displayFolder: 10. Créances Clients
+		lineageTag: cre-nbfact
+
+	measure 'Date Début Période' =
+			// Cumul de l'année : début = 1er janvier de l'année de la date d'arrêté.
+			// Une sélection de dates plus ancienne (ex. segment de dates depuis 2023) ne doit pas étendre le cumul au-delà de l'année.
+			VAR _jan = DATE(YEAR([Date Arrêté]), 1, 1)
+			RETURN
+			IF(
+			    ISFILTERED('DIM DATES'[Date]),
+			    MAX(MIN('DIM DATES'[Date]), _jan),
+			    _jan
+			)
+		formatString: dd/mm/yyyy
+		displayFolder: 12. Prototype DG
+		lineageTag: per-debut
+
+	measure 'Couleur Ecart Histo CA N1' = IF(ISBLANK([Evolution CA %]), BLANK(), IF([Evolution CA %] > 0, "#1E8E5A", IF([Evolution CA %] < 0, "#C0392B", "#4A5568")))
+		displayFolder: 12. Prototype DG
+		lineageTag: histo-col-CAN1
+
+	measure 'Couleur Ecart Histo CA N2' = IF(ISBLANK([Ecart CA N/N-2 %]), BLANK(), IF([Ecart CA N/N-2 %] > 0, "#1E8E5A", IF([Ecart CA N/N-2 %] < 0, "#C0392B", "#4A5568")))
+		displayFolder: 12. Prototype DG
+		lineageTag: histo-col-CAN2
+
+	measure 'Couleur Ecart Histo CA N3' = IF(ISBLANK([Ecart CA N/N-3 %]), BLANK(), IF([Ecart CA N/N-3 %] > 0, "#1E8E5A", IF([Ecart CA N/N-3 %] < 0, "#C0392B", "#4A5568")))
+		displayFolder: 12. Prototype DG
+		lineageTag: histo-col-CAN3
+
+	measure 'Couleur Ecart Histo Qte N1' = IF(ISBLANK([Evolution Quantité %]), BLANK(), IF([Evolution Quantité %] > 0, "#1E8E5A", IF([Evolution Quantité %] < 0, "#C0392B", "#4A5568")))
+		displayFolder: 12. Prototype DG
+		lineageTag: histo-col-QteN1
+
+	measure 'Couleur Ecart Histo Qte N2' = IF(ISBLANK([Ecart Qté N/N-2 %]), BLANK(), IF([Ecart Qté N/N-2 %] > 0, "#1E8E5A", IF([Ecart Qté N/N-2 %] < 0, "#C0392B", "#4A5568")))
+		displayFolder: 12. Prototype DG
+		lineageTag: histo-col-QteN2
+
+	measure 'Couleur Ecart Histo Qte N3' = IF(ISBLANK([Ecart Qté N/N-3 %]), BLANK(), IF([Ecart Qté N/N-3 %] > 0, "#1E8E5A", IF([Ecart Qté N/N-3 %] < 0, "#C0392B", "#4A5568")))
+		displayFolder: 12. Prototype DG
+		lineageTag: histo-col-QteN3
+
+	measure 'Créances Échues' =
+			VAR _ref = [Date Référence]
+			RETURN
+			CALCULATE(
+			    SUM('FACT Customer Montant DS'[Montant DS]),
+			    REMOVEFILTERS('DIM DATES'),
+			    'FACT Customer Montant DS'[Due Date] < _ref
+			)
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: c39b8813-81cb-4fd2-a7d1-2b706313927d
+
+	measure 'Créances Non Échues' =
+			VAR _ref = [Date Référence]
+			RETURN
+			CALCULATE(
+			    SUM('FACT Customer Montant DS'[Montant DS]),
+			    REMOVEFILTERS('DIM DATES'),
+			    'FACT Customer Montant DS'[Due Date] >= _ref
+			)
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: ad3d5af3-c2fd-4f5b-ab7f-e975bc8f6ea2
+
+	measure 'Part Créances Échues %' = DIVIDE([Créances Échues], [Créances Ouvertes])
+		formatString: 0.0%
+		displayFolder: 10. Créances Clients
+		lineageTag: 2a22b4d1-2c83-4519-ae50-c41bca9b093e
+
+	measure 'Retard Max (jours)' =
+			VAR _ref = [Date Référence]
+			VAR _due =
+			    CALCULATE(
+			        MIN('FACT Customer Montant DS'[Due Date]),
+			        REMOVEFILTERS('DIM DATES'),
+			        'FACT Customer Montant DS'[Due Date] < _ref
+			    )
+			RETURN
+			    IF([Créances Échues] > 0 && NOT ISBLANK(_due), DATEDIFF(_due, _ref, DAY), BLANK())
+		formatString: #,##0
+		displayFolder: 10. Créances Clients
+		lineageTag: b6da9b77-28b5-45b7-b8f2-fbaf3b49e9dd
+
+	measure 'Statut Échéance' =
+			VAR _o = [Créances Ouvertes]
+			VAR _j = [Retard Max (jours)]
+			RETURN
+			IF(
+			    ISBLANK(_o) || _o = 0, BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_j), "Dans les délais",
+			        _j <= 30, "Retard ≤ 30 j",
+			        _j <= 90, "Retard 31-90 j",
+			        "Retard > 90 j"
+			    )
+			)
+		displayFolder: 10. Créances Clients
+		lineageTag: 28bdd7b1-7b11-48b4-82f3-79a6be978b9b
+
+	measure 'Couleur Échéance' =
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Statut Échéance]), BLANK(),
+			    [Statut Échéance] = "Dans les délais", "#27AE60",
+			    [Retard Max (jours)] <= 30, "#E67E22",
+			    [Retard Max (jours)] <= 90, "#F1C40F",
+			    "#E74C3C"
+			)
+		displayFolder: 10. Créances Clients
+		lineageTag: 0102c7a3-fb3c-490a-8a7e-091ce8552d80
+
+	measure 'Effet Escompté' =
+			// Effet remis à l'escompte : documents BRES dont l'échéance est supérieure à la date du jour
+			VAR _ref = [Date Référence]
+			RETURN
+			CALCULATE(
+			    SUM('FACT G /L ENTRY'[Debit Amount]),
+			    REMOVEFILTERS('DIM DATES'),
+			    LEFT('FACT G /L ENTRY'[Document No_], 4) = "BRES",
+			    'FACT G /L ENTRY'[Due Date] >= _ref
+			)
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: c5846111-a4f5-48a3-b6aa-1dca1108ca1d
+
+	measure 'Encours Client' =
+			// Encours client = Solde DS + Chèque + Effet en coffre + Chèque impayé + Effet encaissement + Effet escompté + Effet impayé
+			// A FAIRE : ajouter [Chèque] et [Chèque impayé] quand leur source NAV sera identifiée (absents du modèle)
+			VAR _soldeDS = CALCULATE([Solde DS], REMOVEFILTERS('DIM DATES'))
+			RETURN
+			    _soldeDS
+			        + [Effet En Coffre]
+			        + [Effet Encaissement]
+			        + [Effet Escompté]
+			        + [Effets Impayés Total]
+		formatString: #,##0 " TND"
+		displayFolder: 10. Créances Clients
+		lineageTag: ec8de98b-bd2f-4b3b-a6f1-df572aec9fa5
+
+	measure 'Stock Qté Période' =
+			// Quantités restantes des mouvements postés dans la période sélectionnée (base des comparaisons N-1)
+			SUM('FACT STOCK'[Remaining Quantity])
+		formatString: #,0
+		displayFolder: 06. Stock
+		lineageTag: 7606a638-1a89-4619-b7b4-95469e225cdf
+
+	measure 'Top N Valeur' =
+			// Nombre d'éléments affichés selon le niveau : groupe 1, client 5, grande famille 5, famille 5, article 10
+			SWITCH(SELECTEDVALUE('Axe Top 10'[Axe Top 10 Order], 1), 0, 1, 1, 5, 2, 5, 3, 5, 4, 10, 5)
+		formatString: 0
+		displayFolder: 05. Volumes
+		lineageTag: 52f026bd-4a93-46dd-907e-a6ae1540b215
+
+	measure 'Top N CA' =
+			// Top N par CA sur le niveau choisi (paramètre de champ 'Axe Top 10') ; les valeurs vides sont exclues du classement
+			VAR _lvl = SELECTEDVALUE('Axe Top 10'[Axe Top 10 Order], 1)
+			VAR _n = [Top N Valeur]
+			VAR _ca = [CA HT]
+			RETURN
+			SWITCH(
+			    _lvl,
+			    0, IF(
+			        NOT ISBLANK(SELECTEDVALUE('DIM Customer'[GROUPE CLIENT])),
+			        IF(RANKX(FILTER(ALLSELECTED('DIM Customer'[GROUPE CLIENT]), NOT ISBLANK('DIM Customer'[GROUPE CLIENT])), [CA HT], , DESC, DENSE) <= _n, _ca)
+			    ),
+			    1, IF(
+			        NOT ISBLANK(SELECTEDVALUE('DIM Customer'[Name])),
+			        IF(RANKX(FILTER(ALLSELECTED('DIM Customer'[Name]), NOT ISBLANK('DIM Customer'[Name])), [CA HT], , DESC, DENSE) <= _n, _ca)
+			    ),
+			    2, IF(
+			        NOT ISBLANK(SELECTEDVALUE('DIM Grande Famille'[Désignation GF])),
+			        IF(RANKX(FILTER(ALLSELECTED('DIM Grande Famille'[Désignation GF]), NOT ISBLANK('DIM Grande Famille'[Désignation GF])), [CA HT], , DESC, DENSE) <= _n, _ca)
+			    ),
+			    3, IF(
+			        NOT ISBLANK(SELECTEDVALUE('DIM Famille Article'[Désignation F])),
+			        IF(RANKX(FILTER(ALLSELECTED('DIM Famille Article'[Désignation F]), NOT ISBLANK('DIM Famille Article'[Désignation F])), [CA HT], , DESC, DENSE) <= _n, _ca)
+			    ),
+			    4, IF(
+			        NOT ISBLANK(SELECTEDVALUE('Dim Articles'[Description A])),
+			        IF(RANKX(FILTER(ALLSELECTED('Dim Articles'[Description A]), NOT ISBLANK('Dim Articles'[Description A])), [CA HT], , DESC, DENSE) <= _n, _ca)
+			    )
+			)
+		formatString: #,##0 " TND"
+		displayFolder: 05. Volumes
+		lineageTag: 60214b5b-1b63-4e99-8cd4-a7b0af4e7e13
+
+	measure 'Titre Top N' =
+			"Top " & [Top N Valeur] & " par CA — " &
+			SWITCH(
+			    SELECTEDVALUE('Axe Top 10'[Axe Top 10 Order], 1),
+			    0, "Groupe client",
+			    1, "Clients",
+			    2, "Familles article",
+			    3, "Groupes articles",
+			    4, "Articles",
+			    "Clients"
+			)
+		displayFolder: 05. Volumes
+		lineageTag: 9de64153-689d-45e2-9e88-c5339de95ae7
+
+	measure 'Début Historique' = DATE(YEAR(CALCULATE(MIN('FACT Value Entry Compta'[Posting Date]), REMOVEFILTERS())), 1, 1)
+		formatString: dd/mm/yyyy
+		displayFolder: 13. Décisions client
+		lineageTag: cc6d7898-ff59-4766-8a63-12fd6df18cf7
+
+	measure 'Évol. CA N/N-1 (aff.)' =
+			// « n.d. » quand l'année de comparaison n'est pas entièrement couverte par les données
+			VAR _ok = EDATE(MIN('DIM DATES'[Date]), -12) >= [Début Historique]
+			VAR _v = [Evolution CA %]
+			RETURN IF(_ok && NOT ISBLANK(_v), FORMAT(_v, "+0.0%;-0.0%;0.0%"), "n.d.")
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: cdb659cf-1088-404a-85f2-953c18f72015
+
+	measure 'Écart CA N/N-2 (aff.)' =
+			// « n.d. » quand l'année de comparaison n'est pas entièrement couverte par les données
+			VAR _ok = EDATE(MIN('DIM DATES'[Date]), -24) >= [Début Historique]
+			VAR _v = [Ecart CA N/N-2 %]
+			RETURN IF(_ok && NOT ISBLANK(_v), FORMAT(_v, "+0.0%;-0.0%;0.0%"), "n.d.")
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: 6cc3a41e-f4ff-4858-841a-f14d5d488116
+
+	measure 'Écart CA N/N-3 (aff.)' =
+			// « n.d. » quand l'année de comparaison n'est pas entièrement couverte par les données
+			VAR _ok = EDATE(MIN('DIM DATES'[Date]), -36) >= [Début Historique]
+			VAR _v = [Ecart CA N/N-3 %]
+			RETURN IF(_ok && NOT ISBLANK(_v), FORMAT(_v, "+0.0%;-0.0%;0.0%"), "n.d.")
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: 96e6166f-3c07-47f5-b581-e1f35652997f
+
+	measure 'Évol. Qté N/N-1 (aff.)' =
+			// « n.d. » quand l'année de comparaison n'est pas entièrement couverte par les données
+			VAR _ok = EDATE(MIN('DIM DATES'[Date]), -12) >= [Début Historique]
+			VAR _v = [Evolution Quantité %]
+			RETURN IF(_ok && NOT ISBLANK(_v), FORMAT(_v, "+0.0%;-0.0%;0.0%"), "n.d.")
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: d329edf4-b3d3-4bc7-b8b9-8d7fbbeaa0ee
+
+	measure 'Écart Qté N/N-2 (aff.)' =
+			// « n.d. » quand l'année de comparaison n'est pas entièrement couverte par les données
+			VAR _ok = EDATE(MIN('DIM DATES'[Date]), -24) >= [Début Historique]
+			VAR _v = [Ecart Qté N/N-2 %]
+			RETURN IF(_ok && NOT ISBLANK(_v), FORMAT(_v, "+0.0%;-0.0%;0.0%"), "n.d.")
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: 6328a236-1cbf-44e7-ba78-ac829d3c8d4e
+
+	measure 'Écart Qté N/N-3 (aff.)' =
+			// « n.d. » quand l'année de comparaison n'est pas entièrement couverte par les données
+			VAR _ok = EDATE(MIN('DIM DATES'[Date]), -36) >= [Début Historique]
+			VAR _v = [Ecart Qté N/N-3 %]
+			RETURN IF(_ok && NOT ISBLANK(_v), FORMAT(_v, "+0.0%;-0.0%;0.0%"), "n.d.")
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: 052ef04e-6ead-42d5-ad29-5bbd35b83144
+
+	measure 'Top 10 CA Centrale Articles' =
+			VAR _v = CALCULATE([CA HT], KEEPFILTERS('DIM Customer'[GROUPE CLIENT] = "CENTRALE"))
+			VAR _t = FILTER(ALLSELECTED('Dim Articles'[Description A]), NOT ISBLANK(CALCULATE([CA HT], KEEPFILTERS('DIM Customer'[GROUPE CLIENT] = "CENTRALE"))))
+			VAR _rank = RANKX(_t, CALCULATE([CA HT], KEEPFILTERS('DIM Customer'[GROUPE CLIENT] = "CENTRALE")), , DESC, DENSE)
+			RETURN IF(NOT ISBLANK(_v) && _rank <= 10, _v)
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: 630116c2-f798-44a8-bc64-25fccac1b668
+
+	measure 'Flop 10 CA Centrale Articles' =
+			VAR _v = CALCULATE([CA HT], KEEPFILTERS('DIM Customer'[GROUPE CLIENT] = "CENTRALE"))
+			VAR _t = FILTER(ALLSELECTED('Dim Articles'[Description A]), CALCULATE([CA HT], KEEPFILTERS('DIM Customer'[GROUPE CLIENT] = "CENTRALE")) > 0)
+			VAR _rank = RANKX(_t, CALCULATE([CA HT], KEEPFILTERS('DIM Customer'[GROUPE CLIENT] = "CENTRALE")), , ASC, DENSE)
+			RETURN IF(_v > 0 && _rank <= 10, _v)
+		formatString: #,##0 " TND"
+		displayFolder: 11. Top 10\Par Segment
+		lineageTag: 224fd127-45db-475d-9050-395d140c6a8d
+
+	measure 'DQ Articles sans grande famille' =
+			VAR _n = CALCULATE(COUNTROWS('Dim Articles'), REMOVEFILTERS('Dim Articles'), 'Dim Articles'[Code Grande Famille] = "NO CODE")
+			VAR _t = CALCULATE(COUNTROWS('Dim Articles'), REMOVEFILTERS('Dim Articles'))
+			RETURN FORMAT(_n, "#,##0") & " / " & FORMAT(_t, "#,##0") & "  (" & FORMAT(DIVIDE(_n, _t), "0%") & ")"
+		displayFolder: 13. Décisions client
+		lineageTag: cae50ead-056c-41a3-a70b-4b112edf2e2c
+
+	measure 'DQ Articles sans famille' =
+			VAR _n = CALCULATE(COUNTROWS('Dim Articles'), REMOVEFILTERS('Dim Articles'), 'Dim Articles'[Code famille] = "NO CODE")
+			VAR _t = CALCULATE(COUNTROWS('Dim Articles'), REMOVEFILTERS('Dim Articles'))
+			RETURN FORMAT(_n, "#,##0") & " / " & FORMAT(_t, "#,##0") & "  (" & FORMAT(DIVIDE(_n, _t), "0%") & ")"
+		displayFolder: 13. Décisions client
+		lineageTag: 87dd0906-5a6b-40fb-8931-e8a85786c102
+
+	measure 'DQ Articles sans catégorie' =
+			VAR _n = CALCULATE(COUNTROWS('Dim Articles'), REMOVEFILTERS('Dim Articles'), 'Dim Articles'[Item Category Code] = "NO CODE")
+			VAR _t = CALCULATE(COUNTROWS('Dim Articles'), REMOVEFILTERS('Dim Articles'))
+			RETURN FORMAT(_n, "#,##0") & " / " & FORMAT(_t, "#,##0") & "  (" & FORMAT(DIVIDE(_n, _t), "0%") & ")"
+		displayFolder: 13. Décisions client
+		lineageTag: 9da442eb-d0c1-4967-99f5-c6819dea6420
+
+	measure 'DQ Clients à déterminer' =
+			VAR _n = CALCULATE(COUNTROWS('DIM Customer'), REMOVEFILTERS('DIM Customer'), 'DIM Customer'[GROUPE CLIENT] = "A DETERMINER")
+			VAR _t = CALCULATE(COUNTROWS('DIM Customer'), REMOVEFILTERS('DIM Customer'))
+			RETURN FORMAT(_n, "#,##0") & " / " & FORMAT(_t, "#,##0") & "  (" & FORMAT(DIVIDE(_n, _t), "0%") & ")"
+		displayFolder: 13. Décisions client
+		lineageTag: 25b119c0-c5e9-45d2-80cf-8b23b2d313a7
+
+	measure 'DQ Clients sans nom' =
+			VAR _n = COUNTROWS(FILTER(ALL('DIM Customer'), TRIM('DIM Customer'[Name]) = ""))
+			VAR _t = CALCULATE(COUNTROWS('DIM Customer'), REMOVEFILTERS('DIM Customer'))
+			RETURN FORMAT(_n, "#,##0") & " / " & FORMAT(_t, "#,##0") & "  (" & FORMAT(DIVIDE(_n, _t), "0%") & ")"
+		displayFolder: 13. Décisions client
+		lineageTag: a24c4ada-9da9-4173-8cbf-b36efa7b9268
+
+	measure 'DQ CA articles sans fiche' =
+			VAR _ca = CALCULATE([CA HT], FILTER(ALL('Dim Articles'[CODE A]), ISBLANK('Dim Articles'[CODE A])))
+			VAR _t = CALCULATE([CA HT], REMOVEFILTERS('Dim Articles'))
+			RETURN FORMAT(_ca, "#,##0") & " TND  (" & FORMAT(DIVIDE(_ca, _t), "0.0%") & " du CA)"
+		displayFolder: 13. Décisions client
+		lineageTag: 09d3d2fe-36ef-4884-aab0-7972c471e249
+
+	measure 'Date Référence' = [Date Dernière Vente]
+		formatString: dd/mm/yyyy
+		displayFolder: 12. Prototype DG
+		lineageTag: ref-date-001
+
+	measure 'Marge Brute' = [CA HT] + SUM('FACT Value Entry Compta'[Cost Amount (Actual)])
+		formatString: #,##0 " TND"
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: mrg-001
+
+	measure 'Taux de Marge %' = DIVIDE([Marge Brute], [CA HT])
+		formatString: 0.0%
+		displayFolder: 01. Chiffre d'Affaires
+		lineageTag: mrg-002
+
+	column _dummy
+		dataType: string
+		lineageTag: feb8a53a-e983-4610-ac25-225ca0abc168
+		summarizeBy: none
+		sourceColumn: _dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({}, type table [_dummy = text])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

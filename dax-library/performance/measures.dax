@@ -1,0 +1,59 @@
+// Performance patterns | Medivia Analytics model | Create each measure separately
+// Result = value returned by Power BI Desktop with the filter Année = 2025
+
+// 076 | Intermediate | Filter a column, not the fact table.
+// Format: #,##0 | Result: 7,917,752
+// Watch out: FILTER over the whole table loads every column of the expanded table.
+Revenue Large Lines = CALCULATE ( [Revenue], KEEPFILTERS ( 'FACT Value Entry Compta'[Sales Amount (Actual)] >= 1000 ) )
+
+// 077 | Intermediate | Evaluate each measure once.
+// Format: 0.0% | Result: 3.7%
+// Watch out: A variable is a constant: CALCULATE cannot change it afterwards. Do not name it Current: that word is reserved.
+Revenue YoY % (variables) =
+VAR ThisPeriod = [Revenue]
+VAR LastPeriod = [Revenue PY Comparable]
+RETURN
+    DIVIDE ( ThisPeriod - LastPeriod, LastPeriod )
+
+// 078 | Advanced | Alternative distinct count when it feeds an iterator.
+// Format: #,##0 | Result: 69
+// Watch out: Measure both variants in DAX Studio before choosing.
+Active Customers (SUMMARIZE) = COUNTROWS ( SUMMARIZE ( 'FACT Value Entry Compta', 'FACT Value Entry Compta'[ID CLIENTS] ) )
+
+// 079 | Intermediate | Iterate the small set, not the fact.
+// Format: #,##0 | Result: 34
+// Watch out: Iterating fact rows with a measure triggers 25,000 context transitions.
+Customers over 100k = COUNTROWS ( FILTER ( VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ), [Revenue] > 100000 ) )
+
+// 080 | Intermediate | Row arithmetic without context transition.
+// Format: #,##0 | Result: 11,605,797
+// Watch out: Two plain columns inside SUMX stay in the storage engine.
+Weighted Cost = SUMX ( 'FACT Value Entry Compta', - 'FACT Value Entry Compta'[Invoiced Quantity] * 'FACT Value Entry Compta'[Cost per Unit] )
+
+// 081 | Intermediate | Use IN rather than several OR conditions.
+// Format: #,##0 | Result: 3,074,493
+// Watch out: Text comparison is case-insensitive in DAX.
+Revenue Two Segments = CALCULATE ( [Revenue], KEEPFILTERS ( 'DIM Customer'[GROUPE CLIENT] IN { "HOPITAUX", "CLINIQUES" } ) )
+
+// 082 | Advanced | Apply a list as a filter without a relationship.
+// Format: #,##0 | Result: 7,431,744
+// Watch out: A physical relationship is faster when it can exist.
+Revenue by TREATAS = CALCULATE ( [Revenue], TREATAS ( { "GF01", "GF02" }, 'Dim Articles'[Code Grande Famille] ) )
+
+// 083 | Intermediate | Exit early when there is nothing to compute.
+// Format: 0.0 | Result: 2.4
+// Watch out: A blank result removes the row and shrinks the visual.
+Stock Cover Guarded =
+VAR Sold = [Units]
+RETURN
+    IF ( Sold > 0, DIVIDE ( CALCULATE ( SUM ( 'FACT STOCK'[Remaining Quantity] ), REMOVEFILTERS ( 'DIM DATES' ) ), Sold ) * 12 )
+
+// 084 | Intermediate | Share of lines above 1,000 TND, one table scan.
+// Format: 0.0% | Result: 14.9%
+// Watch out: DISTINCTCOUNT here would be slower and wrong.
+Order Lines Ratio = DIVIDE ( CALCULATE ( COUNTROWS ( 'FACT Value Entry Compta' ), KEEPFILTERS ( 'FACT Value Entry Compta'[Sales Amount (Actual)] >= 1000 ) ), COUNTROWS ( 'FACT Value Entry Compta' ) )
+
+// 085 | Intermediate | Divide two aggregates rather than iterate.
+// Format: #,##0 | Result: 1,266,667
+// Watch out: Counts calendar months, including future ones in the current year.
+Average Monthly Revenue = DIVIDE ( [Revenue], DISTINCTCOUNT ( 'DIM DATES'[Année-Mois] ) )

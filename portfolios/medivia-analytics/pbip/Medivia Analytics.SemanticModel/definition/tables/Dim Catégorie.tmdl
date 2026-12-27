@@ -1,0 +1,33 @@
+table 'Dim Catégorie'
+	lineageTag: 9a93bd8b-48fd-437f-9aaa-113b54bb911e
+
+	column 'Code cat'
+		dataType: string
+		lineageTag: eecc1adb-bc6b-4de2-b000-4fa9e460d326
+		summarizeBy: none
+		sourceColumn: Code cat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Description Catégorie'
+		dataType: string
+		lineageTag: 8399dfcd-9c15-4d75-9e1e-40c45aa5b4db
+		summarizeBy: none
+		sourceColumn: Description Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Catégorie' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_categorie.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Code cat", type text}, {"Description Catégorie", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

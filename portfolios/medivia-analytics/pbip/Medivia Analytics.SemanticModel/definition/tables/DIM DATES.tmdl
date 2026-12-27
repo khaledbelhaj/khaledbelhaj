@@ -1,0 +1,111 @@
+table 'DIM DATES'
+	lineageTag: 0b28cd61-ae7d-4fa0-b791-e292fd5ce587
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 973ef36d-ba77-4c0d-8c30-b7a662f1f8bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: 7ce23aa8-097d-4e9a-a4f4-62b97023d5f3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		formatString: 0
+		lineageTag: 0c3aa250-6bd3-4cd1-8c4d-b7cacc79bb7c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom Mois'
+		lineageTag: 53b2055b-e88e-4fe6-b235-b2d3fcf28791
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nom Mois]
+		sortByColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année-Mois
+		lineageTag: 6936a58b-d635-41d7-9871-b1fdbb29c3f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année-Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: f09684a2-912a-4c22-aaed-8170102b928b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jour
+		formatString: 0
+		lineageTag: 99b93406-b312-46fa-8f4a-b16c2dbffac4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Jour]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jour Semaine'
+		formatString: 0
+		lineageTag: f6c1096e-2b86-4333-977a-bf0a7d93af51
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Jour Semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom Jour'
+		lineageTag: eba5bf51-3ec1-40d8-9e04-613d2fca2917
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nom Jour]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semaine
+		formatString: 0
+		lineageTag: 01e66982-1b3c-4283-af32-28376dfcc76a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DIM DATES' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2023,1,1), DATE(2027, 12, 31)),
+				    "Année", YEAR([Date]),
+				    "Mois", MONTH([Date]),
+				    "Nom Mois", FORMAT([Date], "MMMM"),
+				    "Année-Mois", FORMAT([Date], "YYYY-MM"),
+				    "Trimestre", "T" & FORMAT([Date], "Q"),
+				    "Jour", DAY([Date]),
+				    "Jour Semaine", WEEKDAY([Date], 2),
+				    "Nom Jour", FORMAT([Date], "DDDD"),
+				    "Semaine", WEEKNUM([Date], 2)
+				)
+
+	annotation PBI_Id = e29720a0b5d340edb1ebb2bf418c90b6
+

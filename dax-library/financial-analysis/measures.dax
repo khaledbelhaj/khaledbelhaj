@@ -1,0 +1,120 @@
+// Financial analysis | Medivia Analytics model | Create each measure separately
+// Result = value returned by Power BI Desktop with the filter Année = 2025
+
+// 041 | Beginner | Current open balance. Independent of the date slicer.
+// Format: #,##0 | Result: 3,215,061
+// Watch out: A date slicer would hide old unpaid invoices.
+Open Receivables = CALCULATE ( SUM ( 'FACT Customer Montant DS'[Montant DS] ), REMOVEFILTERS ( 'DIM DATES' ) )
+
+// 042 | Intermediate | Open amount past its due date.
+// Format: #,##0 | Result: 807,588
+// Watch out: Due today is not overdue: use <, not <=.
+Overdue Receivables =
+VAR RefDate = [Last Sale Date]
+RETURN
+    CALCULATE ( SUM ( 'FACT Customer Montant DS'[Montant DS] ), REMOVEFILTERS ( 'DIM DATES' ), 'FACT Customer Montant DS'[Due Date] < RefDate )
+
+// 043 | Beginner | Share of the balance that is overdue.
+// Format: 0.0% | Result: 25.1%
+// Watch out: A low rate on a huge balance can still be a problem. Show both.
+Overdue % = DIVIDE ( [Overdue Receivables], [Open Receivables] )
+
+// 044 | Intermediate | Aging bucket.
+// Format: #,##0 | Result: 150,479
+// Watch out: Check that buckets do not overlap and add up.
+Overdue 31-90 Days =
+VAR RefDate = [Last Sale Date]
+RETURN
+    CALCULATE ( SUM ( 'FACT Customer Montant DS'[Montant DS] ), REMOVEFILTERS ( 'DIM DATES' ), 'FACT Customer Montant DS'[Due Date] < RefDate - 30, 'FACT Customer Montant DS'[Due Date] >= RefDate - 90 )
+
+// 045 | Intermediate | Aging bucket with provision risk.
+// Format: #,##0 | Result: 16,468
+// Watch out: Provision rules belong to Finance, not to the report.
+Overdue over 90 Days =
+VAR RefDate = [Last Sale Date]
+RETURN
+    CALCULATE ( SUM ( 'FACT Customer Montant DS'[Montant DS] ), REMOVEFILTERS ( 'DIM DATES' ), 'FACT Customer Montant DS'[Due Date] < RefDate - 90 )
+
+// 046 | Advanced | Value-weighted delay on overdue invoices.
+// Format: 0.0 | Result: 26.1
+// Watch out: A simple average gives a 50 TND invoice the weight of a 50,000 TND one.
+Average Days Overdue =
+VAR RefDate = [Last Sale Date]
+RETURN
+    CALCULATE (
+        DIVIDE ( SUMX ( 'FACT Customer Montant DS', 'FACT Customer Montant DS'[Montant DS] * DATEDIFF ( 'FACT Customer Montant DS'[Due Date], RefDate, DAY ) ), SUM ( 'FACT Customer Montant DS'[Montant DS] ) ),
+        REMOVEFILTERS ( 'DIM DATES' ),
+        'FACT Customer Montant DS'[Due Date] < RefDate
+    )
+
+// 047 | Advanced | Days sales outstanding over the last 365 days.
+// Format: 0.0 | Result: 73.8
+// Watch out: Receivables include tax, revenue here does not. Align both before benchmarking.
+DSO =
+VAR RefDate = [Last Sale Date]
+VAR Sales365 =
+    CALCULATE ( [Revenue], REMOVEFILTERS ( 'DIM DATES' ), 'DIM DATES'[Date] > RefDate - 365, 'DIM DATES'[Date] <= RefDate )
+RETURN
+    DIVIDE ( [Open Receivables], Sales365 ) * 365
+
+// 048 | Beginner | Number of open documents.
+// Format: #,##0 | Result: 586
+// Watch out: Several instalments may share one document.
+Open Invoices = CALCULATE ( DISTINCTCOUNT ( 'FACT Customer Montant DS'[Document No_] ), REMOVEFILTERS ( 'DIM DATES' ) )
+
+// 049 | Intermediate | Number of customers with an overdue balance.
+// Format: #,##0 | Result: 44
+// Watch out: VALUES on the fact column would miss filters coming from the dimension.
+Customers Overdue = COUNTROWS ( FILTER ( VALUES ( 'DIM Customer'[ID CLIENTS] ), [Overdue Receivables] > 0 ) )
+
+// 050 | Intermediate | Largest open balance for one customer.
+// Format: #,##0 | Result: 620,066
+// Watch out: Compare it with a credit limit when you have one.
+Largest Exposure = MAXX ( VALUES ( 'DIM Customer'[ID CLIENTS] ), [Open Receivables] )
+
+// 051 | Intermediate | Weight of the largest exposure.
+// Format: 0.0% | Result: 19.3%
+// Watch out: Meaningless when one customer is selected.
+Exposure Share = DIVIDE ( [Largest Exposure], [Open Receivables] )
+
+// 052 | Beginner | Margin last year.
+// Format: #,##0 | Result: 3,525,486
+// Watch out: Same partial-year trap as Revenue PY.
+Margin PY = CALCULATE ( [Gross Margin], SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) )
+
+// 053 | Intermediate | Change of the margin rate in percentage points.
+// Format: 0.00 | Result: -0.41
+// Watch out: From 20 % to 22 % is +2 points, not +2 %.
+Margin Rate Change (pts) = ( [Margin %] - CALCULATE ( [Margin %], SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) ) ) * 100
+
+// 054 | Advanced | Revenue change caused by quantities, at article level.
+// Format: #,##0 | Result: -14,279
+// Watch out: Computed on totals, it absorbs the mix effect.
+Volume Effect =
+SUMX (
+    VALUES ( 'Dim Articles'[CODE A] ),
+    VAR Q0 = CALCULATE ( [Units], SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) )
+    VAR R0 = [Revenue PY]
+    RETURN
+        IF ( Q0 > 0, ( [Units] - Q0 ) * DIVIDE ( R0, Q0 ) )
+)
+
+// 055 | Advanced | Remaining change after the volume effect.
+// Format: #,##0 | Result: 558,665
+// Watch out: New articles have no prior price: they land here. Say so.
+Price and Mix Effect = [Revenue] - [Revenue PY] - [Volume Effect]
+
+// 056 | Beginner | Margin on cost, not on revenue.
+// Format: 0.0% | Result: 31.0%
+// Watch out: Often confused with the margin rate.
+Markup % = DIVIDE ( [Gross Margin], [Cost] )
+
+// 057 | Beginner | Illustrative target: last year plus 5 %.
+// Format: #,##0 | Result: 15,388,397
+// Watch out: A real target belongs in a table, not in the code.
+Target 5% Growth = [Revenue PY] * 1.05
+
+// 058 | Beginner | Revenue against that target.
+// Format: 0.0% | Result: 98.8%
+// Watch out: Compare with a target prorated to date during the year.
+Achievement % = DIVIDE ( [Revenue], [Target 5% Growth] )

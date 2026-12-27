@@ -1,0 +1,11 @@
+pandas
+statsmodels
+pythonnet
+pyadomd
+anthropic
+fastapi
+uvicorn
+python-dotenv
+mcp
+google-genai
+# openai   # optionnel : repli Azure OpenAI

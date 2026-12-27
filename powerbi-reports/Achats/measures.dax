@@ -1,0 +1,33 @@
+// Achats | Table Faits (dataset.csv) + table Calendrier (voir data-model.md)
+// Statut : non exécuté dans Power BI. Valeurs de contrôle calculées en SQL sur le même CSV.
+// Contexte des valeurs : année 2025, aucun autre filtre.
+
+// Total : 989
+Retards total = SUM ( Faits[Retards] )
+
+// Total : 10 731
+Livraisons total = SUM ( Faits[Livraisons] )
+
+// Résultat : 9,22 % | Format : 0.00%
+Taux de livraisons en retard = DIVIDE ( [Retards total], [Livraisons total] )
+
+// Résultat : 9,01 % | Même période de 2024
+Taux de livraisons en retard N-1 = CALCULATE ( [Taux de livraisons en retard], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+
+// Résultat : 0,20 point | Un écart entre deux taux se lit en points, pas en %
+Écart en points = IF ( NOT ISBLANK ( [Taux de livraisons en retard N-1] ), ( [Taux de livraisons en retard] - [Taux de livraisons en retard N-1] ) * 100 )
+
+// Référence insensible au segment Fournisseur
+Taux de livraisons en retard tous Fournisseur = CALCULATE ( [Taux de livraisons en retard], REMOVEFILTERS ( Faits[Fournisseur] ) )
+
+// Cible pédagogique. En production, la lire dans une table de paramètres.
+Cible = 0.1
+
+// Rouge si la cible n'est pas tenue. Ajouter une icône : la couleur seule ne suffit pas.
+Couleur statut = IF ( [Taux de livraisons en retard] <= [Cible], "#1E8E5A", "#C0392B" )
+
+// Résultat : 2 178,72 TND
+Montant moyen par livraison = DIVIDE ( SUM ( Faits[MontantCommande] ), SUM ( Faits[Livraisons] ) )
+
+// Résultat : 3,01 %
+Taux d'économies = DIVIDE ( SUM ( Faits[Economies] ), SUM ( Faits[MontantCommande] ) )

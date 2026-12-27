@@ -1,0 +1,92 @@
+// Fundamentals | Medivia Analytics model | Create each measure separately
+// Result = value returned by Power BI Desktop with the filter Année = 2025
+
+// 001 | Beginner | Net revenue, credit notes included.
+// Format: #,##0 | Result: 15,200,002
+// Watch out: Summing in a calculated column instead of a measure freezes the filter context.
+Revenue = SUM ( 'FACT Value Entry Compta'[Sales Amount (Actual)] )
+
+// 002 | Beginner | Cost of goods sold as a positive number.
+// Format: #,##0 | Result: 11,605,797
+// Watch out: The ERP stores cost as negative. Fix the sign once, here.
+Cost = - SUM ( 'FACT Value Entry Compta'[Cost Amount (Actual)] )
+
+// 003 | Beginner | Units sold.
+// Format: #,##0 | Result: 2,645,273
+// Watch out: Outbound stock is negative in the source.
+Units = - SUM ( 'FACT Value Entry Compta'[Invoiced Quantity] )
+
+// 004 | Beginner | Revenue minus cost.
+// Format: #,##0 | Result: 3,594,205
+// Watch out: Adding a positive cost doubles it instead of subtracting it.
+Gross Margin = [Revenue] - [Cost]
+
+// 005 | Beginner | Margin as a share of revenue.
+// Format: 0.0% | Result: 23.6%
+// Watch out: Averaging line rates gives every line the same weight.
+Margin % = DIVIDE ( [Gross Margin], [Revenue] )
+
+// 006 | Beginner | Number of fact rows in context.
+// Format: #,##0 | Result: 25,413
+// Watch out: COUNT on a column ignores blanks; COUNTROWS does not.
+Sales Lines = COUNTROWS ( 'FACT Value Entry Compta' )
+
+// 007 | Beginner | Distinct sales invoices, credit notes excluded.
+// Format: #,##0 | Result: 3,655
+// Watch out: Without KEEPFILTERS, a user filter on the document is overwritten.
+Invoices = CALCULATE ( DISTINCTCOUNT ( 'FACT Value Entry Compta'[Document No_] ), KEEPFILTERS ( LEFT ( 'FACT Value Entry Compta'[Document No_], 2 ) = "FV" ) )
+
+// 008 | Beginner | Customers with at least one sale.
+// Format: #,##0 | Result: 69
+// Watch out: Counting the dimension returns all customers, active or not.
+Active Customers = DISTINCTCOUNT ( 'FACT Value Entry Compta'[ID CLIENTS] )
+
+// 009 | Beginner | Average value of a sales invoice.
+// Format: #,##0.00 | Result: 4,164.36
+// Watch out: AVERAGE of the amount column is the average line.
+Average Invoice = DIVIDE ( CALCULATE ( [Revenue], KEEPFILTERS ( LEFT ( 'FACT Value Entry Compta'[Document No_], 2 ) = "FV" ) ), [Invoices] )
+
+// 010 | Beginner | Average number of lines on an invoice.
+// Format: #,##0.00 | Result: 6.94
+// Watch out: Numerator and denominator must share the same document filter.
+Lines per Invoice = DIVIDE ( CALCULATE ( [Sales Lines], KEEPFILTERS ( LEFT ( 'FACT Value Entry Compta'[Document No_], 2 ) = "FV" ) ), [Invoices] )
+
+// 011 | Beginner | Revenue per unit.
+// Format: #,##0.00 | Result: 5.75
+// Watch out: A price change can be a mix change. Read it per article.
+Average Selling Price = DIVIDE ( [Revenue], [Units] )
+
+// 012 | Beginner | Value of credit notes, negative by design.
+// Format: #,##0 | Result: -20,734
+// Watch out: Do not subtract them again: they already reduce Revenue.
+Credit Notes = CALCULATE ( [Revenue], KEEPFILTERS ( LEFT ( 'FACT Value Entry Compta'[Document No_], 2 ) = "AV" ) )
+
+// 013 | Beginner | Credit notes as a share of invoiced revenue.
+// Format: 0.00% | Result: 0.14%
+// Watch out: Use gross invoices, not net revenue, as the denominator.
+Credit Note Rate = DIVIDE ( - [Credit Notes], [Revenue] - [Credit Notes] )
+
+// 014 | Beginner | Average revenue per active customer.
+// Format: #,##0 | Result: 220,290
+// Watch out: The mean hides concentration. Show the median too.
+Revenue per Customer = DIVIDE ( [Revenue], [Active Customers] )
+
+// 015 | Beginner | Distinct articles sold.
+// Format: #,##0 | Result: 101
+// Watch out: This is not the catalogue size.
+Articles Sold = DISTINCTCOUNT ( 'FACT Value Entry Compta'[Item No_] )
+
+// 016 | Beginner | Revenue for one segment, whatever the user selects.
+// Format: #,##0 | Result: 1,911,614
+// Watch out: A boolean filter replaces the user's segment selection. That is the point here.
+Revenue Hospitals = CALCULATE ( [Revenue], 'DIM Customer'[GROUPE CLIENT] = "HOPITAUX" )
+
+// 017 | Intermediate | Pharmacy revenue that still respects the segment slicer.
+// Format: #,##0 | Result: 4,493,760
+// Watch out: Returns blank when the slicer shows another segment. Expected behaviour.
+Revenue Pharmacies Kept = CALCULATE ( [Revenue], KEEPFILTERS ( 'DIM Customer'[GROUPE CLIENT] = "OFFICINES" ) )
+
+// 018 | Intermediate | Show 0 instead of blank, only for active months.
+// Format: #,##0 | Result: 15,200,002
+// Watch out: Adding 0 everywhere forces every combination to appear in a matrix.
+Revenue or Zero = IF ( MIN ( 'DIM DATES'[Date] ) <= CALCULATE ( MAX ( 'FACT Value Entry Compta'[Posting Date] ), REMOVEFILTERS () ), [Revenue] + 0 )

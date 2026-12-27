@@ -1,0 +1,135 @@
+// Advanced DAX | Medivia Analytics model | Create each measure separately
+// Result = value returned by Power BI Desktop with the filter Année = 2025
+
+// 059 | Intermediate | Share of the grand total for the period.
+// Format: 0.0% | Result: 100.0%
+// Watch out: REMOVEFILTERS on one table leaves filters on the other.
+Revenue % of Total = DIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( 'DIM Customer' ), REMOVEFILTERS ( 'Dim Articles' ) ) )
+
+// 060 | Intermediate | Share of what the user selected.
+// Format: 0.0% | Result: 100.0%
+// Watch out: ALLSELECTED inside an iterator gives surprising results. Keep it at the top level.
+Revenue % of Visible = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED () ) )
+
+// 061 | Intermediate | Rank by revenue among visible customers.
+// Format: 0 | Result: 1 for the largest customer, blank on totals
+// Watch out: Without ISINSCOPE, the total row shows rank 1.
+Customer Rank =
+IF (
+    ISINSCOPE ( 'DIM Customer'[Name] ),
+    RANKX ( ALLSELECTED ( 'DIM Customer'[Name] ), [Revenue], , DESC, DENSE )
+)
+
+// 062 | Intermediate | Revenue of the ten largest customers.
+// Format: #,##0 | Result: 8,879,183
+// Watch out: TOPN may return more than ten rows on ties.
+Top 10 Customers Revenue = CALCULATE ( [Revenue], KEEPFILTERS ( TOPN ( 10, ALLSELECTED ( 'DIM Customer'[ID CLIENTS] ), [Revenue] ) ) )
+
+// 063 | Intermediate | Concentration indicator.
+// Format: 0.0% | Result: 58.4%
+// Watch out: The denominator must ignore the row's customer.
+Top 10 Share = DIVIDE ( [Top 10 Customers Revenue], CALCULATE ( [Revenue], ALLSELECTED ( 'DIM Customer'[ID CLIENTS] ) ) )
+
+// 064 | Advanced | Running share, largest customers first.
+// Format: 0.0% | Result: 29.3% on the second-largest customer
+// Watch out: Quadratic cost: avoid on thousands of rows.
+Pareto Cumulative % =
+VAR CurrentRevenue = [Revenue]
+VAR AllCustomers = ADDCOLUMNS ( ALLSELECTED ( 'DIM Customer'[Name] ), "@rev", [Revenue] )
+RETURN
+    DIVIDE (
+        SUMX ( FILTER ( AllCustomers, [@rev] >= CurrentRevenue ), [@rev] ),
+        SUMX ( AllCustomers, [@rev] )
+    )
+
+// 065 | Advanced | How many customers make 80 % of revenue.
+// Format: #,##0 | Result: 27
+// Watch out: Test the total before the current row, or you miss one customer.
+Customers for 80% =
+VAR T = ADDCOLUMNS ( VALUES ( 'DIM Customer'[ID CLIENTS] ), "@rev", [Revenue] )
+VAR Total = SUMX ( T, [@rev] )
+VAR Ranked = ADDCOLUMNS ( T, "@before", VAR r = [@rev] RETURN SUMX ( FILTER ( T, [@rev] > r ), [@rev] ) )
+RETURN
+    COUNTROWS ( FILTER ( Ranked, NOT ISBLANK ( [@rev] ) && [@before] < 0.8 * Total ) )
+
+// 066 | Intermediate | Typical customer, not distorted by large accounts.
+// Format: #,##0 | Result: 98,259
+// Watch out: Iterate customers with sales only, otherwise blanks are skipped silently.
+Median Customer Revenue = MEDIANX ( VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ), [Revenue] )
+
+// 067 | Advanced | First purchase ever falls in the period.
+// Format: #,##0 | Result: 4
+// Watch out: The first year of history always looks full of new customers.
+New Customers =
+VAR StartDate = MIN ( 'DIM DATES'[Date] )
+VAR EndDate = MAX ( 'DIM DATES'[Date] )
+VAR T =
+    ADDCOLUMNS ( VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ), "@first", CALCULATE ( MIN ( 'FACT Value Entry Compta'[Posting Date] ), REMOVEFILTERS ( 'DIM DATES' ) ) )
+RETURN
+    COUNTROWS ( FILTER ( T, [@first] >= StartDate && [@first] <= EndDate ) )
+
+// 068 | Advanced | Bought last year, not this year.
+// Format: #,##0 | Result: 1
+// Watch out: Column order and lineage must match in both sets.
+Lost Customers =
+VAR PriorSet = CALCULATETABLE ( VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ), SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) )
+RETURN
+    COUNTROWS ( EXCEPT ( PriorSet, VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ) ) ) + 0
+
+// 069 | Advanced | Bought in both periods.
+// Format: #,##0 | Result: 65
+// Watch out: Retained + Lost must equal last year's customers.
+Retained Customers =
+COUNTROWS (
+    INTERSECT ( VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ), CALCULATETABLE ( VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ), SAMEPERIODLASTYEAR ( 'DIM DATES'[Date] ) ) )
+)
+
+// 070 | Advanced | Customers who bought from all five product lines.
+// Format: #,##0 | Result: 69
+// Watch out: Enable the bidirectional filter in the measure, not in the model.
+Cross-buyers =
+COUNTROWS (
+    FILTER (
+        VALUES ( 'FACT Value Entry Compta'[ID CLIENTS] ),
+        CALCULATE ( DISTINCTCOUNT ( 'Dim Articles'[Code Grande Famille] ), CROSSFILTER ( 'FACT Value Entry Compta'[Item No_], 'Dim Articles'[CODE A], BOTH ) ) = 5
+    )
+)
+
+// 071 | Intermediate | Price simulation at constant volume.
+// Format: #,##0 | Result: 15,656,002
+// Watch out: Assumes no volume reaction. State it next to the number.
+Revenue What-if +3% Price = [Revenue] * 1.03
+
+// 072 | Advanced | Print the selected segments in a title.
+// Format: text | Result: `All segments`
+// Watch out: Cross-filtering from another visual does not count as ISFILTERED.
+Active Filters Label =
+IF (
+    ISFILTERED ( 'DIM Customer'[GROUPE CLIENT] ),
+    "Segments: " & CONCATENATEX ( VALUES ( 'DIM Customer'[GROUPE CLIENT] ), 'DIM Customer'[GROUPE CLIENT], ", ", 'DIM Customer'[GROUPE CLIENT] ),
+    "All segments"
+)
+
+// 073 | Intermediate | Return a colour for conditional formatting.
+// Format: text | Result: `#1E8E5A`
+// Watch out: Never rely on colour alone. Add an arrow or a label.
+Status Colour =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [Revenue YoY %] ), "#7A8699",
+    [Revenue YoY %] >= 0.02, "#1E8E5A",
+    [Revenue YoY %] >= -0.02, "#D4AF37",
+    "#C0392B"
+)
+
+// 074 | Advanced | A readable summary for the page header.
+// Format: text | Result: `Revenue 15.2 M TND, +3.7% vs prior year`
+// Watch out: FORMAT returns text: never use it in a calculation.
+KPI Sentence =
+"Revenue " & FORMAT ( [Revenue] / 1000000, "0.0", "en-US" ) & " M TND, "
+    & FORMAT ( [Revenue YoY %], "+0.0%;-0.0%", "en-US" ) & " vs prior year"
+
+// 075 | Advanced | Number of months above the same month last year.
+// Format: #,##0 | Result: 9
+// Watch out: Exclude the current, incomplete month.
+Months Growing = COUNTROWS ( FILTER ( VALUES ( 'DIM DATES'[Année-Mois] ), [Revenue] > [Revenue PY] ) )

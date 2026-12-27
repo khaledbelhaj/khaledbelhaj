@@ -1,9 +1,23 @@
-# Power BI · 10 ateliers métier
+# Power BI · dix études de cas métier
 
 **Khaled Belhaj · Microsoft Certified Trainer · GOLD REPORT Consulting**  
-Chaque atelier contient un jeu de données fictives intégré au code Power Query, quatre mesures DAX, une consigne de visualisation et un corrigé dépliable. Aucune connexion à un serveur ni fichier externe à télécharger.
+Données fictives. Aucune connexion à un serveur.
 
-## Choisir une question métier
+## Dix cas complets
+
+Chaque dossier contient un jeu de 288 lignes, des mesures, un modèle, cinq exercices corrigés, un contrôle SQL et une maquette. Dans chaque cas, **un problème est caché par le total**. À vous de le trouver.
+
+| | |
+|---|---|
+| [![Maquette Achats](Achats/dashboard-design.svg)](Achats/README.md)<br>**[Achats](Achats/README.md)** | [![Maquette Commerce](Commerce/dashboard-design.svg)](Commerce/README.md)<br>**[Commerce](Commerce/README.md)** |
+| [![Maquette Finance](Finance/dashboard-design.svg)](Finance/README.md)<br>**[Finance](Finance/README.md)** | [![Maquette Inventaire](Inventaire/dashboard-design.svg)](Inventaire/README.md)<br>**[Inventaire](Inventaire/README.md)** |
+| [![Maquette Logistique](Logistique/dashboard-design.svg)](Logistique/README.md)<br>**[Logistique](Logistique/README.md)** | [![Maquette Marketing](Marketing/dashboard-design.svg)](Marketing/README.md)<br>**[Marketing](Marketing/README.md)** |
+| [![Maquette Qualité](Qualité/dashboard-design.svg)](Qualité/README.md)<br>**[Qualité](Qualité/README.md)** | [![Maquette RH](RH/dashboard-design.svg)](RH/README.md)<br>**[RH](RH/README.md)** |
+| [![Maquette Service-Client](Service-Client/dashboard-design.svg)](Service-Client/README.md)<br>**[Service-Client](Service-Client/README.md)** | [![Maquette Vente](Vente/dashboard-design.svg)](Vente/README.md)<br>**[Vente](Vente/README.md)** |
+
+*Maquettes réalisées hors Power BI à partir des données fictives. Pour de vraies captures, voir [Medivia Analytics](../portfolios/medivia-analytics/README.fr.md).*
+
+## Commencer par un atelier de 25 minutes
 
 | Atelier | Question à résoudre | Indicateur |
 |---|---|---|

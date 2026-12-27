@@ -1,0 +1,142 @@
+table _Mesures
+	lineageTag: 0d10fee8-da16-549b-b282-1f9054e585c9
+
+	measure 'CA total' = SUM(Revenus[ca_dt])
+		formatString: #,0
+		displayFolder: CA
+		lineageTag: 8f78a1f1-4fe2-5332-8422-415230f9ae7b
+
+	measure 'CA N-1' =
+			VAR idx = SELECTCOLUMNS(VALUES(Calendrier[trimestre_index]), "i", Calendrier[trimestre_index] - 4)
+			RETURN CALCULATE([CA total], REMOVEFILTERS(Calendrier), TREATAS(idx, Calendrier[trimestre_index]))
+		formatString: #,0
+		displayFolder: CA
+		lineageTag: 470df2ca-462e-56cb-a3cf-b732edf2e753
+
+	measure 'CA YoY %' = DIVIDE([CA total] - [CA N-1], [CA N-1])
+		formatString: 0.0%
+		displayFolder: CA
+		lineageTag: b41f0b0b-1d78-5e39-8ee1-ff78d2148091
+
+	measure 'CA YTD' =
+			VAR a = MAX(Calendrier[annee])
+			VAR d = MAX(Calendrier[date])
+			RETURN CALCULATE([CA total], REMOVEFILTERS(Calendrier), Calendrier[annee] = a, Calendrier[date] <= d)
+		formatString: #,0
+		displayFolder: CA
+		lineageTag: 73013e3f-d9f2-513f-84ff-9f212b800a07
+
+	measure 'CA 2021' = CALCULATE([CA total], REMOVEFILTERS(Calendrier), Calendrier[annee] = 2021)
+		formatString: #,0
+		displayFolder: CA
+		lineageTag: 31f1ddfa-8296-52c7-88f6-b3d9d7cf1755
+
+	measure 'CA 2025' = CALCULATE([CA total], REMOVEFILTERS(Calendrier), Calendrier[annee] = 2025)
+		formatString: #,0
+		displayFolder: CA
+		lineageTag: 50ffbc9a-8142-595d-afd0-ae50c4b062d9
+
+	measure 'CAGR 2021-2025' = IF([CA 2021] > 0 && [CA 2025] > 0, ([CA 2025] / [CA 2021]) ^ (1 / 4) - 1)
+		formatString: 0.0%
+		displayFolder: CA
+		lineageTag: c5fbdf81-0ae3-5573-a6d7-d4cd639ea36f
+
+	measure 'Part de marché %' = DIVIDE([CA total], CALCULATE([CA total], REMOVEFILTERS(Entreprise)))
+		formatString: 0.0%
+		displayFolder: CA
+		lineageTag: 6619acec-21e3-5b04-8cfd-c8e6b2583d7f
+
+	measure 'Rang CA' = IF(HASONEVALUE(Entreprise[entreprise]) && NOT ISBLANK([CA total]), RANKX(ALL(Entreprise[entreprise]), [CA total]))
+		formatString: 0
+		displayFolder: CA
+		lineageTag: 6ea172fe-b6b2-50bc-b975-e3cee7011f19
+
+	measure 'Nb trimestres renseignés' = COUNTROWS(Revenus)
+		formatString: 0
+		displayFolder: CA
+		lineageTag: 4ef69297-1718-5124-a925-501d51cdc6f5
+
+	measure 'Couverture données %' = DIVIDE(COUNTROWS(Revenus), COUNTROWS(Entreprise) * 22)
+		formatString: 0.0%
+		displayFolder: CA
+		lineageTag: d4fd5959-d1c2-5343-813b-ce237340bc81
+
+	measure 'Intérêt Trends moyen' = AVERAGE(Trends[interet])
+		formatString: 0.0
+		displayFolder: Trends
+		lineageTag: 341d0a93-7e0c-5dca-8de4-9a1ca920832d
+
+	measure 'Corrélation CA Trends' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Calendrier[trimestre]), "x", [CA total], "y", [Intérêt Trends moyen]),
+			    NOT ISBLANK([x]) && NOT ISBLANK([y]))
+			VAR mx = AVERAGEX(t, [x])
+			VAR my = AVERAGEX(t, [y])
+			VAR cv = SUMX(t, ([x] - mx) * ([y] - my))
+			VAR sd = SQRT(SUMX(t, ([x] - mx) ^ 2)) * SQRT(SUMX(t, ([y] - my) ^ 2))
+			RETURN IF(COUNTROWS(t) >= 3, DIVIDE(cv, sd))
+		formatString: 0.00
+		displayFolder: Trends
+		lineageTag: aefafa43-cf41-56e5-9625-79a7d88ba092
+
+	measure Prévision = SUM(Prevision[prevision_dt])
+		formatString: #,0
+		displayFolder: Prévisions
+		lineageTag: 627bc989-aec4-5376-bc5b-3234ffcd779b
+
+	measure 'Prévision 2027' = CALCULATE([Prévision], Calendrier[annee] = 2027)
+		formatString: #,0
+		displayFolder: Prévisions
+		lineageTag: d6bbfa1a-4071-5934-a8f3-829edf121f45
+
+	measure 'Croissance prévue 2027 %' = DIVIDE([Prévision 2027], [CA 2025]) - 1
+		formatString: 0.0%
+		displayFolder: Prévisions
+		lineageTag: e0190b25-0716-58d4-962e-e0badab11471
+
+	measure 'MAPE %' = DIVIDE(AVERAGE(MetriquesPrevision[mape_pct]), 100)
+		formatString: 0.0%
+		displayFolder: Prévisions
+		lineageTag: 172d48a0-4ba4-5fcf-8216-aec93d451783
+
+	measure 'CA indice base 100' =
+			VAR t0 = CALCULATE(MIN(Revenus[date]), REMOVEFILTERS(Calendrier))
+			VAR base = CALCULATE([CA total], REMOVEFILTERS(Calendrier), Calendrier[date] = t0)
+			RETURN IF(NOT ISBLANK([CA total]), DIVIDE([CA total], base) * 100)
+		formatString: 0
+		displayFolder: CA
+		lineageTag: e517c6b9-faa1-5b1d-bf80-8a4a5b77372f
+
+	measure 'Leader CA' = CONCATENATEX(TOPN(1, VALUES(Entreprise[entreprise]), [CA total]), Entreprise[entreprise])
+		displayFolder: CA
+		lineageTag: 8fcefd88-e02f-5f22-b8c7-02feb3f94a2f
+
+	measure 'Part du leader %' = DIVIDE(MAXX(VALUES(Entreprise[entreprise]), [CA total]), [CA total])
+		formatString: 0.0%
+		displayFolder: CA
+		lineageTag: efedd7d3-06ae-5dc7-b70d-8ca7be93df02
+
+	measure 'Couleur rang' = SWITCH([Rang CA], 1, "#0B6E69", 2, "#C2922F", "#B5AA95")
+		displayFolder: Format
+		lineageTag: 55fd9a6d-e20c-5c20-ae8a-b2f15bf637c7
+
+	measure 'Population totale' = SUM(Gouvernorat[population])
+		formatString: #,0
+		displayFolder: Marché
+		lineageTag: 1fb8d2e0-83ce-5219-8d97-8ac630aa378a
+
+	measure 'CA par habitant' = DIVIDE([CA total], [Population totale])
+		formatString: #,0.00
+		displayFolder: Marché
+		lineageTag: ff83fcd6-b086-5733-b283-5d61bd8557b1
+
+	column Valeur
+		dataType: string
+		isHidden
+		lineageTag: 8b880f53-6948-53c8-a619-b121287cf76d
+		summarizeBy: none
+		sourceColumn: Valeur
+
+	partition _Mesures = m
+		mode: import
+		source = #table(type table [Valeur = text], {})
+

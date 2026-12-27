@@ -1,0 +1,56 @@
+relationship AutoDetected_c276723f-f8c8-453d-9de0-f8fd3e1fbd22
+	fromColumn: 'FACT Customer Montant DS'.'ID CLIENTS'
+	toColumn: 'DIM Customer'.'ID CLIENTS'
+
+relationship 69cbf8dc-ca08-a2f4-4b8e-f5c187f5607e
+	fromColumn: 'FACT Value Entry Compta'.'ID CLIENTS'
+	toColumn: 'DIM Customer'.'ID CLIENTS'
+
+relationship 0a03a344-b07c-c58c-5902-74a9e8086fbd
+	fromColumn: 'FACT Value Entry Compta'.'Posting Date'
+	toColumn: 'DIM DATES'.Date
+
+relationship aec76e2c-949d-34fc-45e3-d70f747b8339
+	fromColumn: 'FACT Customer Montant DS'.'Posting Date'
+	toColumn: 'DIM DATES'.Date
+
+relationship 95d23df4-d5a8-6f5b-9d3c-cbe44f4cf487
+	fromColumn: 'FACT Value Entry Compta'.'Item No_'
+	toColumn: 'Dim Articles'.'CODE A'
+
+relationship ebbdcdfc-f9e3-d18a-6b7c-7929e41cde7f
+	fromColumn: 'FACT STOCK'.'Posting Date'
+	toColumn: 'DIM DATES'.Date
+
+relationship 5c8dd7f7-3807-2948-737f-f4757c705edf
+	fromColumn: 'FACT STOCK'.'Item No_'
+	toColumn: 'Dim Articles'.'CODE A'
+
+relationship 9d0ce2f2-12c8-7174-377e-5b538b329205
+	fromColumn: 'FACT G /L ENTRY'.'Source No_'
+	toColumn: 'DIM Customer'.'ID CLIENTS'
+
+relationship 632e4422-11b9-751b-f82e-783c455ec07b
+	fromColumn: 'FACT G /L ENTRY'.'Posting Date'
+	toColumn: 'DIM DATES'.Date
+
+relationship 341890b7-ee7b-3684-64eb-f399aee1f36e
+	fromColumn: 'FACT Payment Line'.'Posting Date'
+	toColumn: 'DIM DATES'.Date
+
+relationship c165affa-fd13-4663-5500-1285017cdc39
+	fromColumn: 'FACT Payment Line'.'Account No_'
+	toColumn: 'DIM Customer'.'ID CLIENTS'
+
+relationship 114b9e80-16a6-aaaf-e8f0-fff279eebda6
+	fromColumn: 'Dim Articles'.'Code famille'
+	toColumn: 'DIM Famille Article'.'Code FAMILLE'
+
+relationship e9ae4f77-5d6e-3652-c0f4-3379b1953e08
+	fromColumn: 'Dim Articles'.'Code Grande Famille'
+	toColumn: 'DIM Grande Famille'.'Code GF'
+
+relationship 76cf410d-5af9-fced-15ee-f28e39b4e245
+	fromColumn: 'Dim Articles'.'Item Category Code'
+	toColumn: 'Dim Catégorie'.'Code cat'
+
