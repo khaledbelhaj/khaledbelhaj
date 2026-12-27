@@ -1,0 +1,33 @@
+table 'DIM Famille Article'
+	lineageTag: 82ba2d71-ec74-42a3-87bf-926b673972a6
+
+	column 'Code FAMILLE'
+		dataType: string
+		lineageTag: 7ec99c4a-cb70-484a-b8cc-be9da52352ca
+		summarizeBy: none
+		sourceColumn: Code FAMILLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Désignation F'
+		dataType: string
+		lineageTag: 078e2d85-76d7-46a4-997a-9ed9c6c07eb3
+		summarizeBy: none
+		sourceColumn: Désignation F
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DIM Famille Article' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_famille_article.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Code FAMILLE", type text}, {"Désignation F", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

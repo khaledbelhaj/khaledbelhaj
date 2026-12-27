@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="Medivia Distribution">
+  <rect width="520" height="120" rx="16" fill="#132A3D"/>
+  <g transform="translate(24,20)">
+    <rect width="80" height="80" rx="20" fill="#1B3A5C"/>
+    <path d="M18 54 L32 26 L40 44 L48 26 L62 54" fill="none" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="40" cy="62" r="4.5" fill="#fff"/>
+  </g>
+  <text x="124" y="64" font-family="Segoe UI Semibold, Segoe UI, Arial" font-size="40" fill="#fff" letter-spacing="1">MEDI<tspan fill="#2DD4BF">VIA</tspan></text>
+  <text x="126" y="90" font-family="Segoe UI, Arial" font-size="15" fill="#9FB3C8" letter-spacing="5">DISTRIBUTION</text>
+</svg>

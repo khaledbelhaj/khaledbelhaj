@@ -1,0 +1,166 @@
+table 'FACT Value Entry Compta'
+	lineageTag: 26d4b246-875f-47ea-8336-0f4d635d3c6e
+
+	column 'Entry No_'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c9722b7-75cf-4631-9c33-2638b329fcd0
+		summarizeBy: sum
+		sourceColumn: Entry No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item No_'
+		dataType: string
+		lineageTag: 93376e47-6373-41c8-ae87-58fc0478ca1f
+		summarizeBy: none
+		sourceColumn: Item No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Posting Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3043b946-808e-47a0-8339-23299daa276a
+		summarizeBy: none
+		sourceColumn: Posting Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Item Ledger Entry Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: ede88d40-2274-48d7-ba54-5fdeab22a112
+		summarizeBy: sum
+		sourceColumn: Item Ledger Entry Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document No_'
+		dataType: string
+		lineageTag: 8bd2dff7-7bcd-452c-9d5d-3275c6cfa9e3
+		summarizeBy: none
+		sourceColumn: Document No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Ledger Entry No_'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e416f4e-ed28-47d4-a7df-70c0db5d4a68
+		summarizeBy: sum
+		sourceColumn: Item Ledger Entry No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valued Quantity'
+		dataType: double
+		lineageTag: 1d879bc1-94eb-4619-938a-7e5f21f21eeb
+		summarizeBy: sum
+		sourceColumn: Valued Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Item Ledger Entry Quantity'
+		dataType: double
+		lineageTag: 0a613fb2-f87d-4ee7-9672-f63e5c15fc66
+		summarizeBy: sum
+		sourceColumn: Item Ledger Entry Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoiced Quantity'
+		dataType: double
+		lineageTag: fbaab2ed-0f7b-411d-b020-3230990bede4
+		summarizeBy: sum
+		sourceColumn: Invoiced Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost per Unit'
+		dataType: double
+		lineageTag: b8f36e7d-46f9-4324-9709-553b6a90fd24
+		summarizeBy: sum
+		sourceColumn: Cost per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount (Actual)'
+		dataType: double
+		formatString: \$#,0.000;(\$#,0.000);\$#,0.000
+		lineageTag: 589e60d3-3b92-4628-a601-37342086b5f8
+		summarizeBy: sum
+		sourceColumn: Sales Amount (Actual)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a9f4683-c7b9-43d9-a3ca-9fccc3438ed0
+		summarizeBy: sum
+		sourceColumn: Source Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Amount (Actual)'
+		dataType: double
+		lineageTag: faa9faaf-71c3-4fdb-acbd-63bd65699f31
+		summarizeBy: sum
+		sourceColumn: Cost Amount (Actual)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Entry Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e40a2be-e6c2-455d-8e87-e992ef4b3977
+		summarizeBy: sum
+		sourceColumn: Entry Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: int64
+		formatString: 0
+		lineageTag: a19f8404-ec27-43d0-b50e-8091154ad342
+		summarizeBy: sum
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID CLIENTS'
+		dataType: string
+		lineageTag: 07ff6f2a-8726-43c1-91f3-1cd8cc70bae8
+		summarizeBy: none
+		sourceColumn: ID CLIENTS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'FACT Value Entry Compta' = m
+		mode: import
+		queryGroup: 'FACT TABLES'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_value_entry.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Entry No_", Int64.Type}, {"Item No_", type text}, {"Posting Date", type date}, {"Item Ledger Entry Type", Int64.Type}, {"ID CLIENTS", type text}, {"Document No_", type text}, {"Item Ledger Entry No_", Int64.Type}, {"Valued Quantity", type number}, {"Item Ledger Entry Quantity", type number}, {"Invoiced Quantity", type number}, {"Cost per Unit", type number}, {"Sales Amount (Actual)", type number}, {"Source Type", Int64.Type}, {"Cost Amount (Actual)", type number}, {"Entry Type", Int64.Type}, {"Type", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

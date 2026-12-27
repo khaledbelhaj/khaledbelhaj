@@ -1,0 +1,33 @@
+table 'DIM Grande Famille'
+	lineageTag: 79b21f84-e53c-4b3f-b59f-739c08c615e4
+
+	column 'Code GF'
+		dataType: string
+		lineageTag: 59dbbcf9-148b-4f1b-8b3e-70badbe7b56f
+		summarizeBy: none
+		sourceColumn: Code GF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Désignation GF'
+		dataType: string
+		lineageTag: 94fd57c3-1e36-40b3-af93-9e211ccb0203
+		summarizeBy: none
+		sourceColumn: Désignation GF
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DIM Grande Famille' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_grande_famille.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Code GF", type text}, {"Désignation GF", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,53 @@
+table 'FACT STOCK'
+	lineageTag: 42683a4c-0b82-4842-a6ae-5c3f505eaba1
+
+	column 'Item No_'
+		dataType: string
+		lineageTag: 736899d8-5530-44bc-bc2c-b8eb91da1db6
+		summarizeBy: none
+		sourceColumn: Item No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Posting Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8f3685f-a67b-4b31-8945-bbc9cd1d1a6c
+		summarizeBy: none
+		sourceColumn: Posting Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Remaining Quantity'
+		dataType: double
+		lineageTag: 3b7883f7-c47b-41fa-b1fd-cbc03585d8ed
+		summarizeBy: sum
+		sourceColumn: Remaining Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Location Code'
+		dataType: string
+		lineageTag: a1beb15c-b3fb-4af0-ae65-a17c860e70e0
+		summarizeBy: none
+		sourceColumn: Location Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'FACT STOCK' = m
+		mode: import
+		queryGroup: 'FACT TABLES'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_stock.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Item No_", type text}, {"Posting Date", type date}, {"Remaining Quantity", type number}, {"Location Code", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

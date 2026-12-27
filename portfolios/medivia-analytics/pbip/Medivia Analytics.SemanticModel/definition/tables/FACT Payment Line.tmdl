@@ -1,0 +1,126 @@
+table 'FACT Payment Line'
+	lineageTag: bd791346-3e95-41c3-bb01-e8006dc6b551
+
+	column No_
+		dataType: string
+		lineageTag: 712f27a2-4c99-4a81-9d4a-511568ff1d50
+		summarizeBy: none
+		sourceColumn: No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line No_'
+		dataType: int64
+		formatString: 0
+		lineageTag: ec930215-0214-477f-85cf-f40f4df1f96a
+		summarizeBy: sum
+		sourceColumn: Line No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effet en Coffre'
+		dataType: double
+		lineageTag: e127d279-9919-412c-bda4-d94d4d32c52e
+		summarizeBy: sum
+		sourceColumn: Effet en Coffre
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Account Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 320a6cd6-3a1d-480e-ac5f-10ee13ddc0fc
+		summarizeBy: sum
+		sourceColumn: Account Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account No_'
+		dataType: string
+		lineageTag: bcd2b1e7-00de-4ce3-ab64-0040df7c9a8c
+		summarizeBy: none
+		sourceColumn: Account No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a1467445-aefd-4f17-997c-79b3284e7e3a
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status No_'
+		dataType: int64
+		formatString: 0
+		lineageTag: 06c76d5a-2198-4988-8604-a60866f1d8e7
+		summarizeBy: sum
+		sourceColumn: Status No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document No_'
+		dataType: string
+		lineageTag: 43c8af2a-e4ec-4b68-9296-13cb1e93e03b
+		summarizeBy: none
+		sourceColumn: Document No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Debit Amount'
+		dataType: double
+		lineageTag: faefd989-33ba-41cc-a399-f058b11b6775
+		summarizeBy: sum
+		sourceColumn: Debit Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Credit Amount'
+		dataType: double
+		lineageTag: 5f9a6cc2-2a7f-406e-aa6b-8ba70f535be1
+		summarizeBy: sum
+		sourceColumn: Credit Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Posting Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 49cdc9ee-d4bb-498d-a57f-0b058ce83344
+		summarizeBy: none
+		sourceColumn: Posting Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment in Progress'
+		dataType: int64
+		formatString: 0
+		lineageTag: 584726f8-9503-4d89-8c3a-1cc22e0d4596
+		summarizeBy: sum
+		sourceColumn: Payment in Progress
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'FACT Payment Line' = m
+		mode: import
+		queryGroup: 'FACT TABLES'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_payment_line.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"No_", type text}, {"Line No_", Int64.Type}, {"Effet en Coffre", type number}, {"Account Type", Int64.Type}, {"Account No_", type text}, {"Due Date", type date}, {"Status No_", Int64.Type}, {"Document No_", type text}, {"Debit Amount", type number}, {"Credit Amount", type number}, {"Posting Date", type date}, {"Payment in Progress", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

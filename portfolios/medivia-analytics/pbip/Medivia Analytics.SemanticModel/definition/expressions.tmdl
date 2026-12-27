@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Medivia\data\" meta [IsParameterQuery=true, IsParameterQueryRequired=true, Type="Text"]
+	lineageTag: 7f3c2d1e-5b4a-4c8e-9d10-2a6e8b0c4f11
+
+	annotation PBI_ResultType = Text
+

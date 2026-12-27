@@ -1,0 +1,121 @@
+table 'FACT Customer Montant DS'
+	lineageTag: 182bcbb7-c7f5-4a7c-ad01-6859ea3f425a
+
+	column 'Entry No_'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1399a691-ff54-4e45-badd-7ae557c3d9d3
+		summarizeBy: sum
+		sourceColumn: Entry No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Posting Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9fa7bc6-cd9f-4b6d-b3d6-c893c111918b
+		summarizeBy: none
+		sourceColumn: Posting Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Document Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: fdf12e3d-ab7a-4cae-9573-521d40bdf28f
+		summarizeBy: sum
+		sourceColumn: Document Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document No_'
+		dataType: string
+		lineageTag: f8f8cc67-285c-42bc-8d44-95ba24e07a94
+		summarizeBy: none
+		sourceColumn: Document No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales (LCY)'
+		dataType: double
+		lineageTag: 18a6ede2-b435-4a74-87d8-415f10617d4b
+		summarizeBy: sum
+		sourceColumn: Sales (LCY)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sell-to Customer No_'
+		dataType: string
+		lineageTag: bdf408f9-bceb-40b6-915e-93dffbb201f5
+		summarizeBy: none
+		sourceColumn: Sell-to Customer No_
+
+		annotation SummarizationSetBy = Automatic
+
+	column Open
+		dataType: int64
+		formatString: 0
+		lineageTag: 83a4e08d-1494-4859-97e9-c8b1911bc51b
+		summarizeBy: sum
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closed by Amount'
+		dataType: double
+		lineageTag: 9c2309e0-8a69-49e3-8d80-987c06680fdf
+		summarizeBy: sum
+		sourceColumn: Closed by Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'ID CLIENTS'
+		dataType: string
+		lineageTag: 38b138e5-c033-49b6-846f-35c87b99521f
+		summarizeBy: none
+		sourceColumn: ID CLIENTS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Montant DS'
+		dataType: double
+		lineageTag: 52ece499-bc90-4a9e-a551-5f5802534335
+		summarizeBy: sum
+		sourceColumn: Montant DS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a9dc7701-dd18-41ff-a593-81e3a9986846
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'FACT Customer Montant DS' = m
+		mode: import
+		queryGroup: 'FACT TABLES'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_customer_montant_ds.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Entry No_", Int64.Type}, {"ID CLIENTS", type text}, {"Posting Date", type date}, {"Due Date", type date}, {"Document Type", Int64.Type}, {"Document No_", type text}, {"Sales (LCY)", type number}, {"Sell-to Customer No_", type text}, {"Open", Int64.Type}, {"Closed by Amount", type number}, {"Montant DS", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

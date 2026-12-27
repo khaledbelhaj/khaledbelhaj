@@ -1,0 +1,251 @@
+table 'DIM Customer'
+	lineageTag: 4e5f7719-2152-4f53-b0f5-92848a674f8c
+
+	column 'ID CLIENTS'
+		dataType: string
+		lineageTag: a520faae-23c4-4afe-9b04-f1530570673f
+		summarizeBy: none
+		sourceColumn: ID CLIENTS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: e06081db-036c-44e3-a847-9e75103e78e4
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 9769ba69-e2b7-43d9-808b-eb0eef29a488
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Posting Group'
+		dataType: string
+		lineageTag: bd8303e3-e514-4b03-86c2-4223621bb924
+		summarizeBy: none
+		sourceColumn: Customer Posting Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Disc_ Group'
+		dataType: string
+		lineageTag: dd2d2c11-6347-498f-9f44-fabd608d2e7c
+		summarizeBy: none
+		sourceColumn: Customer Disc_ Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country_Region Code'
+		dataType: string
+		lineageTag: b5000917-b0f6-4c7b-bdf2-3576dc2c6f30
+		summarizeBy: none
+		sourceColumn: Country_Region Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gen_ Bus_ Posting Group'
+		dataType: string
+		lineageTag: 4e54ab8b-1e3c-4aa8-a221-0cb650e221f9
+		summarizeBy: none
+		sourceColumn: Gen_ Bus_ Posting Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column County
+		dataType: string
+		lineageTag: 3bec974b-c21d-4523-9e7a-f3e6f9f2f5a6
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT Bus_ Posting Group'
+		dataType: string
+		lineageTag: aba9fa8e-3594-46f8-b998-b41f342eb4c3
+		summarizeBy: none
+		sourceColumn: VAT Bus_ Posting Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: int64
+		formatString: 0
+		lineageTag: fa9117c5-fc77-4756-9407-48f69c57a6c9
+		summarizeBy: sum
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Création'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e7317761-0340-4ae4-96a9-b367783c13a2
+		summarizeBy: none
+		sourceColumn: Date Création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Identificateur Unique'
+		dataType: string
+		lineageTag: e2bf09cf-82d0-479f-b383-6ecc25ea8bad
+		summarizeBy: none
+		sourceColumn: Identificateur Unique
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type Client'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bf2537e-c5ea-4095-89d8-a739bae0fc18
+		summarizeBy: sum
+		sourceColumn: Type Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effets impayés'
+		dataType: double
+		lineageTag: 0b0c01b5-8b68-4919-acb0-80f66b1fe188
+		summarizeBy: sum
+		sourceColumn: Effets impayés
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Traites acceptées échues'
+		dataType: double
+		lineageTag: 40572794-25a8-408b-94d2-b926b873fed3
+		summarizeBy: sum
+		sourceColumn: Traites acceptées échues
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Traites acceptées non échues'
+		dataType: double
+		lineageTag: 0647d892-3478-4f00-b3fd-82134df18b5c
+		summarizeBy: sum
+		sourceColumn: Traites acceptées non échues
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effet récuperer non échus'
+		dataType: double
+		lineageTag: c12c3b25-1abe-454d-9e96-ea3de5c01530
+		summarizeBy: sum
+		sourceColumn: Effet récuperer non échus
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effet récuperer échu'
+		dataType: double
+		lineageTag: 9336e697-7ab9-49ab-8ccb-d9a57fa39548
+		summarizeBy: sum
+		sourceColumn: Effet récuperer échu
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effet Payé D_avance'
+		dataType: double
+		lineageTag: 5e36d639-e36e-450d-a9ab-94c030c055af
+		summarizeBy: sum
+		sourceColumn: Effet Payé D_avance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effet impayé rég'
+		dataType: double
+		lineageTag: ed9f99df-434f-46f4-b29c-335e34221460
+		summarizeBy: sum
+		sourceColumn: Effet impayé rég
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Amount invoice HT'
+		dataType: double
+		lineageTag: 0864887b-5aec-47aa-905e-26d271aabee7
+		summarizeBy: sum
+		sourceColumn: Amount invoice HT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Catégorie
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e2e4c6e-a9e9-4625-a9c1-fd306fea2f12
+		summarizeBy: sum
+		sourceColumn: Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
+		dataType: int64
+		formatString: 0
+		lineageTag: 880c7c4b-f6ef-4bb6-9331-2a79a3f52dd6
+		summarizeBy: sum
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zone
+		dataType: int64
+		formatString: 0
+		lineageTag: 23001df9-ba36-4aa1-b076-6791b12a9abe
+		summarizeBy: sum
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GROUPE CLIENT' =
+			SWITCH(
+			    TRUE(),
+			    LEFT('DIM Customer'[ID CLIENTS], 1) = "H", "HOPITAUX",
+			    RIGHT('DIM Customer'[ID CLIENTS], 2) = "/O", "OFFICINES",
+			    'DIM Customer'[ID CLIENTS] = "CTR-01", "CENTRALE",
+			    LEFT('DIM Customer'[ID CLIENTS], 1) = "E", "EXPORT",
+			    RIGHT('DIM Customer'[ID CLIENTS], 2) = "/C", "CLINIQUES",
+			    RIGHT('DIM Customer'[ID CLIENTS], 2) = "/G", "GROSSISTE",
+			    'DIM Customer'[ID CLIENTS] = "", "NO Code Client",
+			    "A DETERMINER"
+			)
+		dataType: string
+		lineageTag: 1c55b714-58f1-45d8-88f8-723c50be39ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DIM Customer' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ID CLIENTS", type text}, {"Name", type text}, {"City", type text}, {"Customer Posting Group", type text}, {"Customer Disc_ Group", type text}, {"Country_Region Code", type text}, {"Gen_ Bus_ Posting Group", type text}, {"County", type text}, {"VAT Bus_ Posting Group", type text}, {"Statut", Int64.Type}, {"Date Création", type date}, {"Identificateur Unique", type text}, {"Type Client", Int64.Type}, {"Effets impayés", type number}, {"Traites acceptées échues", type number}, {"Traites acceptées non échues", type number}, {"Effet récuperer non échus", type number}, {"Effet récuperer échu", type number}, {"Effet Payé D_avance", type number}, {"Effet impayé rég", type number}, {"Amount invoice HT", type number}, {"Catégorie", Int64.Type}, {"Client", Int64.Type}, {"Zone", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

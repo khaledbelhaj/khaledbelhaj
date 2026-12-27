@@ -1,0 +1,123 @@
+table 'Dim Articles'
+	lineageTag: 259f03a3-ee65-472e-a0ca-48222f67673f
+
+	column 'CODE A'
+		dataType: string
+		lineageTag: 30fe8bc6-8665-476d-b344-c9a3e23e50ff
+		summarizeBy: none
+		sourceColumn: CODE A
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Description A'
+		dataType: string
+		lineageTag: 59f60855-d8f8-445a-8149-137a224b1460
+		summarizeBy: none
+		sourceColumn: Description A
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Description 2'
+		dataType: string
+		lineageTag: af954e32-c0ba-4e4b-be96-1b17a01815f2
+		summarizeBy: none
+		sourceColumn: Description 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base Unit of Measure'
+		dataType: string
+		lineageTag: 57c6742c-c32a-4fae-b24c-ae94fc713fbf
+		summarizeBy: none
+		sourceColumn: Base Unit of Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Posting Group'
+		dataType: string
+		lineageTag: 041e8f04-eafb-482a-a8bd-7e6b14e8c04e
+		summarizeBy: none
+		sourceColumn: Inventory Posting Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: int64
+		formatString: 0
+		lineageTag: cd372826-c9d2-4a78-9a5e-79c5cc926489
+		summarizeBy: sum
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type Article'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d6312cd-f492-4a9a-bca7-5f26b26d5269
+		summarizeBy: sum
+		sourceColumn: Type Article
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code Grande Famille'
+		dataType: string
+		lineageTag: 726a1899-9bde-4fb9-831d-4b539004053e
+		summarizeBy: none
+		sourceColumn: Code Grande Famille
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code famille'
+		dataType: string
+		lineageTag: 0b9347ed-0574-490d-8e97-6bdfdd129dfe
+		summarizeBy: none
+		sourceColumn: Code famille
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code sous-famille'
+		dataType: string
+		lineageTag: 7e250cc9-0980-4364-a2c0-f9e9b7c6c751
+		summarizeBy: none
+		sourceColumn: Code sous-famille
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code Groupe'
+		dataType: string
+		lineageTag: 416c3fc4-8cbe-4c79-bbc5-3577a49d2728
+		summarizeBy: none
+		sourceColumn: Code Groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Tracking Code'
+		dataType: string
+		lineageTag: f1aa6621-0ab6-4935-b315-81b8adb31f73
+		summarizeBy: none
+		sourceColumn: Item Tracking Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Category Code'
+		dataType: string
+		lineageTag: 26d3c996-bc52-43e4-82d0-0ab8886c54d1
+		summarizeBy: none
+		sourceColumn: Item Category Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Articles' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_articles.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"CODE A", type text}, {"Description A", type text}, {"Description 2", type text}, {"Base Unit of Measure", type text}, {"Inventory Posting Group", type text}, {"Statut", Int64.Type}, {"Type Article", Int64.Type}, {"Code Grande Famille", type text}, {"Code famille", type text}, {"Code sous-famille", type text}, {"Code Groupe", type text}, {"Item Tracking Code", type text}, {"Item Category Code", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
