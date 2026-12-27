@@ -1,0 +1,62 @@
+/// Débiteurs : tour-opérateurs, OTA, agences et vente directe (noms fictifs).
+table Dim_Partenaire
+	lineageTag: b6e82ac2-5d3a-5c50-8556-a06907d83318
+
+	/// Nom du partenaire, clé de la table.
+	column Partenaire
+		dataType: string
+		isKey
+		lineageTag: 04b4c03f-1ecf-5cdd-83a0-5f479e349df6
+		summarizeBy: none
+		sourceColumn: Partenaire
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TO & Agences ou Direct. Pilote les pages par hôtel.
+	column Segment
+		dataType: string
+		lineageTag: 503f1b9b-c891-5556-817d-c26b62c4e472
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tour-opérateur, OTA, Agence ou Direct.
+	column Canal
+		dataType: string
+		lineageTag: 532a905d-1755-50a9-9a21-d4ec3333c505
+		summarizeBy: none
+		sourceColumn: Canal
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Marché émetteur principal.
+	column 'Marché'
+		dataType: string
+		lineageTag: 1276626a-d4b6-59b4-967a-2ea44e2a37fb
+		summarizeBy: none
+		sourceColumn: Marché
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Commission de distribution.
+	column 'Taux commission'
+		dataType: double
+		formatString: 0.0 %
+		lineageTag: ce235129-1c7d-5398-8ea8-3b3831970148
+		summarizeBy: none
+		sourceColumn: Taux commission
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Partenaire = m
+		mode: import
+		source =
+				let
+				    Source = fnLireCsv("dim_partenaire.csv"),
+				    Types = Table.TransformColumnTypes(Source, {{"Partenaire", type text}, {"Segment", type text}, {"Canal", type text}, {"Marché", type text}, {"Taux commission", type number}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

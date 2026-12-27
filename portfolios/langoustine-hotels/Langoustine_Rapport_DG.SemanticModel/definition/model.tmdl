@@ -1,0 +1,26 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DossierDonnees", "fnLireCsv", "Dim_Hotel", "Dim_Partenaire", "Dim_Echeance", "Dim_Dossier", "Dim_Calendrier", "Fact_Echeances", "Fact_Exploitation", "Fact_Capacite_Budget", "Ref_Photos"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Hotel
+ref table Dim_Partenaire
+ref table Dim_Echeance
+ref table Dim_Dossier
+ref table Dim_Calendrier
+ref table Dim_Periode
+ref table Fact_Echeances
+ref table Fact_Exploitation
+ref table Fact_Capacite_Budget
+ref table Ref_Photos
+ref table _Mesures
+

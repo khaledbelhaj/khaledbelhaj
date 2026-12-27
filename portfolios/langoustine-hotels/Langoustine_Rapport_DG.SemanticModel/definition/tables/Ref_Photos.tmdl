@@ -1,0 +1,76 @@
+/// Photos des destinations en base 64, découpées en morceaux de moins de 32 766 caractères et recollées par les mesures HTML. Table volontairement sans relation.
+table Ref_Photos
+	isHidden
+	lineageTag: 63ab57cd-143f-5637-a876-7b1a77fd5791
+
+	/// Lieu photographié.
+	column Destination
+		dataType: string
+		isHidden
+		lineageTag: 6d213900-5cc6-5d88-8fc0-839f7787f19a
+		summarizeBy: none
+		sourceColumn: Destination
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ordre d'affichage.
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: aed4beda-1eae-5c07-833f-e0de75cf30a2
+		summarizeBy: none
+		sourceColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Carrousel, Carte, Bandeau ou Fond.
+	column Format
+		dataType: string
+		isHidden
+		lineageTag: caddee32-9bd3-56cd-a500-4919d88c7b57
+		summarizeBy: none
+		sourceColumn: Format
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Numéro du morceau.
+	column Morceau
+		dataType: int64
+		isHidden
+		lineageTag: f2f80ad3-9631-5da0-8523-ed9eb57caa2b
+		summarizeBy: none
+		sourceColumn: Morceau
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre de morceaux de l'image.
+	column Morceaux
+		dataType: int64
+		isHidden
+		lineageTag: 6bc07ed5-e5d1-5a08-9c68-b19eb848223f
+		summarizeBy: none
+		sourceColumn: Morceaux
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Partie de l'image WebP en base 64.
+	column Contenu
+		dataType: string
+		isHidden
+		lineageTag: c71f3ac0-059e-5f1c-b474-c843776bf493
+		summarizeBy: none
+		sourceColumn: Contenu
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ref_Photos = m
+		mode: import
+		source =
+				let
+				    Source = fnLireCsv("ref_photos.csv"),
+				    Types = Table.TransformColumnTypes(Source, {{"Destination", type text}, {"Ordre", Int64.Type}, {"Format", type text}, {"Morceau", Int64.Type}, {"Morceaux", Int64.Type}, {"Contenu", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

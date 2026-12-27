@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Langoustine_Rapport_DG"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c9dbbc25-660e-5722-a20b-fd62a9c07cc9"
+  }
+}

@@ -1,0 +1,66 @@
+/// Capacité et budget par mois et hôtel.
+table Fact_Capacite_Budget
+	lineageTag: de68e840-09b1-520c-9109-b665cf3db622
+
+	/// Premier jour du mois, clé vers Dim_Calendrier.
+	column Mois
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 8df157e8-29e0-56c7-bf9c-57733605208d
+		summarizeBy: none
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clé vers Dim_Hotel.
+	column 'Hôtel'
+		dataType: string
+		isHidden
+		lineageTag: 771ac444-5608-510b-85a3-c81527b1c141
+		summarizeBy: none
+		sourceColumn: Hôtel
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Chambres x jours du mois.
+	column 'Nuitées disponibles'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 461a98d3-c58e-50c4-8bf7-8983a0610b18
+		summarizeBy: none
+		sourceColumn: Nuitées disponibles
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nuitées prévues au budget.
+	column 'Budget nuitées'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2acf86ff-581a-581a-bb56-e97733b1c42c
+		summarizeBy: none
+		sourceColumn: Budget nuitées
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Chiffre d'affaires prévu au budget, en DT.
+	column 'Budget chiffre d''affaires'
+		dataType: int64
+		formatString: #,0\ \D\T
+		lineageTag: d3163cb2-d026-50c8-8a94-4233ac1eb74f
+		summarizeBy: none
+		sourceColumn: Budget chiffre d'affaires
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Capacite_Budget = m
+		mode: import
+		source =
+				let
+				    Source = fnLireCsv("fact_capacite_budget.csv"),
+				    Types = Table.TransformColumnTypes(Source, {{"Mois", type date}, {"Hôtel", type text}, {"Nuitées disponibles", Int64.Type}, {"Budget nuitées", Int64.Type}, {"Budget chiffre d'affaires", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

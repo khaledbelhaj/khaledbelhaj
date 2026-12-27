@@ -1,0 +1,32 @@
+relationship 756a874d-6065-5348-992e-519846ba9dff
+	fromColumn: Dim_Dossier.'Hôtel'
+	toColumn: Dim_Hotel.'Hôtel'
+
+relationship 36066995-5558-51d3-8f98-1c10a719b44e
+	fromColumn: Dim_Dossier.Partenaire
+	toColumn: Dim_Partenaire.Partenaire
+
+relationship bb5f6718-fbf9-52f8-96cf-22f665001d91
+	fromColumn: Fact_Echeances.'Clé dossier'
+	toColumn: Dim_Dossier.'Clé dossier'
+
+relationship 45cdd5a1-9da9-592b-8e28-c82db258f98a
+	fromColumn: Fact_Echeances.'Échéance'
+	toColumn: Dim_Echeance.'Échéance'
+
+relationship 5bafb44d-f1ff-5384-83dc-1c5f4fd12a9e
+	fromColumn: Fact_Exploitation.'Hôtel'
+	toColumn: Dim_Hotel.'Hôtel'
+
+relationship b277485f-2f2f-5170-a0cf-b41bc555b967
+	fromColumn: Fact_Exploitation.Mois
+	toColumn: Dim_Calendrier.Date
+
+relationship 4c792579-55b0-522e-9453-1f9ff1dd53fc
+	fromColumn: Fact_Capacite_Budget.'Hôtel'
+	toColumn: Dim_Hotel.'Hôtel'
+
+relationship 9f61a862-279f-58a4-9343-1ff08c036e54
+	fromColumn: Fact_Capacite_Budget.Mois
+	toColumn: Dim_Calendrier.Date
+

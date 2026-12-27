@@ -1,0 +1,75 @@
+/// Calendrier quotidien 2024-2026, marqué comme table de dates.
+table Dim_Calendrier
+	lineageTag: 9a820285-e14f-53c0-8c65-460daa00c2ff
+	dataCategory: Time
+
+	/// Jour, clé de la table.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 3b0262b9-ee57-5cda-afb7-bd9bd365f76f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Année civile.
+	column 'Année'
+		dataType: int64
+		formatString: 0
+		lineageTag: d25ed6ae-f4cf-5a78-8618-1d353c495be6
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Numéro du mois, sert au tri.
+	column 'Mois n°'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 067a6256-8c74-5aa9-9f93-33082fe6c4aa
+		summarizeBy: none
+		sourceColumn: Mois n°
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mois abrégé.
+	column Mois
+		dataType: string
+		lineageTag: 093c8807-5ccc-52a1-a85d-eff53b6ce3ce
+		summarizeBy: none
+		sourceColumn: Mois
+		sortByColumn: 'Mois n°'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Premier jour du mois.
+	column 'Début de mois'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: bd1a0fd8-fbaf-55c6-80b8-2797eb6991e8
+		summarizeBy: none
+		sourceColumn: Début de mois
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Calendrier = m
+		mode: import
+		source =
+				let
+				    Debut = #date(2024, 1, 1),
+				    Fin = #date(2026, 12, 31),
+				    Jours = List.Dates(Debut, Duration.Days(Fin - Debut) + 1, #duration(1, 0, 0, 0)),
+				    Source = Table.FromList(Jours, Splitter.SplitByNothing(), {"Date"}),
+				    TypeDate = Table.TransformColumnTypes(Source, {{"Date", type date}}),
+				    Annee = Table.AddColumn(TypeDate, "Année", each Date.Year([Date]), Int64.Type),
+				    MoisNo = Table.AddColumn(Annee, "Mois n°", each Date.Month([Date]), Int64.Type),
+				    Mois = Table.AddColumn(MoisNo, "Mois", each {"janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."}{[#"Mois n°"] - 1}, type text),
+				    AnneeMois = Table.AddColumn(Mois, "Début de mois", each Date.StartOfMonth([Date]), type date)
+				in
+				    AnneeMois
+
+	annotation PBI_ResultType = Table
+
