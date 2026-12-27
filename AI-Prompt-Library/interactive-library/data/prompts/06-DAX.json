@@ -1,0 +1,2322 @@
+[
+ {
+  "id": "GR-DAX-001",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Écrire une mesure DAX accompagnée de ses tests",
+   "en": "Write a DAX measure together with its tests"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Obtenir une mesure DAX exacte sur le modèle réel, livrée avec trois tests chiffrés.",
+   "en": "Get a DAX measure that fits the real model, delivered with three numeric tests."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "KPI_DEFINITION",
+   "SAMPLE_ROWS"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule {{KPI_DEFINITION}} en une phrase : quoi, à quel grain, avec quels filtres.",
+    "Écris la mesure avec des variables nommées et uniquement les tables et colonnes de {{MODEL_SCHEMA}}.",
+    "Calcule à la main le résultat sur {{SAMPLE_ROWS}} : total, une ligne, un cas vide.",
+    "Signale toute hypothèse sur les relations ou le grain."
+   ],
+   "en": [
+    "Restate {{KPI_DEFINITION}} in one sentence: what, at which grain, with which filters.",
+    "Write the measure with named variables, using only the tables and columns in {{MODEL_SCHEMA}}.",
+    "Work out the result by hand on {{SAMPLE_ROWS}}: total, one row, one blank case.",
+    "Flag every assumption about relationships or grain."
+   ]
+  },
+  "output": {
+   "fr": "Définition, code DAX commenté, tableau de 3 tests (contexte, attendu, raison), hypothèses.",
+   "en": "Definition, commented DAX code, table of 3 tests (context, expected, reason), assumptions."
+  },
+  "example": {
+   "fr": "« Taux de marge » sur Sales : `Margin % = DIVIDE(SUM(Sales[net_amount]) - SUM(Sales[cost_amount]), SUM(Sales[net_amount]))`. Test : ventes 200, coût 150, attendu 25 %.",
+   "en": "\"Margin rate\" on Sales: `Margin % = DIVIDE(SUM(Sales[net_amount]) - SUM(Sales[cost_amount]), SUM(Sales[net_amount]))`. Test: sales 200, cost 150, expected 25%."
+  },
+  "validation": {
+   "fr": "Placez la mesure dans une matrice et comparez les trois tests, total compris.",
+   "en": "Put the measure in a matrix and compare all three tests, total included."
+  },
+  "mistakes": {
+   "fr": [
+    "Donner les noms de colonnes sans leurs relations.",
+    "Valider la mesure sur une ligne et oublier le total."
+   ],
+   "en": [
+    "Giving column names without their relationships.",
+    "Approving the measure on one row and forgetting the total."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez le résultat attendu avant de lire la réponse de l'IA. Sinon, vous croirez le premier nombre plausible.",
+   "en": "Write down the expected result before reading the AI's answer. Otherwise you will believe the first plausible number."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-002",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Corriger une mesure DAX qui renvoie une erreur",
+   "en": "Fix a DAX measure that returns an error"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Trouver la cause exacte d'une erreur DAX et la corriger sans changer le sens métier.",
+   "en": "Find the exact cause of a DAX error and fix it without changing the business meaning."
+  },
+  "variables": [
+   "DAX_MEASURE",
+   "ERROR_MESSAGE",
+   "MODEL_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis {{ERROR_MESSAGE}} en langage simple.",
+    "Localise dans {{DAX_MEASURE}} le fragment fautif et explique le mécanisme.",
+    "Propose la correction minimale, puis une version plus lisible si elle apporte quelque chose.",
+    "Indique le test qui prouve que le sens n'a pas changé."
+   ],
+   "en": [
+    "Translate {{ERROR_MESSAGE}} into plain language.",
+    "Locate the faulty fragment in {{DAX_MEASURE}} and explain the mechanism.",
+    "Give the minimal fix, then a more readable version if it adds value.",
+    "State the test proving that the meaning has not changed."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Si deux causes sont possibles, donne le test qui les départage au lieu de choisir."
+   ],
+   "en": [
+    "If two causes are possible, give the test that separates them instead of picking one."
+   ]
+  },
+  "output": {
+   "fr": "Cause en deux lignes, fragment avant et après, mesure complète corrigée, test.",
+   "en": "Cause in two lines, fragment before and after, full corrected measure, test."
+  },
+  "example": {
+   "fr": "« A single value for column 'region' cannot be determined » : une colonne est lue sans agrégation. `SELECTEDVALUE(Customers[region])` règle le cas d'une seule valeur, avec un résultat vide si plusieurs.",
+   "en": "\"A single value for column 'region' cannot be determined\": a column is read without aggregation. `SELECTEDVALUE(Customers[region])` handles the single-value case and returns blank when there are several."
+  },
+  "validation": {
+   "fr": "La correction doit fonctionner sur une ligne, un sous-total et le total général.",
+   "en": "The fix must work on a row, a subtotal and the grand total."
+  },
+  "mistakes": {
+   "fr": [
+    "Coller le message sans la mesure.",
+    "Masquer l'erreur avec IFERROR au lieu de la comprendre."
+   ],
+   "en": [
+    "Pasting the message without the measure.",
+    "Hiding the error with IFERROR instead of understanding it."
+   ]
+  },
+  "tip": {
+   "fr": "IFERROR est un pansement. Quand vous reprenez un modèle, retirez-le en premier et regardez ce qui apparaît.",
+   "en": "IFERROR is a plaster. When you take over a model, remove it first and see what shows up."
+  }
+ },
+ {
+  "id": "GR-DAX-003",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Expliquer le contexte de filtre pas à pas",
+   "en": "Explain filter context step by step"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Comprendre pourquoi une mesure donne telle valeur dans telle cellule.",
+   "en": "Understand why a measure gives a certain value in a certain cell."
+  },
+  "variables": [
+   "DAX_MEASURE",
+   "VISUAL_DESCRIPTION",
+   "MODEL_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les filtres actifs dans la cellule décrite par {{VISUAL_DESCRIPTION}} : axes, segments, filtres de page.",
+    "Déroule {{DAX_MEASURE}} fonction par fonction en montrant quel filtre est ajouté, remplacé ou retiré.",
+    "Refais l'exercice pour le total.",
+    "Termine par une question de contrôle pour le lecteur."
+   ],
+   "en": [
+    "List the filters active in the cell described by {{VISUAL_DESCRIPTION}}: axes, slicers, page filters.",
+    "Walk through {{DAX_MEASURE}} function by function, showing which filter is added, replaced or removed.",
+    "Repeat for the total.",
+    "End with one check question for the reader."
+   ]
+  },
+  "output": {
+   "fr": "Tableau étape, filtres actifs, lignes visibles, résultat ; une version pour la cellule, une pour le total.",
+   "en": "Table of step, active filters, visible rows, result; one version for the cell, one for the total."
+  },
+  "example": {
+   "fr": "`CALCULATE([Sales], Customers[region] = \"North\")` sur la ligne South : le filtre South est remplacé par North, donc chaque ligne affiche la valeur de North.",
+   "en": "`CALCULATE([Sales], Customers[region] = \"North\")` on the South row: the South filter is replaced by North, so every row shows the North value."
+  },
+  "validation": {
+   "fr": "Vérifiez le nombre de lignes visibles avec une mesure `COUNTROWS(Sales)` dans le même visuel.",
+   "en": "Check the number of visible rows with a `COUNTROWS(Sales)` measure in the same visual."
+  },
+  "mistakes": {
+   "fr": [
+    "Confondre contexte de ligne et contexte de filtre.",
+    "Oublier les filtres de page et de rapport."
+   ],
+   "en": [
+    "Mixing up row context and filter context.",
+    "Forgetting page and report filters."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez toujours « qu'est-ce qui filtre cette cellule ? ». Beaucoup d'erreurs DAX se règlent avec cette seule question.",
+   "en": "Always ask \"what is filtering this cell?\". Many DAX errors are solved by that single question."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-004",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Optimiser une mesure DAX lente",
+   "en": "Speed up a slow DAX measure"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Réduire le temps d'exécution d'une mesure en gardant strictement le même résultat.",
+   "en": "Reduce a measure's run time while keeping exactly the same result."
+  },
+  "variables": [
+   "DAX_MEASURE",
+   "SERVER_TIMINGS",
+   "MODEL_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Lis {{SERVER_TIMINGS}} et dis si le temps part dans le moteur de formule ou de stockage.",
+    "Repère dans {{DAX_MEASURE}} les itérations imbriquées, FILTER sur table entière et transitions de contexte répétées.",
+    "Propose jusqu'à trois réécritures, de la plus sûre à la plus risquée.",
+    "Écris la requête DAX qui compare ancienne et nouvelle version ligne à ligne."
+   ],
+   "en": [
+    "Read {{SERVER_TIMINGS}} and say whether time goes to the formula or the storage engine.",
+    "Spot nested iterations, FILTER on a whole table and repeated context transitions in {{DAX_MEASURE}}.",
+    "Offer up to three rewrites, from safest to riskiest.",
+    "Write the DAX query comparing old and new versions row by row."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'annonce aucun gain chiffré : il se mesure.",
+    "Sans mesures de temps, donne seulement des hypothèses classées."
+   ],
+   "en": [
+    "Do not announce any numeric gain: it has to be measured.",
+    "Without timings, give ranked hypotheses only."
+   ]
+  },
+  "output": {
+   "fr": "Diagnostic, réécritures avec raison et risque, requête de comparaison.",
+   "en": "Diagnosis, rewrites with reason and risk, comparison query."
+  },
+  "example": {
+   "fr": "Remplacer `CALCULATE([Sales], FILTER(Sales, Sales[quantity] > 10))` par `CALCULATE([Sales], KEEPFILTERS(Sales[quantity] > 10))` : on filtre une colonne et non toute la table.",
+   "en": "Replace `CALCULATE([Sales], FILTER(Sales, Sales[quantity] > 10))` with `CALCULATE([Sales], KEEPFILTERS(Sales[quantity] > 10))`: a column is filtered, not the whole table."
+  },
+  "validation": {
+   "fr": "Exécutez chaque version cinq fois, cache vidé, et comparez la médiane. Zéro écart de valeur accepté.",
+   "en": "Run each version five times with a cleared cache and compare medians. No difference in value is accepted."
+  },
+  "mistakes": {
+   "fr": [
+    "Optimiser avant de mesurer.",
+    "Juger sur une seule exécution."
+   ],
+   "en": [
+    "Optimising before measuring.",
+    "Judging from a single run."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par le visuel : dix mesures dans une matrice de 5 000 lignes, aucune réécriture DAX ne sauvera ça.",
+   "en": "Start with the visual: ten measures in a 5,000-row matrix cannot be saved by any DAX rewrite."
+  }
+ },
+ {
+  "id": "GR-DAX-005",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Bâtir le jeu complet de Time Intelligence",
+   "en": "Build the full time intelligence set"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Produire d'un coup les mesures YTD, QTD, MTD, N-1 et variations, cohérentes entre elles.",
+   "en": "Produce YTD, QTD, MTD, prior-year and variance measures in one pass, consistent with each other."
+  },
+  "variables": [
+   "BASE_MEASURE",
+   "DATE_TABLE",
+   "FISCAL_YEAR_END"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que {{DATE_TABLE}} est complète, sans trou, et marquée comme table de dates.",
+    "Écris les mesures MTD, QTD, YTD, année précédente, écart et écart % à partir de {{BASE_MEASURE}}.",
+    "Adapte le YTD à {{FISCAL_YEAR_END}}.",
+    "Neutralise les périodes futures."
+   ],
+   "en": [
+    "Check that {{DATE_TABLE}} is complete, without gaps, and marked as a date table.",
+    "Write MTD, QTD, YTD, prior-year, variance and variance % measures from {{BASE_MEASURE}}.",
+    "Adapt the YTD to {{FISCAL_YEAR_END}}.",
+    "Neutralise future periods."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des mesures (nom, code, usage), convention de nommage, trois contrôles.",
+   "en": "Table of measures (name, code, use), naming convention, three checks."
+  },
+  "example": {
+   "fr": "Exercice clos le 30 juin : `Sales YTD = TOTALYTD([Sales], 'Date'[Date], \"6-30\")`. Année précédente : `CALCULATE([Sales], SAMEPERIODLASTYEAR('Date'[Date]))`.",
+   "en": "Year ending 30 June: `Sales YTD = TOTALYTD([Sales], 'Date'[Date], \"6-30\")`. Prior year: `CALCULATE([Sales], SAMEPERIODLASTYEAR('Date'[Date]))`."
+  },
+  "validation": {
+   "fr": "Le YTD de décembre, en année civile, doit être égal au total annuel.",
+   "en": "December YTD, on a calendar year, must equal the annual total."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser la date de la table de faits.",
+    "Comparer un mois en cours à un mois complet de l'an passé."
+   ],
+   "en": [
+    "Using the date column of the fact table.",
+    "Comparing the current partial month with a full month last year."
+   ]
+  },
+  "tip": {
+   "fr": "Un mois incomplet comparé à un mois complet déclenche plus de fausses alertes que tous les bugs réunis.",
+   "en": "A partial month compared with a full month causes more false alarms than all bugs combined."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-006",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Comparer N et N-1 à nombre de jours égal",
+   "en": "Compare year on year on equal days"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Rendre la comparaison avec l'an passé juste quand la période en cours est incomplète.",
+   "en": "Make the prior-year comparison fair when the current period is incomplete."
+  },
+  "variables": [
+   "BASE_MEASURE",
+   "DATE_TABLE",
+   "LAST_DATA_DATE"
+  ],
+  "steps": {
+   "fr": [
+    "Détermine la dernière date avec données à partir de {{LAST_DATA_DATE}}.",
+    "Écris une version N-1 limitée au même nombre de jours.",
+    "Explique l'effet du 29 février et des jours ouvrés.",
+    "Propose le libellé à afficher sous le visuel."
+   ],
+   "en": [
+    "Determine the last date with data from {{LAST_DATA_DATE}}.",
+    "Write a prior-year version limited to the same number of days.",
+    "Explain the effect of 29 February and of working days.",
+    "Suggest the caption to show under the visual."
+   ]
+  },
+  "output": {
+   "fr": "Mesure N-1 à jours égaux, variante à jours ouvrés, libellé, limites.",
+   "en": "Equal-days prior-year measure, working-days variant, caption, limits."
+  },
+  "example": {
+   "fr": "Au 12 décembre 2025, `VAR LastD = CALCULATE(MAX(Sales[order_date]), ALL(Sales))` puis `CALCULATE([Sales], SAMEPERIODLASTYEAR(FILTER(VALUES('Date'[Date]), 'Date'[Date] <= LastD)))` compare 12 jours à 12 jours.",
+   "en": "On 12 December 2025, `VAR LastD = CALCULATE(MAX(Sales[order_date]), ALL(Sales))` then `CALCULATE([Sales], SAMEPERIODLASTYEAR(FILTER(VALUES('Date'[Date]), 'Date'[Date] <= LastD)))` compares 12 days with 12 days."
+  },
+  "validation": {
+   "fr": "Comparez la valeur N-1 à une somme filtrée manuellement sur les mêmes dates.",
+   "en": "Compare the prior-year value with a sum filtered manually on the same dates."
+  },
+  "mistakes": {
+   "fr": [
+    "Prendre TODAY() alors que les données s'arrêtent la veille.",
+    "Taire la règle dans le rapport."
+   ],
+   "en": [
+    "Using TODAY() when data stops the day before.",
+    "Not stating the rule in the report."
+   ]
+  },
+  "tip": {
+   "fr": "Affichez « à jours égaux » dans le titre. Le lecteur cessera de recalculer dans son coin.",
+   "en": "Write \"equal days\" in the title. Readers will stop recalculating on their own."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-007",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Calculer les écarts budgétaires avec le bon signe",
+   "en": "Compute budget variances with the right sign"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Écrire des écarts où « favorable » veut toujours dire favorable, pour les produits comme pour les charges.",
+   "en": "Write variances where \"favourable\" always means favourable, for revenue and for costs."
+  },
+  "variables": [
+   "ACTUAL_MEASURE",
+   "BUDGET_MEASURE",
+   "ACCOUNT_TYPES"
+  ],
+  "steps": {
+   "fr": [
+    "Construis l'écart en valeur et en % à partir de {{ACTUAL_MEASURE}} et {{BUDGET_MEASURE}}.",
+    "Inverse le signe selon {{ACCOUNT_TYPES}} : un produit supérieur est favorable, une charge supérieure est défavorable.",
+    "Gère le budget nul ou absent.",
+    "Vérifie le comportement au total quand produits et charges se mélangent."
+   ],
+   "en": [
+    "Build variance in value and % from {{ACTUAL_MEASURE}} and {{BUDGET_MEASURE}}.",
+    "Flip the sign using {{ACCOUNT_TYPES}}: higher revenue is favourable, higher cost is unfavourable.",
+    "Handle a zero or missing budget.",
+    "Check the total when revenue and costs are mixed."
+   ]
+  },
+  "output": {
+   "fr": "Trois mesures, tableau de vérité des signes, mise en forme conditionnelle proposée.",
+   "en": "Three measures, sign truth table, suggested conditional formatting."
+  },
+  "example": {
+   "fr": "Loyer : budget 4 000, réalisé 4 200. Écart brut +200, impact résultat -200, donc défavorable.",
+   "en": "Rent: budget 4,000, actual 4,200. Raw variance +200, profit impact -200, so unfavourable."
+  },
+  "validation": {
+   "fr": "Testez une charge en dépassement, un produit en dépassement et un budget à zéro.",
+   "en": "Test an over-budget cost, an over-budget revenue and a zero budget."
+  },
+  "mistakes": {
+   "fr": [
+    "Colorer en vert tout écart positif.",
+    "Diviser par un budget nul."
+   ],
+   "en": [
+    "Colouring every positive variance green.",
+    "Dividing by a zero budget."
+   ]
+  },
+  "tip": {
+   "fr": "Nommez la mesure « Impact résultat » plutôt que « Écart » : le signe devient évident pour tout le monde.",
+   "en": "Name the measure \"Profit impact\" rather than \"Variance\": the sign becomes obvious to everyone."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-008",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Créer un cumul glissant sur 12 mois fiable",
+   "en": "Create a reliable rolling 12-month total"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Lisser la saisonnalité avec un cumul glissant sur 12 mois qui se tait tant que 12 mois ne sont pas disponibles.",
+   "en": "Smooth seasonality with a rolling 12-month total that stays blank until 12 months exist."
+  },
+  "variables": [
+   "BASE_MEASURE",
+   "DATE_TABLE"
+  ],
+  "steps": {
+   "fr": [
+    "Écris le cumul sur 12 mois avec {{BASE_MEASURE}} et {{DATE_TABLE}}.",
+    "Ajoute un garde-fou quand l'historique est plus court.",
+    "Donne la moyenne mensuelle glissante correspondante.",
+    "Explique quand préférer ce calcul au YTD."
+   ],
+   "en": [
+    "Write the 12-month total with {{BASE_MEASURE}} and {{DATE_TABLE}}.",
+    "Add a guard when history is shorter.",
+    "Give the matching rolling monthly average.",
+    "Explain when to prefer it over YTD."
+   ]
+  },
+  "output": {
+   "fr": "Deux mesures, règle d'affichage, courbe conseillée.",
+   "en": "Two measures, display rule, recommended line chart."
+  },
+  "example": {
+   "fr": "`R12 = CALCULATE([Sales], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -12, MONTH))` : en décembre, la valeur est celle de l'année civile.",
+   "en": "`R12 = CALCULATE([Sales], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -12, MONTH))`: in December it equals the calendar-year total."
+  },
+  "validation": {
+   "fr": "Décembre 2025 doit être égal au total 2025.",
+   "en": "December 2025 must equal the 2025 total."
+  },
+  "mistakes": {
+   "fr": [
+    "Afficher un cumul sur 5 mois sous le nom « 12 mois ».",
+    "Mélanger mois complets et mois en cours."
+   ],
+   "en": [
+    "Showing a 5-month total labelled \"12 months\".",
+    "Mixing full months with the current one."
+   ]
+  },
+  "tip": {
+   "fr": "Montrez le glissant au comité, le mensuel aux équipes. Chacun a la fréquence de ses décisions.",
+   "en": "Show the rolling view to the board and the monthly view to teams. Each gets the pace of its decisions."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-009",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Décomposer la marge entre effet taux et effet mix",
+   "en": "Split margin change into rate and mix effects"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Expliquer pourquoi le taux de marge bouge alors que les prix unitaires ne bougent pas.",
+   "en": "Explain why the margin rate moves while unit prices do not."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "PERIOD_CURRENT",
+   "PERIOD_REFERENCE",
+   "ANALYSIS_DIMENSION"
+  ],
+  "steps": {
+   "fr": [
+    "Définis l'effet taux et l'effet mix avec leur formule.",
+    "Écris les mesures DAX itérant sur {{ANALYSIS_DIMENSION}} entre {{PERIOD_REFERENCE}} et {{PERIOD_CURRENT}}.",
+    "Prouve que la somme des effets est égale à la variation totale.",
+    "Rédige deux phrases de lecture pour un directeur."
+   ],
+   "en": [
+    "Define the rate effect and the mix effect with their formulas.",
+    "Write DAX measures iterating over {{ANALYSIS_DIMENSION}} between {{PERIOD_REFERENCE}} and {{PERIOD_CURRENT}}.",
+    "Prove that the effects add up to the total change.",
+    "Write two reading sentences for a director."
+   ]
+  },
+  "output": {
+   "fr": "Formules, mesures, contrôle de bouclage, lecture métier.",
+   "en": "Formulas, measures, reconciliation check, business reading."
+  },
+  "example": {
+   "fr": "Deux familles à 40 % et 20 % de marge. Leur poids passe de 50/50 à 40/60 : le taux total baisse de 30 % à 28 % sans qu'aucune famille n'ait baissé.",
+   "en": "Two families at 40% and 20% margin. Their weight moves from 50/50 to 40/60: the total rate falls from 30% to 28% although neither family declined."
+  },
+  "validation": {
+   "fr": "Effet taux + effet mix = variation du taux total, à l'arrondi près.",
+   "en": "Rate effect + mix effect = change in total rate, within rounding."
+  },
+  "mistakes": {
+   "fr": [
+    "Itérer sur un axe trop fin où presque rien n'est comparable.",
+    "Oublier les familles nouvelles ou arrêtées."
+   ],
+   "en": [
+    "Iterating on a grain so fine that almost nothing is comparable.",
+    "Forgetting new or discontinued families."
+   ]
+  },
+  "tip": {
+   "fr": "Si l'effet mix domine, ne parlez pas aux acheteurs. Parlez aux commerciaux.",
+   "en": "If the mix effect dominates, do not call the buyers. Call the sales team."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-010",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Construire un Pareto 80/20 dynamique",
+   "en": "Build a dynamic 80/20 Pareto"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Identifier les éléments qui font 80 % du total, en respectant les filtres du rapport.",
+   "en": "Identify the items making 80% of the total while respecting report filters."
+  },
+  "variables": [
+   "BASE_MEASURE",
+   "ANALYSIS_DIMENSION",
+   "THRESHOLD"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule le cumul décroissant de {{BASE_MEASURE}} sur {{ANALYSIS_DIMENSION}}.",
+    "Convertis-le en part cumulée et marque les éléments sous {{THRESHOLD}}.",
+    "Traite les ex æquo et les valeurs négatives.",
+    "Donne une mesure « nombre d'éléments pour atteindre le seuil »."
+   ],
+   "en": [
+    "Compute the descending running total of {{BASE_MEASURE}} over {{ANALYSIS_DIMENSION}}.",
+    "Turn it into a cumulative share and flag items under {{THRESHOLD}}.",
+    "Handle ties and negative values.",
+    "Provide a \"number of items to reach the threshold\" measure."
+   ]
+  },
+  "output": {
+   "fr": "Trois mesures, réglage du graphique combiné, note sur les performances.",
+   "en": "Three measures, combo chart settings, performance note."
+  },
+  "example": {
+   "fr": "Sur Sales.xlsx dédoublonné, 19 clients sur 80 réalisent 80 % du chiffre d'affaires.",
+   "en": "In the deduplicated Sales.xlsx, 19 customers out of 80 make 80% of revenue."
+  },
+  "validation": {
+   "fr": "Exportez la liste, triez dans Excel et recalculez la part cumulée.",
+   "en": "Export the list, sort it in Excel and recompute the cumulative share."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser ALL au lieu d'ALLSELECTED et ignorer les segments.",
+    "Inclure les avoirs dans le classement."
+   ],
+   "en": [
+    "Using ALL instead of ALLSELECTED and ignoring slicers.",
+    "Including credit notes in the ranking."
+   ]
+  },
+  "tip": {
+   "fr": "Le 80/20 n'est pas une loi. Affichez votre vrai ratio : 24 % des clients font 80 % des ventes, par exemple.",
+   "en": "80/20 is not a law. Show your real ratio: 24% of customers make 80% of sales, for example."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-011",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Segmenter en classes ABC avec des seuils réglables",
+   "en": "Segment into ABC classes with adjustable thresholds"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Classer produits ou clients en A, B et C sans figer la classe dans une colonne.",
+   "en": "Classify products or customers as A, B or C without freezing the class in a column."
+  },
+  "variables": [
+   "BASE_MEASURE",
+   "ANALYSIS_DIMENSION",
+   "CLASS_THRESHOLDS"
+  ],
+  "steps": {
+   "fr": [
+    "Compare les deux approches : colonne calculée (statique) et mesure (dynamique).",
+    "Écris la version adaptée à {{CLASS_THRESHOLDS}}.",
+    "Crée la table déconnectée des classes et la mesure de ventes par classe.",
+    "Précise le coût en performance."
+   ],
+   "en": [
+    "Compare both approaches: calculated column (static) and measure (dynamic).",
+    "Write the version that fits {{CLASS_THRESHOLDS}}.",
+    "Create the disconnected class table and the sales-by-class measure.",
+    "State the performance cost."
+   ]
+  },
+  "output": {
+   "fr": "Tableau de choix, code des tables et mesures, exemple de lecture.",
+   "en": "Choice table, code for tables and measures, reading example."
+  },
+  "example": {
+   "fr": "Seuils 70/90 : un produit dont la part cumulée est 68 % est A, 85 % est B, 97 % est C.",
+   "en": "Thresholds 70/90: a product with a cumulative share of 68% is A, 85% is B, 97% is C."
+  },
+  "validation": {
+   "fr": "La somme des ventes A + B + C doit redonner le total filtré.",
+   "en": "Sales A + B + C must give back the filtered total."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser la classe changer à chaque filtre sans prévenir.",
+    "Classer sur le chiffre d'affaires quand la question porte sur la marge."
+   ],
+   "en": [
+    "Letting the class change with every filter without warning.",
+    "Ranking on revenue when the question is about margin."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez à quoi servira la classe C. Si personne ne sait, n'en faites pas.",
+   "en": "Ask what class C will be used for. If nobody knows, do not build it."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-012",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Analyser les cohortes de clients",
+   "en": "Analyse customer cohorts"
+  },
+  "level": 3,
+  "minutes": 12,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Mesurer combien de clients reviennent, mois après mois, selon leur mois d'arrivée.",
+   "en": "Measure how many customers come back month after month, by arrival month."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "ACTIVITY_DEFINITION",
+   "COHORT_GRAIN"
+  ],
+  "steps": {
+   "fr": [
+    "Fixe le mois d'arrivée de chaque client selon {{ACTIVITY_DEFINITION}}.",
+    "Construis l'axe « mois depuis l'arrivée » au grain {{COHORT_GRAIN}}.",
+    "Écris les mesures clients actifs et taux de rétention.",
+    "Masque les cellules dont la période n'est pas encore écoulée."
+   ],
+   "en": [
+    "Set each customer's arrival month using {{ACTIVITY_DEFINITION}}.",
+    "Build the \"months since arrival\" axis at {{COHORT_GRAIN}} grain.",
+    "Write active customers and retention rate measures.",
+    "Hide cells whose period has not elapsed yet."
+   ]
+  },
+  "output": {
+   "fr": "Table d'axe, colonne et mesures, réglage de la matrice, lecture d'une ligne.",
+   "en": "Axis table, column and measures, matrix settings, reading of one row."
+  },
+  "example": {
+   "fr": "Cohorte de janvier : 40 clients, 18 actifs trois mois plus tard, rétention 45 %.",
+   "en": "January cohort: 40 customers, 18 active three months later, 45% retention."
+  },
+  "validation": {
+   "fr": "Le mois 0 vaut 100 % pour toutes les cohortes, par construction.",
+   "en": "Month 0 equals 100% for every cohort, by construction."
+  },
+  "mistakes": {
+   "fr": [
+    "Lire une cellule vide comme une rétention nulle.",
+    "Prendre la date de création du compte au lieu du premier achat."
+   ],
+   "en": [
+    "Reading a blank cell as zero retention.",
+    "Using account creation date instead of first purchase."
+   ]
+  },
+  "tip": {
+   "fr": "Lisez les cohortes en diagonale : une baisse le même mois calendaire pour toutes signale un incident, pas un défaut de fidélité.",
+   "en": "Read cohorts diagonally: a drop in the same calendar month for all of them points to an incident, not to loyalty."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-013",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Créer des classements dynamiques Top N avec « Autres »",
+   "en": "Create dynamic Top N rankings with \"Others\""
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Afficher les N premiers éléments et regrouper le reste sans perdre le total.",
+   "en": "Show the top N items and group the rest without losing the total."
+  },
+  "variables": [
+   "BASE_MEASURE",
+   "ANALYSIS_DIMENSION",
+   "TOP_N"
+  ],
+  "steps": {
+   "fr": [
+    "Crée le paramètre permettant de choisir N, avec {{TOP_N}} par défaut.",
+    "Ajoute une ligne « Autres » à {{ANALYSIS_DIMENSION}} et explique où la créer.",
+    "Écris la mesure qui bascule entre détail et reste.",
+    "Trie « Autres » en dernier."
+   ],
+   "en": [
+    "Create the parameter to choose N, with {{TOP_N}} as default.",
+    "Add an \"Others\" row to {{ANALYSIS_DIMENSION}} and explain where to create it.",
+    "Write the measure switching between detail and remainder.",
+    "Sort \"Others\" last."
+   ]
+  },
+  "output": {
+   "fr": "Table, paramètre, mesure, réglage de tri.",
+   "en": "Table, parameter, measure, sort setting."
+  },
+  "example": {
+   "fr": "N = 5 : cinq clients, puis « Autres » ; la somme des six lignes redonne le total.",
+   "en": "N = 5: five customers, then \"Others\"; the six rows add up to the total."
+  },
+  "validation": {
+   "fr": "Faites varier N de 3 à 20 : le total ne doit jamais bouger.",
+   "en": "Move N from 3 to 20: the total must never change."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser le filtre Top N du visuel, qui change le total affiché.",
+    "Oublier de traiter les ex æquo."
+   ],
+   "en": [
+    "Using the visual Top N filter, which changes the displayed total.",
+    "Forgetting to handle ties."
+   ]
+  },
+  "tip": {
+   "fr": "Sans la ligne « Autres », un Top 10 ment par omission.",
+   "en": "Without an \"Others\" row, a Top 10 lies by omission."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-014",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Mesurer la rétention et l'attrition clients",
+   "en": "Measure customer retention and churn"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Compter clients conservés, nouveaux, perdus et réactivés avec des règles sans chevauchement.",
+   "en": "Count retained, new, lost and reactivated customers with rules that do not overlap."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "INACTIVITY_RULE",
+   "DATE_TABLE"
+  ],
+  "steps": {
+   "fr": [
+    "Écris une définition exclusive de chaque statut à partir de {{INACTIVITY_RULE}}.",
+    "Traduis chaque statut en mesure avec EXCEPT et INTERSECT.",
+    "Vérifie l'équation : actifs = conservés + nouveaux + réactivés.",
+    "Signale l'effet d'un historique trop court."
+   ],
+   "en": [
+    "Write a mutually exclusive definition of each status from {{INACTIVITY_RULE}}.",
+    "Turn each status into a measure with EXCEPT and INTERSECT.",
+    "Check the equation: active = retained + new + reactivated.",
+    "Flag the effect of a history that is too short."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des définitions, quatre mesures, équation de contrôle.",
+   "en": "Definitions table, four measures, control equation."
+  },
+  "example": {
+   "fr": "Actifs en mars : 120. Conservés 90, nouveaux 20, réactivés 10. Total 120, l'équation tient.",
+   "en": "Active in March: 120. Retained 90, new 20, reactivated 10. Total 120, the equation holds."
+  },
+  "validation": {
+   "fr": "Testez l'équation sur trois mois, dont le premier de l'historique.",
+   "en": "Test the equation on three months, including the first in the history."
+  },
+  "mistakes": {
+   "fr": [
+    "Appeler « perdu » un client à achat annuel après 30 jours.",
+    "Compter un réactivé comme nouveau."
+   ],
+   "en": [
+    "Calling a yearly buyer \"lost\" after 30 days.",
+    "Counting a reactivated customer as new."
+   ]
+  },
+  "tip": {
+   "fr": "Faites valider la règle d'inactivité par le commerce avant d'écrire une ligne de DAX.",
+   "en": "Have sales approve the inactivity rule before writing a single line of DAX."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-015",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Détecter les ruptures de stock en DAX",
+   "en": "Detect stock-outs in DAX"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Calculer le stock à date et compter les jours de rupture par article.",
+   "en": "Compute stock on hand at any date and count stock-out days per item."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "OPENING_STOCK",
+   "DATE_TABLE"
+  ],
+  "steps": {
+   "fr": [
+    "Écris le stock à date comme {{OPENING_STOCK}} plus le cumul des mouvements.",
+    "Compte les jours où le stock est inférieur ou égal à zéro.",
+    "Distingue rupture réelle et stock négatif, qui est une erreur de saisie.",
+    "Calcule les jours de couverture."
+   ],
+   "en": [
+    "Write stock on hand as {{OPENING_STOCK}} plus cumulative movements.",
+    "Count days when stock is zero or below.",
+    "Separate a real stock-out from negative stock, which is a posting error.",
+    "Compute days of cover."
+   ]
+  },
+  "output": {
+   "fr": "Quatre mesures, note de performance, exemple de page d'alerte.",
+   "en": "Four measures, performance note, sample alert page."
+  },
+  "example": {
+   "fr": "Stock 60, consommation moyenne 15 par jour : couverture 4 jours, alerte si le délai fournisseur est de 10.",
+   "en": "Stock 60, average use 15 per day: 4 days of cover, alert if supplier lead time is 10."
+  },
+  "validation": {
+   "fr": "Rejouez à la main les mouvements d'un article dans Excel.",
+   "en": "Replay one item's movements by hand in Excel."
+  },
+  "mistakes": {
+   "fr": [
+    "Sommer un stock dans le temps.",
+    "Ignorer les mouvements dans une autre unité."
+   ],
+   "en": [
+    "Summing stock over time.",
+    "Ignoring movements in another unit."
+   ]
+  },
+  "tip": {
+   "fr": "Un stock négatif n'est jamais une rupture. C'est un mouvement oublié : traitez-le avec le magasin, pas avec l'approvisionnement.",
+   "en": "Negative stock is never a stock-out. It is a missed movement: take it to the warehouse, not to purchasing."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-016",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Rendre les titres et mesures dynamiques",
+   "en": "Make titles and measures dynamic"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Créer des titres qui annoncent la conclusion et suivent les filtres.",
+   "en": "Create titles that state the conclusion and follow the filters."
+  },
+  "variables": [
+   "BASE_MEASURE",
+   "REPORT_LANGUAGE"
+  ],
+  "steps": {
+   "fr": [
+    "Écris une mesure de titre qui cite la période, le sens et l'ampleur de la variation de {{BASE_MEASURE}}.",
+    "Prévois le cas sans sélection et le cas sans données.",
+    "Formate les nombres pour {{REPORT_LANGUAGE}}."
+   ],
+   "en": [
+    "Write a title measure naming the period, direction and size of the change in {{BASE_MEASURE}}.",
+    "Handle no selection and no data.",
+    "Format numbers for {{REPORT_LANGUAGE}}."
+   ]
+  },
+  "output": {
+   "fr": "Mesure de titre, trois rendus d'exemple, réglage du visuel.",
+   "en": "Title measure, three sample renderings, visual setting."
+  },
+  "example": {
+   "fr": "`Title = \"Ventes \" & IF([Var %] >= 0, \"en hausse de \", \"en baisse de \") & FORMAT(ABS([Var %]), \"0.0 %\")`",
+   "en": "`Title = \"Sales \" & IF([Var %] >= 0, \"up \", \"down \") & FORMAT(ABS([Var %]), \"0.0%\")`"
+  },
+  "validation": {
+   "fr": "Filtrez sur un mois sans données : le titre doit rester une phrase correcte.",
+   "en": "Filter on a month without data: the title must still be a correct sentence."
+  },
+  "mistakes": {
+   "fr": [
+    "Afficher « en hausse de -3 % ».",
+    "Utiliser FORMAT dans une mesure destinée à un graphique : elle devient du texte."
+   ],
+   "en": [
+    "Showing \"up -3%\".",
+    "Using FORMAT in a measure meant for a chart: it becomes text."
+   ]
+  },
+  "tip": {
+   "fr": "Un bon titre se lit sans le graphique. Testez-le au téléphone.",
+   "en": "A good title reads without the chart. Test it over the phone."
+  }
+ },
+ {
+  "id": "GR-DAX-017",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Concevoir des groupes de calcul",
+   "en": "Design calculation groups"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Remplacer des dizaines de mesures dérivées par un groupe de calcul maîtrisé.",
+   "en": "Replace dozens of derived measures with a controlled calculation group."
+  },
+  "variables": [
+   "MEASURE_LIST",
+   "TIME_CALCULATIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Regroupe {{MEASURE_LIST}} et repère les mesures qui ne diffèrent que par le calcul temporel.",
+    "Écris les éléments de calcul pour {{TIME_CALCULATIONS}} avec SELECTEDMEASURE.",
+    "Prévois la chaîne de format dynamique et la priorité.",
+    "Liste les mesures à exclure et le plan de suppression."
+   ],
+   "en": [
+    "Group {{MEASURE_LIST}} and find measures differing only by their time calculation.",
+    "Write the calculation items for {{TIME_CALCULATIONS}} with SELECTEDMEASURE.",
+    "Plan the dynamic format string and precedence.",
+    "List measures to exclude and the removal plan."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Rappelle que la création d'un groupe de calcul désactive les mesures implicites du modèle."
+   ],
+   "en": [
+    "Point out that creating a calculation group turns off implicit measures in the model."
+   ]
+  },
+  "output": {
+   "fr": "Tableau avant et après, éléments de calcul, ordre de migration.",
+   "en": "Before and after table, calculation items, migration order."
+  },
+  "example": {
+   "fr": "12 mesures × 5 calculs = 60 mesures. Avec un groupe : 12 mesures + 5 éléments. Élément YTD : `CALCULATE(SELECTEDMEASURE(), DATESYTD('Date'[Date]))`.",
+   "en": "12 measures × 5 calculations = 60 measures. With a group: 12 measures + 5 items. YTD item: `CALCULATE(SELECTEDMEASURE(), DATESYTD('Date'[Date]))`."
+  },
+  "validation": {
+   "fr": "Comparez cinq anciennes mesures à leur équivalent avant toute suppression.",
+   "en": "Compare five old measures with their equivalent before deleting anything."
+  },
+  "mistakes": {
+   "fr": [
+    "Appliquer un YTD à un taux de change ou à un stock.",
+    "Supprimer les anciennes mesures sans vérifier les rapports qui les utilisent."
+   ],
+   "en": [
+    "Applying YTD to an exchange rate or a stock.",
+    "Deleting old measures without checking which reports use them."
+   ]
+  },
+  "tip": {
+   "fr": "Gardez les anciennes mesures masquées pendant un mois. Quelqu'un les utilise toujours.",
+   "en": "Keep the old measures hidden for a month. Someone is always still using them."
+  }
+ },
+ {
+  "id": "GR-DAX-018",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Exploiter les paramètres de champs",
+   "en": "Use field parameters"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Laisser l'utilisateur choisir l'axe ou l'indicateur sans multiplier les pages.",
+   "en": "Let users choose the axis or the metric without multiplying pages."
+  },
+  "variables": [
+   "MEASURE_LIST",
+   "DIMENSION_LIST",
+   "VISUAL_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis dans {{MEASURE_LIST}} et {{DIMENSION_LIST}} les options qui répondent à une vraie question.",
+    "Écris la table du paramètre avec libellés et ordre.",
+    "Crée la mesure de titre qui suit le choix.",
+    "Vérifie les formats quand on mélange montants et pourcentages."
+   ],
+   "en": [
+    "Pick options from {{MEASURE_LIST}} and {{DIMENSION_LIST}} that answer a real question.",
+    "Write the parameter table with labels and order.",
+    "Create the title measure that follows the choice.",
+    "Check formats when mixing amounts and percentages."
+   ]
+  },
+  "output": {
+   "fr": "Code du paramètre, titre, options écartées et pourquoi.",
+   "en": "Parameter code, title, options dropped and why."
+  },
+  "example": {
+   "fr": "`Axis = { (\"Region\", NAMEOF('Customers'[region]), 0), (\"Category\", NAMEOF('Products'[category]), 1) }`",
+   "en": "`Axis = { (\"Region\", NAMEOF('Customers'[region]), 0), (\"Category\", NAMEOF('Products'[category]), 1) }`"
+  },
+  "validation": {
+   "fr": "Essayez chaque option : titre, format et tri doivent rester justes.",
+   "en": "Try each option: title, format and sort must stay right."
+  },
+  "mistakes": {
+   "fr": [
+    "Offrir quinze choix.",
+    "Laisser un graphique empilé avec un taux."
+   ],
+   "en": [
+    "Offering fifteen choices.",
+    "Leaving a stacked chart with a rate."
+   ]
+  },
+  "tip": {
+   "fr": "Quatre options au maximum. Au-delà, l'utilisateur cherche au lieu de comprendre.",
+   "en": "Four options at most. Beyond that, users search instead of understanding."
+  }
+ },
+ {
+  "id": "GR-DAX-019",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Cartographier les dépendances entre mesures",
+   "en": "Map dependencies between measures"
+  },
+  "level": 3,
+  "minutes": 12,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Savoir quelles mesures cassent si l'on en modifie une.",
+   "en": "Know which measures break when one is changed."
+  },
+  "variables": [
+   "MEASURE_LIST",
+   "TARGET_MEASURE"
+  ],
+  "steps": {
+   "fr": [
+    "Extrais de {{MEASURE_LIST}} les références entre mesures et colonnes.",
+    "Dessine l'arbre amont et aval de {{TARGET_MEASURE}}.",
+    "Repère les mesures orphelines, doublons et chaînes trop longues.",
+    "Propose l'ordre de test après modification."
+   ],
+   "en": [
+    "Extract references between measures and columns from {{MEASURE_LIST}}.",
+    "Draw the upstream and downstream tree of {{TARGET_MEASURE}}.",
+    "Spot orphan measures, duplicates and overlong chains.",
+    "Suggest the test order after a change."
+   ]
+  },
+  "output": {
+   "fr": "Diagramme Mermaid, tableau mesure, dépend de, utilisée par, liste d'alertes.",
+   "en": "Mermaid diagram, table of measure, depends on, used by, alert list."
+  },
+  "example": {
+   "fr": "`Margin %` dépend de `Margin` et `Sales`. Modifier `Sales` touche 3 mesures en aval.",
+   "en": "`Margin %` depends on `Margin` and `Sales`. Changing `Sales` affects 3 downstream measures."
+  },
+  "validation": {
+   "fr": "Comparez à la vue DMV `INFO.CALCDEPENDENCY()` exécutée dans la vue Requête DAX.",
+   "en": "Compare with `INFO.CALCDEPENDENCY()` run in DAX query view."
+  },
+  "mistakes": {
+   "fr": [
+    "Oublier les dépendances des visuels et des rôles RLS.",
+    "Conclure « inutilisée » sans regarder les rapports connectés."
+   ],
+   "en": [
+    "Forgetting dependencies from visuals and RLS roles.",
+    "Concluding \"unused\" without checking connected reports."
+   ]
+  },
+  "tip": {
+   "fr": "Fournissez l'export complet des mesures. Avec une liste partielle, l'arbre est faux et rassurant.",
+   "en": "Provide the full export of measures. With a partial list the tree is wrong and reassuring."
+  }
+ },
+ {
+  "id": "GR-DAX-020",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Choisir entre mesure, colonne calculée et Power Query",
+   "en": "Choose between measure, calculated column and Power Query"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Placer chaque calcul au bon endroit avant d'écrire du code.",
+   "en": "Put each calculation in the right place before writing code."
+  },
+  "variables": [
+   "CALCULATION_LIST",
+   "MODEL_SCHEMA",
+   "DATA_VOLUME"
+  ],
+  "steps": {
+   "fr": [
+    "Pour chaque ligne de {{CALCULATION_LIST}}, dis s'il dépend des filtres du rapport.",
+    "Recommande source, Power Query, colonne calculée ou mesure.",
+    "Estime l'effet sur la taille compte tenu de {{DATA_VOLUME}}.",
+    "Écris le code de l'option retenue."
+   ],
+   "en": [
+    "For each row of {{CALCULATION_LIST}}, say whether it depends on report filters.",
+    "Recommend source, Power Query, calculated column or measure.",
+    "Assess the size impact given {{DATA_VOLUME}}.",
+    "Write the code for the chosen option."
+   ]
+  },
+  "output": {
+   "fr": "Tableau calcul, emplacement, raison, code.",
+   "en": "Table of calculation, place, reason, code."
+  },
+  "example": {
+   "fr": "Tranche d'âge : Power Query. Part du total : mesure, car elle change avec les segments.",
+   "en": "Age band: Power Query. Share of total: measure, because it changes with slicers."
+  },
+  "validation": {
+   "fr": "Le même calcul placé ailleurs donnerait-il un résultat différent après un filtre ? Si oui, c'est une mesure.",
+   "en": "Would the same calculation give a different result after a filter if placed elsewhere? If so, it is a measure."
+  },
+  "mistakes": {
+   "fr": [
+    "Créer un taux en colonne puis en faire la moyenne.",
+    "Mettre des colonnes calculées sur une table de faits de 50 millions de lignes."
+   ],
+   "en": [
+    "Creating a rate as a column and then averaging it.",
+    "Adding calculated columns to a 50-million-row fact table."
+   ]
+  },
+  "tip": {
+   "fr": "Règle courte : ce qui décrit une ligne va dans Power Query, ce qui répond à une question est une mesure.",
+   "en": "Short rule: what describes a row goes in Power Query, what answers a question is a measure."
+  }
+ },
+ {
+  "id": "GR-DAX-021",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Corriger un total de matrice qui paraît faux",
+   "en": "Fix a matrix total that looks wrong"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Décider si le total est faux ou seulement surprenant, puis agir.",
+   "en": "Decide whether the total is wrong or merely surprising, then act."
+  },
+  "variables": [
+   "DAX_MEASURE",
+   "MATRIX_VALUES",
+   "MODEL_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Explique comment le moteur calcule le total de {{DAX_MEASURE}} et pourquoi il diffère de la somme des lignes.",
+    "Dis quel total répond à la question métier.",
+    "Si la somme des lignes est voulue, écris la version avec SUMX sur VALUES.",
+    "Vérifie avec {{MATRIX_VALUES}}."
+   ],
+   "en": [
+    "Explain how the engine computes the total of {{DAX_MEASURE}} and why it differs from the sum of rows.",
+    "Say which total answers the business question.",
+    "If the sum of rows is wanted, write the SUMX over VALUES version.",
+    "Check with {{MATRIX_VALUES}}."
+   ]
+  },
+  "output": {
+   "fr": "Verdict, explication, mesure corrigée si nécessaire.",
+   "en": "Verdict, explanation, corrected measure if needed."
+  },
+  "example": {
+   "fr": "Clients distincts : Nord 30, Sud 25, total 48. Correct, car 7 clients achètent dans les deux régions.",
+   "en": "Distinct customers: North 30, South 25, total 48. Correct, because 7 customers buy in both regions."
+  },
+  "validation": {
+   "fr": "Reconstituez le total avec une liste nominative d'identifiants.",
+   "en": "Rebuild the total from an itemised list of ids."
+  },
+  "mistakes": {
+   "fr": [
+    "Forcer une somme sur des clients distincts.",
+    "Additionner des pourcentages."
+   ],
+   "en": [
+    "Forcing a sum on distinct customers.",
+    "Adding percentages."
+   ]
+  },
+  "tip": {
+   "fr": "Avant de « réparer » un total, demandez ce qu'il doit dire. Une fois sur deux, il avait raison.",
+   "en": "Before \"fixing\" a total, ask what it should say. Quite often it was right."
+  }
+ },
+ {
+  "id": "GR-DAX-022",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Traiter les stocks et soldes semi-additifs",
+   "en": "Handle semi-additive balances"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Afficher un solde de fin de période au lieu d'additionner des soldes quotidiens.",
+   "en": "Show a closing balance instead of adding daily balances."
+  },
+  "variables": [
+   "BALANCE_COLUMN",
+   "DATE_TABLE",
+   "MISSING_DAYS_RULE"
+  ],
+  "steps": {
+   "fr": [
+    "Explique pourquoi {{BALANCE_COLUMN}} s'additionne entre comptes mais pas dans le temps.",
+    "Écris les mesures ouverture, clôture et moyenne de période.",
+    "Applique {{MISSING_DAYS_RULE}} quand le dernier jour n'a pas de donnée.",
+    "Donne le comportement au total annuel."
+   ],
+   "en": [
+    "Explain why {{BALANCE_COLUMN}} adds up across accounts but not over time.",
+    "Write opening, closing and period average measures.",
+    "Apply {{MISSING_DAYS_RULE}} when the last day has no data.",
+    "Give the behaviour at the annual total."
+   ]
+  },
+  "output": {
+   "fr": "Trois mesures, tableau de comportement jour, mois, année.",
+   "en": "Three measures, behaviour table for day, month, year."
+  },
+  "example": {
+   "fr": "`Closing = CALCULATE(SUM(Balances[amount]), LASTNONBLANK('Date'[Date], CALCULATE(COUNTROWS(Balances))))` ; le total 2025 vaut décembre, pas la somme des 12 mois.",
+   "en": "`Closing = CALCULATE(SUM(Balances[amount]), LASTNONBLANK('Date'[Date], CALCULATE(COUNTROWS(Balances))))`; the 2025 total equals December, not the sum of 12 months."
+  },
+  "validation": {
+   "fr": "Le total de l'année doit être égal au solde du dernier mois disponible.",
+   "en": "The year total must equal the balance of the last available month."
+  },
+  "mistakes": {
+   "fr": [
+    "Faire une moyenne simple alors que des jours manquent.",
+    "Chercher un seul dernier jour commun à tous les comptes."
+   ],
+   "en": [
+    "Taking a simple average when days are missing.",
+    "Looking for one last day common to all accounts."
+   ]
+  },
+  "tip": {
+   "fr": "Si le graphique annuel affiche un stock de 12 fois la réalité, vous connaissez déjà le coupable.",
+   "en": "If the yearly chart shows 12 times the real stock, you already know the culprit."
+  }
+ },
+ {
+  "id": "GR-DAX-023",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Reconstituer un calcul d'après une description métier floue",
+   "en": "Rebuild a calculation from a vague business request"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Transformer « je veux voir la performance » en deux ou trois mesures validables.",
+   "en": "Turn \"I want to see performance\" into two or three measures that can be approved."
+  },
+  "variables": [
+   "BUSINESS_REQUEST",
+   "MODEL_SCHEMA",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Propose trois interprétations de {{BUSINESS_REQUEST}}, chacune avec la décision qu'elle éclaire.",
+    "Associe à chacune une mesure DAX possible avec {{MODEL_SCHEMA}}.",
+    "Montre sur un mini-exemple comment les trois peuvent se contredire.",
+    "Pose la question unique qui permet de trancher."
+   ],
+   "en": [
+    "Offer three readings of {{BUSINESS_REQUEST}}, each with the decision it supports.",
+    "Attach one possible DAX measure from {{MODEL_SCHEMA}} to each.",
+    "Show on a tiny example how the three can contradict each other.",
+    "Ask the one question that settles it."
+   ]
+  },
+  "output": {
+   "fr": "Tableau interprétation, décision, mesure, exemple ; question finale.",
+   "en": "Table of reading, decision, measure, example; final question."
+  },
+  "example": {
+   "fr": "« Performance vendeur » : chiffre d'affaires, marge ou atteinte d'objectif. Le premier en ventes peut être dernier en marge.",
+   "en": "\"Sales rep performance\": revenue, margin or target achievement. The top seller can be last on margin."
+  },
+  "validation": {
+   "fr": "Le demandeur choisit lui-même et le confirme par écrit.",
+   "en": "The requester chooses and confirms in writing."
+  },
+  "mistakes": {
+   "fr": [
+    "Choisir l'interprétation la plus facile à coder.",
+    "Livrer les trois en espérant plaire."
+   ],
+   "en": [
+    "Choosing the reading that is easiest to code.",
+    "Delivering all three and hoping to please."
+   ]
+  },
+  "tip": {
+   "fr": "Apportez l'exemple où les définitions se contredisent. La réunion durera dix minutes au lieu d'une heure.",
+   "en": "Bring the example where the definitions disagree. The meeting will take ten minutes instead of an hour."
+  }
+ },
+ {
+  "id": "GR-DAX-024",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Utiliser une relation inactive au bon moment",
+   "en": "Use an inactive relationship at the right time"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Analyser les mêmes faits par date de commande, de livraison ou de paiement.",
+   "en": "Analyse the same facts by order date, delivery date or payment date."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "DATE_ROLES",
+   "BASE_MEASURE"
+  ],
+  "steps": {
+   "fr": [
+    "Décris les rôles de dates de {{DATE_ROLES}} et la relation active conseillée.",
+    "Écris une mesure par rôle avec USERELATIONSHIP.",
+    "Compare avec la solution à plusieurs tables de dates.",
+    "Signale le conflit possible avec la sécurité au niveau des lignes."
+   ],
+   "en": [
+    "Describe the date roles in {{DATE_ROLES}} and the recommended active relationship.",
+    "Write one measure per role with USERELATIONSHIP.",
+    "Compare with the multiple date tables option.",
+    "Flag the possible conflict with row-level security."
+   ]
+  },
+  "output": {
+   "fr": "Mesures par rôle, tableau de choix, avertissements.",
+   "en": "One measure per role, choice table, warnings."
+  },
+  "example": {
+   "fr": "`Delivered = CALCULATE([Sales], USERELATIONSHIP(Sales[delivery_date], 'Date'[Date]))` montre en janvier des ventes commandées en décembre.",
+   "en": "`Delivered = CALCULATE([Sales], USERELATIONSHIP(Sales[delivery_date], 'Date'[Date]))` shows in January sales ordered in December."
+  },
+  "validation": {
+   "fr": "Sur toute la période, les deux mesures ont le même total, sauf dates manquantes.",
+   "en": "Over the whole period both measures share the same total, apart from missing dates."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire USERELATIONSHIP sans que la relation existe dans le modèle.",
+    "Mélanger les deux dates dans un même visuel sans légende."
+   ],
+   "en": [
+    "Writing USERELATIONSHIP when the relationship does not exist in the model.",
+    "Mixing both dates in one visual without a legend."
+   ]
+  },
+  "tip": {
+   "fr": "Une seule mesure par rôle : mesures inactives. Des dizaines : dupliquez la table de dates.",
+   "en": "One measure per role: inactive relationship. Dozens of them: duplicate the date table."
+  }
+ },
+ {
+  "id": "GR-DAX-025",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Remplacer un calcul lourd par les fonctions de fenêtre",
+   "en": "Replace a heavy calculation with window functions"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Simplifier cumuls, rangs et comparaisons de ligne à ligne avec WINDOW, OFFSET et INDEX.",
+   "en": "Simplify running totals, ranks and row comparisons with WINDOW, OFFSET and INDEX."
+  },
+  "variables": [
+   "DAX_MEASURE",
+   "VISUAL_DESCRIPTION",
+   "SORT_ORDER"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule ce que fait {{DAX_MEASURE}} dans {{VISUAL_DESCRIPTION}}.",
+    "Écris l'équivalent avec la fonction de fenêtre adaptée, en précisant ORDERBY et PARTITIONBY selon {{SORT_ORDER}}.",
+    "Donne le résultat attendu sur cinq lignes.",
+    "Dis dans quel cas garder l'ancienne version."
+   ],
+   "en": [
+    "Restate what {{DAX_MEASURE}} does in {{VISUAL_DESCRIPTION}}.",
+    "Write the equivalent with the right window function, giving ORDERBY and PARTITIONBY from {{SORT_ORDER}}.",
+    "Show the expected result on five rows.",
+    "Say when to keep the old version."
+   ]
+  },
+  "output": {
+   "fr": "Ancien et nouveau code, tableau de cinq lignes, recommandation.",
+   "en": "Old and new code, five-row table, recommendation."
+  },
+  "example": {
+   "fr": "Mois précédent affiché : `CALCULATE([Sales], OFFSET(-1, ALLSELECTED('Date'[YearMonth]), ORDERBY('Date'[YearMonth])))`.",
+   "en": "Previous displayed month: `CALCULATE([Sales], OFFSET(-1, ALLSELECTED('Date'[YearMonth]), ORDERBY('Date'[YearMonth])))`."
+  },
+  "validation": {
+   "fr": "Comparez les deux versions sur la première et la dernière ligne de chaque partition.",
+   "en": "Compare both versions on the first and last row of each partition."
+  },
+  "mistakes": {
+   "fr": [
+    "Confondre « ligne précédente affichée » et « mois calendaire précédent ».",
+    "Oublier l'ordre de tri."
+   ],
+   "en": [
+    "Mixing up \"previous displayed row\" and \"previous calendar month\".",
+    "Forgetting the sort order."
+   ]
+  },
+  "tip": {
+   "fr": "OFFSET suit le visuel, pas le calendrier. Si un mois manque, il saute par-dessus.",
+   "en": "OFFSET follows the visual, not the calendar. If a month is missing, it jumps over it."
+  }
+ },
+ {
+  "id": "GR-DAX-026",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Écrire des requêtes DAX de contrôle",
+   "en": "Write DAX control queries"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Vérifier un modèle avec des requêtes DAX, sans créer de visuel.",
+   "en": "Check a model with DAX queries, without building visuals."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "CONTROL_POINTS"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis chaque point de {{CONTROL_POINTS}} en requête EVALUATE.",
+    "Ajoute une colonne « statut » qui dit conforme ou à vérifier.",
+    "Regroupe les contrôles dans un seul script lisible.",
+    "Précise le résultat attendu de chacun."
+   ],
+   "en": [
+    "Turn each item of {{CONTROL_POINTS}} into an EVALUATE query.",
+    "Add a \"status\" column saying pass or check.",
+    "Group the checks in one readable script.",
+    "State the expected result of each."
+   ]
+  },
+  "output": {
+   "fr": "Script DAX commenté, tableau des attendus.",
+   "en": "Commented DAX script, table of expected results."
+  },
+  "example": {
+   "fr": "Clés orphelines : `EVALUATE ROW(\"Orphans\", COUNTROWS(EXCEPT(VALUES(Sales[product_id]), VALUES(Products[product_id]))))`, attendu vide.",
+   "en": "Orphan keys: `EVALUATE ROW(\"Orphans\", COUNTROWS(EXCEPT(VALUES(Sales[product_id]), VALUES(Products[product_id]))))`, expected blank."
+  },
+  "validation": {
+   "fr": "Introduisez une anomalie volontaire : le contrôle doit la trouver.",
+   "en": "Plant a deliberate anomaly: the check must find it."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire des contrôles qui réussissent toujours.",
+    "Lancer le script une fois, à la livraison seulement."
+   ],
+   "en": [
+    "Writing checks that always pass.",
+    "Running the script only once, at delivery."
+   ]
+  },
+  "tip": {
+   "fr": "Un contrôle qui n'a jamais échoué n'a pas encore prouvé qu'il marche.",
+   "en": "A check that has never failed has not yet proved that it works."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-027",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Mettre une bibliothèque de mesures aux normes",
+   "en": "Bring a measure library up to standard"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Uniformiser noms, dossiers, formats et descriptions de toutes les mesures.",
+   "en": "Standardise names, folders, formats and descriptions for all measures."
+  },
+  "variables": [
+   "MEASURE_LIST",
+   "NAMING_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Applique {{NAMING_RULES}} à {{MEASURE_LIST}} et signale les ambiguïtés.",
+    "Propose dossier d'affichage, format et description pour chaque mesure.",
+    "Repère les quasi-doublons par logique et non par nom.",
+    "Donne l'ordre de renommage le moins risqué."
+   ],
+   "en": [
+    "Apply {{NAMING_RULES}} to {{MEASURE_LIST}} and flag ambiguities.",
+    "Propose display folder, format and description for each measure.",
+    "Spot near-duplicates by logic, not by name.",
+    "Give the least risky renaming order."
+   ]
+  },
+  "output": {
+   "fr": "Tableau ancien nom, nouveau nom, dossier, format, description, alerte.",
+   "en": "Table of old name, new name, folder, format, description, alert."
+  },
+  "example": {
+   "fr": "`CA2`, `Total_CA` et `Ventes HT` ont la même formule : garder `Net Sales`, retirer les deux autres après contrôle.",
+   "en": "`CA2`, `Total_CA` and `Ventes HT` share the same formula: keep `Net Sales`, remove the other two after checking."
+  },
+  "validation": {
+   "fr": "Un collègue doit deviner le contenu d'une mesure à son seul nom.",
+   "en": "A colleague should guess what a measure holds from its name alone."
+  },
+  "mistakes": {
+   "fr": [
+    "Renommer sans prévenir les rapports Excel connectés.",
+    "Écrire des descriptions qui répètent le nom."
+   ],
+   "en": [
+    "Renaming without warning connected Excel reports.",
+    "Writing descriptions that repeat the name."
+   ]
+  },
+  "tip": {
+   "fr": "Une description utile dit ce que la mesure exclut.",
+   "en": "A useful description says what the measure leaves out."
+  }
+ },
+ {
+  "id": "GR-DAX-028",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Convertir des devises sans fausser les tendances",
+   "en": "Convert currencies without distorting trends"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Afficher les montants dans la devise choisie, avec un effet de change isolé.",
+   "en": "Show amounts in the chosen currency with the exchange effect isolated."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "EXCHANGE_RATE_TABLE",
+   "CONVERSION_RULE"
+  ],
+  "steps": {
+   "fr": [
+    "Précise quel cours s'applique selon {{CONVERSION_RULE}} : du jour, moyen, de clôture ou budget.",
+    "Écris la conversion en itérant au bon grain.",
+    "Ajoute une version à taux constant pour isoler l'effet de change.",
+    "Traite les cours manquants dans {{EXCHANGE_RATE_TABLE}}."
+   ],
+   "en": [
+    "State which rate applies under {{CONVERSION_RULE}}: daily, average, closing or budget.",
+    "Write the conversion iterating at the right grain.",
+    "Add a constant-rate version to isolate the exchange effect.",
+    "Handle missing rates in {{EXCHANGE_RATE_TABLE}}."
+   ]
+  },
+  "output": {
+   "fr": "Mesures courante, à taux constant et effet de change ; règle des cours manquants.",
+   "en": "Current, constant-rate and exchange-effect measures; missing-rate rule."
+  },
+  "example": {
+   "fr": "1 000 EUR à 3,40 puis 3,60 TND : ventes stables en EUR, +200 TND d'effet de change.",
+   "en": "EUR 1,000 at 3.40 then 3.60 TND: flat sales in EUR, +200 TND exchange effect."
+  },
+  "validation": {
+   "fr": "À taux constant, l'effet de change doit valoir zéro.",
+   "en": "At a constant rate the exchange effect must be zero."
+  },
+  "mistakes": {
+   "fr": [
+    "Convertir le total avec un seul cours moyen.",
+    "Remplacer un cours manquant par 1."
+   ],
+   "en": [
+    "Converting the total with one average rate.",
+    "Replacing a missing rate with 1."
+   ]
+  },
+  "tip": {
+   "fr": "Présentez toujours croissance réelle et effet de change séparément. Sinon la devise reçoit les félicitations.",
+   "en": "Always show real growth and exchange effect separately. Otherwise the currency gets the credit."
+  }
+ },
+ {
+  "id": "GR-DAX-029",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Générer un corrigé DAX pour une formation",
+   "en": "Generate a DAX answer key for training"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Créer des exercices DAX progressifs avec réponses vérifiables sur un petit jeu.",
+   "en": "Create progressive DAX exercises with answers that can be checked on a small dataset."
+  },
+  "variables": [
+   "SAMPLE_ROWS",
+   "SKILL_LEVEL",
+   "LEARNING_GOAL"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis cinq notions qui mènent à {{LEARNING_GOAL}} pour un niveau {{SKILL_LEVEL}}.",
+    "Écris pour chacune une question métier, un indice et la mesure solution.",
+    "Calcule la réponse sur {{SAMPLE_ROWS}} en montrant le détail.",
+    "Ajoute l'erreur la plus probable et ce qu'elle révèle."
+   ],
+   "en": [
+    "Choose five concepts leading to {{LEARNING_GOAL}} for a {{SKILL_LEVEL}} level.",
+    "For each, write a business question, a hint and the solution measure.",
+    "Compute the answer on {{SAMPLE_ROWS}} showing the workings.",
+    "Add the most likely error and what it reveals."
+   ]
+  },
+  "output": {
+   "fr": "Fiche par exercice : question, indice, solution, valeur attendue, erreur typique.",
+   "en": "One sheet per exercise: question, hint, solution, expected value, typical error."
+  },
+  "example": {
+   "fr": "Question : « Part de chaque région dans le total affiché ». Notion : ALLSELECTED. Erreur typique : ALL, qui ignore les segments.",
+   "en": "Question: \"Each region's share of the displayed total\". Concept: ALLSELECTED. Typical error: ALL, which ignores slicers."
+  },
+  "validation": {
+   "fr": "Faites chaque exercice dans Power BI Desktop avant la séance.",
+   "en": "Do every exercise in Power BI Desktop before the session."
+  },
+  "mistakes": {
+   "fr": [
+    "Enchaîner des exercices de syntaxe sans question métier.",
+    "Donner la solution avant la prédiction."
+   ],
+   "en": [
+    "Chaining syntax drills without a business question.",
+    "Giving the solution before the prediction."
+   ]
+  },
+  "tip": {
+   "fr": "Faites prédire le résultat à main levée avant de valider. L'erreur commune devient le meilleur moment du cours.",
+   "en": "Ask for a show of hands on the result before running it. The shared mistake becomes the best moment of the class."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-DAX-030",
+  "category": "06-DAX",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "DAX intelligent",
+   "en": "Intelligent DAX"
+  },
+  "title": {
+   "fr": "Convertir des mesures en fonctions DAX réutilisables",
+   "en": "Convert measures into reusable DAX functions"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Factoriser une logique répétée dans une fonction DAX définie par l'utilisateur.",
+   "en": "Factor repeated logic into a DAX user-defined function."
+  },
+  "variables": [
+   "MEASURE_LIST",
+   "REPEATED_LOGIC"
+  ],
+  "steps": {
+   "fr": [
+    "Repère dans {{MEASURE_LIST}} les fragments répétés de {{REPEATED_LOGIC}}.",
+    "Propose la signature : nom, paramètres, mode de passage par valeur ou par expression.",
+    "Écris la fonction et deux mesures qui l'appellent.",
+    "Indique les conditions de disponibilité à vérifier dans la documentation Microsoft."
+   ],
+   "en": [
+    "Find repeated fragments of {{REPEATED_LOGIC}} in {{MEASURE_LIST}}.",
+    "Propose the signature: name, parameters, passing by value or by expression.",
+    "Write the function and two measures calling it.",
+    "List the availability conditions to check in Microsoft documentation."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Précise si la fonctionnalité est encore en préversion dans la version de l'utilisateur."
+   ],
+   "en": [
+    "State whether the feature is still in preview in the user's version."
+   ]
+  },
+  "output": {
+   "fr": "Fonction, mesures appelantes, tests d'égalité, conditions préalables.",
+   "en": "Function, calling measures, equality tests, prerequisites."
+  },
+  "example": {
+   "fr": "`DEFINE FUNCTION SafeRatio = (n, d) => IF(d > 0, n / d) EVALUATE ROW(\"Test\", SafeRatio(50, 200))` renvoie 0,25.",
+   "en": "`DEFINE FUNCTION SafeRatio = (n, d) => IF(d > 0, n / d) EVALUATE ROW(\"Test\", SafeRatio(50, 200))` returns 0.25."
+  },
+  "validation": {
+   "fr": "Chaque mesure réécrite doit égaler l'ancienne sur trois niveaux de détail.",
+   "en": "Every rewritten measure must equal the old one at three levels of detail."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser une fonctionnalité récente sans vérifier la version du parc.",
+    "Factoriser une logique utilisée une seule fois."
+   ],
+   "en": [
+    "Using a recent feature without checking installed versions.",
+    "Factoring logic that is used only once."
+   ]
+  },
+  "tip": {
+   "fr": "Attendez la troisième répétition avant de factoriser. À deux, copier reste plus clair.",
+   "en": "Wait for the third repetition before factoring. With two, copying is still clearer."
+  }
+ }
+]

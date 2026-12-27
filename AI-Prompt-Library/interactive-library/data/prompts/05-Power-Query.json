@@ -1,0 +1,1374 @@
+[
+ {
+  "id": "GR-PQ-001",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Nettoyer une table importée étape par étape",
+   "en": "Clean an imported table step by step"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Transformer un export brut en table typée, avec des étapes relisibles.",
+   "en": "Turn a raw export into a typed table with readable steps."
+  },
+  "variables": [
+   "SAMPLE_ROWS",
+   "TARGET_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les défauts visibles dans {{SAMPLE_ROWS}} : espaces, casse, types, lignes de total.",
+    "Propose l'ordre des étapes, filtres en premier.",
+    "Écris le code M complet avec des noms d'étapes parlants pour atteindre {{TARGET_SCHEMA}}.",
+    "Ajoute une étape de contrôle du nombre de lignes."
+   ],
+   "en": [
+    "List the defects visible in {{SAMPLE_ROWS}}: spaces, case, types, total rows.",
+    "Suggest the order of steps, filters first.",
+    "Write the full M code with meaningful step names to reach {{TARGET_SCHEMA}}.",
+    "Add a row-count check step."
+   ]
+  },
+  "output": {
+   "fr": "Tableau défaut, étape, raison ; puis code M à coller dans l'éditeur avancé.",
+   "en": "Table of defect, step, reason; then M code to paste in the advanced editor."
+  },
+  "example": {
+   "fr": "`Table.TransformColumns(Source, {{\"city\", each Text.Proper(Text.Trim(_)), type text}})` ramène « TUNIS » et « tunis » à « Tunis ».",
+   "en": "`Table.TransformColumns(Source, {{\"city\", each Text.Proper(Text.Trim(_)), type text}})` turns \"TUNIS\" and \"tunis\" into \"Tunis\"."
+  },
+  "validation": {
+   "fr": "Comparez le nombre de lignes et la somme d'une colonne avant et après.",
+   "en": "Compare row count and one column total before and after."
+  },
+  "mistakes": {
+   "fr": [
+    "Typer les colonnes avant de retirer les lignes de total.",
+    "Garder « Type modifié » automatique sur des colonnes appelées à changer."
+   ],
+   "en": [
+    "Typing columns before removing total rows.",
+    "Keeping the automatic \"Changed Type\" on columns that will change."
+   ]
+  },
+  "tip": {
+   "fr": "Renommez chaque étape avec un verbe. Vous vous remercierez dans six mois.",
+   "en": "Rename every step with a verb. You will thank yourself in six months."
+  },
+  "datasets": [
+   "Data_Quality.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PQ-002",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Consolider un dossier de fichiers Excel hétérogènes",
+   "en": "Consolidate a folder of inconsistent Excel files"
+  },
+  "level": 2,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Combiner des fichiers mensuels dont les colonnes ou les feuilles varient.",
+   "en": "Combine monthly files whose columns or sheets vary."
+  },
+  "variables": [
+   "FOLDER_SOURCE",
+   "FILE_VARIATIONS",
+   "TARGET_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Filtre les fichiers utiles de {{FOLDER_SOURCE}} et écarte temporaires et masqués.",
+    "Écris une fonction qui met un fichier au format {{TARGET_SCHEMA}} malgré {{FILE_VARIATIONS}}.",
+    "Applique-la et conserve le nom du fichier dans une colonne.",
+    "Produis une seconde requête listant les fichiers rejetés et la raison."
+   ],
+   "en": [
+    "Filter the useful files in {{FOLDER_SOURCE}} and exclude temporary and hidden ones.",
+    "Write a function that brings one file to {{TARGET_SCHEMA}} despite {{FILE_VARIATIONS}}.",
+    "Apply it and keep the file name in a column.",
+    "Produce a second query listing rejected files with the reason."
+   ]
+  },
+  "output": {
+   "fr": "Fonction M, requête principale, requête de rejets, mode d'emploi.",
+   "en": "M function, main query, rejects query, instructions."
+  },
+  "example": {
+   "fr": "12 fichiers : 11 chargés, « mars_v2.xlsx » rejeté car la feuille « Data » est absente.",
+   "en": "12 files: 11 loaded, \"march_v2.xlsx\" rejected because sheet \"Data\" is missing."
+  },
+  "validation": {
+   "fr": "Le nombre de fichiers chargés plus rejetés doit égaler le nombre de fichiers du dossier.",
+   "en": "Loaded files plus rejected files must equal the files in the folder."
+  },
+  "mistakes": {
+   "fr": [
+    "Supposer que le premier fichier représente les autres.",
+    "Ignorer les erreurs en silence."
+   ],
+   "en": [
+    "Assuming the first file represents the others.",
+    "Silently ignoring errors."
+   ]
+  },
+  "tip": {
+   "fr": "La requête des rejets vaut plus que la consolidation : elle évite de publier un mois incomplet.",
+   "en": "The rejects query is worth more than the consolidation: it stops you publishing an incomplete month."
+  }
+ },
+ {
+  "id": "GR-PQ-003",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Isoler les erreurs de ligne sans bloquer l'actualisation",
+   "en": "Isolate row errors without blocking refresh"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Charger les lignes valides et garder les lignes en erreur visibles et expliquées.",
+   "en": "Load valid rows and keep failing rows visible and explained."
+  },
+  "variables": [
+   "M_QUERY",
+   "ERROR_MESSAGE"
+  ],
+  "steps": {
+   "fr": [
+    "Situe dans {{M_QUERY}} l'étape qui crée l'erreur {{ERROR_MESSAGE}}.",
+    "Distingue erreur de source, d'étape et de cellule.",
+    "Écris une requête saine et une requête d'erreurs avec raison et valeur d'origine.",
+    "Dis quand l'actualisation doit au contraire échouer."
+   ],
+   "en": [
+    "Locate the step in {{M_QUERY}} that creates {{ERROR_MESSAGE}}.",
+    "Separate source, step and cell errors.",
+    "Write a clean query and an errors query with reason and original value.",
+    "Say when refresh should fail instead."
+   ]
+  },
+  "output": {
+   "fr": "Diagnostic, deux requêtes M, règle d'arrêt.",
+   "en": "Diagnosis, two M queries, stop rule."
+  },
+  "example": {
+   "fr": "`Table.AddColumn(Typed, \"Check\", each try Number.From([credit_limit], \"fr-FR\"))` donne un enregistrement avec `HasError` et `Error[Message]`.",
+   "en": "`Table.AddColumn(Typed, \"Check\", each try Number.From([credit_limit], \"fr-FR\"))` returns a record with `HasError` and `Error[Message]`."
+  },
+  "validation": {
+   "fr": "Lignes valides plus lignes en erreur égalent les lignes de la source.",
+   "en": "Valid rows plus error rows equal source rows."
+  },
+  "mistakes": {
+   "fr": [
+    "Remplacer toute erreur par 0.",
+    "Supprimer les lignes en erreur sans les compter."
+   ],
+   "en": [
+    "Replacing every error with 0.",
+    "Removing error rows without counting them."
+   ]
+  },
+  "tip": {
+   "fr": "Un zéro inventé est plus dangereux qu'une actualisation qui échoue.",
+   "en": "An invented zero is more dangerous than a failed refresh."
+  },
+  "datasets": [
+   "Data_Quality.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PQ-004",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Déplier un fichier JSON imbriqué en tables",
+   "en": "Flatten nested JSON into tables"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Convertir une réponse JSON en une ou plusieurs tables au bon grain.",
+   "en": "Convert a JSON response into one or several tables at the right grain."
+  },
+  "variables": [
+   "JSON_SAMPLE",
+   "TARGET_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Décris l'arborescence de {{JSON_SAMPLE}} : objets, listes, niveaux.",
+    "Décide s'il faut une table ou plusieurs pour éviter de dupliquer les montants.",
+    "Écris le code M qui déplie sans échouer quand un champ manque.",
+    "Type les colonnes selon {{TARGET_SCHEMA}}."
+   ],
+   "en": [
+    "Describe the tree in {{JSON_SAMPLE}}: objects, lists, levels.",
+    "Decide whether one table or several are needed so that amounts are not duplicated.",
+    "Write M code that expands without failing when a field is missing.",
+    "Type columns to match {{TARGET_SCHEMA}}."
+   ]
+  },
+  "output": {
+   "fr": "Schéma de l'arbre, choix du grain, code M par table.",
+   "en": "Tree outline, grain decision, M code per table."
+  },
+  "example": {
+   "fr": "Une commande de 100 avec 3 lignes, dépliée en une table, afficherait 300. Il faut une table commande et une table ligne.",
+   "en": "An order of 100 with 3 lines, flattened into one table, would show 300. Use one order table and one line table."
+  },
+  "validation": {
+   "fr": "Le total des commandes avant et après dépliage est identique.",
+   "en": "The order total is the same before and after expansion."
+  },
+  "mistakes": {
+   "fr": [
+    "Déplier deux listes sœurs et créer un produit cartésien.",
+    "Coder en dur la liste des champs."
+   ],
+   "en": [
+    "Expanding two sibling lists and creating a Cartesian product.",
+    "Hard-coding the field list."
+   ]
+  },
+  "tip": {
+   "fr": "Cherchez le grain avant le code : une ligne représente quoi ?",
+   "en": "Look for the grain before the code: what does one row stand for?"
+  }
+ },
+ {
+  "id": "GR-PQ-005",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Extraire des tableaux d'un PDF et vérifier la reprise",
+   "en": "Extract PDF tables and verify the import"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Récupérer un tableau sur plusieurs pages et prouver qu'aucune ligne ne manque.",
+   "en": "Retrieve a table spread over several pages and prove that no row is missing."
+  },
+  "variables": [
+   "PDF_DESCRIPTION",
+   "TARGET_SCHEMA",
+   "PRINTED_TOTALS"
+  ],
+  "steps": {
+   "fr": [
+    "Explique comment choisir entre tables et pages détectées pour {{PDF_DESCRIPTION}}.",
+    "Écris le code M qui assemble les pages et retire en-têtes répétés et sous-totaux.",
+    "Mets les colonnes au format {{TARGET_SCHEMA}}.",
+    "Compare la somme obtenue à {{PRINTED_TOTALS}}."
+   ],
+   "en": [
+    "Explain how to choose between detected tables and pages for {{PDF_DESCRIPTION}}.",
+    "Write M code that stacks pages and removes repeated headers and subtotals.",
+    "Shape columns to {{TARGET_SCHEMA}}.",
+    "Compare the resulting sum with {{PRINTED_TOTALS}}."
+   ]
+  },
+  "output": {
+   "fr": "Code M, tableau de contrôle total imprimé, total extrait, écart.",
+   "en": "M code, control table of printed total, extracted total, gap."
+  },
+  "example": {
+   "fr": "`Pdf.Tables(File.Contents(Path), [Implementation = \"1.3\"])` ; total imprimé 18 420, extrait 18 420, écart 0.",
+   "en": "`Pdf.Tables(File.Contents(Path), [Implementation = \"1.3\"])`; printed total 18,420, extracted 18,420, gap 0."
+  },
+  "validation": {
+   "fr": "Pointez la première et la dernière ligne de chaque page.",
+   "en": "Check the first and last row of every page."
+  },
+  "mistakes": {
+   "fr": [
+    "Tenter l'extraction sur un PDF scanné sans texte.",
+    "Se fier au nombre de lignes sans vérifier le total."
+   ],
+   "en": [
+    "Trying to extract from a scanned PDF without text.",
+    "Trusting the row count without checking the total."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez d'abord le fichier source. Le PDF est souvent l'export d'un Excel qui existe encore.",
+   "en": "Ask for the source file first. The PDF is often an export of a spreadsheet that still exists."
+  }
+ },
+ {
+  "id": "GR-PQ-006",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Écrire une fonction M personnalisée et documentée",
+   "en": "Write a documented custom M function"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Créer une fonction réutilisable avec types, valeurs par défaut et message d'erreur clair.",
+   "en": "Create a reusable function with types, defaults and a clear error message."
+  },
+  "variables": [
+   "REPEATED_LOGIC",
+   "SAMPLE_ROWS"
+  ],
+  "steps": {
+   "fr": [
+    "Définis entrée, sortie et cas limites de {{REPEATED_LOGIC}}.",
+    "Écris la fonction avec paramètres typés et paramètre facultatif si utile.",
+    "Ajoute la documentation visible dans l'éditeur (Documentation.Name, Description, Examples).",
+    "Teste sur {{SAMPLE_ROWS}} avec un cas nul."
+   ],
+   "en": [
+    "Define input, output and edge cases of {{REPEATED_LOGIC}}.",
+    "Write the function with typed parameters and an optional one if useful.",
+    "Add documentation visible in the editor (Documentation.Name, Description, Examples).",
+    "Test on {{SAMPLE_ROWS}} including a null case."
+   ]
+  },
+  "output": {
+   "fr": "Code de la fonction, exemple d'appel, tableau de tests.",
+   "en": "Function code, sample call, test table."
+  },
+  "example": {
+   "fr": "`(amount as nullable text) as nullable number => if amount = null then null else Number.From(Text.Remove(amount, {\" \", \"T\", \"N\", \"D\"}), \"fr-FR\")` transforme « 12 500,50 TND » en 12500,5.",
+   "en": "`(amount as nullable text) as nullable number => if amount = null then null else Number.From(Text.Remove(amount, {\" \", \"T\", \"N\", \"D\"}), \"fr-FR\")` turns \"12 500,50 TND\" into 12500.5."
+  },
+  "validation": {
+   "fr": "Appelez la fonction avec null, vide et une valeur extrême.",
+   "en": "Call the function with null, empty and an extreme value."
+  },
+  "mistakes": {
+   "fr": [
+    "Dépendre d'une étape extérieure à la fonction.",
+    "Ignorer la culture des nombres."
+   ],
+   "en": [
+    "Depending on a step outside the function.",
+    "Ignoring number culture."
+   ]
+  },
+  "tip": {
+   "fr": "Précisez toujours la culture. La même requête donne 1,5 ou 15 selon le poste.",
+   "en": "Always state the culture. The same query gives 1.5 or 15 depending on the computer."
+  },
+  "datasets": [
+   "Data_Quality.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PQ-007",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Décider du sort des valeurs nulles",
+   "en": "Decide what to do with null values"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Choisir pour chaque colonne entre garder, remplacer, compléter ou rejeter les valeurs nulles.",
+   "en": "Choose for each column whether to keep, replace, fill or reject null values."
+  },
+  "variables": [
+   "COLUMN_PROFILE",
+   "BUSINESS_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Pour chaque colonne de {{COLUMN_PROFILE}}, distingue « inconnu », « non applicable » et « zéro ».",
+    "Propose un traitement en accord avec {{BUSINESS_RULES}}.",
+    "Écris le code M correspondant.",
+    "Montre l'effet du choix sur une moyenne."
+   ],
+   "en": [
+    "For each column in {{COLUMN_PROFILE}}, separate \"unknown\", \"not applicable\" and \"zero\".",
+    "Suggest a treatment consistent with {{BUSINESS_RULES}}.",
+    "Write the matching M code.",
+    "Show the effect of the choice on an average."
+   ]
+  },
+  "output": {
+   "fr": "Tableau colonne, sens du nul, traitement, code, effet.",
+   "en": "Table of column, meaning of null, treatment, code, effect."
+  },
+  "example": {
+   "fr": "Notes 4, 5 et nul : moyenne 4,5. En remplaçant le nul par 0 : 3. La satisfaction s'effondre sans raison.",
+   "en": "Scores 4, 5 and null: average 4.5. Replacing null with 0: 3. Satisfaction collapses for no reason."
+  },
+  "validation": {
+   "fr": "Recalculez une moyenne connue avant et après traitement.",
+   "en": "Recompute a known average before and after treatment."
+  },
+  "mistakes": {
+   "fr": [
+    "Remplacer tous les nuls par 0 d'un seul geste.",
+    "Confondre texte vide et null."
+   ],
+   "en": [
+    "Replacing every null with 0 in one move.",
+    "Mixing up empty text and null."
+   ]
+  },
+  "tip": {
+   "fr": "« Inconnu » est une information. Affichez-la au lieu de la maquiller.",
+   "en": "\"Unknown\" is information. Show it instead of covering it up."
+  }
+ },
+ {
+  "id": "GR-PQ-008",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Détecter des anomalies dès le chargement",
+   "en": "Detect anomalies while loading"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Signaler les lignes suspectes avant qu'elles n'atteignent le modèle.",
+   "en": "Flag suspicious rows before they reach the model."
+  },
+  "variables": [
+   "SAMPLE_ROWS",
+   "BUSINESS_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis {{BUSINESS_RULES}} en tests simples : plage, format, cohérence entre colonnes, doublon.",
+    "Écris une colonne de motif qui cumule les anomalies d'une ligne.",
+    "Crée une synthèse par motif.",
+    "Classe chaque anomalie : bloquante, à corriger, à surveiller."
+   ],
+   "en": [
+    "Turn {{BUSINESS_RULES}} into simple tests: range, format, cross-column consistency, duplicate.",
+    "Write a reason column that collects every anomaly of a row.",
+    "Create a summary by reason.",
+    "Rank each anomaly: blocking, to fix, to watch."
+   ]
+  },
+  "output": {
+   "fr": "Code M, tableau de synthèse, liste d'actions.",
+   "en": "M code, summary table, action list."
+  },
+  "example": {
+   "fr": "Customer_Service : trois tickets sont fermés avant leur ouverture. Motif : « closed_at < opened_at », bloquant.",
+   "en": "Customer_Service: three tickets are closed before they were opened. Reason: \"closed_at < opened_at\", blocking."
+  },
+  "validation": {
+   "fr": "Ajoutez une ligne fausse à la main : elle doit ressortir avec le bon motif.",
+   "en": "Add one false row by hand: it must come out with the right reason."
+  },
+  "mistakes": {
+   "fr": [
+    "Rejeter les lignes au lieu de les signaler.",
+    "Écrire des seuils sans demander au métier."
+   ],
+   "en": [
+    "Rejecting rows instead of flagging them.",
+    "Setting thresholds without asking the business."
+   ]
+  },
+  "tip": {
+   "fr": "Donnez à chaque anomalie un propriétaire. Sans nom en face, elle sera encore là le mois prochain.",
+   "en": "Give every anomaly an owner. Without a name next to it, it will still be there next month."
+  },
+  "datasets": [
+   "Customer_Service.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PQ-009",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Rétablir le Query Folding",
+   "en": "Restore query folding"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Faire exécuter les transformations par la source au lieu du poste ou de la passerelle.",
+   "en": "Have the source run the transformations instead of the desktop or gateway."
+  },
+  "variables": [
+   "M_QUERY",
+   "SOURCE_TYPE",
+   "DATA_VOLUME"
+  ],
+  "steps": {
+   "fr": [
+    "Examine {{M_QUERY}} et marque chaque étape : repliable, probablement repliable, bloquante.",
+    "Réordonne : filtres et choix de colonnes d'abord, étapes bloquantes à la fin.",
+    "Réécris la requête.",
+    "Indique comment vérifier selon {{SOURCE_TYPE}}."
+   ],
+   "en": [
+    "Review {{M_QUERY}} and mark each step: foldable, probably foldable, blocking.",
+    "Reorder: filters and column choice first, blocking steps last.",
+    "Rewrite the query.",
+    "Explain how to verify for {{SOURCE_TYPE}}."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Précise que le repli dépend du connecteur et de la version : c'est une hypothèse à vérifier."
+   ],
+   "en": [
+    "State that folding depends on connector and version: it is a hypothesis to verify."
+   ]
+  },
+  "output": {
+   "fr": "Tableau étape, statut, raison ; code réordonné ; méthode de contrôle.",
+   "en": "Table of step, status, reason; reordered code; check method."
+  },
+  "example": {
+   "fr": "Une colonne d'index ajoutée en étape 2 peut empêcher la source d'exécuter le filtre de date placé en étape 5.",
+   "en": "An index column added at step 2 can stop the source from running the date filter placed at step 5."
+  },
+  "validation": {
+   "fr": "Clic droit sur la dernière étape, « Afficher la requête native », ou les indicateurs de repli.",
+   "en": "Right-click the last step, \"View Native Query\", or use the folding indicators."
+  },
+  "mistakes": {
+   "fr": [
+    "Chercher du repli sur un fichier Excel ou CSV.",
+    "Placer un Table.Buffer trop tôt."
+   ],
+   "en": [
+    "Looking for folding on an Excel or CSV file.",
+    "Placing a Table.Buffer too early."
+   ]
+  },
+  "tip": {
+   "fr": "Déplacez le filtre de date en premier. C'est souvent la seule correction nécessaire.",
+   "en": "Move the date filter first. It is often the only fix you need."
+  }
+ },
+ {
+  "id": "GR-PQ-010",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Générer un calendrier dynamique complet",
+   "en": "Generate a full dynamic calendar"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Produire une table de dates sans trou, avec exercice fiscal et libellés bilingues.",
+   "en": "Produce a gap-free date table with fiscal year and bilingual labels."
+  },
+  "variables": [
+   "DATE_RANGE",
+   "FISCAL_YEAR_END",
+   "REPORT_LANGUAGE"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule début et fin depuis {{DATE_RANGE}}, étendus à des années entières.",
+    "Ajoute année, trimestre, mois, semaine ISO et clés de tri.",
+    "Ajoute l'exercice selon {{FISCAL_YEAR_END}}.",
+    "Écris les libellés en {{REPORT_LANGUAGE}}."
+   ],
+   "en": [
+    "Compute start and end from {{DATE_RANGE}}, extended to full years.",
+    "Add year, quarter, month, ISO week and sort keys.",
+    "Add the fiscal year from {{FISCAL_YEAR_END}}.",
+    "Write labels in {{REPORT_LANGUAGE}}."
+   ]
+  },
+  "output": {
+   "fr": "Code M complet, liste des colonnes, réglage « table de dates ».",
+   "en": "Full M code, column list, \"date table\" setting."
+  },
+  "example": {
+   "fr": "`List.Dates(#date(2024,1,1), Duration.Days(#date(2025,12,31) - #date(2024,1,1)) + 1, #duration(1,0,0,0))` donne 731 jours, 2024 étant bissextile.",
+   "en": "`List.Dates(#date(2024,1,1), Duration.Days(#date(2025,12,31) - #date(2024,1,1)) + 1, #duration(1,0,0,0))` gives 731 days, 2024 being a leap year."
+  },
+  "validation": {
+   "fr": "Nombre de lignes égal au nombre de jours, sans doublon.",
+   "en": "Row count equals the number of days, with no duplicate."
+  },
+  "mistakes": {
+   "fr": [
+    "S'arrêter à la dernière vente : les calculs annuels sont tronqués.",
+    "Trier les mois par ordre alphabétique."
+   ],
+   "en": [
+    "Stopping at the last sale: yearly calculations get truncated.",
+    "Sorting months alphabetically."
+   ]
+  },
+  "tip": {
+   "fr": "Vérifiez la semaine 1 de janvier : c'est là que les calendriers maison se trompent.",
+   "en": "Check week 1 in January: that is where home-made calendars go wrong."
+  }
+ },
+ {
+  "id": "GR-PQ-011",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Dépivoter un tableau croisé à double en-tête",
+   "en": "Unpivot a cross-tab with two header rows"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Transformer un tableau destiné à la lecture en table exploitable.",
+   "en": "Turn a table made for reading into a usable one."
+  },
+  "variables": [
+   "SAMPLE_ROWS",
+   "HEADER_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Décris les niveaux d'en-tête de {{HEADER_STRUCTURE}}.",
+    "Fusionne-les en une clé, puis dépivote toutes les autres colonnes.",
+    "Sépare à nouveau la clé et type les colonnes.",
+    "Contrôle le total avec {{SAMPLE_ROWS}}."
+   ],
+   "en": [
+    "Describe the header levels in {{HEADER_STRUCTURE}}.",
+    "Merge them into one key, then unpivot all other columns.",
+    "Split the key again and type the columns.",
+    "Check the total with {{SAMPLE_ROWS}}."
+   ]
+  },
+  "output": {
+   "fr": "Code M et aperçu de cinq lignes du résultat.",
+   "en": "M code and a five-row preview of the result."
+  },
+  "example": {
+   "fr": "En-têtes « Janvier / Budget », « Janvier / Réalisé » : résultat avec colonnes mois, type, montant.",
+   "en": "Headers \"January / Budget\", \"January / Actual\": result with columns month, type, amount."
+  },
+  "validation": {
+   "fr": "Total avant égal total après, cellules vides comprises.",
+   "en": "Total before equals total after, blank cells included."
+  },
+  "mistakes": {
+   "fr": [
+    "Dépivoter les colonnes choisies plutôt que « les autres » : le mois suivant sera ignoré.",
+    "Garder les colonnes de total."
+   ],
+   "en": [
+    "Unpivoting selected columns instead of \"other columns\": next month will be ignored.",
+    "Keeping total columns."
+   ]
+  },
+  "tip": {
+   "fr": "Refusez de construire un modèle sur un tableau croisé. Dix minutes de dépivotage évitent des mois de formules.",
+   "en": "Refuse to build a model on a cross-tab. Ten minutes of unpivoting save months of formulas."
+  }
+ },
+ {
+  "id": "GR-PQ-012",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Rapprocher deux listes par correspondance approximative",
+   "en": "Match two lists with fuzzy matching"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Associer des noms écrits différemment, avec un niveau de confiance visible.",
+   "en": "Match names written differently, with a visible confidence level."
+  },
+  "variables": [
+   "LIST_A",
+   "LIST_B",
+   "THRESHOLD"
+  ],
+  "steps": {
+   "fr": [
+    "Normalise {{LIST_A}} et {{LIST_B}} avant toute comparaison.",
+    "Fais d'abord les correspondances exactes, puis approximatives au seuil {{THRESHOLD}}.",
+    "Affiche le score et les cas à plusieurs candidats.",
+    "Prépare la liste à valider par une personne."
+   ],
+   "en": [
+    "Normalise {{LIST_A}} and {{LIST_B}} before any comparison.",
+    "Run exact matches first, then fuzzy ones at {{THRESHOLD}}.",
+    "Show the score and cases with several candidates.",
+    "Prepare the list for a person to approve."
+   ]
+  },
+  "output": {
+   "fr": "Code M, trois listes : certain, à valider, sans correspondance.",
+   "en": "M code, three lists: certain, to approve, no match."
+  },
+  "example": {
+   "fr": "« Company 041 » et « Cie 041 » : même e-mail, donc doublon probable, à confirmer.",
+   "en": "\"Company 041\" and \"Cie 041\": same e-mail, so a likely duplicate, to be confirmed."
+  },
+  "validation": {
+   "fr": "Relisez les 20 correspondances de score le plus bas.",
+   "en": "Read the 20 matches with the lowest score."
+  },
+  "mistakes": {
+   "fr": [
+    "Baisser le seuil jusqu'à ce que tout corresponde.",
+    "Fusionner automatiquement des tiers."
+   ],
+   "en": [
+    "Lowering the threshold until everything matches.",
+    "Merging third parties automatically."
+   ]
+  },
+  "tip": {
+   "fr": "Comparez aussi un identifiant stable : e-mail, numéro fiscal. Le nom seul ne prouve rien.",
+   "en": "Compare a stable identifier too: e-mail, tax number. The name alone proves nothing."
+  },
+  "datasets": [
+   "Data_Quality.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PQ-013",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Paramétrer les sources pour passer de test à production",
+   "en": "Parameterise sources to move from test to production"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Changer d'environnement sans modifier chaque requête.",
+   "en": "Switch environments without editing every query."
+  },
+  "variables": [
+   "M_QUERY",
+   "ENVIRONMENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Repère dans {{M_QUERY}} chemins, serveurs et bases codés en dur.",
+    "Crée les paramètres et leur valeur pour {{ENVIRONMENTS}}.",
+    "Réécris les sources avec ces paramètres.",
+    "Liste les réglages à refaire dans le service après publication."
+   ],
+   "en": [
+    "Find hard-coded paths, servers and databases in {{M_QUERY}}.",
+    "Create parameters and their values for {{ENVIRONMENTS}}.",
+    "Rewrite the sources with them.",
+    "List the settings to redo in the service after publishing."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'écris jamais de mot de passe ni de clé dans une requête ou un paramètre."
+   ],
+   "en": [
+    "Never write a password or key in a query or parameter."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des paramètres, code M, liste après publication.",
+   "en": "Parameter table, M code, post-publication list."
+  },
+  "example": {
+   "fr": "`Sql.Database(ServerName, DatabaseName)` avec `ServerName` = « srv-test » puis « srv-prod ».",
+   "en": "`Sql.Database(ServerName, DatabaseName)` with `ServerName` = \"srv-test\" then \"srv-prod\"."
+  },
+  "validation": {
+   "fr": "Changez le paramètre : aucune étape ne doit être modifiée.",
+   "en": "Change the parameter: no step should need editing."
+  },
+  "mistakes": {
+   "fr": [
+    "Paramétrer le chemin et oublier la passerelle.",
+    "Laisser la valeur de test à la publication."
+   ],
+   "en": [
+    "Parameterising the path and forgetting the gateway.",
+    "Leaving the test value when publishing."
+   ]
+  },
+  "tip": {
+   "fr": "Affichez l'environnement dans un coin du rapport. Une présentation faite sur la base de test, cela arrive.",
+   "en": "Show the environment in a corner of the report. Presentations built on test data do happen."
+  }
+ },
+ {
+  "id": "GR-PQ-014",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Lire une API paginée proprement",
+   "en": "Read a paginated API properly"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Récupérer toutes les pages d'une API sans doublon ni boucle infinie.",
+   "en": "Retrieve every page of an API without duplicates or an endless loop."
+  },
+  "variables": [
+   "API_DESCRIPTION",
+   "PAGINATION_RULE"
+  ],
+  "steps": {
+   "fr": [
+    "Résume {{API_DESCRIPTION}} : adresse, paramètres, limites, authentification.",
+    "Écris une fonction qui lit une page puis une boucle conforme à {{PAGINATION_RULE}}.",
+    "Ajoute un arrêt de sécurité et une gestion des codes d'erreur.",
+    "Utilise RelativePath et Query pour rester actualisable dans le service."
+   ],
+   "en": [
+    "Summarise {{API_DESCRIPTION}}: address, parameters, limits, authentication.",
+    "Write a function reading one page, then a loop following {{PAGINATION_RULE}}.",
+    "Add a safety stop and error code handling.",
+    "Use RelativePath and Query so that it refreshes in the service."
+   ]
+  },
+  "output": {
+   "fr": "Fonction, requête, contrôle du nombre d'éléments, réglage des informations d'identification.",
+   "en": "Function, query, item count check, credential setting."
+  },
+  "example": {
+   "fr": "`List.Generate(() => [p = 1, r = GetPage(1)], each List.Count([r]) > 0 and [p] <= 200, each [p = [p] + 1, r = GetPage([p] + 1)], each [r])`",
+   "en": "`List.Generate(() => [p = 1, r = GetPage(1)], each List.Count([r]) > 0 and [p] <= 200, each [p = [p] + 1, r = GetPage([p] + 1)], each [r])`"
+  },
+  "validation": {
+   "fr": "Comparez au nombre total annoncé par l'API.",
+   "en": "Compare with the total count announced by the API."
+  },
+  "mistakes": {
+   "fr": [
+    "Mettre la clé d'API dans l'adresse.",
+    "Construire une URL dynamique que le service refuse d'actualiser."
+   ],
+   "en": [
+    "Putting the API key in the address.",
+    "Building a dynamic URL that the service refuses to refresh."
+   ]
+  },
+  "tip": {
+   "fr": "Limitez à trois pages pendant le développement. L'API et votre patience vous remercieront.",
+   "en": "Limit to three pages while developing. The API and your patience will thank you."
+  }
+ },
+ {
+  "id": "GR-PQ-015",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Expliquer une requête M héritée",
+   "en": "Explain an inherited M query"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Comprendre une requête écrite par quelqu'un d'autre avant d'y toucher.",
+   "en": "Understand a query written by someone else before touching it."
+  },
+  "variables": [
+   "M_QUERY"
+  ],
+  "steps": {
+   "fr": [
+    "Résume le but de {{M_QUERY}} en deux phrases.",
+    "Explique chaque étape en français simple, avec l'effet sur lignes et colonnes.",
+    "Signale étapes inutiles, fragiles ou dangereuses.",
+    "Propose des noms d'étapes clairs."
+   ],
+   "en": [
+    "Summarise the purpose of {{M_QUERY}} in two sentences.",
+    "Explain each step in plain language with its effect on rows and columns.",
+    "Flag useless, fragile or dangerous steps.",
+    "Suggest clear step names."
+   ]
+  },
+  "output": {
+   "fr": "Tableau étape, effet, risque, nouveau nom.",
+   "en": "Table of step, effect, risk, new name."
+  },
+  "example": {
+   "fr": "« Lignes filtrées1 » garde uniquement 2024 : en 2025, le rapport sera vide sans message.",
+   "en": "\"Filtered Rows1\" keeps 2024 only: in 2025 the report will be empty without any message."
+  },
+  "validation": {
+   "fr": "Vérifiez l'effet annoncé en cliquant sur trois étapes au hasard.",
+   "en": "Check the stated effect by clicking three random steps."
+  },
+  "mistakes": {
+   "fr": [
+    "Réécrire avant d'avoir compris.",
+    "Supposer qu'une étape bizarre est inutile."
+   ],
+   "en": [
+    "Rewriting before understanding.",
+    "Assuming a strange step is useless."
+   ]
+  },
+  "tip": {
+   "fr": "Une étape étrange cache souvent une exception métier. Demandez avant de supprimer.",
+   "en": "A strange step often hides a business exception. Ask before deleting."
+  }
+ },
+ {
+  "id": "GR-PQ-016",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Mettre en place une actualisation incrémentielle",
+   "en": "Set up incremental refresh"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Ne recharger que les données récentes et garder l'historique stable.",
+   "en": "Reload recent data only and keep history stable."
+  },
+  "variables": [
+   "M_QUERY",
+   "DATA_VOLUME",
+   "LATE_CHANGES_RULE"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que {{M_QUERY}} replie le filtre de date vers la source.",
+    "Ajoute RangeStart et RangeEnd en type date/heure, avec une seule borne incluse.",
+    "Propose périodes d'archivage et de rafraîchissement selon {{LATE_CHANGES_RULE}} et {{DATA_VOLUME}}.",
+    "Décris la première actualisation et le test."
+   ],
+   "en": [
+    "Check that {{M_QUERY}} folds the date filter to the source.",
+    "Add RangeStart and RangeEnd as date/time, with only one bound included.",
+    "Suggest archive and refresh periods from {{LATE_CHANGES_RULE}} and {{DATA_VOLUME}}.",
+    "Describe the first refresh and the test."
+   ]
+  },
+  "output": {
+   "fr": "Code du filtre, réglage de la stratégie, plan de test.",
+   "en": "Filter code, policy settings, test plan."
+  },
+  "example": {
+   "fr": "`Table.SelectRows(Source, each [order_date] >= RangeStart and [order_date] < RangeEnd)` : le `<` évite de compter deux fois minuit.",
+   "en": "`Table.SelectRows(Source, each [order_date] >= RangeStart and [order_date] < RangeEnd)`: the `<` avoids counting midnight twice."
+  },
+  "validation": {
+   "fr": "Comparez les totaux par mois entre source et modèle après deux actualisations.",
+   "en": "Compare monthly totals between source and model after two refreshes."
+  },
+  "mistakes": {
+   "fr": [
+    "Mettre `<=` des deux côtés.",
+    "Oublier les écritures modifiées après clôture."
+   ],
+   "en": [
+    "Using `<=` on both sides.",
+    "Forgetting entries changed after closing."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez jusqu'à quand une ligne peut changer. La fenêtre de rafraîchissement, c'est cette réponse.",
+   "en": "Ask how late a row can change. That answer is your refresh window."
+  }
+ },
+ {
+  "id": "GR-PQ-017",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Fusionner des requêtes sans multiplier les lignes",
+   "en": "Merge queries without multiplying rows"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Choisir la bonne jointure et prouver que le grain est conservé.",
+   "en": "Choose the right join and prove that the grain is preserved."
+  },
+  "variables": [
+   "LIST_A",
+   "LIST_B",
+   "JOIN_KEYS"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie l'unicité des clés {{JOIN_KEYS}} dans {{LIST_B}}.",
+    "Explique le type de jointure adapté et ce que deviennent les lignes sans correspondance.",
+    "Écris la fusion puis le contrôle du nombre de lignes.",
+    "Liste les clés absentes des deux côtés."
+   ],
+   "en": [
+    "Check the uniqueness of {{JOIN_KEYS}} in {{LIST_B}}.",
+    "Explain the right join type and what happens to unmatched rows.",
+    "Write the merge, then the row count check.",
+    "List keys missing on either side."
+   ]
+  },
+  "output": {
+   "fr": "Choix argumenté, code M, tableau des clés manquantes.",
+   "en": "Reasoned choice, M code, missing-keys table."
+  },
+  "example": {
+   "fr": "Table A : 1 000 lignes. Après fusion : 1 014. Cause : 14 clés en double dans la table B.",
+   "en": "Table A: 1,000 rows. After merging: 1,014. Cause: 14 duplicate keys in table B."
+  },
+  "validation": {
+   "fr": "Une jointure externe gauche sur clé unique garde exactement le nombre de lignes de A.",
+   "en": "A left outer join on a unique key keeps exactly A's row count."
+  },
+  "mistakes": {
+   "fr": [
+    "Dédoublonner B au hasard pour « réparer ».",
+    "Ignorer la casse et les espaces dans les clés."
+   ],
+   "en": [
+    "Deduplicating B at random to \"fix\" it.",
+    "Ignoring case and spaces in keys."
+   ]
+  },
+  "tip": {
+   "fr": "Comptez avant, comptez après. C'est le contrôle le moins cher de toute la chaîne.",
+   "en": "Count before, count after. It is the cheapest check in the whole chain."
+  }
+ },
+ {
+  "id": "GR-PQ-018",
+  "category": "05-Power-Query",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Power Query",
+   "en": "Power Query"
+  },
+  "title": {
+   "fr": "Créer une dimension propre à partir d'une colonne sale",
+   "en": "Build a clean dimension from a dirty column"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Remplacer des centaines de variantes par une table de correspondance maintenable.",
+   "en": "Replace hundreds of variants with a maintainable mapping table."
+  },
+  "variables": [
+   "COLUMN_VALUES",
+   "REFERENCE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Regroupe les variantes de {{COLUMN_VALUES}} et compte leur fréquence.",
+    "Associe chacune à {{REFERENCE_LIST}} et note les cas ambigus.",
+    "Produis la table de correspondance variante, valeur officielle.",
+    "Écris le code M qui l'applique et liste les variantes inconnues."
+   ],
+   "en": [
+    "Group the variants in {{COLUMN_VALUES}} and count their frequency.",
+    "Map each one to {{REFERENCE_LIST}} and note ambiguous cases.",
+    "Produce the variant to official value mapping.",
+    "Write M code that applies it and lists unknown variants."
+   ]
+  },
+  "output": {
+   "fr": "Table de correspondance, code M, liste des inconnus.",
+   "en": "Mapping table, M code, list of unknowns."
+  },
+  "example": {
+   "fr": "« Tuniss », « TUNIS », « tunis  » deviennent « Tunis » ; « Souse » devient « Sousse », à confirmer.",
+   "en": "\"Tuniss\", \"TUNIS\", \"tunis \" become \"Tunis\"; \"Souse\" becomes \"Sousse\", to be confirmed."
+  },
+  "validation": {
+   "fr": "Zéro valeur inconnue après application, sinon la liste doit s'afficher.",
+   "en": "Zero unknown values after applying it, otherwise the list must show up."
+  },
+  "mistakes": {
+   "fr": [
+    "Empiler 80 étapes « Remplacer les valeurs ».",
+    "Laisser l'IA trancher les cas ambigus."
+   ],
+   "en": [
+    "Stacking 80 \"Replace Values\" steps.",
+    "Letting the AI settle ambiguous cases."
+   ]
+  },
+  "tip": {
+   "fr": "Mettez la table de correspondance entre les mains du métier, dans un fichier qu'il peut modifier.",
+   "en": "Put the mapping table in the hands of the business, in a file they can edit."
+  },
+  "datasets": [
+   "Data_Quality.xlsx"
+  ]
+ }
+]

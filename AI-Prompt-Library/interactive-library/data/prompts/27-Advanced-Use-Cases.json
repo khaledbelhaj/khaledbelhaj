@@ -1,0 +1,628 @@
+[
+ {
+  "id": "GR-ADV-001",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Construire une base de questions et réponses sur documents",
+   "en": "Build a question-answering base over documents"
+  },
+  "level": 3,
+  "minutes": 12,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Concevoir un assistant qui répond à partir de documents, avec citations.",
+   "en": "Design an assistant answering from documents, with citations."
+  },
+  "variables": [
+   "DOCUMENT_LIST",
+   "USER_QUESTIONS",
+   "ACCESS_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Trie les documents : à jour, doublon, contradictoire, interdit.",
+    "Propose découpage, métadonnées et règle de droits.",
+    "Écris les instructions de réponse avec citation obligatoire.",
+    "Crée vingt questions de test, dont cinq sans réponse."
+   ],
+   "en": [
+    "Sort documents: current, duplicate, contradictory, forbidden.",
+    "Suggest splitting, metadata and rights rule.",
+    "Write answer instructions with mandatory citation.",
+    "Create twenty test questions, five without an answer."
+   ]
+  },
+  "output": {
+   "fr": "Inventaire trié, architecture, instructions, jeu de test.",
+   "en": "Sorted inventory, architecture, instructions, test set."
+  },
+  "example": {
+   "fr": "140 documents, 31 périmés à retirer avant toute indexation.",
+   "en": "140 documents, 31 outdated ones to remove before any indexing."
+  },
+  "validation": {
+   "fr": "Les cinq questions sans réponse obtiennent « non trouvé ».",
+   "en": "The five unanswerable questions get \"not found\"."
+  },
+  "mistakes": {
+   "fr": [
+    "Indexer tout le disque partagé.",
+    "Oublier que l'assistant hérite des droits d'accès mal réglés."
+   ],
+   "en": [
+    "Indexing the whole shared drive.",
+    "Forgetting that the assistant inherits poorly set access rights."
+   ]
+  },
+  "tip": {
+   "fr": "Le ménage dans les documents compte plus que le choix du modèle.",
+   "en": "Cleaning the documents matters more than the choice of model."
+  }
+ },
+ {
+  "id": "GR-ADV-002",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Extraire des données structurées de factures",
+   "en": "Extract structured data from invoices"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Obtenir des champs fiables depuis des documents variés, avec contrôle arithmétique.",
+   "en": "Get reliable fields from varied documents with arithmetic checks."
+  },
+  "variables": [
+   "DOCUMENT_LIST",
+   "OUTPUT_SCHEMA",
+   "TOLERANCE"
+  ],
+  "steps": {
+   "fr": [
+    "Définis chaque champ, son format et quoi faire s'il manque.",
+    "Extrais sans corriger ni compléter.",
+    "Vérifie : total hors taxe + taxe = total, à {{TOLERANCE}} près.",
+    "Envoie en revue humaine tout échec."
+   ],
+   "en": [
+    "Define each field, its format and what to do if missing.",
+    "Extract without fixing or completing.",
+    "Check: net + tax = total, within {{TOLERANCE}}.",
+    "Send every failure to human review."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucune comptabilisation ni paiement automatique à partir de l'extraction."
+   ],
+   "en": [
+    "No automatic posting or payment from the extraction."
+   ]
+  },
+  "output": {
+   "fr": "Table des champs, statut, motif de revue, taux de revue.",
+   "en": "Field table, status, review reason, review rate."
+  },
+  "example": {
+   "fr": "1 000,00 + 190,00 = 1 190,00 correct. 1 000,00 + 190,00 ≠ 1 910,00 : revue.",
+   "en": "1,000.00 + 190.00 = 1,190.00 correct. 1,000.00 + 190.00 ≠ 1,910.00: review."
+  },
+  "validation": {
+   "fr": "Comparez 30 factures saisies à la main.",
+   "en": "Compare with 30 manually entered invoices."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander à l'IA de « corriger » les totaux.",
+    "Mesurer la réussite sur des factures faciles."
+   ],
+   "en": [
+    "Asking AI to \"fix\" totals.",
+    "Measuring success on easy invoices."
+   ]
+  },
+  "tip": {
+   "fr": "Le contrôle arithmétique attrape une bonne part des erreurs de lecture. Il ne coûte rien.",
+   "en": "The arithmetic check catches many reading errors. It costs nothing."
+  }
+ },
+ {
+  "id": "GR-ADV-003",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Classer des tickets de support à grande échelle",
+   "en": "Classify support tickets at scale"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Attribuer catégorie et priorité avec une qualité mesurée.",
+   "en": "Assign category and priority with measured quality."
+  },
+  "variables": [
+   "COMMENT_LIST",
+   "CATEGORY_LIST",
+   "EVALUATION_CRITERIA"
+  ],
+  "steps": {
+   "fr": [
+    "Définis chaque catégorie avec un exemple et un contre-exemple.",
+    "Ajoute « incertain » comme sortie possible.",
+    "Écris le prompt avec sortie d'une ligne par ticket.",
+    "Mesure la justesse par catégorie sur un échantillon vérifié."
+   ],
+   "en": [
+    "Define each category with an example and a counter-example.",
+    "Add \"uncertain\" as a possible output.",
+    "Write the prompt with one output line per ticket.",
+    "Measure accuracy per category on a verified sample."
+   ]
+  },
+  "output": {
+   "fr": "Définitions, prompt, matrice d'erreurs vide, seuil d'usage.",
+   "en": "Definitions, prompt, empty error matrix, usage threshold."
+  },
+  "example": {
+   "fr": "« Facturation » et « Remboursement » confondus : fusionner ou redéfinir.",
+   "en": "\"Billing\" and \"Refund\" confused: merge or redefine."
+  },
+  "validation": {
+   "fr": "200 tickets classés aussi par une personne.",
+   "en": "200 tickets also classified by a person."
+  },
+  "mistakes": {
+   "fr": [
+    "Annoncer une justesse globale qui cache une catégorie ratée.",
+    "Traiter comme sûr un résultat incertain."
+   ],
+   "en": [
+    "Announcing overall accuracy hiding a failed category.",
+    "Treating an uncertain result as certain."
+   ]
+  },
+  "tip": {
+   "fr": "La sortie « incertain » est votre meilleure amie. Mesurez son taux.",
+   "en": "The \"uncertain\" output is your best friend. Measure its rate."
+  },
+  "datasets": [
+   "Customer_Service.xlsx"
+  ]
+ },
+ {
+  "id": "GR-ADV-004",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Concevoir un modèle prédictif simple et explicable",
+   "en": "Design a simple, explainable predictive model"
+  },
+  "level": 3,
+  "minutes": 12,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Prévoir un résultat métier avec un modèle compris par ses utilisateurs.",
+   "en": "Predict a business outcome with a model its users understand."
+  },
+  "variables": [
+   "TARGET_MEASURE",
+   "AVAILABLE_DATA",
+   "ACTION_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que la prévision déclenche une action utile.",
+    "Exclus les données connues après l'événement.",
+    "Compare une règle simple, puis un modèle.",
+    "Évalue sur une période future et explique trois cas."
+   ],
+   "en": [
+    "Check that the prediction triggers a useful action.",
+    "Exclude data known after the event.",
+    "Compare a simple rule, then a model.",
+    "Evaluate on a future period and explain three cases."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucune décision défavorable automatique envers une personne."
+   ],
+   "en": [
+    "No automatic unfavourable decision about a person."
+   ]
+  },
+  "output": {
+   "fr": "Cadrage, variables, comparaison, évaluation, plan de surveillance.",
+   "en": "Framing, features, comparison, evaluation, monitoring plan."
+  },
+  "example": {
+   "fr": "Règle « deux retards en trois mois » presque aussi bonne que le modèle : garder la règle.",
+   "en": "Rule \"two late payments in three months\" almost as good as the model: keep the rule."
+  },
+  "validation": {
+   "fr": "Un résultat trop beau indique souvent une donnée venue du futur.",
+   "en": "A result too good to be true often signals data from the future."
+  },
+  "mistakes": {
+   "fr": [
+    "Mélanger passé et futur au hasard.",
+    "Présenter une justesse de 95 % quand 95 % des cas sont négatifs."
+   ],
+   "en": [
+    "Mixing past and future at random.",
+    "Showing 95% accuracy when 95% of cases are negative."
+   ]
+  },
+  "tip": {
+   "fr": "Donnez sa chance à la règle simple. Elle gagne plus souvent qu'on le croit.",
+   "en": "Give the simple rule a chance. It wins more often than people think."
+  }
+ },
+ {
+  "id": "GR-ADV-005",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Écrire un script Python reproductible d'analyse",
+   "en": "Write a reproducible Python analysis script"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Obtenir un script lisible, vérifié et réexécutable.",
+   "en": "Get a readable, checked and rerunnable script."
+  },
+  "variables": [
+   "BUSINESS_REQUEST",
+   "TABLE_STRUCTURE",
+   "KEY_OUTPUTS"
+  ],
+  "steps": {
+   "fr": [
+    "Structure en étapes : lire, contrôler, transformer, calculer, exporter.",
+    "Ajoute des contrôles qui arrêtent le script.",
+    "Fixe versions et graine aléatoire.",
+    "Explique comment le lancer et vérifier."
+   ],
+   "en": [
+    "Structure in steps: read, check, transform, compute, export.",
+    "Add checks that stop the script.",
+    "Fix versions and random seed.",
+    "Explain how to run and verify it."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucun mot de passe ni chemin personnel dans le code ; n'écrase pas les fichiers d'entrée."
+   ],
+   "en": [
+    "No password or personal path in the code; never overwrite input files."
+   ]
+  },
+  "output": {
+   "fr": "Script commenté, liste des bibliothèques, contrôles, commande.",
+   "en": "Commented script, library list, checks, command."
+  },
+  "example": {
+   "fr": "`assert df[\"order_id\"].is_unique, \"duplicate orders\"` s'arrête sur le fichier Sales : 12 doublons.",
+   "en": "`assert df[\"order_id\"].is_unique, \"duplicate orders\"` stops on the Sales file: 12 duplicates."
+  },
+  "validation": {
+   "fr": "Deux exécutions produisent le même fichier.",
+   "en": "Two runs produce the same file."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander un script de 400 lignes d'un coup.",
+    "Exécuter un code non lu."
+   ],
+   "en": [
+    "Asking for a 400-line script at once.",
+    "Running unread code."
+   ]
+  },
+  "tip": {
+   "fr": "Exigez un contrôle qui échoue bruyamment. Le silence est le pire des bugs.",
+   "en": "Require a check that fails loudly. Silence is the worst bug."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-ADV-006",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Automatiser un rapport narratif en contrôlant chaque chiffre",
+   "en": "Automate a narrative report and check every figure"
+  },
+  "level": 3,
+  "minutes": 11,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Générer un commentaire mensuel où chaque nombre vient d'un calcul.",
+   "en": "Generate a monthly comment where every number comes from a calculation."
+  },
+  "variables": [
+   "KPI_VALUES",
+   "REPORT_DESCRIPTION",
+   "TOLERANCE"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule les chiffres hors de l'IA et passe-les dans un tableau nommé.",
+    "Demande un texte qui cite les noms, pas des nombres libres.",
+    "Remplace les noms par les valeurs après rédaction.",
+    "Compare automatiquement chaque nombre du texte au tableau."
+   ],
+   "en": [
+    "Compute figures outside AI and pass them in a named table.",
+    "Ask for text quoting names, not free numbers.",
+    "Replace names with values after writing.",
+    "Automatically compare every number in the text with the table."
+   ]
+  },
+  "output": {
+   "fr": "Architecture, prompt, contrôle automatique, exemple.",
+   "en": "Architecture, prompt, automatic check, example."
+  },
+  "example": {
+   "fr": "« Les ventes atteignent [SALES_YTD], soit [SALES_GROWTH] de plus. » Le script remplace ensuite.",
+   "en": "\"Sales reach [SALES_YTD], up [SALES_GROWTH].\" The script then replaces."
+  },
+  "validation": {
+   "fr": "Aucun nombre du texte n'est absent du tableau.",
+   "en": "No number in the text is missing from the table."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser le modèle calculer une évolution.",
+    "Envoyer sans relecture le premier mois."
+   ],
+   "en": [
+    "Letting the model compute a change.",
+    "Sending without review in the first month."
+   ]
+  },
+  "tip": {
+   "fr": "Le modèle écrit, le calcul calcule. Ne leur échangez jamais les rôles.",
+   "en": "The model writes, the calculation calculates. Never swap their roles."
+  }
+ },
+ {
+  "id": "GR-ADV-007",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Évaluer un assistant IA avant sa mise en service",
+   "en": "Evaluate an AI assistant before go-live"
+  },
+  "level": 3,
+  "minutes": 11,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Décider d'une mise en service sur la base de tests écrits.",
+   "en": "Decide on go-live based on written tests."
+  },
+  "variables": [
+   "ASSISTANT_MISSION",
+   "TEST_CASES",
+   "RISK_PRIORITIES"
+  ],
+  "steps": {
+   "fr": [
+    "Construis un jeu de test : courant, limite, hors sujet, malveillant.",
+    "Définis par cas la réponse attendue et l'échec grave.",
+    "Fixe les seuils avant de tester.",
+    "Prépare le suivi : retours, incidents, nouveaux tests."
+   ],
+   "en": [
+    "Build a test set: common, edge, off-topic, malicious.",
+    "Define expected answer and severe failure per case.",
+    "Set thresholds before testing.",
+    "Prepare follow-up: feedback, incidents, new tests."
+   ]
+  },
+  "output": {
+   "fr": "Jeu de test, seuils, feuille de résultats, règle de décision.",
+   "en": "Test set, thresholds, result sheet, decision rule."
+  },
+  "example": {
+   "fr": "60 cas : 0 échec grave exigé, 52 réussites au moins. Résultat à remplir après essais réels.",
+   "en": "60 cases: 0 severe failure required, at least 52 passes. Result to be filled after real runs."
+  },
+  "validation": {
+   "fr": "Une personne qui n'a pas construit l'assistant exécute les tests.",
+   "en": "Someone who did not build the assistant runs the tests."
+  },
+  "mistakes": {
+   "fr": [
+    "Fixer le seuil après avoir vu le résultat.",
+    "Compter une réponse fausse mais polie comme réussie."
+   ],
+   "en": [
+    "Setting the threshold after seeing the result.",
+    "Counting a wrong but polite answer as a pass."
+   ]
+  },
+  "tip": {
+   "fr": "Chaque incident réel devient un test. Votre jeu de test doit vieillir avec l'assistant.",
+   "en": "Every real incident becomes a test. Your test set must age with the assistant."
+  }
+ },
+ {
+  "id": "GR-ADV-008",
+  "category": "27-Advanced-Use-Cases",
+  "collection": "genai",
+  "topic": {
+   "fr": "Cas avancés",
+   "en": "Advanced cases"
+  },
+  "title": {
+   "fr": "Combiner plusieurs sources pour enquêter sur un écart",
+   "en": "Combine several sources to investigate a gap"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini"
+  ],
+  "roles": [
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Mener une enquête chiffrée à travers plusieurs fichiers.",
+   "en": "Run a quantified investigation across several files."
+  },
+  "variables": [
+   "PROBLEM_DESCRIPTION",
+   "SOURCE_TABLES",
+   "JOIN_KEYS"
+  ],
+  "steps": {
+   "fr": [
+    "Formule trois hypothèses et ce que chacune prédit.",
+    "Choisis la donnée qui les départage le plus vite.",
+    "Croise les sources avec {{JOIN_KEYS}} et note les pertes.",
+    "Tiens un journal : hypothèse, test, résultat, suite."
+   ],
+   "en": [
+    "State three hypotheses and what each predicts.",
+    "Pick the data that separates them fastest.",
+    "Cross sources with {{JOIN_KEYS}} and record losses.",
+    "Keep a log: hypothesis, test, result, next step."
+   ]
+  },
+  "output": {
+   "fr": "Journal d'enquête, conclusion, confiance, vérification à faire.",
+   "en": "Investigation log, conclusion, confidence, check to run."
+  },
+  "example": {
+   "fr": "Marge en baisse. Hypothèse prix : rejetée. Hypothèse transport : le transporteur B facture 15 % de poids en plus depuis juillet 2025.",
+   "en": "Falling margin. Price hypothesis: rejected. Freight hypothesis: carrier B has billed 15% extra weight since July 2025."
+  },
+  "validation": {
+   "fr": "La cause retrouvée explique le montant, pas seulement la direction.",
+   "en": "The cause found explains the amount, not just the direction."
+  },
+  "mistakes": {
+   "fr": [
+    "S'attacher à la première hypothèse.",
+    "Oublier les lignes perdues au croisement."
+   ],
+   "en": [
+    "Falling in love with the first hypothesis.",
+    "Forgetting rows lost in the join."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez à chaque hypothèse ce qu'elle interdit. C'est là qu'elle tombe.",
+   "en": "Ask each hypothesis what it forbids. That is where it falls."
+  },
+  "datasets": [
+   "Logistics.xlsx",
+   "Sales.xlsx"
+  ]
+ }
+]

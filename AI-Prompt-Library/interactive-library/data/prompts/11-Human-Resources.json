@@ -1,0 +1,977 @@
+[
+ {
+  "id": "GR-HRM-001",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Mesurer et comprendre",
+   "en": "Measure and understand"
+  },
+  "title": {
+   "fr": "Analyser l'absentéisme avec prudence",
+   "en": "Analyse absenteeism carefully"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Mesurer l'absence par groupe et chercher des causes de travail, pas des personnes.",
+   "en": "Measure absence by group and look for work causes, not people."
+  },
+  "variables": [
+   "ABSENCE_DATA",
+   "HEADCOUNT_DATA",
+   "WORK_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Définis ce qui compte : exclus congés et formation.",
+    "Calcule jours perdus sur jours travaillables.",
+    "Compare durée et fréquence par service.",
+    "Propose des hypothèses liées à l'organisation."
+   ],
+   "en": [
+    "Define what counts: exclude leave and training.",
+    "Compute days lost over workable days.",
+    "Compare length and frequency by department.",
+    "Suggest hypotheses linked to work organisation."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucune donnée de santé individuelle, aucun groupe de moins de dix personnes."
+   ],
+   "en": [
+    "No individual health data, no group under ten people."
+   ]
+  },
+  "output": {
+   "fr": "Taux, définition, comparaison, hypothèses, prudence.",
+   "en": "Rate, definition, comparison, hypotheses, cautions."
+  },
+  "example": {
+   "fr": "Maladie et injustifiées : 1,2 % des jours de semaine. Production 1,3 %, Finance 0,7 %.",
+   "en": "Sick and unjustified: 1.2% of weekdays. Production 1.3%, Finance 0.7%."
+  },
+  "validation": {
+   "fr": "Le nombre de jours travaillables est vérifié.",
+   "en": "The number of workable days is checked."
+  },
+  "mistakes": {
+   "fr": [
+    "Mélanger congés et maladie.",
+    "Chercher « qui » au lieu de « où » et « quand »."
+   ],
+   "en": [
+    "Mixing leave and sickness.",
+    "Looking for \"who\" instead of \"where\" and \"when\"."
+   ]
+  },
+  "tip": {
+   "fr": "Beaucoup d'absences courtes et peu de longues : regardez l'organisation d'abord.",
+   "en": "Many short absences and few long ones: look at organisation first."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-HRM-002",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Mesurer et comprendre",
+   "en": "Measure and understand"
+  },
+  "title": {
+   "fr": "Comprendre le taux de départ",
+   "en": "Understand staff turnover"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Localiser les départs et distinguer choisis et subis.",
+   "en": "Locate departures and separate chosen from imposed."
+  },
+  "variables": [
+   "HEADCOUNT_DATA",
+   "LEAVER_DATA",
+   "DATE_RANGE"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule le taux sur effectif moyen, par service.",
+    "Sépare type de contrat, ancienneté et motif si connus.",
+    "Compare avec la moyenne sans le service concerné.",
+    "Écris cinq questions pour les entretiens de départ."
+   ],
+   "en": [
+    "Compute the rate on average headcount by department.",
+    "Separate contract type, tenure and reason if known.",
+    "Compare with the average excluding the department concerned.",
+    "Write five questions for exit interviews."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'identifie personne et ne prédis pas le départ d'un individu."
+   ],
+   "en": [
+    "Do not identify anyone or predict an individual's departure."
+   ]
+  },
+  "output": {
+   "fr": "Taux, localisation, ancienneté au départ, questions, limites.",
+   "en": "Rate, location, tenure at departure, questions, limits."
+  },
+  "example": {
+   "fr": "Support 35,1 %, soit 10 départs. Informatique 10,5 %, Production 7,8 %. Le problème est local.",
+   "en": "Support 35.1%, i.e. 10 leavers. IT 10.5%, Production 7.8%. The problem is local."
+  },
+  "validation": {
+   "fr": "Effectif initial + entrées − départs = effectif final.",
+   "en": "Opening headcount + joiners − leavers = closing headcount."
+  },
+  "mistakes": {
+   "fr": [
+    "Lancer une prime générale pour un problème local.",
+    "Conclure sur trois départs."
+   ],
+   "en": [
+    "Launching a general bonus for a local problem.",
+    "Concluding on three departures."
+   ]
+  },
+  "tip": {
+   "fr": "Interrogez ceux qui restent. Ils savent pourquoi les autres sont partis.",
+   "en": "Interview those who stay. They know why the others left."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-HRM-003",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Mesurer et comprendre",
+   "en": "Measure and understand"
+  },
+  "title": {
+   "fr": "Établir une cartographie des compétences",
+   "en": "Build a skills map"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Comparer niveaux actuels et attendus pour orienter les formations.",
+   "en": "Compare current and expected levels to guide training."
+  },
+  "variables": [
+   "SKILLS_DATA",
+   "ROLE_REQUIREMENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Définis chaque niveau par une action observable.",
+    "Calcule l'écart par compétence et par service.",
+    "Repère les compétences portées par une seule personne.",
+    "Classe les besoins selon effet sur l'activité."
+   ],
+   "en": [
+    "Define each level by an observable action.",
+    "Compute the gap by skill and department.",
+    "Spot skills held by a single person.",
+    "Rank needs by effect on the business."
+   ]
+  },
+  "output": {
+   "fr": "Échelle, matrice par service, points de fragilité, priorités.",
+   "en": "Scale, matrix by department, fragile points, priorities."
+  },
+  "example": {
+   "fr": "Power BI : écart moyen de 1,2, dont 1,9 en informatique. 24 personnes sur 60 à deux niveaux ou plus de la cible.",
+   "en": "Power BI: average gap 1.2, of which 1.9 in IT. 24 people out of 60 two levels or more from target."
+  },
+  "validation": {
+   "fr": "Deux évaluateurs donnent la même note au même travail.",
+   "en": "Two assessors give the same score to the same work."
+  },
+  "mistakes": {
+   "fr": [
+    "Noter de 1 à 5 sans définir les niveaux.",
+    "Utiliser la carte pour sanctionner."
+   ],
+   "en": [
+    "Scoring 1 to 5 without defining levels.",
+    "Using the map to punish."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par les compétences qu'une seule personne possède. C'est là le vrai risque.",
+   "en": "Start with skills only one person has. That is the real risk."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-HRM-004",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Mesurer et comprendre",
+   "en": "Measure and understand"
+  },
+  "title": {
+   "fr": "Analyser les effectifs et les besoins",
+   "en": "Analyse headcount and needs"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Projeter l'effectif avec entrées, départs et charge de travail.",
+   "en": "Project headcount with joiners, leavers and workload."
+  },
+  "variables": [
+   "HEADCOUNT_DATA",
+   "ACTIVITY_DRIVERS",
+   "SCENARIO_ASSUMPTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Pars de l'effectif présent, en équivalent temps plein.",
+    "Ajoute départs connus et recrutements signés.",
+    "Compare avec la charge prévue.",
+    "Propose trois réponses : recruter, former, réorganiser."
+   ],
+   "en": [
+    "Start from present headcount in full-time equivalent.",
+    "Add known departures and signed hires.",
+    "Compare with expected workload.",
+    "Suggest three answers: hire, train, reorganise."
+   ]
+  },
+  "output": {
+   "fr": "Projection mensuelle, écart de charge, options, hypothèses.",
+   "en": "Monthly projection, workload gap, options, assumptions."
+  },
+  "example": {
+   "fr": "142 présents fin 2025. Support : 25, contre 35 fiches au total sur l'année.",
+   "en": "142 present at end of 2025. Support: 25, against 35 records over the year."
+  },
+  "validation": {
+   "fr": "Le total égale celui de la paie du même mois.",
+   "en": "The total equals payroll for the same month."
+  },
+  "mistakes": {
+   "fr": [
+    "Confondre personnes et équivalents temps plein.",
+    "Compter les offres signées comme des arrivées certaines."
+   ],
+   "en": [
+    "Confusing people and full-time equivalents.",
+    "Counting signed offers as certain arrivals."
+   ]
+  },
+  "tip": {
+   "fr": "Notez la date où le recruté sera pleinement autonome, pas seulement sa date d'embauche.",
+   "en": "Record the date a new hire is fully productive, not just the hiring date."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-HRM-005",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Mesurer et comprendre",
+   "en": "Measure and understand"
+  },
+  "title": {
+   "fr": "Vérifier l'équité salariale entre groupes",
+   "en": "Check pay equity between groups"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Repérer des écarts de salaire à examiner, à poste et expérience comparables.",
+   "en": "Spot pay gaps to review, with comparable job and experience."
+  },
+  "variables": [
+   "PAY_BANDS_DATA",
+   "COMPARISON_CRITERIA",
+   "THRESHOLD"
+  ],
+  "steps": {
+   "fr": [
+    "Définis ce qui rend deux postes comparables.",
+    "Compare médianes par groupe et par niveau.",
+    "Sépare écart expliqué et non expliqué.",
+    "Liste les cas à revoir par une personne habilitée."
+   ],
+   "en": [
+    "Define what makes two jobs comparable.",
+    "Compare medians by group and level.",
+    "Separate explained and unexplained gaps.",
+    "List cases for an authorised person to review."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Données agrégées et anonymes, aucun groupe sous {{THRESHOLD}} personnes, validation juridique."
+   ],
+   "en": [
+    "Aggregated, anonymous data, no group under {{THRESHOLD}} people, legal review."
+   ]
+  },
+  "output": {
+   "fr": "Méthode, écarts par niveau, limites, plan de revue.",
+   "en": "Method, gaps by level, limits, review plan."
+  },
+  "example": {
+   "fr": "Écart global 11 %, 4 % à poste égal. Les 7 points restants viennent de la répartition des postes : autre sujet, tout aussi réel.",
+   "en": "Overall gap 11%, 4% for equal jobs. The other 7 points come from job distribution: another topic, just as real."
+  },
+  "validation": {
+   "fr": "Le critère « performance » n'est pas lui-même biaisé.",
+   "en": "The \"performance\" criterion is not itself biased."
+  },
+  "mistakes": {
+   "fr": [
+    "Conclure « pas de problème » car l'écart est « expliqué ».",
+    "Partager un fichier nominatif."
+   ],
+   "en": [
+    "Concluding \"no problem\" because the gap is \"explained\".",
+    "Sharing a named file."
+   ]
+  },
+  "tip": {
+   "fr": "Un écart expliqué par le poste mène à une autre question : qui accède à ces postes ?",
+   "en": "A gap explained by the job leads to another question: who gets those jobs?"
+  }
+ },
+ {
+  "id": "GR-HRM-006",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Mesurer et comprendre",
+   "en": "Measure and understand"
+  },
+  "title": {
+   "fr": "Construire un tableau de bord social",
+   "en": "Build an HR dashboard"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Choisir des indicateurs utiles qui respectent les personnes.",
+   "en": "Choose useful indicators that respect people."
+  },
+  "variables": [
+   "AVAILABLE_KPIS",
+   "DECISION_LIST",
+   "THRESHOLD"
+  ],
+  "steps": {
+   "fr": [
+    "Pars des décisions de {{DECISION_LIST}}.",
+    "Choisis sept indicateurs avec définition écrite.",
+    "Fixe le niveau de détail maximal et l'accès.",
+    "Ajoute la question à se poser pour chaque alerte."
+   ],
+   "en": [
+    "Start from the decisions in {{DECISION_LIST}}.",
+    "Choose seven indicators with a written definition.",
+    "Set the maximum level of detail and access.",
+    "Add the question to ask for each alert."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Masque tout résultat portant sur moins de {{THRESHOLD}} personnes."
+   ],
+   "en": [
+    "Hide any result covering fewer than {{THRESHOLD}} people."
+   ]
+  },
+  "output": {
+   "fr": "Fiche par indicateur, maquette, règles d'accès.",
+   "en": "Sheet per indicator, mock-up, access rules."
+  },
+  "example": {
+   "fr": "Départs : taux sur 12 mois glissants, par service de plus de dix personnes.",
+   "en": "Departures: rolling 12-month rate, by department of more than ten people."
+  },
+  "validation": {
+   "fr": "Aucun filtre ne permet de retrouver une personne.",
+   "en": "No filter allows finding a person."
+  },
+  "mistakes": {
+   "fr": [
+    "Afficher les retards par nom.",
+    "Copier les définitions d'un autre pays."
+   ],
+   "en": [
+    "Showing lateness by name.",
+    "Copying definitions from another country."
+   ]
+  },
+  "tip": {
+   "fr": "Testez les filtres combinés. Service + âge + contrat désigne vite quelqu'un.",
+   "en": "Test combined filters. Department + age + contract soon points to someone."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-HRM-007",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Agir et accompagner",
+   "en": "Act and support"
+  },
+  "title": {
+   "fr": "Rédiger une offre d'emploi claire et ouverte",
+   "en": "Write a clear, open job advert"
+  },
+  "level": 1,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Décrire un poste réel avec des exigences utiles et sans langage excluant.",
+   "en": "Describe a real job with useful requirements and no excluding language."
+  },
+  "variables": [
+   "JOB_DESCRIPTION",
+   "ORGANIZATION_CONTEXT",
+   "PAY_RANGE"
+  ],
+  "steps": {
+   "fr": [
+    "Décris une semaine type.",
+    "Sépare indispensable et apprenable.",
+    "Retire clichés et mots qui écartent sans raison.",
+    "Présente étapes, délais et conditions."
+   ],
+   "en": [
+    "Describe a typical week.",
+    "Separate essential from learnable.",
+    "Remove clichés and words that exclude without reason.",
+    "State steps, timing and conditions."
+   ]
+  },
+  "output": {
+   "fr": "Offre de 300 mots, liste des changements, points à confirmer.",
+   "en": "300-word advert, list of changes, points to confirm."
+  },
+  "example": {
+   "fr": "« Rockstar d'Excel » devient « vous construisez des tableaux croisés et vérifiez vos totaux ».",
+   "en": "\"Excel rockstar\" becomes \"you build pivot tables and check your totals\"."
+  },
+  "validation": {
+   "fr": "Un membre de l'équipe reconnaît son métier.",
+   "en": "A team member recognises their job."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander dix ans sur un outil de cinq ans.",
+    "Promettre « une grande famille »."
+   ],
+   "en": [
+    "Asking for ten years on a five-year-old tool.",
+    "Promising \"a big family\"."
+   ]
+  },
+  "tip": {
+   "fr": "Au plus cinq exigences indispensables. Chaque ligne de plus écarte de bons candidats.",
+   "en": "At most five essential requirements. Each extra line turns good candidates away."
+  }
+ },
+ {
+  "id": "GR-HRM-008",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Agir et accompagner",
+   "en": "Act and support"
+  },
+  "title": {
+   "fr": "Préparer un entretien de recrutement structuré",
+   "en": "Prepare a structured hiring interview"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Poser les mêmes questions à tous et noter des preuves.",
+   "en": "Ask everyone the same questions and record evidence."
+  },
+  "variables": [
+   "JOB_DESCRIPTION",
+   "ROLE_REQUIREMENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis quatre compétences décisives.",
+    "Écris deux questions par compétence, sur des faits passés.",
+    "Décris une réponse faible, correcte, forte.",
+    "Prévois l'exercice pratique et le temps du candidat."
+   ],
+   "en": [
+    "Choose four decisive skills.",
+    "Write two questions per skill about past facts.",
+    "Describe a weak, fair and strong answer.",
+    "Plan the practical exercise and time for the candidate."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucune question sur la vie privée. La décision reste humaine."
+   ],
+   "en": [
+    "No question about private life. The decision stays human."
+   ]
+  },
+  "output": {
+   "fr": "Guide minuté, grille, exercice, consignes d'équité.",
+   "en": "Timed guide, grid, exercise, fairness instructions."
+  },
+  "example": {
+   "fr": "« Racontez une erreur dans un rapport que vous aviez envoyé. Qu'avez-vous fait ensuite ? »",
+   "en": "\"Tell me about an error in a report you had sent. What did you do next?\""
+  },
+  "validation": {
+   "fr": "Deux intervieweurs notent séparément avant de parler.",
+   "en": "Two interviewers score separately before talking."
+  },
+  "mistakes": {
+   "fr": [
+    "Improviser.",
+    "Confondre aisance à l'oral et compétence."
+   ],
+   "en": [
+    "Improvising.",
+    "Mistaking fluency for competence."
+   ]
+  },
+  "tip": {
+   "fr": "Notez la preuve, pas l'impression. « Sympathique » n'est pas une preuve.",
+   "en": "Record the evidence, not the impression. \"Nice\" is not evidence."
+  }
+ },
+ {
+  "id": "GR-HRM-009",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Agir et accompagner",
+   "en": "Act and support"
+  },
+  "title": {
+   "fr": "Construire un plan de formation annuel",
+   "en": "Build an annual training plan"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Relier formations, besoins réels, budget et calendrier.",
+   "en": "Link training, real needs, budget and calendar."
+  },
+  "variables": [
+   "SKILLS_DATA",
+   "AVAILABLE_BUDGET",
+   "DEPARTMENT_NEEDS"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les besoins : obligatoire, critique, développement.",
+    "Vérifie que la formation est la bonne réponse.",
+    "Compare formats : interne, externe, tutorat.",
+    "Planifie hors pics d'activité et prévois la mesure."
+   ],
+   "en": [
+    "Sort needs: mandatory, critical, development.",
+    "Check that training is the right answer.",
+    "Compare formats: internal, external, mentoring.",
+    "Schedule outside peaks and plan measurement."
+   ]
+  },
+  "output": {
+   "fr": "Plan par trimestre, coût, public, mesure, besoins refusés.",
+   "en": "Quarterly plan, cost, audience, measure, refused needs."
+  },
+  "example": {
+   "fr": "« Formation Excel pour tous » : 17 personnes sur 60 à deux niveaux de la cible. Les former, elles, en priorité.",
+   "en": "\"Excel training for all\": 17 people out of 60 two levels from target. Train them first."
+  },
+  "validation": {
+   "fr": "Somme des coûts, temps de travail compris, sous le budget.",
+   "en": "Sum of costs, working time included, under budget."
+  },
+  "mistakes": {
+   "fr": [
+    "Répartir le budget à égalité.",
+    "Former quand le problème est un outil défaillant."
+   ],
+   "en": [
+    "Splitting the budget equally.",
+    "Training when the problem is a broken tool."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez : « avec un bon outil, auraient-ils encore besoin de formation ? ».",
+   "en": "Ask: \"with a good tool, would they still need training?\"."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-HRM-010",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Agir et accompagner",
+   "en": "Act and support"
+  },
+  "title": {
+   "fr": "Préparer un entretien annuel",
+   "en": "Prepare an annual review"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Conduire un entretien équilibré, fondé sur des faits observés.",
+   "en": "Run a balanced review based on observed facts."
+  },
+  "variables": [
+   "OBSERVED_FACTS",
+   "PAST_COMMITMENTS",
+   "TEAM_SKILLS"
+  ],
+  "steps": {
+   "fr": [
+    "Regroupe les faits par objectif, positifs et négatifs.",
+    "Vérifie que l'année entière est couverte.",
+    "Prépare questions ouvertes et point de désaccord possible.",
+    "Propose deux objectifs et l'aide que le manager apportera."
+   ],
+   "en": [
+    "Group facts by objective, positive and negative.",
+    "Check that the whole year is covered.",
+    "Prepare open questions and a possible disagreement.",
+    "Suggest two objectives and the support the manager will give."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Retire le nom de la personne avant d'utiliser l'outil."
+   ],
+   "en": [
+    "Remove the person's name before using the tool."
+   ]
+  },
+  "output": {
+   "fr": "Trame d'entretien, faits, questions, engagements réciproques.",
+   "en": "Interview outline, facts, questions, mutual commitments."
+  },
+  "example": {
+   "fr": "« En mars, tu as repris le rapport en deux jours. En octobre, trois envois sont partis sans relecture. »",
+   "en": "\"In March you took over the report in two days. In October, three went out without review.\""
+  },
+  "validation": {
+   "fr": "Aucun fait n'est une surprise pour la personne.",
+   "en": "No fact comes as a surprise to the person."
+  },
+  "mistakes": {
+   "fr": [
+    "Juger sur les trois dernières semaines.",
+    "Laisser l'IA rédiger une appréciation non relue."
+   ],
+   "en": [
+    "Judging on the last three weeks.",
+    "Letting AI write an unreviewed assessment."
+   ]
+  },
+  "tip": {
+   "fr": "Si une remarque surprend la personne, c'est que vous l'avez dite trop tard.",
+   "en": "If a comment surprises the person, you said it too late."
+  }
+ },
+ {
+  "id": "GR-HRM-011",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Agir et accompagner",
+   "en": "Act and support"
+  },
+  "title": {
+   "fr": "Organiser l'intégration d'un nouvel arrivant",
+   "en": "Organise a newcomer's onboarding"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Prévoir les 30 premiers jours avec contacts, accès et premiers résultats.",
+   "en": "Plan the first 30 days with contacts, access and first results."
+  },
+  "variables": [
+   "JOB_DESCRIPTION",
+   "TEAM_SKILLS",
+   "APPROVED_TOOLS"
+  ],
+  "steps": {
+   "fr": [
+    "Liste ce qui doit être prêt avant l'arrivée.",
+    "Répartis découvertes et tâches utiles sur quatre semaines.",
+    "Désigne un repère humain hors hiérarchie.",
+    "Prévois trois points courts et leurs questions."
+   ],
+   "en": [
+    "List what must be ready before arrival.",
+    "Spread discoveries and useful tasks over four weeks.",
+    "Name a human contact outside the hierarchy.",
+    "Plan three short check-ins and their questions."
+   ]
+  },
+  "output": {
+   "fr": "Liste avant arrivée, calendrier, première tâche, questions.",
+   "en": "Pre-arrival list, calendar, first task, questions."
+  },
+  "example": {
+   "fr": "Jour 3 : corriger une petite erreur réelle dans un rapport. Un premier résultat visible.",
+   "en": "Day 3: fix a small real error in a report. A first visible result."
+  },
+  "validation": {
+   "fr": "Le matériel et les accès fonctionnent le premier matin.",
+   "en": "Equipment and access work on the first morning."
+  },
+  "mistakes": {
+   "fr": [
+    "Cinq jours de présentations.",
+    "Oublier la personne après la première semaine."
+   ],
+   "en": [
+    "Five days of presentations.",
+    "Forgetting the person after week one."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez à la fin du mois : « qu'est-ce qui vous a surpris ? ». Ces réponses sont en or.",
+   "en": "Ask at the end of the month: \"what surprised you?\". Those answers are gold."
+  }
+ },
+ {
+  "id": "GR-HRM-012",
+  "category": "11-Human-Resources",
+  "collection": "business",
+  "topic": {
+   "fr": "Agir et accompagner",
+   "en": "Act and support"
+  },
+  "title": {
+   "fr": "Contrôler des données RH avant analyse",
+   "en": "Check HR data before analysis"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "hr",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Repérer incohérences de dates, doublons et pointages incomplets.",
+   "en": "Spot date inconsistencies, duplicates and incomplete clock records."
+  },
+  "variables": [
+   "HEADCOUNT_DATA",
+   "ABSENCE_DATA",
+   "WORK_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Contrôle dates d'entrée et de départ.",
+    "Cherche absences hors contrat et chevauchements.",
+    "Repère pointages sans sortie.",
+    "Propose la question à poser, sans corriger."
+   ],
+   "en": [
+    "Check hire and leave dates.",
+    "Look for absences outside the contract and overlaps.",
+    "Spot clock records without exit.",
+    "Suggest the question to ask, without correcting."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Garde uniquement des matricules fictifs et limite l'accès au résultat."
+   ],
+   "en": [
+    "Keep fictitious employee numbers only and restrict access to the result."
+   ]
+  },
+  "output": {
+   "fr": "Table règle, lignes en échec, question, effet sur les indicateurs.",
+   "en": "Table of rule, failing rows, question, effect on indicators."
+  },
+  "example": {
+   "fr": "EMP010 et EMP011 : absence après la date de départ. EMP003, EMP013 et EMP022 : entrée sans sortie.",
+   "en": "EMP010 and EMP011: absence after the leave date. EMP003, EMP013 and EMP022: entry without exit."
+  },
+  "validation": {
+   "fr": "Refaites le taux d'absence avec et sans ces lignes.",
+   "en": "Redo the absence rate with and without these rows."
+  },
+  "mistakes": {
+   "fr": [
+    "Remplir les heures manquantes par une moyenne.",
+    "Croire à une tricherie avant l'oubli."
+   ],
+   "en": [
+    "Filling missing hours with an average.",
+    "Assuming cheating before forgetting."
+   ]
+  },
+  "tip": {
+   "fr": "Un pointage oublié est presque toujours un oubli. Demandez simplement.",
+   "en": "A missing clock-out is almost always an oversight. Just ask."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ }
+]

@@ -1,0 +1,779 @@
+[
+ {
+  "id": "GR-PRO-001",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Consulter et choisir",
+   "en": "Source and select"
+  },
+  "title": {
+   "fr": "Comparer des offres de fournisseurs",
+   "en": "Compare supplier offers"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Mettre des offres différentes sur une base comparable avant de choisir.",
+   "en": "Put different offers on a comparable basis before choosing."
+  },
+  "variables": [
+   "OFFER_TABLE",
+   "REQUIREMENTS",
+   "SCORING_WEIGHTS"
+  ],
+  "steps": {
+   "fr": [
+    "Élimine d'abord les offres non conformes, avec la raison.",
+    "Ramène prix, quantités, délais et conditions à la même base.",
+    "Applique {{SCORING_WEIGHTS}} et montre le calcul.",
+    "Teste une autre pondération et signale tout changement de gagnant."
+   ],
+   "en": [
+    "First exclude non-compliant offers with the reason.",
+    "Bring prices, quantities, lead times and terms to the same basis.",
+    "Apply {{SCORING_WEIGHTS}} and show the calculation.",
+    "Test another weighting and flag any change of winner."
+   ]
+  },
+  "output": {
+   "fr": "Offres écartées, tableau de notes, sensibilité, questions aux fournisseurs.",
+   "en": "Excluded offers, score table, sensitivity, supplier questions."
+  },
+  "example": {
+   "fr": "LOT-B : S04, la moins chère, est non conforme et sort. Prix 40, délai 20, qualité 30, garantie 10 : S08 arrive en tête avec 96,4.",
+   "en": "LOT-B: S04, the cheapest, is non-compliant and drops out. Price 40, lead time 20, quality 30, warranty 10: S08 leads with 96.4."
+  },
+  "validation": {
+   "fr": "Les poids étaient écrits avant l'ouverture des offres.",
+   "en": "Weights were written before opening the offers."
+  },
+  "mistakes": {
+   "fr": [
+    "Noter une offre non conforme.",
+    "Régler les poids pour que le favori gagne."
+   ],
+   "en": [
+    "Scoring a non-compliant offer.",
+    "Tuning weights so that the favourite wins."
+   ]
+  },
+  "tip": {
+   "fr": "La conformité est une porte, pas une note.",
+   "en": "Compliance is a gate, not a score."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PRO-002",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Consulter et choisir",
+   "en": "Source and select"
+  },
+  "title": {
+   "fr": "Rédiger un cahier des charges d'achat",
+   "en": "Write a purchasing specification"
+  },
+  "level": 1,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Décrire un besoin par ses résultats, sans favoriser un fournisseur.",
+   "en": "Describe a need by results without favouring a supplier."
+  },
+  "variables": [
+   "DEPARTMENT_NEEDS",
+   "REQUIREMENTS",
+   "AVAILABLE_BUDGET"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis chaque demande en résultat vérifiable.",
+    "Sépare obligatoire et souhaité.",
+    "Retire marques et formules qui excluent sans raison.",
+    "Ajoute critères, calendrier et format de réponse."
+   ],
+   "en": [
+    "Turn each request into a verifiable result.",
+    "Separate mandatory and desired.",
+    "Remove brands and wording that exclude without reason.",
+    "Add criteria, timeline and answer format."
+   ]
+  },
+  "output": {
+   "fr": "Document structuré, tableau de réponse, questions au demandeur.",
+   "en": "Structured document, answer table, questions to the requester."
+  },
+  "example": {
+   "fr": "Au lieu de « marque X » : « imprime 30 pages par minute, recto verso, pièces disponibles 5 ans ».",
+   "en": "Instead of \"brand X\": \"prints 30 pages a minute, double-sided, parts available for 5 years\"."
+  },
+  "validation": {
+   "fr": "Trois fournisseurs peuvent répondre.",
+   "en": "Three suppliers can answer."
+  },
+  "mistakes": {
+   "fr": [
+    "Copier la fiche technique du fournisseur actuel.",
+    "Publier le budget par accident."
+   ],
+   "en": [
+    "Copying the current supplier's data sheet.",
+    "Disclosing the budget by accident."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez au besoin : « comment saurons-nous que c'est bien livré ? ».",
+   "en": "Ask of each need: \"how will we know it was delivered properly?\"."
+  }
+ },
+ {
+  "id": "GR-PRO-003",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Consulter et choisir",
+   "en": "Source and select"
+  },
+  "title": {
+   "fr": "Calculer le coût total de possession",
+   "en": "Compute total cost of ownership"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Comparer des achats sur leur coût complet, pas sur le prix affiché.",
+   "en": "Compare purchases on full cost, not on list price."
+  },
+  "variables": [
+   "OFFER_TABLE",
+   "COST_STRUCTURE",
+   "TIME_HORIZON"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les coûts : achat, transport, installation, usage, entretien, sortie.",
+    "Chiffre chaque ligne sur {{TIME_HORIZON}}.",
+    "Marque les estimations et leur fourchette.",
+    "Donne la durée à partir de laquelle le classement change."
+   ],
+   "en": [
+    "List costs: purchase, freight, installation, use, maintenance, exit.",
+    "Quantify each line over {{TIME_HORIZON}}.",
+    "Mark estimates and their range.",
+    "Give the duration at which the ranking changes."
+   ]
+  },
+  "output": {
+   "fr": "Tableau complet, durée de bascule, estimations à vérifier.",
+   "en": "Full table, switching duration, estimates to check."
+  },
+  "example": {
+   "fr": "A : 12 000 + 2 400 par an. B : 16 000 + 1 100 par an. B devient meilleur après 3,1 ans.",
+   "en": "A: 12,000 + 2,400 a year. B: 16,000 + 1,100 a year. B becomes better after 3.1 years."
+  },
+  "validation": {
+   "fr": "Les consommables et l'énergie figurent dans le calcul.",
+   "en": "Consumables and energy are in the calculation."
+  },
+  "mistakes": {
+   "fr": [
+    "Oublier le coût de sortie.",
+    "Comparer des durées différentes."
+   ],
+   "en": [
+    "Forgetting the exit cost.",
+    "Comparing different durations."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez le prix des pièces avant de signer, pas après.",
+   "en": "Ask for parts prices before signing, not after."
+  }
+ },
+ {
+  "id": "GR-PRO-004",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Consulter et choisir",
+   "en": "Source and select"
+  },
+  "title": {
+   "fr": "Préparer une négociation fournisseur",
+   "en": "Prepare a supplier negotiation"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Arriver avec objectifs, contreparties et solution de repli.",
+   "en": "Arrive with goals, trades and a fallback."
+  },
+  "variables": [
+   "OFFER_TABLE",
+   "NEGOTIATION_LIMITS",
+   "SUPPLIER_DATA"
+  ],
+  "steps": {
+   "fr": [
+    "Analyse ce que le fournisseur gagne et craint.",
+    "Fixe objectif, limite et solution de repli.",
+    "Prépare quatre échanges : délai, volume, durée, prix.",
+    "Écris l'ouverture et trois questions."
+   ],
+   "en": [
+    "Analyse what the supplier gains and fears.",
+    "Set target, limit and fallback.",
+    "Prepare four trades: lead time, volume, term, price.",
+    "Write the opening and three questions."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Reste loyal : aucun mensonge sur une offre concurrente."
+   ],
+   "en": [
+    "Stay fair: no lie about a competing offer."
+   ]
+  },
+  "output": {
+   "fr": "Fiche d'une page, échanges, questions, phrase de sortie.",
+   "en": "One-page sheet, trades, questions, exit line."
+  },
+  "example": {
+   "fr": "S05 : prix 21,7 % au-dessus des autres pour les mêmes articles, 12,2 % de nos achats. Échange : engagement annuel contre alignement.",
+   "en": "S05: prices 21.7% above others for the same items, 12.2% of our spend. Trade: annual commitment against alignment."
+  },
+  "validation": {
+   "fr": "La solution de repli est réelle et chiffrée.",
+   "en": "The fallback is real and quantified."
+  },
+  "mistakes": {
+   "fr": [
+    "Ne parler que du prix.",
+    "Annoncer sa limite dès la première phrase."
+   ],
+   "en": [
+    "Talking only about price.",
+    "Announcing your limit in the first sentence."
+   ]
+  },
+  "tip": {
+   "fr": "Sans solution de repli, vous ne négociez pas, vous demandez.",
+   "en": "Without a fallback, you are not negotiating, you are asking."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PRO-005",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter les fournisseurs",
+   "en": "Manage suppliers"
+  },
+  "title": {
+   "fr": "Noter la performance des fournisseurs",
+   "en": "Score supplier performance"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Évaluer les fournisseurs avec des faits et un barème stable.",
+   "en": "Assess suppliers with facts and a stable scale."
+  },
+  "variables": [
+   "SUPPLIER_DATA",
+   "SCORING_WEIGHTS",
+   "DATE_RANGE"
+  ],
+  "steps": {
+   "fr": [
+    "Mesure ponctualité, prix, qualité et réactivité.",
+    "Précise le nombre de commandes derrière chaque note.",
+    "Transforme en points avec un barème écrit.",
+    "Classe : développer, garder, corriger, quitter."
+   ],
+   "en": [
+    "Measure punctuality, price, quality and responsiveness.",
+    "State the number of orders behind each score.",
+    "Convert into points with a written scale.",
+    "Sort: develop, keep, fix, leave."
+   ]
+  },
+  "output": {
+   "fr": "Tableau, barème, cas à examiner, message au fournisseur.",
+   "en": "Table, scale, cases to review, supplier message."
+  },
+  "example": {
+   "fr": "S09 : 3,7 % à l'heure sur 27 commandes, 9 jours de retard en moyenne. Les autres : 62,5 %.",
+   "en": "S09: 3.7% on time over 27 orders, 9 days late on average. The others: 62.5%."
+  },
+  "validation": {
+   "fr": "Un retard causé par nous n'est pas compté contre lui.",
+   "en": "A delay we caused is not counted against them."
+  },
+  "mistakes": {
+   "fr": [
+    "Classer un fournisseur sur deux commandes.",
+    "Partager la note sans les faits."
+   ],
+   "en": [
+    "Ranking a supplier on two orders.",
+    "Sharing the score without facts."
+   ]
+  },
+  "tip": {
+   "fr": "Montrez les données au fournisseur avant la note. Il corrigera parfois les vôtres.",
+   "en": "Show the supplier the data before the score. Sometimes they will fix yours."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PRO-006",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter les fournisseurs",
+   "en": "Manage suppliers"
+  },
+  "title": {
+   "fr": "Analyser les délais de livraison réels",
+   "en": "Analyse actual delivery lead times"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Mesurer les délais, leur régularité et l'effet sur les commandes.",
+   "en": "Measure lead times, their regularity and the effect on ordering."
+  },
+  "variables": [
+   "SUPPLIER_DATA",
+   "DATE_RANGE",
+   "THRESHOLD"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule délai promis, réel et retard.",
+    "Donne médiane et valeur à 90 %, pas seulement la moyenne.",
+    "Compare par fournisseur et par période.",
+    "Propose le délai à utiliser dans les paramètres."
+   ],
+   "en": [
+    "Compute promised, actual and delay.",
+    "Give median and 90% value, not just the average.",
+    "Compare by supplier and period.",
+    "Suggest the lead time to use in settings."
+   ]
+  },
+  "output": {
+   "fr": "Tableau par fournisseur, délai conseillé, alertes.",
+   "en": "Table by supplier, suggested lead time, alerts."
+  },
+  "example": {
+   "fr": "Moyenne de 23 à 27 jours pour onze fournisseurs, 36 pour S09.",
+   "en": "Average of 23 to 27 days for eleven suppliers, 36 for S09."
+  },
+  "validation": {
+   "fr": "Les livraisons partielles sont traitées de façon explicite.",
+   "en": "Partial deliveries are handled explicitly."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser le délai du contrat comme délai réel.",
+    "Mélanger jours ouvrés et calendaires."
+   ],
+   "en": [
+    "Using the contract lead time as actual.",
+    "Mixing working and calendar days."
+   ]
+  },
+  "tip": {
+   "fr": "C'est l'irrégularité qui coûte cher, pas la lenteur.",
+   "en": "Irregularity is what costs, not slowness."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PRO-007",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter les fournisseurs",
+   "en": "Manage suppliers"
+  },
+  "title": {
+   "fr": "Détecter un fractionnement de commandes",
+   "en": "Detect split purchase orders"
+  },
+  "level": 3,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Repérer des commandes découpées sous un seuil d'approbation.",
+   "en": "Spot orders split below an approval threshold."
+  },
+  "variables": [
+   "SUPPLIER_DATA",
+   "THRESHOLD",
+   "DATE_RANGE"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche les montants entre 90 et 100 % de {{THRESHOLD}}.",
+    "Regroupe par fournisseur, article, acheteur et jours proches.",
+    "Compare le cumul au seuil.",
+    "Écris une question neutre et les explications possibles."
+   ],
+   "en": [
+    "Look for amounts between 90 and 100% of {{THRESHOLD}}.",
+    "Group by supplier, item, buyer and close days.",
+    "Compare the total with the threshold.",
+    "Write a neutral question and possible explanations."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Présente des faits, jamais une accusation."
+   ],
+   "en": [
+    "Present facts, never an accusation."
+   ]
+  },
+  "output": {
+   "fr": "Groupes trouvés, cumul, question, explications légitimes.",
+   "en": "Groups found, total, question, legitimate explanations."
+  },
+  "example": {
+   "fr": "S03, 6 au 9 octobre : quatre commandes de 9 800, même article, acheteur B2. Cumul 39 200 pour un seuil de 10 000.",
+   "en": "S03, 6 to 9 October: four orders of 9,800, same item, buyer B2. Total 39,200 against a threshold of 10,000."
+  },
+  "validation": {
+   "fr": "Des livraisons planifiées expliquent-elles les dates ?",
+   "en": "Do scheduled deliveries explain the dates?"
+  },
+  "mistakes": {
+   "fr": [
+    "Accuser l'acheteur avant de demander.",
+    "Chercher seulement des montants identiques."
+   ],
+   "en": [
+    "Accusing the buyer before asking.",
+    "Searching identical amounts only."
+   ]
+  },
+  "tip": {
+   "fr": "Le seuil est parfois mal placé. Si tout le monde le contourne, revoyez-le aussi.",
+   "en": "The threshold is sometimes badly set. If everyone bypasses it, review it too."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PRO-008",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter les fournisseurs",
+   "en": "Manage suppliers"
+  },
+  "title": {
+   "fr": "Analyser les dépenses d'achat",
+   "en": "Analyse purchase spend"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Voir où part l'argent et où une action est possible.",
+   "en": "See where the money goes and where action is possible."
+  },
+  "variables": [
+   "SUPPLIER_DATA",
+   "CATEGORY_LIST",
+   "DATE_RANGE"
+  ],
+  "steps": {
+   "fr": [
+    "Nettoie fournisseurs et familles.",
+    "Mesure concentration et petites commandes.",
+    "Repère un même article acheté à des prix différents.",
+    "Classe les pistes : effort et gain possible."
+   ],
+   "en": [
+    "Clean suppliers and categories.",
+    "Measure concentration and small orders.",
+    "Spot the same item bought at different prices.",
+    "Rank leads by effort and possible gain."
+   ]
+  },
+  "output": {
+   "fr": "Répartition, écarts de prix, pistes classées, limites.",
+   "en": "Breakdown, price gaps, ranked leads, limits."
+  },
+  "example": {
+   "fr": "2 289 355 dépensés, 12 fournisseurs, le premier pèse 12,2 %. Alignement de S05 : environ 49 800 à discuter.",
+   "en": "2,289,355 spent, 12 suppliers, the largest weighs 12.2%. Aligning S05: about 49,800 to discuss."
+  },
+  "validation": {
+   "fr": "Le total égale les factures d'achat de la période.",
+   "en": "The total equals purchase invoices for the period."
+  },
+  "mistakes": {
+   "fr": [
+    "Annoncer un écart de prix comme une économie acquise.",
+    "Oublier les différences de spécification."
+   ],
+   "en": [
+    "Announcing a price gap as a secured saving.",
+    "Forgetting specification differences."
+   ]
+  },
+  "tip": {
+   "fr": "Un gain possible n'est pas un gain. Écrivez les deux colonnes.",
+   "en": "A possible gain is not a gain. Write both columns."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PRO-009",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter les fournisseurs",
+   "en": "Manage suppliers"
+  },
+  "title": {
+   "fr": "Évaluer le risque de dépendance fournisseur",
+   "en": "Assess supplier dependency risk"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Repérer les achats qui s'arrêteraient avec un seul fournisseur.",
+   "en": "Spot purchases that would stop with a single supplier."
+  },
+  "variables": [
+   "SUPPLIER_DATA",
+   "ITEM_LIST",
+   "RISK_PRIORITIES"
+  ],
+  "steps": {
+   "fr": [
+    "Compte les sources réelles par article important.",
+    "Évalue délai de remplacement et effet d'un arrêt.",
+    "Classe les risques et leurs signaux.",
+    "Propose : seconde source, stock, clause, substitution."
+   ],
+   "en": [
+    "Count real sources per important item.",
+    "Assess replacement time and effect of a stoppage.",
+    "Rank risks and their signals.",
+    "Suggest: second source, stock, clause, substitution."
+   ]
+  },
+  "output": {
+   "fr": "Matrice, plan par risque, coût de la protection.",
+   "en": "Matrix, plan per risk, cost of protection."
+  },
+  "example": {
+   "fr": "Deux marques différentes, une seule usine derrière : c'est une source unique.",
+   "en": "Two different brands, one factory behind: that is a single source."
+  },
+  "validation": {
+   "fr": "Le fournisseur de secours a livré au moins une fois.",
+   "en": "The backup supplier has delivered at least once."
+  },
+  "mistakes": {
+   "fr": [
+    "Appeler « deuxième source » un nom dans un carnet.",
+    "Protéger tous les articles pareil."
+   ],
+   "en": [
+    "Calling a name in a notebook a \"second source\".",
+    "Protecting every item alike."
+   ]
+  },
+  "tip": {
+   "fr": "Commandez une petite quantité au fournisseur de secours chaque année.",
+   "en": "Order a small quantity from the backup supplier every year."
+  }
+ },
+ {
+  "id": "GR-PRO-010",
+  "category": "13-Procurement",
+  "collection": "business",
+  "topic": {
+   "fr": "Piloter les fournisseurs",
+   "en": "Manage suppliers"
+  },
+  "title": {
+   "fr": "Préparer une revue de performance fournisseur",
+   "en": "Prepare a supplier performance review"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Conduire une réunion factuelle qui finit par des engagements.",
+   "en": "Run a factual meeting ending in commitments."
+  },
+  "variables": [
+   "SUPPLIER_DATA",
+   "KNOWN_ISSUES",
+   "PAST_COMMITMENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Résume quatre faits, positifs compris.",
+    "Vérifie {{PAST_COMMITMENTS}} un par un.",
+    "Prépare une question par problème, avec notre part de responsabilité.",
+    "Propose trois engagements mesurables, des deux côtés."
+   ],
+   "en": [
+    "Summarise four facts, positives included.",
+    "Check {{PAST_COMMITMENTS}} one by one.",
+    "Prepare a question per issue, including our share of responsibility.",
+    "Suggest three measurable commitments, on both sides."
+   ]
+  },
+  "output": {
+   "fr": "Ordre du jour, fiche de faits, engagements, compte rendu type.",
+   "en": "Agenda, fact sheet, commitments, minutes template."
+  },
+  "example": {
+   "fr": "Engagement S09 : 80 % à l'heure en juin. Le nôtre : prévisions envoyées dix jours plus tôt.",
+   "en": "S09 commitment: 80% on time in June. Ours: forecasts sent ten days earlier."
+  },
+  "validation": {
+   "fr": "Chaque engagement a un chiffre, une date et un nom.",
+   "en": "Each commitment has a figure, a date and a name."
+  },
+  "mistakes": {
+   "fr": [
+    "Lire un réquisitoire.",
+    "Oublier nos propres retards de paiement."
+   ],
+   "en": [
+    "Reading an indictment.",
+    "Forgetting our own late payments."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez : « qu'est-ce que nous faisons qui vous complique la vie ? ».",
+   "en": "Ask: \"what do we do that makes your life harder?\"."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ }
+]

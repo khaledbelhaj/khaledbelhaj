@@ -1,0 +1,778 @@
+[
+ {
+  "id": "GR-SCM-001",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Stocks",
+   "en": "Inventory"
+  },
+  "title": {
+   "fr": "Classer les articles en ABC et XYZ",
+   "en": "Classify items with ABC and XYZ"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Adapter la gestion des articles à leur valeur et à leur régularité.",
+   "en": "Match item management to value and regularity."
+  },
+  "variables": [
+   "STOCK_MOVEMENTS",
+   "ITEM_LIST",
+   "CLASS_THRESHOLDS"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule la valeur consommée et le cumul : A, B, C.",
+    "Calcule la variabilité mensuelle : X, Y, Z.",
+    "Croise les deux axes.",
+    "Donne une règle de gestion par case, sans multiplier les règles."
+   ],
+   "en": [
+    "Compute consumed value and running total: A, B, C.",
+    "Compute monthly variability: X, Y, Z.",
+    "Cross both axes.",
+    "Give a management rule per box without multiplying rules."
+   ]
+  },
+  "output": {
+   "fr": "Matrice avec nombre et valeur, règles, articles frontière.",
+   "en": "Matrix with count and value, rules, borderline items."
+  },
+  "example": {
+   "fr": "A : 45 articles font 80 % de la consommation. B : 29. C : 26, dont trois sans aucun mouvement.",
+   "en": "A: 45 items make 80% of consumption. B: 29. C: 26, including three without any movement."
+  },
+  "validation": {
+   "fr": "Somme des classes = total des articles et de la valeur.",
+   "en": "Sum of classes = total items and value."
+  },
+  "mistakes": {
+   "fr": [
+    "Classer selon la valeur du stock au lieu de la consommation.",
+    "Garder la même classe pendant trois ans."
+   ],
+   "en": [
+    "Classifying by stock value instead of consumption.",
+    "Keeping the same class for three years."
+   ]
+  },
+  "tip": {
+   "fr": "Un article C peut arrêter une usine. Ajoutez un repère « critique » à part.",
+   "en": "A C item can stop a plant. Add a separate \"critical\" flag."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-002",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Stocks",
+   "en": "Inventory"
+  },
+  "title": {
+   "fr": "Calculer un stock de sécurité et un point de commande",
+   "en": "Compute safety stock and reorder point"
+  },
+  "level": 3,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Fixer un stock de sécurité selon la variabilité et le service voulu.",
+   "en": "Set safety stock by variability and desired service."
+  },
+  "variables": [
+   "STOCK_MOVEMENTS",
+   "LEAD_TIME_DATA",
+   "SERVICE_TARGET"
+  ],
+  "steps": {
+   "fr": [
+    "Mesure moyenne et écart type de la demande journalière.",
+    "Ajoute la variabilité du délai si elle est connue.",
+    "Calcule et explique la formule.",
+    "Dis quand elle ne convient pas : demande rare ou par à-coups."
+   ],
+   "en": [
+    "Measure mean and standard deviation of daily demand.",
+    "Add lead time variability if known.",
+    "Compute and explain the formula.",
+    "Say when it does not fit: rare or lumpy demand."
+   ]
+  },
+  "output": {
+   "fr": "Calcul détaillé, comparaison au paramètre actuel, limites.",
+   "en": "Detailed calculation, comparison with current setting, limits."
+  },
+  "example": {
+   "fr": "I028 : 2,57 par jour, écart type 9,37, délai 30 jours. Sécurité 85, point de commande 162, contre 78 aujourd'hui.",
+   "en": "I028: 2.57 a day, standard deviation 9.37, lead time 30 days. Safety 85, reorder point 162, against 78 today."
+  },
+  "validation": {
+   "fr": "Rejouez l'année passée avec le nouveau point de commande.",
+   "en": "Replay last year with the new reorder point."
+  },
+  "mistakes": {
+   "fr": [
+    "Appliquer « deux semaines » à tout.",
+    "Oublier que la demande n'est pas toujours régulière."
+   ],
+   "en": [
+    "Applying \"two weeks\" to everything.",
+    "Forgetting demand is not always regular."
+   ]
+  },
+  "tip": {
+   "fr": "Rejouer l'historique convainc mieux que la formule.",
+   "en": "Replaying history convinces better than the formula."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-003",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Stocks",
+   "en": "Inventory"
+  },
+  "title": {
+   "fr": "Analyser les ruptures de stock",
+   "en": "Analyse stock-outs"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Mesurer les ruptures, leur cause et la perte plausible.",
+   "en": "Measure stock-outs, their cause and plausible loss."
+  },
+  "variables": [
+   "STOCK_MOVEMENTS",
+   "ITEM_LIST",
+   "LEAD_TIME_DATA"
+  ],
+  "steps": {
+   "fr": [
+    "Reconstitue le stock jour par jour.",
+    "Mesure durée et fréquence des ruptures.",
+    "Attribue la cause : commande tardive, retard, pic, erreur de saisie.",
+    "Propose le correctif par cause."
+   ],
+   "en": [
+    "Rebuild stock day by day.",
+    "Measure stock-out length and frequency.",
+    "Assign the cause: late order, delay, peak, entry error.",
+    "Suggest a fix per cause."
+   ]
+  },
+  "output": {
+   "fr": "Table des ruptures, causes, correctifs, erreurs de données.",
+   "en": "Stock-out table, causes, fixes, data errors."
+  },
+  "example": {
+   "fr": "30 articles ont connu au moins un jour à zéro. I097 : 87 jours. I063 : négatif, donc erreur de données d'abord.",
+   "en": "30 items had at least one day at zero. I097: 87 days. I063: negative, so a data error first."
+  },
+  "validation": {
+   "fr": "Un article à zéro et jamais demandé n'est pas une rupture.",
+   "en": "An item at zero and never requested is not a stock-out."
+  },
+  "mistakes": {
+   "fr": [
+    "Mesurer la rupture en fin de mois seulement.",
+    "Estimer une perte de vente sans prudence."
+   ],
+   "en": [
+    "Measuring stock-outs at month-end only.",
+    "Estimating a lost sale without caution."
+   ]
+  },
+  "tip": {
+   "fr": "Regardez d'abord les stocks négatifs. Ils révèlent les erreurs de saisie.",
+   "en": "Look at negative stocks first. They reveal entry errors."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-004",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Stocks",
+   "en": "Inventory"
+  },
+  "title": {
+   "fr": "Identifier et traiter les stocks dormants",
+   "en": "Identify and handle dead stock"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Trouver les stocks sans mouvement et choisir une action.",
+   "en": "Find stock without movement and choose an action."
+  },
+  "variables": [
+   "STOCK_MOVEMENTS",
+   "ITEM_LIST",
+   "INACTIVITY_RULE"
+  ],
+  "steps": {
+   "fr": [
+    "Repère les articles sans sortie depuis {{INACTIVITY_RULE}}.",
+    "Chiffre la valeur et l'espace.",
+    "Cherche la raison : fin de vie, erreur, sécurité voulue.",
+    "Propose : utiliser, vendre, retourner, déprécier, garder."
+   ],
+   "en": [
+    "Spot items with no issue within {{INACTIVITY_RULE}}.",
+    "Quantify value and space.",
+    "Look for the reason: end of life, error, intended safety.",
+    "Suggest: use, sell, return, write down, keep."
+   ]
+  },
+  "output": {
+   "fr": "Table article, valeur, raison, action, décideur.",
+   "en": "Table of item, value, reason, action, decision-maker."
+  },
+  "example": {
+   "fr": "I021, I047 et I088 : aucun mouvement en 2025. Pièce de sécurité ou oubli ?",
+   "en": "I021, I047 and I088: no movement in 2025. Safety spare or oversight?"
+  },
+  "validation": {
+   "fr": "La valeur totale est rapprochée du stock comptable.",
+   "en": "Total value is reconciled with book inventory."
+  },
+  "mistakes": {
+   "fr": [
+    "Jeter une pièce de rechange critique.",
+    "Attendre l'inventaire annuel."
+   ],
+   "en": [
+    "Scrapping a critical spare part.",
+    "Waiting for the annual count."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez au magasinier avant l'ordinateur. Il sait pourquoi l'article est là.",
+   "en": "Ask the storekeeper before the computer. They know why the item is there."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-005",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Stocks",
+   "en": "Inventory"
+  },
+  "title": {
+   "fr": "Contrôler les mouvements de stock",
+   "en": "Check stock movements"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Repérer unités mélangées, quantités impossibles et stocks négatifs.",
+   "en": "Spot mixed units, impossible quantities and negative stock."
+  },
+  "variables": [
+   "STOCK_MOVEMENTS",
+   "ITEM_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Compare l'unité du mouvement à celle de l'article.",
+    "Cherche quantités très supérieures à l'habitude.",
+    "Recalcule le stock et trouve la première date négative.",
+    "Propose correction et pièce à retrouver."
+   ],
+   "en": [
+    "Compare movement unit with item unit.",
+    "Look for quantities far above the usual.",
+    "Recompute stock and find the first negative date.",
+    "Suggest correction and document to find."
+   ]
+  },
+  "output": {
+   "fr": "Anomalies classées, première date négative, corrections à valider.",
+   "en": "Ranked anomalies, first negative date, corrections to approve."
+  },
+  "example": {
+   "fr": "I012 et I035 : réceptions du 12 août en BOX alors que l'article est géré en PCS.",
+   "en": "I012 and I035: receipts of 12 August in BOX while the item is managed in PCS."
+  },
+  "validation": {
+   "fr": "Stock initial + entrées − sorties = stock final.",
+   "en": "Opening stock + receipts − issues = closing stock."
+  },
+  "mistakes": {
+   "fr": [
+    "Corriger le stock sans corriger la cause.",
+    "Convertir une boîte sans connaître sa contenance."
+   ],
+   "en": [
+    "Correcting stock without fixing the cause.",
+    "Converting a box without knowing its content."
+   ]
+  },
+  "tip": {
+   "fr": "Cherchez la première date négative, pas la dernière. L'erreur est juste avant.",
+   "en": "Look for the first negative date, not the last. The error is just before."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-006",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Stocks",
+   "en": "Inventory"
+  },
+  "title": {
+   "fr": "Prévoir la consommation d'un article",
+   "en": "Forecast an item's consumption"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Choisir une méthode adaptée au profil de l'article et mesurer son erreur.",
+   "en": "Choose a method suited to the item's profile and measure its error."
+  },
+  "variables": [
+   "STOCK_MOVEMENTS",
+   "FORECAST_HORIZON",
+   "KNOWN_EVENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Classe le profil : régulier, saisonnier, rare.",
+    "Choisis une méthode par profil.",
+    "Mesure l'erreur sur les trois derniers mois.",
+    "Donne une fourchette utilisable pour commander."
+   ],
+   "en": [
+    "Classify the profile: regular, seasonal, rare.",
+    "Choose a method per profile.",
+    "Measure error on the last three months.",
+    "Give a range usable for ordering."
+   ]
+  },
+  "output": {
+   "fr": "Profil, méthode, erreur, prévision, conseil de commande.",
+   "en": "Profile, method, error, forecast, ordering advice."
+  },
+  "example": {
+   "fr": "I014 : consommation mensuelle régulière, une moyenne suffit. I015 : irrégulière, prévoir une fourchette large.",
+   "en": "I014: regular monthly consumption, an average is enough. I015: irregular, plan a wide range."
+  },
+  "validation": {
+   "fr": "La méthode bat la simple moyenne des trois derniers mois.",
+   "en": "The method beats a plain average of the last three months."
+  },
+  "mistakes": {
+   "fr": [
+    "Prévoir l'article rare avec une courbe.",
+    "Apprendre sur des mois en rupture."
+   ],
+   "en": [
+    "Forecasting a rare item with a curve.",
+    "Learning from stock-out months."
+   ]
+  },
+  "tip": {
+   "fr": "Pendant une rupture, la vente nulle n'est pas une demande nulle. Retirez ces mois.",
+   "en": "During a stock-out, zero sales is not zero demand. Remove those months."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-007",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Logistique et organisation",
+   "en": "Logistics and organisation"
+  },
+  "title": {
+   "fr": "Comparer la performance des transporteurs",
+   "en": "Compare carrier performance"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Choisir un transporteur par zone selon ponctualité et coût.",
+   "en": "Choose a carrier per zone by punctuality and cost."
+  },
+  "variables": [
+   "SHIPMENT_DATA",
+   "DATE_RANGE",
+   "DECISION_CRITERIA"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule la ponctualité par transporteur et par zone.",
+    "Compare le coût par envoi et par kilo.",
+    "Vérifie le nombre d'envois derrière chaque taux.",
+    "Propose une répartition et l'effet attendu à vérifier."
+   ],
+   "en": [
+    "Compute punctuality by carrier and zone.",
+    "Compare cost per shipment and per kilo.",
+    "Check the number of shipments behind each rate.",
+    "Suggest an allocation and the expected effect to verify."
+   ]
+  },
+  "output": {
+   "fr": "Matrice transporteur et zone, coûts, répartition, réserves.",
+   "en": "Carrier-zone matrix, costs, allocation, caveats."
+  },
+  "example": {
+   "fr": "Sud : C à 9,3 % de ponctualité pour 97,58 par envoi, D à 90,66. Le moins cher n'est pas C.",
+   "en": "South: C at 9.3% punctuality for 97.58 per shipment, D at 90.66. C is not the cheapest."
+  },
+  "validation": {
+   "fr": "La conclusion tient sans les dix plus gros envois.",
+   "en": "The conclusion holds without the ten largest shipments."
+  },
+  "mistakes": {
+   "fr": [
+    "Lire la moyenne nationale : C y affiche 72 %.",
+    "Comparer des zones différentes."
+   ],
+   "en": [
+    "Reading the overall average: C shows 72%.",
+    "Comparing different zones."
+   ]
+  },
+  "tip": {
+   "fr": "La moyenne cache la zone. Descendez toujours d'un niveau.",
+   "en": "The average hides the zone. Always go one level down."
+  },
+  "datasets": [
+   "Logistics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-008",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Logistique et organisation",
+   "en": "Logistics and organisation"
+  },
+  "title": {
+   "fr": "Contrôler les factures de transport",
+   "en": "Check freight invoices"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Vérifier poids, tarif et suppléments facturés.",
+   "en": "Verify billed weight, rate and surcharges."
+  },
+  "variables": [
+   "SHIPMENT_DATA",
+   "PRICE_ASSUMPTIONS",
+   "TOLERANCE"
+  ],
+  "steps": {
+   "fr": [
+    "Compare poids facturé et réel.",
+    "Recalcule le coût selon le tarif.",
+    "Cherche une date de rupture dans les écarts.",
+    "Chiffre la réclamation et liste les preuves."
+   ],
+   "en": [
+    "Compare billed and actual weight.",
+    "Recompute the cost from the rate.",
+    "Look for a break date in the gaps.",
+    "Quantify the claim and list evidence."
+   ]
+  },
+  "output": {
+   "fr": "Écarts par transporteur, date de début, montant, courrier.",
+   "en": "Gaps by carrier, start date, amount, letter."
+  },
+  "example": {
+   "fr": "Transporteur B : 15 % de poids en trop depuis le 1er juillet 2025, soit 1 494,81 à réclamer.",
+   "en": "Carrier B: 15% extra weight since 1 July 2025, i.e. 1,494.81 to claim."
+  },
+  "validation": {
+   "fr": "Le contrat prévoit-il un poids volumétrique ?",
+   "en": "Does the contract provide for volumetric weight?"
+  },
+  "mistakes": {
+   "fr": [
+    "Réclamer sans lire la règle de volume.",
+    "Contrôler un mois sur douze."
+   ],
+   "en": [
+    "Claiming without reading the volume rule.",
+    "Checking one month out of twelve."
+   ]
+  },
+  "tip": {
+   "fr": "Un écart régulier au même pourcentage n'est pas une erreur, c'est un réglage.",
+   "en": "A steady gap at the same percentage is not a mistake, it is a setting."
+  },
+  "datasets": [
+   "Logistics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-009",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Logistique et organisation",
+   "en": "Logistics and organisation"
+  },
+  "title": {
+   "fr": "Réduire les coûts logistiques sans dégrader le service",
+   "en": "Cut logistics costs without hurting service"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Trouver des économies crédibles et leur effet sur le client.",
+   "en": "Find credible savings and their effect on customers."
+  },
+  "variables": [
+   "SHIPMENT_DATA",
+   "COST_STRUCTURE",
+   "SERVICE_TARGET"
+  ],
+  "steps": {
+   "fr": [
+    "Décompose le coût par zone, poids et urgence.",
+    "Cherche envois regroupables et urgences évitables.",
+    "Chiffre chaque piste avec hypothèse.",
+    "Note l'effet sur délai et client."
+   ],
+   "en": [
+    "Break cost down by zone, weight and urgency.",
+    "Look for shipments to consolidate and avoidable rushes.",
+    "Quantify each lead with its assumption.",
+    "Note the effect on lead time and customer."
+   ]
+  },
+  "output": {
+   "fr": "Décomposition, pistes, hypothèses, effet client, essai proposé.",
+   "en": "Breakdown, leads, assumptions, customer effect, suggested trial."
+  },
+  "example": {
+   "fr": "L'Export fait 52 % du coût pour 24 % du poids. Commencer là.",
+   "en": "Export makes 52% of cost for 24% of weight. Start there."
+  },
+  "validation": {
+   "fr": "Un essai de quatre semaines avant généralisation.",
+   "en": "A four-week trial before rollout."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander une baisse de tarif avant de regarder ses propres urgences.",
+    "Oublier l'effet sur le client."
+   ],
+   "en": [
+    "Asking for a rate cut before looking at your own rushes.",
+    "Forgetting the customer effect."
+   ]
+  },
+  "tip": {
+   "fr": "La livraison urgente naît souvent d'une commande tardive. Cherchez en amont.",
+   "en": "An urgent delivery is often born from a late order. Look upstream."
+  },
+  "datasets": [
+   "Logistics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SCM-010",
+  "category": "14-Supply-Chain",
+  "collection": "business",
+  "topic": {
+   "fr": "Logistique et organisation",
+   "en": "Logistics and organisation"
+  },
+  "title": {
+   "fr": "Équilibrer offre et demande chaque mois",
+   "en": "Balance supply and demand monthly"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot-excel"
+  ],
+  "roles": [
+   "procurement",
+   "controller",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Préparer une réunion mensuelle qui tranche entre ventes, stock et capacité.",
+   "en": "Prepare a monthly meeting deciding between sales, stock and capacity."
+  },
+  "variables": [
+   "FORECAST_VALUES",
+   "STOCK_MOVEMENTS",
+   "RESOURCE_LIMITS"
+  ],
+  "steps": {
+   "fr": [
+    "Compare prévision, stock disponible et capacité.",
+    "Repère les déséquilibres sur trois mois.",
+    "Prépare deux options chiffrées par déséquilibre.",
+    "Liste les décisions à prendre et par qui."
+   ],
+   "en": [
+    "Compare forecast, available stock and capacity.",
+    "Spot imbalances over three months.",
+    "Prepare two quantified options per imbalance.",
+    "List decisions to take and by whom."
+   ]
+  },
+  "output": {
+   "fr": "Tableau d'équilibre, options, décisions, hypothèses.",
+   "en": "Balance table, options, decisions, assumptions."
+  },
+  "example": {
+   "fr": "Avril : besoin 5 200, capacité 4 600, stock 300. Manque 300 : heures supplémentaires ou report de deux clients.",
+   "en": "April: need 5,200, capacity 4,600, stock 300. Shortfall 300: overtime or two customers postponed."
+  },
+  "validation": {
+   "fr": "Stock initial + production − demande = stock final, chaque mois.",
+   "en": "Opening stock + production − demand = closing stock, each month."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser l'objectif de vente comme prévision.",
+    "Sortir sans décision."
+   ],
+   "en": [
+    "Using the sales target as a forecast.",
+    "Leaving without a decision."
+   ]
+  },
+  "tip": {
+   "fr": "Objectif et prévision sont deux chiffres. Affichez les deux.",
+   "en": "Target and forecast are two numbers. Show both."
+  }
+ }
+]
