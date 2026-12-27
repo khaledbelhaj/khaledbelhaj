@@ -8,7 +8,7 @@ Je suis **Khaled Belhaj**, fondateur et consultant principal de **GOLD REPORT Co
 
 ![Power BI, DAX, Power Query, SQL, Python, Copilot, AI agents](assets/icons/skills.svg)
 
-**Sommaire :** [Projets](#projets) · [Bibliothèques](#des-bibliothèques-avec-les-réponses) · [Formation](#microsoft-certified-trainer) · [Conseil](#gold-report-consulting) · [Certifications](#certifications) · [Contact](#contact)
+**Sommaire :** [Projets](#projets) · [Prompts IA](#bibliothèque-de-prompts-ia) · [Bibliothèques](#des-bibliothèques-avec-les-réponses) · [Formation](#microsoft-certified-trainer) · [Conseil](#gold-report-consulting) · [Certifications](#certifications) · [Contact](#contact)
 
 ## Projets
 
@@ -18,12 +18,21 @@ Je suis **Khaled Belhaj**, fondateur et consultant principal de **GOLD REPORT Co
 
 Medivia repose sur des données fictives. Le projet marché publie son code et sa méthode, pas ses chiffres d'entreprises, encore en cours de vérification.
 
+## Bibliothèque de prompts IA
+
+[![AI Prompt Library, prompts professionnels pour les métiers, la donnée et l'analyse](AI-Prompt-Library/assets/banner.fr.svg)](AI-Prompt-Library/README.fr.md)
+
+**514 prompts bilingues pour Power BI, Excel, la finance et l'IA.** Chacun arrive avec un exemple et un moyen de contrôler la réponse. Choisissez votre métier, remplissez les champs, copiez, vérifiez.
+
+[Ouvrir AI Prompt Studio](https://khaledbelhaj.github.io/khaledbelhaj/AI-Prompt-Library/) · [Parcourir les 27 catégories](AI-Prompt-Library/README.fr.md#catégories) · [Fichiers d'exercice](AI-Prompt-Library/datasets/README.md) · [Ce qui a été testé](AI-Prompt-Library/documentation/quality-report.fr.md)
+
 ## Des bibliothèques avec les réponses
 
 | Bibliothèque | Contenu | Contrôle |
 |---|---|---|
 | **[Études de cas](powerbi-reports/README.md)** | 10 domaines, 50 exercices corrigés | Réponses calculées sur les données |
 | **[IA et Copilot](ai-and-copilot/README.md)** | 50 prompts, 5 ateliers sur les agents | Chaque prompt est livré avec sa vérification |
+| **[AI Prompt Library](AI-Prompt-Library/README.fr.md)** | 514 prompts, 27 catégories (FR, EN) | Structure, liens et formules contrôlés, prompts non lancés dans chaque outil |
 | **[DAX](dax-library/README.md)** (anglais) | 100 mesures | Exécutées dans Power BI Desktop, 98 valeurs rapprochées en SQL |
 | **[SQL](sql-library/README.md)** (anglais) | 30 requêtes | Exécutées, résultats affichés |
 | **[Power Query](power-query-library/README.md)** (anglais) | 30 fonctions | Analysées avec l'outil de Microsoft |

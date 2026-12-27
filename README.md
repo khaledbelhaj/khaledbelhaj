@@ -8,7 +8,7 @@ I am **Khaled Belhaj**, founder and principal consultant at **GOLD REPORT Consul
 
 ![Power BI, DAX, Power Query, SQL, Python, Copilot, AI agents](assets/icons/skills.svg)
 
-**Contents:** [Projects](#featured-projects) · [Libraries](#libraries-with-the-answers) · [Training](#microsoft-certified-trainer) · [Consulting](#gold-report-consulting) · [Credentials](#credentials) · [Contact](#contact)
+**Contents:** [Projects](#featured-projects) · [AI prompts](#ai-prompt-library) · [Libraries](#libraries-with-the-answers) · [Training](#microsoft-certified-trainer) · [Consulting](#gold-report-consulting) · [Credentials](#credentials) · [Contact](#contact)
 
 ## Featured projects
 
@@ -17,6 +17,14 @@ I am **Khaled Belhaj**, founder and principal consultant at **GOLD REPORT Consul
 | **[Medivia Analytics](portfolios/medivia-analytics/README.md)**<br>Revenue is up 6%. Volumes are down 4%. A five-page report for a pharmaceutical distributor, with 155 measures, full source and a list of its own weaknesses. | **[Tunisia Market Intelligence](portfolios/tunisia-market-intelligence/README.md)**<br>Ask a question in French or Arabic. Every number in the answer is checked against the Power BI model before it is shown. |
 
 Medivia uses synthetic data. The market project publishes its code and method, not its company figures, which are still being verified.
+
+## AI Prompt Library
+
+[![AI Prompt Library, professional AI prompts for business, data and analytics](AI-Prompt-Library/assets/banner.svg)](AI-Prompt-Library/README.md)
+
+**514 bilingual prompts for Power BI, Excel, finance and AI.** Each one comes with an example and a way to check the answer. Pick your job, fill in the blanks, copy, verify.
+
+[Open the AI Prompt Studio](https://khaledbelhaj.github.io/khaledbelhaj/AI-Prompt-Library/) · [Browse the 27 categories](AI-Prompt-Library/README.md#categories) · [Practice files](AI-Prompt-Library/datasets/README.md) · [What was tested](AI-Prompt-Library/documentation/quality-report.md)
 
 ## Libraries with the answers
 
@@ -29,6 +37,7 @@ Code is easy to find. Code with a verified result is rarer.
 | **[Power Query](power-query-library/README.md)** | 30 reusable functions | Parsed with Microsoft's parser |
 | **[Business cases](powerbi-reports/README.md)** | 10 domains, 50 exercises (FR) | Answers computed from the data |
 | **[AI and Copilot](ai-and-copilot/README.md)** | 50 prompts, 5 agent workshops (FR) | Each prompt comes with a check |
+| **[AI Prompt Library](AI-Prompt-Library/README.md)** | 514 prompts in 27 categories (EN, FR) | Structure, links and formulas checked, not run in every AI tool |
 | **[Themes](power-bi-themes/README.md)** | 10 Power BI themes | Validated against the official schema |
 | **[Architecture](architecture/README.md)** | 10 editable diagrams | Rendered |
 
