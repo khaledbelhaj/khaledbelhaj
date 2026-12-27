@@ -1,0 +1,64 @@
+/// Une ligne par dossier et par échéance.
+table Fact_Echeances
+	lineageTag: e3ff49c1-a581-52a7-a317-00b85b5a2dd7
+
+	/// Clé vers Dim_Dossier.
+	column 'Clé dossier'
+		dataType: string
+		isHidden
+		lineageTag: cdc92aa9-bd63-5ceb-843c-a7c6445760d7
+		summarizeBy: none
+		sourceColumn: Clé dossier
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clé vers Dim_Echeance.
+	column 'Échéance'
+		dataType: string
+		isHidden
+		lineageTag: 03975bd4-1c11-575f-a117-d2e1604235c7
+		summarizeBy: none
+		sourceColumn: Échéance
+
+		annotation SummarizationSetBy = Automatic
+
+	/// PAYÉE, ÉCHUE IMPAYÉE ou NON ÉCHUE.
+	column Statut
+		dataType: string
+		lineageTag: 2eb3b341-5651-5731-8d90-39706db60c8e
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date limite de paiement.
+	column 'Date échéance'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9eb28539-5674-5e58-8859-141aab8bdeb7
+		summarizeBy: none
+		sourceColumn: Date échéance
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Montant de l'échéance en DT.
+	column Montant
+		dataType: int64
+		formatString: #,0\ \D\T
+		lineageTag: a73b2c95-5d13-5ff9-b9f0-9cd5f38463c0
+		summarizeBy: none
+		sourceColumn: Montant
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Echeances = m
+		mode: import
+		source =
+				let
+				    Source = fnLireCsv("fact_echeances.csv"),
+				    Types = Table.TransformColumnTypes(Source, {{"Clé dossier", type text}, {"Échéance", type text}, {"Statut", type text}, {"Date échéance", type date}, {"Montant", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

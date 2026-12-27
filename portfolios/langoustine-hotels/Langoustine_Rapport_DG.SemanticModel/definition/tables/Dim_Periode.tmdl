@@ -1,0 +1,18 @@
+/// Dates du sélecteur de la page Encaissement par période. Table volontairement sans relation.
+table Dim_Periode
+	lineageTag: fd3ac21b-4498-585c-9a03-e86623f3b01c
+
+	/// Date d'arrivée proposée dans le sélecteur.
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: ce6e1c97-4e9c-5d19-8dfa-c4a7686c03c1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Periode = calculated
+		mode: import
+		source = CALENDAR ( MIN ( Dim_Dossier[Date arrivée] ), MAX ( Dim_Dossier[Date arrivée] ) )
+

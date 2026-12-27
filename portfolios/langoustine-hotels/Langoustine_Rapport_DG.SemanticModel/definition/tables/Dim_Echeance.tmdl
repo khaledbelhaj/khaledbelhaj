@@ -1,0 +1,36 @@
+/// Les 7 échéances d'un dossier, de l'acompte (P1) au solde (P7).
+table Dim_Echeance
+	lineageTag: c4ae61a1-6984-5bb0-842c-608d9e142065
+
+	/// Code P1 à P7, clé de la table.
+	column 'Échéance'
+		dataType: string
+		isKey
+		lineageTag: 4b65cd88-ead9-553e-8624-fee89690b472
+		summarizeBy: none
+		sourceColumn: Échéance
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ordre d'affichage.
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: 328bea70-98b9-55f3-a9ec-44e812cb07f8
+		summarizeBy: none
+		sourceColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Echeance = m
+		mode: import
+		source =
+				let
+				    Source = fnLireCsv("dim_echeance.csv"),
+				    Types = Table.TransformColumnTypes(Source, {{"Échéance", type text}, {"Ordre", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

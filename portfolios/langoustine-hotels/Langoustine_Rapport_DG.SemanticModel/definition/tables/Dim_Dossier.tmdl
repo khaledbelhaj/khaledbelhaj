@@ -1,0 +1,123 @@
+/// Dossiers de réservation. La vente directe est regroupée par hôtel et par mois.
+table Dim_Dossier
+	lineageTag: b4e84d60-b7ee-5ea2-a058-be134673b949
+
+	/// Identifiant unique du dossier.
+	column 'Clé dossier'
+		dataType: string
+		isKey
+		lineageTag: ed1b4a24-a004-538f-8bf9-ead78d923312
+		summarizeBy: none
+		sourceColumn: Clé dossier
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clé vers Dim_Hotel.
+	column 'Hôtel'
+		dataType: string
+		isHidden
+		lineageTag: 7538ead0-7f9e-5d9f-b5a2-0a00c3b7feb9
+		summarizeBy: none
+		sourceColumn: Hôtel
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clé vers Dim_Partenaire.
+	column Partenaire
+		dataType: string
+		isHidden
+		lineageTag: 0ff7a2e5-d76c-54b5-bc3f-a330c3500731
+		summarizeBy: none
+		sourceColumn: Partenaire
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date d'arrivée des clients.
+	column 'Date arrivée'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 63db0d36-e4b1-53bf-a70d-55969480b491
+		summarizeBy: none
+		sourceColumn: Date arrivée
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pays de provenance des clients.
+	column 'Marché client'
+		dataType: string
+		lineageTag: 6df95034-f717-5deb-adb0-f2e76c02fef0
+		summarizeBy: none
+		sourceColumn: Marché client
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Formule de pension.
+	column Pension
+		dataType: string
+		lineageTag: 54d90495-e78c-5b80-91b0-3ecea9241fc9
+		summarizeBy: none
+		sourceColumn: Pension
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Chambres du dossier (vide pour la vente directe).
+	column 'Chambres réservées'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4e927b1c-cedd-5b06-ac8f-dfae98cce5a1
+		summarizeBy: none
+		sourceColumn: Chambres réservées
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Durée du séjour (vide pour la vente directe).
+	column Nuits
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40a3cacb-5600-5e85-baf8-bba599670427
+		summarizeBy: none
+		sourceColumn: Nuits
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nuitées réservées au contrat.
+	column 'Nuitées contractualisées'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9921d019-d02e-52e3-8fad-c70c1f64c6b1
+		summarizeBy: none
+		sourceColumn: Nuitées contractualisées
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nuitées réellement consommées.
+	column 'Nuitées consommées'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 15126d17-5981-5746-83d4-44ae849690c9
+		summarizeBy: none
+		sourceColumn: Nuitées consommées
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Montant du dossier en DT, hors taxes.
+	column 'Montant contrat'
+		dataType: int64
+		formatString: #,0\ \D\T
+		lineageTag: 837cb0df-bd37-5369-ae3e-1a96712f6828
+		summarizeBy: none
+		sourceColumn: Montant contrat
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Dossier = m
+		mode: import
+		source =
+				let
+				    Source = fnLireCsv("dim_dossier.csv"),
+				    Types = Table.TransformColumnTypes(Source, {{"Clé dossier", type text}, {"Hôtel", type text}, {"Partenaire", type text}, {"Date arrivée", type date}, {"Marché client", type text}, {"Pension", type text}, {"Chambres réservées", Int64.Type}, {"Nuits", Int64.Type}, {"Nuitées contractualisées", Int64.Type}, {"Nuitées consommées", Int64.Type}, {"Montant contrat", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

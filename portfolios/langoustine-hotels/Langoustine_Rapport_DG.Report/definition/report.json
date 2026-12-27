@@ -1,0 +1,145 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Mediterranee_et_Sable.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "htmlContent443BE3AD55E043BF878BED274D3A6855"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Mediterranee_et_Sable.json",
+          "path": "Mediterranee_et_Sable.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Fond_Page25599162348326053.png",
+          "path": "Fond_Page25599162348326053.png",
+          "type": "Image"
+        },
+        {
+          "name": "icone_accueil_clair1948881608645420.svg",
+          "path": "icone_accueil_clair1948881608645420.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_accueil_fonce10980845468004041.svg",
+          "path": "icone_accueil_fonce10980845468004041.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_groupe_clair58491429515785658.svg",
+          "path": "icone_groupe_clair58491429515785658.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_groupe_fonce10966462702190025.svg",
+          "path": "icone_groupe_fonce10966462702190025.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_periode_clair35906170415755479.svg",
+          "path": "icone_periode_clair35906170415755479.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_periode_fonce11290787508745781.svg",
+          "path": "icone_periode_fonce11290787508745781.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_exploitation_clair1396075975907752.svg",
+          "path": "icone_exploitation_clair1396075975907752.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_exploitation_fonce33680283824990501.svg",
+          "path": "icone_exploitation_fonce33680283824990501.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_hotel_clair23827009835125265.svg",
+          "path": "icone_hotel_clair23827009835125265.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icone_hotel_fonce64988789207106071.svg",
+          "path": "icone_hotel_fonce64988789207106071.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "linguisticSchemaSyncVersion": 2
+}
