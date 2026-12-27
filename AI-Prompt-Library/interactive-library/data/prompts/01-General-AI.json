@@ -1,0 +1,1580 @@
+[
+ {
+  "id": "GR-GEN-001",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Résumer un long rapport pour une décision",
+   "en": "Summarise a long report for a decision"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Extraire d'un document ce qui change une décision, avec les pages de référence.",
+   "en": "Extract from a document what changes a decision, with page references."
+  },
+  "variables": [
+   "DOCUMENT",
+   "DECISION_NEEDED",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Lis {{DOCUMENT}} avec une seule question en tête : {{DECISION_NEEDED}}.",
+    "Retiens cinq points au plus et cite la page de chacun.",
+    "Signale ce que le document ne dit pas.",
+    "Donne les contradictions internes."
+   ],
+   "en": [
+    "Read {{DOCUMENT}} with one question in mind: {{DECISION_NEEDED}}.",
+    "Keep five points at most and quote the page for each.",
+    "Flag what the document does not say.",
+    "Give internal contradictions."
+   ]
+  },
+  "output": {
+   "fr": "Réponse en deux phrases, cinq points avec page, manques, contradictions.",
+   "en": "Two-sentence answer, five points with page, gaps, contradictions."
+  },
+  "example": {
+   "fr": "« Le coût passe de 80 à 95 k (p. 12). Le délai n'est pas chiffré. »",
+   "en": "\"Cost rises from 80 to 95k (p. 12). The deadline is not quantified.\""
+  },
+  "validation": {
+   "fr": "Ouvrez trois pages citées et vérifiez les phrases.",
+   "en": "Open three quoted pages and check the sentences."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander « résume » sans dire pour quoi faire.",
+    "Diffuser le résumé sans le document."
+   ],
+   "en": [
+    "Asking to \"summarise\" without saying why.",
+    "Sharing the summary without the document."
+   ]
+  },
+  "tip": {
+   "fr": "Un résumé sans question est seulement un texte plus court.",
+   "en": "A summary without a question is just a shorter text."
+  }
+ },
+ {
+  "id": "GR-GEN-002",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Comparer deux contrats clause par clause",
+   "en": "Compare two contracts clause by clause"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Repérer les différences importantes entre deux versions ou deux offres de contrat.",
+   "en": "Spot important differences between two contract versions or offers."
+  },
+  "variables": [
+   "DOCUMENT_A",
+   "DOCUMENT_B",
+   "RISK_PRIORITIES"
+  ],
+  "steps": {
+   "fr": [
+    "Aligne les clauses par sujet, même si l'ordre diffère.",
+    "Cite les deux textes exacts pour chaque différence.",
+    "Évalue l'effet pratique selon {{RISK_PRIORITIES}}.",
+    "Liste les clauses absentes d'un côté."
+   ],
+   "en": [
+    "Align clauses by topic even if the order differs.",
+    "Quote both exact texts for each difference.",
+    "Assess the practical effect using {{RISK_PRIORITIES}}.",
+    "List clauses missing on one side."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Tu ne donnes pas d'avis juridique : un juriste valide les points signalés."
+   ],
+   "en": [
+    "You do not give legal advice: a lawyer validates flagged points."
+   ]
+  },
+  "output": {
+   "fr": "Tableau sujet, texte A, texte B, effet, question au juriste.",
+   "en": "Table of topic, text A, text B, effect, question for the lawyer."
+  },
+  "example": {
+   "fr": "Résiliation : A, préavis de 30 jours ; B, 90 jours avec reconduction tacite. Effet : date limite à inscrire au calendrier.",
+   "en": "Termination: A, 30-day notice; B, 90 days with automatic renewal. Effect: a deadline to put in the calendar."
+  },
+  "validation": {
+   "fr": "Recherchez chaque citation mot pour mot dans l'original.",
+   "en": "Search for each quotation word for word in the original."
+  },
+  "mistakes": {
+   "fr": [
+    "Envoyer un contrat confidentiel à un outil non autorisé.",
+    "Se contenter d'un résumé sans citations."
+   ],
+   "en": [
+    "Sending a confidential contract to an unapproved tool.",
+    "Settling for a summary without quotations."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez surtout ce qui manque. Une clause absente ne se voit pas à la lecture.",
+   "en": "Ask above all what is missing. An absent clause cannot be seen by reading."
+  }
+ },
+ {
+  "id": "GR-GEN-003",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Préparer une réunion utile",
+   "en": "Prepare a useful meeting"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Transformer un sujet vague en réunion courte avec une décision attendue.",
+   "en": "Turn a vague topic into a short meeting with an expected decision."
+  },
+  "variables": [
+   "MEETING_DESCRIPTION",
+   "PARTICIPANTS",
+   "DECISION_NEEDED"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie qu'une réunion est nécessaire et propose l'alternative écrite.",
+    "Formule la décision attendue.",
+    "Construis l'ordre du jour minuté avec un responsable par point.",
+    "Écris le message d'invitation et ce qu'il faut lire avant."
+   ],
+   "en": [
+    "Check that a meeting is needed and offer the written alternative.",
+    "Word the expected decision.",
+    "Build a timed agenda with an owner per item.",
+    "Write the invitation and pre-reading."
+   ]
+  },
+  "output": {
+   "fr": "Avis, ordre du jour, invitation, questions à préparer.",
+   "en": "Opinion, agenda, invitation, questions to prepare."
+  },
+  "example": {
+   "fr": "30 minutes : 5 faits, 10 options, 10 débat, 5 décision. Trois personnes au lieu de onze.",
+   "en": "30 minutes: 5 facts, 10 options, 10 debate, 5 decision. Three people instead of eleven."
+  },
+  "validation": {
+   "fr": "Chaque participant sait pourquoi il vient.",
+   "en": "Every participant knows why they are there."
+  },
+  "mistakes": {
+   "fr": [
+    "Un ordre du jour fait de noms de sujets.",
+    "Inviter pour informer."
+   ],
+   "en": [
+    "An agenda made of topic names.",
+    "Inviting people just to inform them."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez la décision en haut de l'invitation. Si vous n'y arrivez pas, reportez.",
+   "en": "Write the decision at the top of the invitation. If you cannot, postpone."
+  }
+ },
+ {
+  "id": "GR-GEN-004",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Rédiger un compte rendu à partir de notes",
+   "en": "Write minutes from rough notes"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Produire un compte rendu fidèle, court et orienté vers les actions.",
+   "en": "Produce faithful, short, action-oriented minutes."
+  },
+  "variables": [
+   "MEETING_NOTES",
+   "PARTICIPANTS"
+  ],
+  "steps": {
+   "fr": [
+    "Sépare décisions, actions, informations et désaccords.",
+    "Attribue chaque action à une personne et une date présentes dans les notes.",
+    "Marque « à préciser » si l'une manque.",
+    "Écris le message d'envoi."
+   ],
+   "en": [
+    "Separate decisions, actions, information and disagreements.",
+    "Assign each action to a person and date found in the notes.",
+    "Mark \"to be specified\" if one is missing.",
+    "Write the cover message."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'attribue aucune parole ou engagement absent des notes."
+   ],
+   "en": [
+    "Do not attribute any words or commitment missing from the notes."
+   ]
+  },
+  "output": {
+   "fr": "Décisions, tableau des actions, points ouverts, message.",
+   "en": "Decisions, action table, open points, message."
+  },
+  "example": {
+   "fr": "Action : envoyer le budget révisé. Responsable : Amina. Date : à préciser.",
+   "en": "Action: send the revised budget. Owner: Amina. Date: to be specified."
+  },
+  "validation": {
+   "fr": "Un participant confirme les décisions avant l'envoi.",
+   "en": "A participant confirms the decisions before sending."
+  },
+  "mistakes": {
+   "fr": [
+    "Raconter la réunion dans l'ordre.",
+    "Combler un trou par une supposition."
+   ],
+   "en": [
+    "Telling the meeting in order.",
+    "Filling a gap with a guess."
+   ]
+  },
+  "tip": {
+   "fr": "Le compte rendu envoyé dans l'heure est lu. Celui de la semaine suivante est classé.",
+   "en": "Minutes sent within the hour are read. Next week's are filed."
+  }
+ },
+ {
+  "id": "GR-GEN-005",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Mener une recherche documentaire vérifiable",
+   "en": "Run verifiable desk research"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Répondre à une question avec des sources ouvertes, datées et contrôlables.",
+   "en": "Answer a question with open, dated and checkable sources."
+  },
+  "variables": [
+   "RESEARCH_QUESTION",
+   "SOURCE_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Découpe {{RESEARCH_QUESTION}} en sous-questions.",
+    "Cherche les sources conformes à {{SOURCE_RULES}}, primaires d'abord.",
+    "Associe chaque affirmation à sa source et à sa date.",
+    "Montre les désaccords et ce qui reste inconnu."
+   ],
+   "en": [
+    "Break {{RESEARCH_QUESTION}} into sub-questions.",
+    "Look for sources matching {{SOURCE_RULES}}, primary ones first.",
+    "Link each claim to its source and date.",
+    "Show disagreements and what remains unknown."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Sans accès au web, dis-le et fournis seulement un plan de recherche."
+   ],
+   "en": [
+    "Without web access, say so and provide only a research plan."
+   ]
+  },
+  "output": {
+   "fr": "Réponse courte, tableau affirmation, source, date, confiance ; inconnues.",
+   "en": "Short answer, table of claim, source, date, confidence; unknowns."
+  },
+  "example": {
+   "fr": "Affirmation : « Le seuil est de 10 000 ». Source : texte officiel, 2026. Confiance : élevée.",
+   "en": "Claim: \"The threshold is 10,000\". Source: official text, 2026. Confidence: high."
+  },
+  "validation": {
+   "fr": "Ouvrez chaque lien : la page doit exister et dire cela.",
+   "en": "Open every link: the page must exist and say it."
+  },
+  "mistakes": {
+   "fr": [
+    "Accepter une source que l'on n'a pas ouverte.",
+    "Citer un article qui cite un article."
+   ],
+   "en": [
+    "Accepting a source you have not opened.",
+    "Quoting an article that quotes an article."
+   ]
+  },
+  "tip": {
+   "fr": "Une référence qui ressemble à une vraie n'est pas une vraie référence. Cliquez.",
+   "en": "A reference that looks real is not a real reference. Click."
+  }
+ },
+ {
+  "id": "GR-GEN-006",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Interroger plusieurs documents à la fois",
+   "en": "Query several documents at once"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Croiser plusieurs fichiers pour répondre à une question, sans les mélanger.",
+   "en": "Cross several files to answer a question without mixing them up."
+  },
+  "variables": [
+   "DOCUMENT_LIST",
+   "RESEARCH_QUESTION"
+  ],
+  "steps": {
+   "fr": [
+    "Présente chaque document : type, date, auteur, fiabilité.",
+    "Réponds à {{RESEARCH_QUESTION}} en citant document et passage.",
+    "Construis le tableau des accords et contradictions.",
+    "Indique quel document fait foi et pourquoi."
+   ],
+   "en": [
+    "Introduce each document: type, date, author, reliability.",
+    "Answer {{RESEARCH_QUESTION}} quoting document and passage.",
+    "Build the table of agreements and contradictions.",
+    "State which document prevails and why."
+   ]
+  },
+  "output": {
+   "fr": "Fiches, réponse citée, matrice, question restante.",
+   "en": "Sheets, sourced answer, matrix, remaining question."
+  },
+  "example": {
+   "fr": "Procédure de 2023 : 5 jours. Note de 2025 : 3 jours. La note, plus récente et signée, s'applique.",
+   "en": "2023 procedure: 5 days. 2025 memo: 3 days. The memo, newer and signed, applies."
+  },
+  "validation": {
+   "fr": "Demandez une information présente dans un seul fichier.",
+   "en": "Ask for information present in a single file."
+  },
+  "mistakes": {
+   "fr": [
+    "Joindre deux versions du même document sans le dire.",
+    "Accepter une réponse sans nom de fichier."
+   ],
+   "en": [
+    "Attaching two versions of the same document without saying so.",
+    "Accepting an answer without a file name."
+   ]
+  },
+  "tip": {
+   "fr": "Nommez les fichiers clairement avant de les joindre. L'IA lit aussi les noms.",
+   "en": "Name files clearly before attaching them. AI reads names too."
+  }
+ },
+ {
+  "id": "GR-GEN-007",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Transformer un texte technique en langage clair",
+   "en": "Turn technical text into plain language"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Rendre un contenu compréhensible par un public non spécialiste sans le fausser.",
+   "en": "Make content clear to non-specialists without distorting it."
+  },
+  "variables": [
+   "DOCUMENT",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les idées à conserver absolument.",
+    "Réécris avec phrases courtes et mots courants.",
+    "Garde les termes indispensables et explique-les une fois.",
+    "Compare les deux versions et signale toute perte de sens."
+   ],
+   "en": [
+    "List the ideas that must be kept.",
+    "Rewrite with short sentences and common words.",
+    "Keep essential terms and explain them once.",
+    "Compare both versions and flag any loss of meaning."
+   ]
+  },
+  "output": {
+   "fr": "Texte clair, glossaire de cinq mots au plus, pertes éventuelles.",
+   "en": "Clear text, glossary of five words at most, possible losses."
+  },
+  "example": {
+   "fr": "« Provision pour dépréciation » : somme mise de côté car un client risque de ne pas payer.",
+   "en": "\"Impairment allowance\": money set aside because a customer may not pay."
+  },
+  "validation": {
+   "fr": "Une personne du public visé redit l'essentiel.",
+   "en": "Someone from the target audience repeats the essentials."
+  },
+  "mistakes": {
+   "fr": [
+    "Simplifier jusqu'à dire faux.",
+    "Supprimer les conditions et exceptions."
+   ],
+   "en": [
+    "Simplifying until it is false.",
+    "Removing conditions and exceptions."
+   ]
+  },
+  "tip": {
+   "fr": "Lisez à voix haute. Là où vous reprenez votre souffle, coupez la phrase.",
+   "en": "Read it aloud. Where you catch your breath, cut the sentence."
+  }
+ },
+ {
+  "id": "GR-GEN-008",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Traduire un document professionnel",
+   "en": "Translate a professional document"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Traduire en respectant terminologie, ton et chiffres.",
+   "en": "Translate while respecting terminology, tone and figures."
+  },
+  "variables": [
+   "DOCUMENT",
+   "SOURCE_LANGUAGE",
+   "TARGET_LANGUAGE",
+   "GLOSSARY"
+  ],
+  "steps": {
+   "fr": [
+    "Relève les termes sensibles et propose leur traduction avec {{GLOSSARY}}.",
+    "Traduis de {{SOURCE_LANGUAGE}} vers {{TARGET_LANGUAGE}} selon l'usage du métier.",
+    "Conserve nombres, dates, unités et numérotation.",
+    "Liste les passages ambigus avec deux options."
+   ],
+   "en": [
+    "List sensitive terms and suggest translations with {{GLOSSARY}}.",
+    "Translate from {{SOURCE_LANGUAGE}} to {{TARGET_LANGUAGE}} following professional usage.",
+    "Keep numbers, dates, units and numbering.",
+    "List ambiguous passages with two options."
+   ]
+  },
+  "output": {
+   "fr": "Traduction, table des termes, ambiguïtés.",
+   "en": "Translation, term table, ambiguities."
+  },
+  "example": {
+   "fr": "« Contrôle de gestion » : « management control » ou « controlling », pas « gestion control ».",
+   "en": "\"Actual\" is \"réalisé\" in budgeting, not \"actuel\"."
+  },
+  "validation": {
+   "fr": "Comparez tous les chiffres des deux versions.",
+   "en": "Compare every figure in both versions."
+  },
+  "mistakes": {
+   "fr": [
+    "Traduire les noms de produits.",
+    "Publier un texte juridique sans traducteur."
+   ],
+   "en": [
+    "Translating product names.",
+    "Publishing a legal text without a translator."
+   ]
+  },
+  "tip": {
+   "fr": "Fournissez votre glossaire. C'est lui qui fait la différence entre correct et professionnel.",
+   "en": "Provide your glossary. It makes the difference between correct and professional."
+  }
+ },
+ {
+  "id": "GR-GEN-009",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Rédiger une procédure applicable",
+   "en": "Write a usable procedure"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Décrire une tâche de façon qu'une personne nouvelle puisse la réaliser.",
+   "en": "Describe a task so that a new person can perform it."
+  },
+  "variables": [
+   "PROCESS_STEPS",
+   "TARGET_AUDIENCE",
+   "KNOWN_ISSUES"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie l'ordre et les étapes oubliées de {{PROCESS_STEPS}}.",
+    "Écris une action par étape, avec résultat visible.",
+    "Ajoute conditions, exceptions et contacts.",
+    "Intègre {{KNOWN_ISSUES}} à l'endroit où ils surviennent."
+   ],
+   "en": [
+    "Check the order and missing steps in {{PROCESS_STEPS}}.",
+    "Write one action per step with a visible result.",
+    "Add conditions, exceptions and contacts.",
+    "Place {{KNOWN_ISSUES}} where they occur."
+   ]
+  },
+  "output": {
+   "fr": "Procédure numérotée, tableau des exceptions, liste de contrôle.",
+   "en": "Numbered procedure, exception table, checklist."
+  },
+  "example": {
+   "fr": "« 4. Cliquez sur Valider. Le statut passe à Approuvé. Sinon, voir l'exception B. »",
+   "en": "\"4. Click Approve. The status changes to Approved. If not, see exception B.\""
+  },
+  "validation": {
+   "fr": "Un débutant l'exécute sans poser de question.",
+   "en": "A beginner follows it without asking."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « traiter le dossier ».",
+    "Mélanger règle et mode d'emploi."
+   ],
+   "en": [
+    "Writing \"process the file\".",
+    "Mixing policy and instructions."
+   ]
+  },
+  "tip": {
+   "fr": "Observez quelqu'un la suivre en silence. Chaque hésitation est une ligne à réécrire.",
+   "en": "Watch someone follow it in silence. Each hesitation is a line to rewrite."
+  }
+ },
+ {
+  "id": "GR-GEN-010",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Documents et synthèse",
+   "en": "Documents and synthesis"
+  },
+  "title": {
+   "fr": "Répondre à un e-mail délicat",
+   "en": "Answer a delicate e-mail"
+  },
+  "level": 1,
+  "minutes": 4,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Écrire une réponse ferme et courtoise qui fait avancer la situation.",
+   "en": "Write a firm, courteous reply that moves the situation forward."
+  },
+  "variables": [
+   "RECEIVED_MESSAGE",
+   "RESPONSE_GOAL"
+  ],
+  "steps": {
+   "fr": [
+    "Résume ce que l'interlocuteur demande et ce qui l'inquiète.",
+    "Sépare faits établis et interprétations.",
+    "Rédige deux versions : courte et détaillée.",
+    "Signale toute phrase qui engage l'organisation."
+   ],
+   "en": [
+    "Summarise what the person asks and what worries them.",
+    "Separate established facts from interpretations.",
+    "Write two versions: short and detailed.",
+    "Flag any sentence that commits the organisation."
+   ]
+  },
+  "output": {
+   "fr": "Lecture du message, deux réponses, phrases à valider.",
+   "en": "Message reading, two replies, sentences to approve."
+  },
+  "example": {
+   "fr": "« Vous avez raison sur le délai. La livraison partira mardi. Je vous confirme le numéro de suivi mardi soir. »",
+   "en": "\"You are right about the delay. The delivery leaves on Tuesday. I will confirm the tracking number that evening.\""
+  },
+  "validation": {
+   "fr": "Relisez le lendemain ou faites relire si le sujet est sensible.",
+   "en": "Reread the next day or have it read if the topic is sensitive."
+  },
+  "mistakes": {
+   "fr": [
+    "Coller un message contenant des données personnelles.",
+    "Promettre une date non confirmée."
+   ],
+   "en": [
+    "Pasting a message containing personal data.",
+    "Promising an unconfirmed date."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par le point où l'autre a raison. Il y en a presque toujours un.",
+   "en": "Start with the point where the other person is right. There almost always is one."
+  }
+ },
+ {
+  "id": "GR-GEN-011",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Construire une SWOT fondée sur des preuves",
+   "en": "Build an evidence-based SWOT"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Produire une SWOT courte où chaque point repose sur un fait.",
+   "en": "Produce a short SWOT where every point rests on a fact."
+  },
+  "variables": [
+   "ORGANIZATION_CONTEXT",
+   "EVIDENCE",
+   "STRATEGIC_QUESTION"
+  ],
+  "steps": {
+   "fr": [
+    "Classe chaque élément d'{{EVIDENCE}} en interne ou externe.",
+    "Garde trois points par case, avec preuve.",
+    "Refuse les généralités et demande le fait manquant.",
+    "Croise les cases pour proposer trois options liées à {{STRATEGIC_QUESTION}}."
+   ],
+   "en": [
+    "Sort each item of {{EVIDENCE}} as internal or external.",
+    "Keep three points per box with evidence.",
+    "Refuse generalities and ask for the missing fact.",
+    "Cross the boxes to suggest three options linked to {{STRATEGIC_QUESTION}}."
+   ]
+  },
+  "output": {
+   "fr": "Matrice avec preuves, options croisées, faits manquants.",
+   "en": "Matrix with evidence, crossed options, missing facts."
+  },
+  "example": {
+   "fr": "Faiblesse : deux clients font 41 % du chiffre. Menace : l'un change de propriétaire. Option : réduire cette part à 30 %.",
+   "en": "Weakness: two customers make 41% of revenue. Threat: one is changing owner. Option: cut that share to 30%."
+  },
+  "validation": {
+   "fr": "Demandez « comment le savons-nous ? » pour chaque point.",
+   "en": "Ask \"how do we know?\" for each point."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « équipe motivée » en force.",
+    "S'arrêter à la matrice."
+   ],
+   "en": [
+    "Writing \"motivated team\" as a strength.",
+    "Stopping at the matrix."
+   ]
+  },
+  "tip": {
+   "fr": "La SWOT n'est utile qu'une fois croisée. La matrice seule décore un mur.",
+   "en": "A SWOT is useful only once crossed. The matrix alone decorates a wall."
+  }
+ },
+ {
+  "id": "GR-GEN-012",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Réaliser une analyse PESTEL ciblée",
+   "en": "Run a focused PESTEL analysis"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Identifier les quelques facteurs externes qui peuvent vraiment changer un projet.",
+   "en": "Identify the few external factors that can really change a project."
+  },
+  "variables": [
+   "ORGANIZATION_CONTEXT",
+   "SECTOR",
+   "TIME_HORIZON"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche deux facteurs par dimension, datés et sourcés.",
+    "Évalue effet et probabilité sur {{TIME_HORIZON}}.",
+    "Garde les cinq plus importants.",
+    "Associe un signal à surveiller et une réponse."
+   ],
+   "en": [
+    "Look for two dated, sourced factors per dimension.",
+    "Assess effect and likelihood over {{TIME_HORIZON}}.",
+    "Keep the five most important.",
+    "Attach a signal to watch and a response."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Marque « à sourcer » toute information que tu ne peux pas vérifier."
+   ],
+   "en": [
+    "Mark \"source needed\" on any information you cannot verify."
+   ]
+  },
+  "output": {
+   "fr": "Tableau facteur, source, effet, probabilité, signal, réponse.",
+   "en": "Table of factor, source, effect, likelihood, signal, response."
+  },
+  "example": {
+   "fr": "Légal : facturation électronique obligatoire à une date à confirmer. Signal : publication du texte. Réponse : inventaire des logiciels.",
+   "en": "Legal: mandatory e-invoicing on a date to be confirmed. Signal: publication of the text. Response: software inventory."
+  },
+  "validation": {
+   "fr": "Vérifiez les cinq sources retenues.",
+   "en": "Check the five selected sources."
+  },
+  "mistakes": {
+   "fr": [
+    "Remplir les six cases à égalité.",
+    "Oublier l'horizon de temps."
+   ],
+   "en": [
+    "Filling all six boxes equally.",
+    "Forgetting the time horizon."
+   ]
+  },
+  "tip": {
+   "fr": "Six cases, mais souvent deux facteurs seulement comptent. Dites lesquels.",
+   "en": "Six boxes, but often only two factors matter. Say which."
+  }
+ },
+ {
+  "id": "GR-GEN-013",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Construire un business plan honnête",
+   "en": "Build an honest business plan"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Structurer un projet avec des hypothèses visibles et testables.",
+   "en": "Structure a project with visible, testable assumptions."
+  },
+  "variables": [
+   "PROJECT_IDEA",
+   "AVAILABLE_BUDGET",
+   "MARKET_FACTS"
+  ],
+  "steps": {
+   "fr": [
+    "Formule le problème, le client et l'offre en trois phrases.",
+    "Liste les dix hypothèses qui portent le projet, de la plus fragile à la plus sûre.",
+    "Construis revenus, coûts et trésorerie sur ces hypothèses.",
+    "Propose le test le moins cher pour les trois premières."
+   ],
+   "en": [
+    "State problem, customer and offer in three sentences.",
+    "List the ten assumptions carrying the project, from most fragile to safest.",
+    "Build revenue, costs and cash on these assumptions.",
+    "Suggest the cheapest test for the first three."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'invente aucune taille de marché : utilise {{MARKET_FACTS}} ou écris « à sourcer »."
+   ],
+   "en": [
+    "Do not invent any market size: use {{MARKET_FACTS}} or write \"source needed\"."
+   ]
+  },
+  "output": {
+   "fr": "Résumé d'une page, tableau d'hypothèses, trois scénarios, plan de test.",
+   "en": "One-page summary, assumption table, three scenarios, test plan."
+  },
+  "example": {
+   "fr": "Hypothèse 1 : 4 entreprises sur 10 paient 500 par mois. Test : 10 entretiens et 3 lettres d'intention en trois semaines.",
+   "en": "Assumption 1: 4 companies out of 10 pay 500 a month. Test: 10 interviews and 3 letters of intent in three weeks."
+  },
+  "validation": {
+   "fr": "Divisez les ventes par deux : combien de mois de trésorerie restent ?",
+   "en": "Halve the sales: how many months of cash remain?"
+  },
+  "mistakes": {
+   "fr": [
+    "Partir de « 1 % du marché ».",
+    "Présenter un scénario unique."
+   ],
+   "en": [
+    "Starting from \"1% of the market\".",
+    "Presenting a single scenario."
+   ]
+  },
+  "tip": {
+   "fr": "Montrez votre hypothèse la plus faible avant que l'investisseur la trouve.",
+   "en": "Show your weakest assumption before the investor finds it."
+  }
+ },
+ {
+  "id": "GR-GEN-014",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Analyser des concurrents sans spéculer",
+   "en": "Analyse competitors without speculating"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Comparer des concurrents sur des éléments publics et utiles à la décision.",
+   "en": "Compare competitors on public elements useful to the decision."
+  },
+  "variables": [
+   "COMPETITOR_LIST",
+   "COMPARISON_CRITERIA"
+  ],
+  "steps": {
+   "fr": [
+    "Rassemble les faits publics par {{COMPARISON_CRITERIA}}, avec source et date.",
+    "Distingue fait, estimation et inconnu.",
+    "Repère ce que tous font et ce que personne ne fait.",
+    "Propose deux positions possibles."
+   ],
+   "en": [
+    "Gather public facts by {{COMPARISON_CRITERIA}} with source and date.",
+    "Separate fact, estimate and unknown.",
+    "Spot what everybody does and what nobody does.",
+    "Suggest two possible positions."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'utilise que des informations publiques et licites."
+   ],
+   "en": [
+    "Use only public and lawful information."
+   ]
+  },
+  "output": {
+   "fr": "Tableau comparatif sourcé, espaces libres, deux positions.",
+   "en": "Sourced comparison table, open spaces, two positions."
+  },
+  "example": {
+   "fr": "Aucun des cinq n'affiche ses prix. Position possible : un tarif public pour les petites missions.",
+   "en": "None of the five shows prices. Possible position: a public rate for small assignments."
+  },
+  "validation": {
+   "fr": "Retrouvez chaque fait sur le site cité.",
+   "en": "Find each fact on the quoted site."
+  },
+  "mistakes": {
+   "fr": [
+    "Prendre les promesses d'un site pour des résultats.",
+    "Comparer sur dix-huit critères."
+   ],
+   "en": [
+    "Taking a website's promises for results.",
+    "Comparing on eighteen criteria."
+   ]
+  },
+  "tip": {
+   "fr": "Ajoutez une colonne « ne rien faire ». C'est souvent votre premier concurrent.",
+   "en": "Add a \"do nothing\" column. It is often your first competitor."
+  }
+ },
+ {
+  "id": "GR-GEN-015",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Comparer des options avant une décision",
+   "en": "Compare options before a decision"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Choisir entre plusieurs options avec critères, risques et réversibilité.",
+   "en": "Choose between options with criteria, risks and reversibility."
+  },
+  "variables": [
+   "OPTION_LIST",
+   "DECISION_CRITERIA",
+   "DECISION_NEEDED"
+  ],
+  "steps": {
+   "fr": [
+    "Ajoute l'option « ne rien changer ».",
+    "Vérifie que {{DECISION_CRITERIA}} sont mesurables et pondérés.",
+    "Compare avec preuves et incertitudes.",
+    "Dis quelle information ferait basculer le choix."
+   ],
+   "en": [
+    "Add the \"change nothing\" option.",
+    "Check that {{DECISION_CRITERIA}} are measurable and weighted.",
+    "Compare with evidence and uncertainties.",
+    "Say which information would flip the choice."
+   ]
+  },
+  "output": {
+   "fr": "Tableau comparatif, recommandation, point de bascule, réversibilité.",
+   "en": "Comparison table, recommendation, tipping point, reversibility."
+  },
+  "example": {
+   "fr": "Louer plutôt qu'acheter, sauf si l'usage dépasse 26 mois.",
+   "en": "Rent rather than buy, unless use exceeds 26 months."
+  },
+  "validation": {
+   "fr": "Changez le poids du critère principal : la recommandation tient-elle ?",
+   "en": "Change the main criterion's weight: does the recommendation hold?"
+  },
+  "mistakes": {
+   "fr": [
+    "Ajouter des critères pour justifier un choix déjà fait.",
+    "Oublier le coût de sortie."
+   ],
+   "en": [
+    "Adding criteria to justify a choice already made.",
+    "Forgetting the exit cost."
+   ]
+  },
+  "tip": {
+   "fr": "Une décision réversible mérite une heure. Une décision irréversible mérite une nuit.",
+   "en": "A reversible decision deserves an hour. An irreversible one deserves a night."
+  }
+ },
+ {
+  "id": "GR-GEN-016",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Trouver la cause profonde d'un problème",
+   "en": "Find the root cause of a problem"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Remonter du symptôme à une cause vérifiable, sans accuser une personne.",
+   "en": "Go from symptom to a verifiable cause without blaming anyone."
+  },
+  "variables": [
+   "PROBLEM_DESCRIPTION",
+   "EVIDENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Décris le problème : quoi, où, quand, combien, et où il n'est pas.",
+    "Construis plusieurs chaînes de « pourquoi », pas une seule.",
+    "Relie chaque maillon à {{EVIDENCE}} ou à un test.",
+    "Propose correction immédiate et correction durable."
+   ],
+   "en": [
+    "Describe the problem: what, where, when, how much, and where it is not.",
+    "Build several \"why\" chains, not just one.",
+    "Link each step to {{EVIDENCE}} or to a test.",
+    "Suggest an immediate and a lasting fix."
+   ]
+  },
+  "output": {
+   "fr": "Description, arbre des causes, tests, deux corrections.",
+   "en": "Description, cause tree, tests, two fixes."
+  },
+  "example": {
+   "fr": "Retards vers le Sud seulement, avec un seul transporteur : la cause n'est pas l'entrepôt.",
+   "en": "Delays to the South only, with a single carrier: the warehouse is not the cause."
+  },
+  "validation": {
+   "fr": "Si la cause est vraie, sa suppression fait disparaître le problème.",
+   "en": "If the cause is true, removing it makes the problem disappear."
+  },
+  "mistakes": {
+   "fr": [
+    "S'arrêter à « erreur humaine ».",
+    "Choisir la cause la plus facile à corriger."
+   ],
+   "en": [
+    "Stopping at \"human error\".",
+    "Choosing the cause that is easiest to fix."
+   ]
+  },
+  "tip": {
+   "fr": "« Où le problème n'existe-t-il pas ? » apprend souvent plus que cinq « pourquoi ».",
+   "en": "\"Where does the problem not exist?\" often teaches more than five \"whys\"."
+  },
+  "datasets": [
+   "Logistics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-GEN-017",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Soumettre une idée à une critique sévère",
+   "en": "Put an idea through tough criticism"
+  },
+  "level": 3,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Découvrir les faiblesses d'un projet avant ses adversaires.",
+   "en": "Discover a project's weaknesses before its opponents do."
+  },
+  "variables": [
+   "PROJECT_IDEA",
+   "STAKEHOLDERS"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule l'idée dans sa version la plus forte.",
+    "Attaque-la depuis le point de vue de chaque partie de {{STAKEHOLDERS}}.",
+    "Classe les objections : fatale, sérieuse, mineure.",
+    "Dis ce qui pourrait y répondre et ce qui resterait."
+   ],
+   "en": [
+    "Restate the idea in its strongest form.",
+    "Attack it from the viewpoint of each of {{STAKEHOLDERS}}.",
+    "Rank objections: fatal, serious, minor.",
+    "Say what could answer them and what would remain."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne termine pas par des compliments : donne un avis net."
+   ],
+   "en": [
+    "Do not end with compliments: give a clear opinion."
+   ]
+  },
+  "output": {
+   "fr": "Version forte, objections classées, réponses, avis.",
+   "en": "Strong version, ranked objections, answers, opinion."
+  },
+  "example": {
+   "fr": "Objection fatale : le projet dépend d'un fournisseur unique sans contrat.",
+   "en": "Fatal objection: the project depends on a single supplier without a contract."
+  },
+  "validation": {
+   "fr": "Présentez les trois premières objections à une personne réelle.",
+   "en": "Show the first three objections to a real person."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander « qu'en penses-tu ? ».",
+    "Se vexer et arrêter l'exercice."
+   ],
+   "en": [
+    "Asking \"what do you think?\".",
+    "Taking offence and stopping the exercise."
+   ]
+  },
+  "tip": {
+   "fr": "Par défaut, l'IA est aimable. Demandez explicitement l'inverse.",
+   "en": "By default AI is kind. Ask explicitly for the opposite."
+  }
+ },
+ {
+  "id": "GR-GEN-018",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Planifier une semaine de travail réaliste",
+   "en": "Plan a realistic working week"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Répartir des tâches selon l'importance, la durée et l'énergie disponible.",
+   "en": "Spread tasks by importance, duration and available energy."
+  },
+  "variables": [
+   "TASK_LIST",
+   "AVAILABLE_TIME"
+  ],
+  "steps": {
+   "fr": [
+    "Estime chaque tâche et ajoute une marge.",
+    "Repère ce qui peut être refusé, délégué ou réduit.",
+    "Remplis au plus 70 % d'{{AVAILABLE_TIME}}.",
+    "Prévois le plan si un jour saute."
+   ],
+   "en": [
+    "Estimate each task and add a margin.",
+    "Spot what can be refused, delegated or reduced.",
+    "Fill at most 70% of {{AVAILABLE_TIME}}.",
+    "Plan for losing one day."
+   ]
+  },
+  "output": {
+   "fr": "Tableau par jour, tâches écartées avec raison, plan de secours.",
+   "en": "Daily table, dropped tasks with reason, fallback plan."
+  },
+  "example": {
+   "fr": "31 heures de tâches pour 24 heures disponibles : trois tâches à refuser dès lundi.",
+   "en": "31 hours of tasks for 24 available: three tasks to refuse on Monday."
+  },
+  "validation": {
+   "fr": "Comparez durée prévue et réelle vendredi.",
+   "en": "Compare planned and actual time on Friday."
+  },
+  "mistakes": {
+   "fr": [
+    "Planifier huit heures productives par jour.",
+    "Oublier les réunions déjà fixées."
+   ],
+   "en": [
+    "Planning eight productive hours a day.",
+    "Forgetting meetings already booked."
+   ]
+  },
+  "tip": {
+   "fr": "Placez une seule chose importante avant 11 h. Le reste s'arrange autour.",
+   "en": "Put one important thing before 11 am. The rest falls into place."
+  }
+ },
+ {
+  "id": "GR-GEN-019",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Vérifier une affirmation avant de la reprendre",
+   "en": "Check a claim before repeating it"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Évaluer la solidité d'un chiffre ou d'une information.",
+   "en": "Assess how solid a figure or a piece of information is."
+  },
+  "variables": [
+   "CLAIM",
+   "SOURCE_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule {{CLAIM}} en énoncé vérifiable.",
+    "Remonte à la source d'origine.",
+    "Contrôle définition, date, échantillon, intérêt de l'auteur.",
+    "Rends un verdict : établi, plausible, douteux, faux."
+   ],
+   "en": [
+    "Restate {{CLAIM}} as a checkable statement.",
+    "Trace it to the original source.",
+    "Check definition, date, sample and author's interest.",
+    "Give a verdict: established, plausible, doubtful, false."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Si tu ne peux pas consulter la source, réponds « non vérifié »."
+   ],
+   "en": [
+    "If you cannot consult the source, answer \"not verified\"."
+   ]
+  },
+  "output": {
+   "fr": "Énoncé, chaîne des sources, points de contrôle, verdict, formulation prudente.",
+   "en": "Statement, source chain, checks, verdict, careful wording."
+  },
+  "example": {
+   "fr": "« 80 % des projets échouent » : quelle étude, quelle année, quelle définition d'échec ? Verdict : douteux sans source.",
+   "en": "\"80% of projects fail\": which study, which year, which definition of failure? Verdict: doubtful without a source."
+  },
+  "validation": {
+   "fr": "Vous avez lu vous-même le passage d'origine.",
+   "en": "You have read the original passage yourself."
+  },
+  "mistakes": {
+   "fr": [
+    "Prendre la répétition pour une preuve.",
+    "Demander la vérification à l'IA qui a produit le chiffre."
+   ],
+   "en": [
+    "Taking repetition as proof.",
+    "Asking for verification from the AI that produced the figure."
+   ]
+  },
+  "tip": {
+   "fr": "Plus un chiffre est rond et frappant, plus il mérite une recherche.",
+   "en": "The rounder and more striking a figure, the more it deserves checking."
+  }
+ },
+ {
+  "id": "GR-GEN-020",
+  "category": "01-General-AI",
+  "collection": "genai",
+  "topic": {
+   "fr": "Analyse et décision",
+   "en": "Analysis and decision"
+  },
+  "title": {
+   "fr": "Préparer des questions pour un entretien d'expert",
+   "en": "Prepare questions for an expert interview"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "m365",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Tirer le maximum de trente minutes avec quelqu'un qui sait.",
+   "en": "Get the most out of thirty minutes with someone who knows."
+  },
+  "variables": [
+   "RESEARCH_QUESTION",
+   "EXPERT_PROFILE",
+   "KNOWN_FACTS"
+  ],
+  "steps": {
+   "fr": [
+    "Écarte les questions dont la réponse est dans {{KNOWN_FACTS}}.",
+    "Écris huit questions ouvertes, de la plus simple à la plus sensible.",
+    "Prépare une relance concrète pour chacune.",
+    "Prévois la question finale : « que n'ai-je pas demandé ? »."
+   ],
+   "en": [
+    "Drop questions already answered in {{KNOWN_FACTS}}.",
+    "Write eight open questions, from simplest to most sensitive.",
+    "Prepare a concrete follow-up for each.",
+    "Plan the last question: \"what have I not asked?\"."
+   ]
+  },
+  "output": {
+   "fr": "Guide minuté, relances, grille de notes.",
+   "en": "Timed guide, follow-ups, note grid."
+  },
+  "example": {
+   "fr": "« Racontez-moi la dernière clôture qui s'est mal passée. » plutôt que « La clôture se passe-t-elle bien ? »",
+   "en": "\"Tell me about the last close that went wrong.\" rather than \"Does the close go well?\""
+  },
+  "validation": {
+   "fr": "Au moins une réponse contredit ce que vous pensiez.",
+   "en": "At least one answer contradicts what you thought."
+  },
+  "mistakes": {
+   "fr": [
+    "Poser des questions qui contiennent la réponse.",
+    "Enchaîner sans laisser de silence."
+   ],
+   "en": [
+    "Asking questions that contain the answer.",
+    "Moving on without leaving silence."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez une histoire, pas une opinion. Les histoires contiennent les exceptions.",
+   "en": "Ask for a story, not an opinion. Stories contain the exceptions."
+  }
+ }
+]

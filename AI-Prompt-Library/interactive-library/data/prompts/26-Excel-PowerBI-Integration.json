@@ -1,0 +1,3845 @@
+[
+ {
+  "id": "GR-XPB-001",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Transformer un classeur Excel complexe en modèle Power BI",
+   "en": "Turn a complex Excel workbook into a Power BI model"
+  },
+  "level": 2,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Extraire d'un classeur les données, les règles et les sorties pour bâtir un modèle propre.",
+   "en": "Extract data, rules and outputs from a workbook to build a clean model."
+  },
+  "variables": [
+   "WORKBOOK_DESCRIPTION",
+   "EXCEL_FORMULAS",
+   "BUSINESS_QUESTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Classe chaque feuille : donnée, paramètre, calcul, sortie, inutile.",
+    "Déduis faits et dimensions des feuilles de données.",
+    "Associe chaque calcul à une mesure, une étape Power Query ou un abandon.",
+    "Donne l'ordre de construction et le premier total à rapprocher."
+   ],
+   "en": [
+    "Classify each sheet: data, parameter, calculation, output, useless.",
+    "Derive facts and dimensions from data sheets.",
+    "Map each calculation to a measure, a Power Query step or removal.",
+    "Give the build order and the first total to reconcile."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des feuilles, schéma du modèle, table des calculs, plan en cinq étapes.",
+   "en": "Sheet table, model diagram, calculation table, five-step plan."
+  },
+  "example": {
+   "fr": "14 feuilles : 12 mensuelles identiques deviennent une table de faits ; « Taux » devient une dimension ; « Synthèse » devient une page.",
+   "en": "14 sheets: 12 identical monthly ones become one fact table; \"Rates\" becomes a dimension; \"Summary\" becomes a page."
+  },
+  "validation": {
+   "fr": "Le premier total est identique dans Excel et Power BI avant de créer une page.",
+   "en": "The first total matches in Excel and Power BI before any page is built."
+  },
+  "mistakes": {
+   "fr": [
+    "Importer les feuilles de synthèse comme des données.",
+    "Reproduire la mise en page du classeur."
+   ],
+   "en": [
+    "Importing summary sheets as data.",
+    "Reproducing the workbook layout."
+   ]
+  },
+  "tip": {
+   "fr": "Migrez les questions, pas les feuilles.",
+   "en": "Migrate the questions, not the sheets."
+  }
+ },
+ {
+  "id": "GR-XPB-002",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Convertir des formules Excel en DAX",
+   "en": "Convert Excel formulas to DAX"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Traduire une logique de cellules en mesures, en expliquant ce qui change de nature.",
+   "en": "Translate cell logic into measures, explaining what changes in nature."
+  },
+  "variables": [
+   "EXCEL_FORMULAS",
+   "MODEL_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Explique le but de chaque formule sans parler de cellules.",
+    "Décide mesure, colonne ou étape Power Query.",
+    "Écris le DAX avec {{MODEL_SCHEMA}}.",
+    "Donne un test à trois valeurs pour chaque conversion."
+   ],
+   "en": [
+    "Explain each formula's purpose without mentioning cells.",
+    "Decide between measure, column or Power Query step.",
+    "Write the DAX using {{MODEL_SCHEMA}}.",
+    "Give a three-value test for each conversion."
+   ]
+  },
+  "output": {
+   "fr": "Tableau formule, sens, emplacement, code, test.",
+   "en": "Table of formula, meaning, place, code, test."
+  },
+  "example": {
+   "fr": "`=SOMME.SI.ENS(F:F;C:C;\"North\";B:B;2025)` devient `[Sales]` : région et année viennent des filtres, plus de la formule.",
+   "en": "`=SUMIFS(F:F,C:C,\"North\",B:B,2025)` becomes `[Sales]`: region and year come from filters, no longer from the formula."
+  },
+  "validation": {
+   "fr": "Trois combinaisons de filtres donnent les valeurs d'Excel.",
+   "en": "Three filter combinations give the Excel values."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire une mesure par cellule.",
+    "Traduire RECHERCHEV en LOOKUPVALUE alors qu'une relation suffit."
+   ],
+   "en": [
+    "Writing one measure per cell.",
+    "Translating VLOOKUP to LOOKUPVALUE when a relationship is enough."
+   ]
+  },
+  "tip": {
+   "fr": "Cinquante SOMME.SI.ENS deviennent souvent une seule mesure. C'est bon signe.",
+   "en": "Fifty SUMIFS often become a single measure. That is a good sign."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-003",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Convertir une macro VBA en Power Query",
+   "en": "Convert a VBA macro to Power Query"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Remplacer une macro de préparation de données par une requête lisible.",
+   "en": "Replace a data preparation macro with a readable query."
+  },
+  "variables": [
+   "VBA_CODE",
+   "SAMPLE_ROWS"
+  ],
+  "steps": {
+   "fr": [
+    "Résume ce que fait {{VBA_CODE}} sur les données.",
+    "Sépare transformation, mise en forme et actions sur fichiers.",
+    "Écris le M équivalent des transformations.",
+    "Dis comment traiter ce que Power Query ne fait pas."
+   ],
+   "en": [
+    "Summarise what {{VBA_CODE}} does to the data.",
+    "Separate transformation, formatting and file actions.",
+    "Write the equivalent M for transformations.",
+    "Say how to handle what Power Query does not do."
+   ]
+  },
+  "output": {
+   "fr": "Tableau bloc, équivalent, code M ; reste à traiter.",
+   "en": "Table of block, equivalent, M code; remaining items."
+  },
+  "example": {
+   "fr": "Boucle qui supprime les lignes vides : `Table.SelectRows(Source, each [amount] <> null)`. Envoi d'e-mail : Power Automate.",
+   "en": "Loop deleting empty rows: `Table.SelectRows(Source, each [amount] <> null)`. E-mail sending: Power Automate."
+  },
+  "validation": {
+   "fr": "Macro et requête donnent la même table sur le même fichier.",
+   "en": "Macro and query give the same table from the same file."
+  },
+  "mistakes": {
+   "fr": [
+    "Traduire la boucle ligne par ligne avec List.Generate.",
+    "Oublier que la macro modifiait la source."
+   ],
+   "en": [
+    "Translating the loop row by row with List.Generate.",
+    "Forgetting that the macro changed the source."
+   ]
+  },
+  "tip": {
+   "fr": "Une macro de 200 lignes tient souvent en huit étapes. Le reste était de la navigation.",
+   "en": "A 200-line macro often fits in eight steps. The rest was navigation."
+  }
+ },
+ {
+  "id": "GR-XPB-004",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Faire d'un reporting mensuel Excel un rapport Power BI",
+   "en": "Turn a monthly Excel report into a Power BI report"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Reconstruire un reporting récurrent en gardant ce qui sert à la réunion.",
+   "en": "Rebuild a recurring report while keeping what the meeting uses."
+  },
+  "variables": [
+   "REPORT_LAYOUT",
+   "MEETING_DESCRIPTION",
+   "TABLE_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Demande quelles pages de {{REPORT_LAYOUT}} sont vraiment lues en {{MEETING_DESCRIPTION}}.",
+    "Définis trois pages : synthèse, causes, détail.",
+    "Traduis chaque tableau en visuel ou en suppression.",
+    "Prévois deux mois de fonctionnement en double."
+   ],
+   "en": [
+    "Ask which pages of {{REPORT_LAYOUT}} are really read in {{MEETING_DESCRIPTION}}.",
+    "Define three pages: summary, causes, detail.",
+    "Turn each table into a visual or a deletion.",
+    "Plan two months of parallel running."
+   ]
+  },
+  "output": {
+   "fr": "Plan des pages, tableau de conversion, calendrier de bascule.",
+   "en": "Page plan, conversion table, switch calendar."
+  },
+  "example": {
+   "fr": "Onglet de 45 colonnes : seules les quatre dernières sont commentées. Elles deviennent la page 1.",
+   "en": "A 45-column tab: only the last four are commented. They become page 1."
+  },
+  "validation": {
+   "fr": "La réunion se tient deux fois avec Power BI seul.",
+   "en": "The meeting runs twice with Power BI alone."
+  },
+  "mistakes": {
+   "fr": [
+    "Reproduire le tableau de 45 colonnes dans une matrice.",
+    "Supprimer Excel dès le premier jour."
+   ],
+   "en": [
+    "Reproducing the 45-column table in a matrix.",
+    "Removing Excel on day one."
+   ]
+  },
+  "tip": {
+   "fr": "Assistez à la réunion avant d'ouvrir Power BI Desktop.",
+   "en": "Attend the meeting before opening Power BI Desktop."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-005",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Automatiser la consolidation de 100 fichiers",
+   "en": "Automate the consolidation of 100 files"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Charger une centaine de classeurs avec contrôle des absents et des rejets.",
+   "en": "Load about a hundred workbooks while checking missing and rejected ones."
+  },
+  "variables": [
+   "FOLDER_SOURCE",
+   "FILE_VARIATIONS",
+   "EXPECTED_FILES"
+  ],
+  "steps": {
+   "fr": [
+    "Définis nom, emplacement et structure attendus.",
+    "Écris la requête de consolidation tolérante à {{FILE_VARIATIONS}}.",
+    "Compare à {{EXPECTED_FILES}} pour lister les absents.",
+    "Propose actualisation incrémentielle ou base intermédiaire si le volume l'exige."
+   ],
+   "en": [
+    "Define expected name, location and structure.",
+    "Write the consolidation query tolerant to {{FILE_VARIATIONS}}.",
+    "Compare with {{EXPECTED_FILES}} to list missing ones.",
+    "Suggest incremental refresh or a staging database if volume requires it."
+   ]
+  },
+  "output": {
+   "fr": "Code M, page de contrôle, règle de dépôt, seuil de bascule.",
+   "en": "M code, control page, drop-off rule, switch threshold."
+  },
+  "example": {
+   "fr": "100 attendus, 97 chargés, 2 absents (sites 14 et 61), 1 rejeté (colonne « Montant » absente).",
+   "en": "100 expected, 97 loaded, 2 missing (sites 14 and 61), 1 rejected (no \"Amount\" column)."
+  },
+  "validation": {
+   "fr": "Chargés + absents + rejetés = attendus.",
+   "en": "Loaded + missing + rejected = expected."
+  },
+  "mistakes": {
+   "fr": [
+    "Découvrir l'absent en réunion.",
+    "Charger aussi « Copie de site14.xlsx »."
+   ],
+   "en": [
+    "Discovering the missing file in the meeting.",
+    "Also loading \"Copy of site14.xlsx\"."
+   ]
+  },
+  "tip": {
+   "fr": "Publiez la liste des absents en page 1. Le mois suivant, il n'y en aura plus.",
+   "en": "Publish the missing list on page 1. Next month there will be none."
+  }
+ },
+ {
+  "id": "GR-XPB-006",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Migrer des tableaux croisés vers Power BI",
+   "en": "Migrate PivotTables to Power BI"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Reproduire l'utilité d'un tableau croisé avec les bons visuels et mesures.",
+   "en": "Reproduce the usefulness of a PivotTable with the right visuals and measures."
+  },
+  "variables": [
+   "PIVOT_DESCRIPTION",
+   "MODEL_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Relève champs, agrégations, affichages en % et filtres de {{PIVOT_DESCRIPTION}}.",
+    "Remplace chaque agrégation implicite par une mesure explicite.",
+    "Choisis matrice, graphique ou « Analyser dans Excel ».",
+    "Signale les différences de total attendues."
+   ],
+   "en": [
+    "List fields, aggregations, % displays and filters in {{PIVOT_DESCRIPTION}}.",
+    "Replace each implicit aggregation with an explicit measure.",
+    "Choose matrix, chart or \"Analyze in Excel\".",
+    "Flag expected total differences."
+   ]
+  },
+  "output": {
+   "fr": "Tableau de correspondance, mesures, choix du visuel.",
+   "en": "Mapping table, measures, visual choice."
+  },
+  "example": {
+   "fr": "« % du total de la ligne » : `DIVIDE([Sales], CALCULATE([Sales], ALLSELECTED(Products[category])))`.",
+   "en": "\"% of row total\": `DIVIDE([Sales], CALCULATE([Sales], ALLSELECTED(Products[category])))`."
+  },
+  "validation": {
+   "fr": "Même filtre, même cellule, même valeur.",
+   "en": "Same filter, same cell, same value."
+  },
+  "mistakes": {
+   "fr": [
+    "Recopier douze tableaux croisés en douze matrices.",
+    "Oublier les champs calculés cachés."
+   ],
+   "en": [
+    "Copying twelve PivotTables into twelve matrices.",
+    "Forgetting hidden calculated fields."
+   ]
+  },
+  "tip": {
+   "fr": "Gardez « Analyser dans Excel » pour les explorateurs. Les forcer à changer les fera partir.",
+   "en": "Keep \"Analyze in Excel\" for explorers. Forcing them to change will drive them away."
+  }
+ },
+ {
+  "id": "GR-XPB-007",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Comparer les résultats d'Excel et de Power BI",
+   "en": "Compare Excel and Power BI results"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Prouver l'égalité des chiffres, ou expliquer chaque écart, avant la bascule.",
+   "en": "Prove figures are equal, or explain every gap, before switching."
+  },
+  "variables": [
+   "EXCEL_RESULTS",
+   "POWERBI_RESULTS",
+   "TOLERANCE"
+  ],
+  "steps": {
+   "fr": [
+    "Aligne les deux tableaux au même grain.",
+    "Calcule écart en valeur et statut selon {{TOLERANCE}}.",
+    "Regroupe les écarts par mois, entité, compte.",
+    "Propose pour chaque groupe l'hypothèse et le test."
+   ],
+   "en": [
+    "Align both tables at the same grain.",
+    "Compute gap in value and status from {{TOLERANCE}}.",
+    "Group gaps by month, entity, account.",
+    "For each group suggest the hypothesis and the test."
+   ]
+  },
+  "output": {
+   "fr": "Tableau de rapprochement, groupes d'écarts, tests, conclusion.",
+   "en": "Reconciliation table, gap groups, tests, conclusion."
+  },
+  "example": {
+   "fr": "72 comparaisons : 70 égales ; IT en septembre vide des deux côtés ; Marketing en novembre à 0 dans Power BI à cause du libellé « Mktg ».",
+   "en": "72 comparisons: 70 equal; IT in September blank on both sides; Marketing in November at 0 in Power BI because of the \"Mktg\" label."
+  },
+  "validation": {
+   "fr": "Une seconde personne refait trois comparaisons au hasard.",
+   "en": "A second person redoes three random comparisons."
+  },
+  "mistakes": {
+   "fr": [
+    "Comparer seulement le total général.",
+    "Ajuster Power BI pour copier une erreur d'Excel."
+   ],
+   "en": [
+    "Comparing the grand total only.",
+    "Adjusting Power BI to copy an Excel error."
+   ]
+  },
+  "tip": {
+   "fr": "Excel n'est pas la vérité. C'est seulement l'ancien chiffre.",
+   "en": "Excel is not the truth. It is only the previous figure."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-008",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Trouver pourquoi deux calculs diffèrent",
+   "en": "Find why two calculations differ"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Comparer une formule Excel et une mesure DAX censées donner la même chose.",
+   "en": "Compare an Excel formula and a DAX measure meant to give the same thing."
+  },
+  "variables": [
+   "EXCEL_FORMULA",
+   "DAX_MEASURE",
+   "SAMPLE_ROWS"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis les deux calculs en phrases comparables.",
+    "Contrôle : vides, texte, doublons, arrondis, ordre des opérations, périmètre.",
+    "Déroule les deux sur {{SAMPLE_ROWS}} jusqu'à la première différence.",
+    "Dis lequel répond à la définition métier."
+   ],
+   "en": [
+    "Turn both calculations into comparable sentences.",
+    "Check: blanks, text, duplicates, rounding, order of operations, scope.",
+    "Run both on {{SAMPLE_ROWS}} until the first difference.",
+    "Say which one matches the business definition."
+   ]
+  },
+  "output": {
+   "fr": "Deux phrases, première divergence, cause, version juste.",
+   "en": "Two sentences, first divergence, cause, correct version."
+  },
+  "example": {
+   "fr": "Excel fait la moyenne de 12 taux mensuels (24 %), DAX divise les totaux (27 %). Les mois n'ont pas le même poids.",
+   "en": "Excel averages 12 monthly rates (24%), DAX divides totals (27%). Months do not carry the same weight."
+  },
+  "validation": {
+   "fr": "Les deux calculs coïncident sur une ligne unique.",
+   "en": "Both calculations agree on a single row."
+  },
+  "mistakes": {
+   "fr": [
+    "Chercher un arrondi quand l'écart est de 3 points.",
+    "Corriger sans documenter."
+   ],
+   "en": [
+    "Looking for rounding when the gap is 3 points.",
+    "Fixing without documenting."
+   ]
+  },
+  "tip": {
+   "fr": "Moyenne de ratios contre ratio des totaux : vérifiez cela en premier.",
+   "en": "Average of ratios versus ratio of totals: check this first."
+  }
+ },
+ {
+  "id": "GR-XPB-009",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Construire une solution Budget contre Réalisé complète",
+   "en": "Build a full Budget vs Actual solution"
+  },
+  "level": 3,
+  "minutes": 12,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Relier un budget saisi dans Excel et un réalisé comptable dans un même modèle.",
+   "en": "Link a budget entered in Excel with accounting actuals in one model."
+  },
+  "variables": [
+   "BUDGET_DATA",
+   "ACTUAL_DATA",
+   "SHARED_DIMENSIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Définis le format de saisie du budget et sa table longue.",
+    "Construis dimensions communes et règles de correspondance des comptes.",
+    "Écris les mesures budget, réalisé, écart et impact résultat.",
+    "Ajoute contrôles, versions de budget et commentaire."
+   ],
+   "en": [
+    "Define the budget input format and its long table.",
+    "Build shared dimensions and account mapping rules.",
+    "Write budget, actual, variance and profit-impact measures.",
+    "Add checks, budget versions and comments."
+   ]
+  },
+  "output": {
+   "fr": "Schéma, modèle de saisie, mesures, page type, contrôles.",
+   "en": "Diagram, input template, measures, sample page, checks."
+  },
+  "example": {
+   "fr": "Versions : « Initial », « Révisé juin ». Un segment choisit la version comparée, jamais une nouvelle colonne.",
+   "en": "Versions: \"Initial\", \"Revised June\". A slicer picks the compared version, never a new column."
+  },
+  "validation": {
+   "fr": "Budget Excel = budget du modèle ; réalisé = balance comptable.",
+   "en": "Excel budget = model budget; actuals = trial balance."
+  },
+  "mistakes": {
+   "fr": [
+    "Relier directement budget et réalisé.",
+    "Laisser saisir le budget dans un tableau croisé."
+   ],
+   "en": [
+    "Linking budget and actuals directly.",
+    "Letting users enter the budget in a cross-tab."
+   ]
+  },
+  "tip": {
+   "fr": "La saisie reste dans Excel, la vérité dans le modèle. C'est le bon partage.",
+   "en": "Entry stays in Excel, truth in the model. That is the right split."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-010",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Dessiner l'architecture Excel, SharePoint et Power BI",
+   "en": "Design an Excel, SharePoint and Power BI architecture"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Organiser dépôt, transformation, modèle et diffusion avec des responsabilités claires.",
+   "en": "Organise drop-off, transformation, model and distribution with clear responsibilities."
+  },
+  "variables": [
+   "SOURCE_TABLES",
+   "USER_PROFILES",
+   "LICENSING_CONTEXT"
+  ],
+  "steps": {
+   "fr": [
+    "Trace le circuit de la donnée, de la saisie à la lecture.",
+    "Définis dossiers SharePoint, droits et règle de nommage.",
+    "Place contrôles et reprises en cas d'échec.",
+    "Vérifie les besoins de licence avec {{LICENSING_CONTEXT}}."
+   ],
+   "en": [
+    "Trace the data path from entry to reading.",
+    "Define SharePoint folders, permissions and naming rule.",
+    "Place checks and recovery steps.",
+    "Check licence needs against {{LICENSING_CONTEXT}}."
+   ]
+  },
+  "output": {
+   "fr": "Schéma Mermaid, tableau étape, outil, responsable, contrôle ; risques.",
+   "en": "Mermaid diagram, table of step, tool, owner, check; risks."
+  },
+  "example": {
+   "fr": "Dépôt « 01_Reçus », contrôle, « 02_Validés », modèle, application. Un fichier refusé retourne à son auteur avec la raison.",
+   "en": "Drop-off \"01_Received\", check, \"02_Approved\", model, app. A rejected file goes back to its author with the reason."
+  },
+  "validation": {
+   "fr": "Suivez un fichier test du dépôt à la page finale.",
+   "en": "Follow a test file from drop-off to final page."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser le OneDrive personnel d'un salarié.",
+    "Donner le droit d'écriture à tous."
+   ],
+   "en": [
+    "Using an employee's personal OneDrive.",
+    "Giving write access to everyone."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez : « que se passe-t-il si cette personne quitte l'entreprise demain ? ».",
+   "en": "Ask: \"what happens if this person leaves the company tomorrow?\"."
+  }
+ },
+ {
+  "id": "GR-XPB-011",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Générer la documentation d'une migration",
+   "en": "Generate migration documentation"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Garder la trace des règles reprises, modifiées ou abandonnées.",
+   "en": "Keep a record of rules carried over, changed or dropped."
+  },
+  "variables": [
+   "EXCEL_FORMULAS",
+   "MEASURE_LIST",
+   "KNOWN_ISSUES"
+  ],
+  "steps": {
+   "fr": [
+    "Associe chaque règle d'Excel à son équivalent dans le modèle.",
+    "Justifie chaque règle changée ou supprimée.",
+    "Intègre {{KNOWN_ISSUES}} et leur décision.",
+    "Prépare la page de validation par le métier."
+   ],
+   "en": [
+    "Map each Excel rule to its equivalent in the model.",
+    "Justify each changed or dropped rule.",
+    "Include {{KNOWN_ISSUES}} and their decision.",
+    "Prepare the business sign-off page."
+   ]
+  },
+  "output": {
+   "fr": "Tableau règle, avant, après, décision, valideur, date.",
+   "en": "Table of rule, before, after, decision, approver, date."
+  },
+  "example": {
+   "fr": "Règle 12 : arrondi par ligne dans Excel, au total dans Power BI. Écart annuel de 3,40 accepté le 4 mars.",
+   "en": "Rule 12: rounding per row in Excel, on the total in Power BI. Annual gap of 3.40 accepted on 4 March."
+  },
+  "validation": {
+   "fr": "Aucune règle d'Excel sans ligne dans le tableau.",
+   "en": "No Excel rule without a row in the table."
+  },
+  "mistakes": {
+   "fr": [
+    "Documenter après la bascule.",
+    "Noter « corrigé » sans dire quoi."
+   ],
+   "en": [
+    "Documenting after the switch.",
+    "Writing \"fixed\" without saying what."
+   ]
+  },
+  "tip": {
+   "fr": "Ce document sert surtout le jour où quelqu'un ressort l'ancien fichier.",
+   "en": "This document matters most the day someone brings back the old file."
+  }
+ },
+ {
+  "id": "GR-XPB-012",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Auditer la qualité des données avant migration",
+   "en": "Audit data quality before migration"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Mesurer les défauts à corriger avant de construire quoi que ce soit.",
+   "en": "Measure the defects to fix before building anything."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "SAMPLE_ROWS",
+   "BUSINESS_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Évalue complétude, unicité, validité, cohérence et fraîcheur.",
+    "Chiffre chaque défaut en lignes et en montant.",
+    "Décide corriger à la source, traiter ou accepter.",
+    "Fixe le seuil qui autorise la migration."
+   ],
+   "en": [
+    "Assess completeness, uniqueness, validity, consistency and freshness.",
+    "Size each defect in rows and amount.",
+    "Decide fix at source, treat or accept.",
+    "Set the threshold that allows migration."
+   ]
+  },
+  "output": {
+   "fr": "Tableau dimension, défaut, volume, décision ; avis « prêt » ou « pas prêt ».",
+   "en": "Table of dimension, defect, volume, decision; \"ready\" or \"not ready\" opinion."
+  },
+  "example": {
+   "fr": "309 lignes : 14 e-mails invalides, 9 quasi-doublons, 12 écritures pour 4 villes. Avis : pas prêt, deux corrections à la source.",
+   "en": "309 rows: 14 invalid e-mails, 9 near-duplicates, 12 spellings for 4 cities. Opinion: not ready, two source fixes."
+  },
+  "validation": {
+   "fr": "Les mêmes tests, relancés après correction, passent sous le seuil.",
+   "en": "The same tests, rerun after fixing, fall under the threshold."
+  },
+  "mistakes": {
+   "fr": [
+    "Corriger dans Power Query ce que la source recréera demain.",
+    "Viser zéro défaut."
+   ],
+   "en": [
+    "Fixing in Power Query what the source will recreate tomorrow.",
+    "Aiming for zero defects."
+   ]
+  },
+  "tip": {
+   "fr": "Migrer des données sales, c'est rendre l'erreur plus rapide et plus jolie.",
+   "en": "Migrating dirty data makes the error faster and prettier."
+  },
+  "datasets": [
+   "Data_Quality.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-013",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Produire un dictionnaire de données depuis un classeur",
+   "en": "Produce a data dictionary from a workbook"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Décrire chaque colonne utile avec sa définition, son origine et sa règle.",
+   "en": "Describe each useful column with its definition, origin and rule."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "SAMPLE_ROWS"
+  ],
+  "steps": {
+   "fr": [
+    "Pour chaque colonne : nom clair, définition, type, exemple, valeurs admises.",
+    "Distingue ce qui est observé de ce qui est supposé.",
+    "Relève les colonnes de même nom au sens différent.",
+    "Prépare la liste des validations."
+   ],
+   "en": [
+    "For each column: clear name, definition, type, example, allowed values.",
+    "Separate what is observed from what is assumed.",
+    "Spot columns with the same name and different meaning.",
+    "Prepare the approval list."
+   ]
+  },
+  "output": {
+   "fr": "Tableau au format CSV importable, liste à valider.",
+   "en": "Importable CSV table, approval list."
+  },
+  "example": {
+   "fr": "`amount` : dans Budget, montant prévu ; dans Actual, montant comptabilisé, un signe négatif à expliquer.",
+   "en": "`amount`: planned value in Budget; booked value in Actual, with one negative sign to explain."
+  },
+  "validation": {
+   "fr": "Chaque propriétaire valide ses colonnes.",
+   "en": "Each owner approves their columns."
+  },
+  "mistakes": {
+   "fr": [
+    "Publier des définitions supposées comme officielles.",
+    "Décrire 200 colonnes dont 30 servent."
+   ],
+   "en": [
+    "Publishing assumed definitions as official.",
+    "Describing 200 columns of which 30 are used."
+   ]
+  },
+  "tip": {
+   "fr": "Collez les définitions validées dans les descriptions du modèle : elles apparaîtront au survol.",
+   "en": "Paste approved definitions into the model descriptions: they will show on hover."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-014",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Préparer la recette fonctionnelle d'une migration",
+   "en": "Prepare acceptance testing for a migration"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Organiser des tests métier qui permettent de dire oui ou non.",
+   "en": "Organise business tests that allow a yes or no."
+  },
+  "variables": [
+   "BUSINESS_QUESTIONS",
+   "REFERENCE_TOTALS",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Transforme chaque question en cas de test avec donnée, action et résultat attendu.",
+    "Répartis les tests entre {{USER_PROFILES}}.",
+    "Définis gravité et règle d'acceptation.",
+    "Rédige le procès-verbal."
+   ],
+   "en": [
+    "Turn each question into a test case with data, action and expected result.",
+    "Split tests between {{USER_PROFILES}}.",
+    "Define severity and acceptance rule.",
+    "Draft the sign-off report."
+   ]
+  },
+  "output": {
+   "fr": "Cahier de tests, grille de gravité, procès-verbal.",
+   "en": "Test book, severity grid, sign-off report."
+  },
+  "example": {
+   "fr": "Cas 07 : filtrer Export et 2025, attendu 516 375. Obtenu : 516 375. Accepté.",
+   "en": "Case 07: filter Export and 2025, expected 516,375. Actual: 516,375. Accepted."
+  },
+  "validation": {
+   "fr": "Les tests sont réalisés par les utilisateurs, pas par le développeur.",
+   "en": "Tests are run by users, not by the developer."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « vérifier que ça marche ».",
+    "Accepter avec des réserves sans date."
+   ],
+   "en": [
+    "Writing \"check that it works\".",
+    "Accepting with undated reservations."
+   ]
+  },
+  "tip": {
+   "fr": "Glissez une erreur volontaire dans la version de test. Si personne ne la voit, la recette n'a pas eu lieu.",
+   "en": "Slip a deliberate error into the test version. If nobody sees it, testing did not happen."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-015",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Migration des classeurs",
+   "en": "Workbook migration"
+  },
+  "title": {
+   "fr": "Concevoir un reporting entièrement automatisé",
+   "en": "Design a fully automated reporting solution"
+  },
+  "level": 3,
+  "minutes": 12,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Passer de la donnée source à la diffusion sans intervention, avec arrêt en cas d'anomalie.",
+   "en": "Go from source data to distribution without intervention, stopping when something is wrong."
+  },
+  "variables": [
+   "SOURCE_TABLES",
+   "MEETING_DESCRIPTION",
+   "CONTROL_POINTS"
+  ],
+  "steps": {
+   "fr": [
+    "Décris la chaîne : collecte, contrôle, actualisation, publication, alerte.",
+    "Place dans {{CONTROL_POINTS}} les contrôles qui bloquent la diffusion.",
+    "Prévois ce que reçoit l'utilisateur en cas d'échec.",
+    "Estime l'entretien mensuel."
+   ],
+   "en": [
+    "Describe the chain: collect, check, refresh, publish, alert.",
+    "Place the checks from {{CONTROL_POINTS}} that block distribution.",
+    "Plan what users receive on failure.",
+    "Estimate monthly upkeep."
+   ]
+  },
+  "output": {
+   "fr": "Schéma de la chaîne, tableau des contrôles, messages, entretien.",
+   "en": "Chain diagram, check table, messages, upkeep."
+  },
+  "example": {
+   "fr": "Total du jour inférieur de 40 % à la moyenne : diffusion suspendue, message « données en cours de vérification ».",
+   "en": "Daily total 40% below average: distribution paused, message \"data being verified\"."
+  },
+  "validation": {
+   "fr": "Coupez une source volontairement : personne ne doit recevoir un faux chiffre.",
+   "en": "Cut one source on purpose: nobody should receive a wrong figure."
+  },
+  "mistakes": {
+   "fr": [
+    "Automatiser l'envoi sans contrôle.",
+    "Oublier le jour où la source change."
+   ],
+   "en": [
+    "Automating delivery without checks.",
+    "Forgetting the day the source changes."
+   ]
+  },
+  "tip": {
+   "fr": "Un reporting automatique qui sait se taire inspire plus confiance qu'un reporting toujours à l'heure.",
+   "en": "Automated reporting that knows when to stay silent earns more trust than one that is always on time."
+  }
+ },
+ {
+  "id": "GR-XPB-016",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Analyser un modèle Power BI depuis Excel",
+   "en": "Analyse a Power BI model from Excel"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Exploiter un modèle publié dans un tableau croisé, sans exporter de données.",
+   "en": "Use a published model in a PivotTable without exporting data."
+  },
+  "variables": [
+   "BUSINESS_QUESTIONS",
+   "MEASURE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Donne les étapes pour se connecter et les droits nécessaires.",
+    "Choisis dans {{MEASURE_LIST}} les mesures utiles.",
+    "Construis le tableau croisé pas à pas.",
+    "Explique ce qui est impossible : mesures implicites, modification des données."
+   ],
+   "en": [
+    "Give the steps to connect and the rights needed.",
+    "Choose useful measures from {{MEASURE_LIST}}.",
+    "Build the PivotTable step by step.",
+    "Explain what is impossible: implicit measures, editing data."
+   ]
+  },
+  "output": {
+   "fr": "Étapes, recette du tableau croisé, limites, dépannage.",
+   "en": "Steps, PivotTable recipe, limits, troubleshooting."
+  },
+  "example": {
+   "fr": "Faire glisser une colonne numérique dans Valeurs échoue : il faut une mesure du modèle.",
+   "en": "Dragging a numeric column into Values fails: a model measure is required."
+  },
+  "validation": {
+   "fr": "La valeur égale celle du rapport Power BI avec les mêmes filtres.",
+   "en": "The value equals the Power BI report with the same filters."
+  },
+  "mistakes": {
+   "fr": [
+    "Exporter puis retravailler hors connexion.",
+    "Demander un accès complet pour une simple lecture."
+   ],
+   "en": [
+    "Exporting then reworking offline.",
+    "Asking for full access just to read."
+   ]
+  },
+  "tip": {
+   "fr": "C'est le meilleur pont pour les financiers : leur outil, vos définitions.",
+   "en": "It is the best bridge for finance people: their tool, your definitions."
+  }
+ },
+ {
+  "id": "GR-XPB-017",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Écrire des formules CUBE sur un modèle Power BI",
+   "en": "Write CUBE formulas on a Power BI model"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Alimenter une mise en page Excel libre avec les mesures d'un modèle publié.",
+   "en": "Feed a free Excel layout with measures from a published model."
+  },
+  "variables": [
+   "REPORT_LAYOUT",
+   "MEASURE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Repère mesures et membres à appeler.",
+    "Écris les formules avec membres en cellules.",
+    "Ajoute le lien à un segment.",
+    "Limite le nombre d'appels et explique #OBTENTION_DONNEES."
+   ],
+   "en": [
+    "Find the measures and members to call.",
+    "Write formulas with members in cells.",
+    "Add the link to a slicer.",
+    "Limit the number of calls and explain #GETTING_DATA."
+   ]
+  },
+  "output": {
+   "fr": "Formules, plan de feuille, conseils de performance.",
+   "en": "Formulas, sheet plan, performance advice."
+  },
+  "example": {
+   "fr": "`=VALEURCUBE(\"Model\";\"[Measures].[Net Sales]\";$B$1;$A5)` où A5 contient un MEMBRECUBE.",
+   "en": "`=CUBEVALUE(\"Model\",\"[Measures].[Net Sales]\",$B$1,$A5)` where A5 holds a CUBEMEMBER."
+  },
+  "validation": {
+   "fr": "Changez le segment : toutes les cellules suivent.",
+   "en": "Change the slicer: every cell follows."
+  },
+  "mistakes": {
+   "fr": [
+    "Deux mille VALEURCUBE sur une feuille.",
+    "Écrire les membres en dur."
+   ],
+   "en": [
+    "Two thousand CUBEVALUE on one sheet.",
+    "Hard-coding members."
+   ]
+  },
+  "tip": {
+   "fr": "Convertissez un tableau croisé en formules : Excel écrit la syntaxe à votre place.",
+   "en": "Convert a PivotTable to formulas: Excel writes the syntax for you."
+  }
+ },
+ {
+  "id": "GR-XPB-018",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Transformer un modèle Power Pivot en modèle Power BI",
+   "en": "Turn a Power Pivot model into a Power BI model"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Importer un modèle existant et corriger ce qui était limité par Excel.",
+   "en": "Import an existing model and fix what Excel was limiting."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "MEASURE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Décris l'import et ce qui ne suit pas.",
+    "Revois relations, table de dates et dossiers.",
+    "Repère les mesures à moderniser.",
+    "Établis les totaux à comparer."
+   ],
+   "en": [
+    "Describe the import and what does not follow.",
+    "Review relationships, date table and folders.",
+    "Spot measures to modernise.",
+    "Set the totals to compare."
+   ]
+  },
+  "output": {
+   "fr": "Étapes, liste de reprise, améliorations, contrôle.",
+   "en": "Steps, rework list, improvements, check."
+  },
+  "example": {
+   "fr": "Feuilles, tableaux croisés et macros ne sont pas importés : seuls requêtes, modèle et mesures le sont.",
+   "en": "Sheets, PivotTables and macros are not imported: only queries, model and measures are."
+  },
+  "validation": {
+   "fr": "Dix mesures comparées au même filtre.",
+   "en": "Ten measures compared under the same filter."
+  },
+  "mistakes": {
+   "fr": [
+    "Reconstruire à la main un modèle importable.",
+    "Garder les tables liées à des feuilles mortes."
+   ],
+   "en": [
+    "Rebuilding by hand a model that can be imported.",
+    "Keeping tables linked to dead sheets."
+   ]
+  },
+  "tip": {
+   "fr": "Si vous connaissez Power Pivot, vous connaissez déjà la moitié de Power BI.",
+   "en": "If you know Power Pivot, you already know half of Power BI."
+  }
+ },
+ {
+  "id": "GR-XPB-019",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Remplacer des RECHERCHEV par des relations",
+   "en": "Replace VLOOKUPs with relationships"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Déduire les relations d'un modèle à partir des recherches d'un classeur.",
+   "en": "Derive model relationships from a workbook's lookups."
+  },
+  "variables": [
+   "EXCEL_FORMULAS",
+   "TABLE_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Extrais de {{EXCEL_FORMULAS}} la clé, la table et la colonne de chaque recherche.",
+    "Transforme chaque couple en relation un à plusieurs.",
+    "Signale clés en double et recherches approchées.",
+    "Liste les colonnes devenues inutiles."
+   ],
+   "en": [
+    "Extract key, table and column of each lookup in {{EXCEL_FORMULAS}}.",
+    "Turn each pair into a one-to-many relationship.",
+    "Flag duplicate keys and approximate lookups.",
+    "List columns that become useless."
+   ]
+  },
+  "output": {
+   "fr": "Tableau recherche, relation, obstacle ; schéma.",
+   "en": "Table of lookup, relationship, obstacle; diagram."
+  },
+  "example": {
+   "fr": "Six RECHERCHEV vers « Produits » deviennent une relation et zéro colonne copiée.",
+   "en": "Six VLOOKUPs to \"Products\" become one relationship and no copied column."
+  },
+  "validation": {
+   "fr": "Aucune clé de la table de faits sans correspondance.",
+   "en": "No fact table key without a match."
+  },
+  "mistakes": {
+   "fr": [
+    "Garder les colonnes copiées en plus de la relation.",
+    "Relier sur le nom du produit."
+   ],
+   "en": [
+    "Keeping copied columns on top of the relationship.",
+    "Linking on the product name."
+   ]
+  },
+  "tip": {
+   "fr": "Chaque RECHERCHEV est une relation qui attend d'être dessinée.",
+   "en": "Every VLOOKUP is a relationship waiting to be drawn."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-020",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Déplacer des paramètres Excel vers des paramètres Power BI",
+   "en": "Move Excel parameters to Power BI"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Reproduire une cellule d'hypothèse que l'utilisateur peut modifier.",
+   "en": "Reproduce an assumption cell that users can change."
+  },
+  "variables": [
+   "SCENARIO_ASSUMPTIONS",
+   "BASE_MEASURE"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les hypothèses : fixe, réglable en lecture, saisie à conserver.",
+    "Crée le paramètre numérique pour les réglables.",
+    "Écris la mesure simulée.",
+    "Propose une solution pour les valeurs à enregistrer."
+   ],
+   "en": [
+    "Sort assumptions: fixed, adjustable when reading, input to store.",
+    "Create the numeric parameter for adjustable ones.",
+    "Write the simulated measure.",
+    "Suggest a solution for values to store."
+   ]
+  },
+  "output": {
+   "fr": "Tableau, paramètre, mesure, limites.",
+   "en": "Table, parameter, measure, limits."
+  },
+  "example": {
+   "fr": "`Simulated Sales = [Sales] * (1 + SELECTEDVALUE('Price Change'[Price Change], 0))`",
+   "en": "`Simulated Sales = [Sales] * (1 + SELECTEDVALUE('Price Change'[Price Change], 0))`"
+  },
+  "validation": {
+   "fr": "À 0 %, la valeur simulée égale la valeur réelle.",
+   "en": "At 0%, the simulated value equals the real one."
+  },
+  "mistakes": {
+   "fr": [
+    "Croire que le curseur enregistre un choix pour les autres.",
+    "Oublier l'effet du prix sur le volume."
+   ],
+   "en": [
+    "Thinking the slider saves a choice for others.",
+    "Forgetting the effect of price on volume."
+   ]
+  },
+  "tip": {
+   "fr": "Affichez toujours l'hypothèse à côté du résultat simulé. Une capture d'écran voyage sans son curseur.",
+   "en": "Always show the assumption next to the simulated result. A screenshot travels without its slider."
+  }
+ },
+ {
+  "id": "GR-XPB-021",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Remplacer une mise en forme conditionnelle complexe",
+   "en": "Replace complex conditional formatting"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Reproduire dans Power BI les alertes visuelles d'un classeur.",
+   "en": "Reproduce a workbook's visual alerts in Power BI."
+  },
+  "variables": [
+   "CONDITIONAL_RULES",
+   "BASE_MEASURE"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis {{CONDITIONAL_RULES}} en conditions métier.",
+    "Écris une mesure de couleur ou d'icône.",
+    "Vérifie le comportement au total.",
+    "Ajoute un signe non coloré."
+   ],
+   "en": [
+    "Translate {{CONDITIONAL_RULES}} into business conditions.",
+    "Write a colour or icon measure.",
+    "Check behaviour on totals.",
+    "Add a non-colour sign."
+   ]
+  },
+  "output": {
+   "fr": "Mesure, réglage du visuel, table de tests.",
+   "en": "Measure, visual setting, test table."
+  },
+  "example": {
+   "fr": "`Color = IF([Profit impact] < -10000, \"#C2410C\", IF([Profit impact] < 0, \"#B45309\", \"#334155\"))`",
+   "en": "`Color = IF([Profit impact] < -10000, \"#C2410C\", IF([Profit impact] < 0, \"#B45309\", \"#334155\"))`"
+  },
+  "validation": {
+   "fr": "Testez juste avant et juste après chaque seuil.",
+   "en": "Test just before and just after each threshold."
+  },
+  "mistakes": {
+   "fr": [
+    "Reprendre onze règles superposées.",
+    "Colorer aussi le total."
+   ],
+   "en": [
+    "Copying eleven stacked rules.",
+    "Colouring the total as well."
+   ]
+  },
+  "tip": {
+   "fr": "Une seule règle bien choisie remplace onze couleurs.",
+   "en": "One well-chosen rule replaces eleven colours."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-022",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Expliquer Power BI à un expert Excel",
+   "en": "Explain Power BI to an Excel expert"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "trainer",
+   "m365",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Faire le lien entre ce que l'utilisateur maîtrise et les notions nouvelles.",
+   "en": "Connect what the user masters with new concepts."
+  },
+  "variables": [
+   "SKILL_LEVEL",
+   "EXCEL_FORMULAS"
+  ],
+  "steps": {
+   "fr": [
+    "Pars de trois formules de {{EXCEL_FORMULAS}} que la personne utilise.",
+    "Montre l'équivalent et ce qui change dans la manière de penser.",
+    "Dis franchement ce qu'Excel fait mieux.",
+    "Propose un premier exercice de vingt minutes."
+   ],
+   "en": [
+    "Start from three formulas in {{EXCEL_FORMULAS}} the person uses.",
+    "Show the equivalent and what changes in thinking.",
+    "Say frankly what Excel does better.",
+    "Suggest a first twenty-minute exercise."
+   ]
+  },
+  "output": {
+   "fr": "Tableau Excel, Power BI, différence ; exercice.",
+   "en": "Table of Excel, Power BI, difference; exercise."
+  },
+  "example": {
+   "fr": "Cellule : une adresse. Mesure : une question posée à tous les filtres à la fois.",
+   "en": "Cell: an address. Measure: a question asked to all filters at once."
+  },
+  "validation": {
+   "fr": "La personne explique à son tour la notion de contexte de filtre.",
+   "en": "The person explains filter context in turn."
+  },
+  "mistakes": {
+   "fr": [
+    "Commencer par CALCULATE.",
+    "Dénigrer Excel."
+   ],
+   "en": [
+    "Starting with CALCULATE.",
+    "Running Excel down."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez à l'expert Excel de vérifier vos chiffres. Il deviendra votre meilleur allié.",
+   "en": "Ask the Excel expert to check your figures. They will become your best ally."
+  }
+ },
+ {
+  "id": "GR-XPB-023",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Exporter proprement de Power BI vers Excel",
+   "en": "Export properly from Power BI to Excel"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Répondre au besoin d'export sans créer de copies incontrôlées.",
+   "en": "Meet the export need without creating uncontrolled copies."
+  },
+  "variables": [
+   "USER_QUESTIONS",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Demande ce que l'utilisateur fait après l'export.",
+    "Associe le besoin : analyse connectée, données résumées, rapport paginé.",
+    "Fixe droits d'export et étiquette de sensibilité.",
+    "Rédige la consigne en cinq lignes."
+   ],
+   "en": [
+    "Ask what the user does after exporting.",
+    "Match the need: connected analysis, summarised data, paginated report.",
+    "Set export rights and sensitivity label.",
+    "Write the five-line instruction."
+   ]
+  },
+  "output": {
+   "fr": "Tableau besoin, solution, droit, risque ; consigne.",
+   "en": "Table of need, solution, right, risk; instruction."
+  },
+  "example": {
+   "fr": "« J'exporte pour ajouter un commentaire » : le vrai besoin est une zone de commentaire.",
+   "en": "\"I export to add a comment\": the real need is a comment field."
+  },
+  "validation": {
+   "fr": "Le nombre d'exports baisse le mois suivant.",
+   "en": "The number of exports falls the following month."
+  },
+  "mistakes": {
+   "fr": [
+    "Bloquer tous les exports sans alternative.",
+    "Ignorer la limite de lignes de l'export."
+   ],
+   "en": [
+    "Blocking all exports without an alternative.",
+    "Ignoring the export row limit."
+   ]
+  },
+  "tip": {
+   "fr": "Chaque export raconte ce qui manque au rapport. Écoutez-les avant de les interdire.",
+   "en": "Every export tells you what the report lacks. Listen before you forbid."
+  }
+ },
+ {
+  "id": "GR-XPB-024",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Gérer des saisies manuelles dans un rapport Power BI",
+   "en": "Handle manual inputs in a Power BI report"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Intégrer commentaires, objectifs ou corrections saisis par les équipes.",
+   "en": "Integrate comments, targets or corrections entered by teams."
+  },
+  "variables": [
+   "INPUT_FIELDS",
+   "USER_PROFILES",
+   "LICENSING_CONTEXT"
+  ],
+  "steps": {
+   "fr": [
+    "Compare Excel sur SharePoint, liste SharePoint, Power Apps et fonctions de réécriture disponibles.",
+    "Choisis selon volume, droits et {{LICENSING_CONTEXT}}.",
+    "Définis clé, horodatage et auteur de chaque saisie.",
+    "Prévois la correction d'une erreur."
+   ],
+   "en": [
+    "Compare Excel on SharePoint, SharePoint list, Power Apps and available write-back features.",
+    "Choose from volume, rights and {{LICENSING_CONTEXT}}.",
+    "Define key, timestamp and author of each input.",
+    "Plan how to correct a mistake."
+   ]
+  },
+  "output": {
+   "fr": "Tableau comparatif, structure de saisie, choix, limites.",
+   "en": "Comparison table, input structure, choice, limits."
+  },
+  "example": {
+   "fr": "Commentaire lié à « 2025-11, Marketing, Advertising ». Sans ces trois clés, il s'affiche partout.",
+   "en": "Comment linked to \"2025-11, Marketing, Advertising\". Without these three keys it shows everywhere."
+  },
+  "validation": {
+   "fr": "Une saisie erronée se corrige sans perdre l'historique.",
+   "en": "A wrong input can be corrected without losing history."
+  },
+  "mistakes": {
+   "fr": [
+    "Saisir directement dans la table importée.",
+    "Ne pas noter l'auteur."
+   ],
+   "en": [
+    "Typing directly into the imported table.",
+    "Not recording the author."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par une liste SharePoint. Vous passerez à plus riche si elle est vraiment utilisée.",
+   "en": "Start with a SharePoint list. Move to something richer if it is really used."
+  }
+ },
+ {
+  "id": "GR-XPB-025",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Centraliser des tables de correspondance",
+   "en": "Centralise mapping tables"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Sortir les correspondances des formules pour les confier au métier.",
+   "en": "Take mappings out of formulas and hand them to the business."
+  },
+  "variables": [
+   "EXCEL_FORMULAS",
+   "MAPPING_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Repère dans {{EXCEL_FORMULAS}} les correspondances cachées.",
+    "Construis la table : code, libellé, groupe, date de début, date de fin.",
+    "Ajoute le contrôle des codes non affectés.",
+    "Désigne propriétaire et procédure de changement."
+   ],
+   "en": [
+    "Find hidden mappings in {{EXCEL_FORMULAS}}.",
+    "Build the table: code, label, group, start date, end date.",
+    "Add a check for unassigned codes.",
+    "Name an owner and a change procedure."
+   ]
+  },
+  "output": {
+   "fr": "Table type, requête de contrôle, procédure.",
+   "en": "Template table, check query, procedure."
+  },
+  "example": {
+   "fr": "`=SI(GAUCHE(A2;2)=\"60\";\"Achats\";...)` devient 14 lignes modifiables par la comptabilité.",
+   "en": "`=IF(LEFT(A2,2)=\"60\",\"Purchases\",...)` becomes 14 rows that accounting can edit."
+  },
+  "validation": {
+   "fr": "Un code inventé apparaît dans « à affecter ».",
+   "en": "An invented code appears in \"to be assigned\"."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser deux tables divergentes.",
+    "Modifier le passé en changeant une ligne."
+   ],
+   "en": [
+    "Leaving two diverging tables.",
+    "Changing the past by editing one row."
+   ]
+  },
+  "tip": {
+   "fr": "Une date de fin évite de réécrire l'histoire à chaque réorganisation.",
+   "en": "An end date avoids rewriting history at every reorganisation."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-026",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Décider ce qui reste dans Excel",
+   "en": "Decide what stays in Excel"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Répartir les usages entre Excel et Power BI sans dogme.",
+   "en": "Split uses between Excel and Power BI without dogma."
+  },
+  "variables": [
+   "WORKBOOK_INVENTORY",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Classe {{WORKBOOK_INVENTORY}} : saisie, simulation, analyse ponctuelle, reporting récurrent, base de données.",
+    "Recommande rester, connecter, migrer ou supprimer.",
+    "Chiffre risque et effort.",
+    "Propose les trois premières migrations."
+   ],
+   "en": [
+    "Classify {{WORKBOOK_INVENTORY}}: input, simulation, one-off analysis, recurring report, database.",
+    "Recommend keep, connect, migrate or delete.",
+    "Size risk and effort.",
+    "Suggest the first three migrations."
+   ]
+  },
+  "output": {
+   "fr": "Tableau classeur, usage, décision, raison, priorité.",
+   "en": "Table of workbook, use, decision, reason, priority."
+  },
+  "example": {
+   "fr": "Simulation de prêt : rester. Ventes mensuelles de 12 agences : migrer. Liste de clients en 9 versions : supprimer 8.",
+   "en": "Loan simulation: keep. Monthly sales for 12 branches: migrate. Customer list in 9 versions: delete 8."
+  },
+  "validation": {
+   "fr": "Chaque « rester » a une raison autre que l'habitude.",
+   "en": "Every \"keep\" has a reason other than habit."
+  },
+  "mistakes": {
+   "fr": [
+    "Tout migrer par principe.",
+    "Laisser les classeurs critiques hors du périmètre."
+   ],
+   "en": [
+    "Migrating everything on principle.",
+    "Leaving critical workbooks out of scope."
+   ]
+  },
+  "tip": {
+   "fr": "Excel est un excellent brouillon et une mauvaise base de données.",
+   "en": "Excel is an excellent notepad and a poor database."
+  }
+ },
+ {
+  "id": "GR-XPB-027",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Chiffrer une migration Excel vers Power BI",
+   "en": "Estimate an Excel to Power BI migration"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Estimer charge, risques et ordre des travaux à partir d'éléments observables.",
+   "en": "Estimate workload, risks and order from observable elements."
+  },
+  "variables": [
+   "WORKBOOK_DESCRIPTION",
+   "EXCEL_FORMULAS",
+   "TEAM_SKILLS"
+  ],
+  "steps": {
+   "fr": [
+    "Compte sources, règles, écrans et exceptions.",
+    "Donne une fourchette par lot et les hypothèses.",
+    "Isole ce qui peut faire doubler la charge.",
+    "Propose un premier lot livrable en deux semaines."
+   ],
+   "en": [
+    "Count sources, rules, screens and exceptions.",
+    "Give a range per batch with assumptions.",
+    "Isolate what could double the workload.",
+    "Suggest a first batch deliverable in two weeks."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Une estimation est une fourchette, jamais un chiffre unique."
+   ],
+   "en": [
+    "An estimate is a range, never a single number."
+   ]
+  },
+  "output": {
+   "fr": "Tableau lot, bas, haut, hypothèse, risque ; premier lot.",
+   "en": "Table of batch, low, high, assumption, risk; first batch."
+  },
+  "example": {
+   "fr": "Données 3 à 5 jours, mesures 4 à 7, pages 3 à 4, recette 3 à 6. Risque : règles connues d'une seule personne.",
+   "en": "Data 3 to 5 days, measures 4 to 7, pages 3 to 4, testing 3 to 6. Risk: rules known by a single person."
+  },
+  "validation": {
+   "fr": "Comparez au réel après le premier lot et corrigez la suite.",
+   "en": "Compare with actuals after the first batch and adjust the rest."
+  },
+  "mistakes": {
+   "fr": [
+    "Oublier la recette.",
+    "Chiffrer sans avoir ouvert le classeur."
+   ],
+   "en": [
+    "Forgetting testing.",
+    "Estimating without opening the workbook."
+   ]
+  },
+  "tip": {
+   "fr": "Le temps part dans les exceptions, pas dans les écrans. Comptez les « sauf si ».",
+   "en": "Time goes into exceptions, not screens. Count the \"except when\"."
+  }
+ },
+ {
+  "id": "GR-XPB-028",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Préparer un classeur source fiable",
+   "en": "Prepare a reliable source workbook"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Mettre un fichier Excel en état d'alimenter Power BI sans surprise.",
+   "en": "Get an Excel file ready to feed Power BI without surprises."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "SAMPLE_ROWS"
+  ],
+  "steps": {
+   "fr": [
+    "Contrôle en-têtes, cellules fusionnées, totaux, lignes vides, types.",
+    "Transforme en tableaux nommés.",
+    "Ajoute validations et feuille de version.",
+    "Rédige la règle « ce qu'il ne faut jamais changer »."
+   ],
+   "en": [
+    "Check headers, merged cells, totals, blank rows, types.",
+    "Turn into named tables.",
+    "Add validations and a version sheet.",
+    "Write the \"never change this\" rule."
+   ]
+  },
+  "output": {
+   "fr": "Liste de corrections, règles, message aux contributeurs.",
+   "en": "Fix list, rules, message to contributors."
+  },
+  "example": {
+   "fr": "Se connecter au tableau « tblSales », pas à la plage A1:H2000 : la ligne 2001 sera chargée.",
+   "en": "Connect to table \"tblSales\", not to range A1:H2000: row 2001 will load."
+  },
+  "validation": {
+   "fr": "Ajoutez une ligne et une colonne : l'actualisation réussit.",
+   "en": "Add a row and a column: refresh succeeds."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser un titre au-dessus des en-têtes.",
+    "Renommer le fichier chaque mois."
+   ],
+   "en": [
+    "Leaving a title above the headers.",
+    "Renaming the file every month."
+   ]
+  },
+  "tip": {
+   "fr": "Nommez les tableaux avant de vous connecter. Les renommer ensuite casse la requête.",
+   "en": "Name tables before connecting. Renaming them later breaks the query."
+  }
+ },
+ {
+  "id": "GR-XPB-029",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Accompagner les utilisateurs attachés à Excel",
+   "en": "Support users attached to Excel"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "manager",
+   "trainer",
+   "digital"
+  ],
+  "objective": {
+   "fr": "Faire adopter le nouveau rapport en répondant aux objections réelles.",
+   "en": "Get the new report adopted by answering real objections."
+  },
+  "variables": [
+   "USER_PROFILES",
+   "CURRENT_PRACTICES"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule les objections probables de {{USER_PROFILES}} sans les juger.",
+    "Sépare perte réelle, crainte et habitude.",
+    "Prépare une réponse, une démonstration et un compromis pour chacune.",
+    "Planifie les trente premiers jours."
+   ],
+   "en": [
+    "Restate likely objections from {{USER_PROFILES}} without judging.",
+    "Separate real loss, fear and habit.",
+    "Prepare an answer, a demonstration and a compromise for each.",
+    "Plan the first thirty days."
+   ]
+  },
+  "output": {
+   "fr": "Tableau objection, nature, réponse, preuve ; plan de 30 jours.",
+   "en": "Table of objection, nature, answer, evidence; 30-day plan."
+  },
+  "example": {
+   "fr": "« Je ne peux plus corriger » : perte réelle. Compromis : un bouton « signaler une erreur » suivi sous 24 h.",
+   "en": "\"I can no longer correct it\": real loss. Compromise: a \"report an error\" button followed up within 24 h."
+  },
+  "validation": {
+   "fr": "Interrogez trois utilisateurs réticents à J+30.",
+   "en": "Interview three reluctant users at day 30."
+  },
+  "mistakes": {
+   "fr": [
+    "Former tout le monde à tout.",
+    "Appeler « résistance » une remarque juste."
+   ],
+   "en": [
+    "Training everyone on everything.",
+    "Calling a valid remark \"resistance\"."
+   ]
+  },
+  "tip": {
+   "fr": "Le plus critique connaît souvent le mieux les exceptions. Invitez-le à la recette.",
+   "en": "The harshest critic often knows the exceptions best. Invite them to testing."
+  }
+ },
+ {
+  "id": "GR-XPB-030",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Analyse et modèle connecté",
+   "en": "Connected analysis and model"
+  },
+  "title": {
+   "fr": "Remplacer des connexions Excel fragiles par un flux de données",
+   "en": "Replace fragile Excel links with a dataflow"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Partager une préparation unique entre plusieurs rapports et classeurs.",
+   "en": "Share a single preparation between several reports and workbooks."
+  },
+  "variables": [
+   "M_QUERY",
+   "REPORT_INVENTORY",
+   "LICENSING_CONTEXT"
+  ],
+  "steps": {
+   "fr": [
+    "Repère les préparations répétées dans {{REPORT_INVENTORY}}.",
+    "Décide si un flux de données apporte un vrai gain.",
+    "Découpe : extraction, nettoyage, tables prêtes.",
+    "Vérifie licence, actualisation et droits dans la documentation Microsoft."
+   ],
+   "en": [
+    "Spot repeated preparations in {{REPORT_INVENTORY}}.",
+    "Decide whether a dataflow brings real gain.",
+    "Split: extraction, cleaning, ready tables.",
+    "Check licence, refresh and rights in Microsoft documentation."
+   ]
+  },
+  "output": {
+   "fr": "Schéma, découpage, critères, points à vérifier.",
+   "en": "Diagram, split, criteria, items to check."
+  },
+  "example": {
+   "fr": "Le nettoyage « Clients » existe dans sept rapports en quatre variantes. Un flux, sept lectures.",
+   "en": "The \"Customers\" cleaning exists in seven reports with four variants. One dataflow, seven readers."
+  },
+  "validation": {
+   "fr": "Une correction faite une fois apparaît dans tous les rapports.",
+   "en": "A fix made once appears in every report."
+  },
+  "mistakes": {
+   "fr": [
+    "Créer un flux pour un seul rapport.",
+    "Enchaîner cinq flux dépendants."
+   ],
+   "en": [
+    "Creating a dataflow for a single report.",
+    "Chaining five dependent dataflows."
+   ]
+  },
+  "tip": {
+   "fr": "Si deux rapports nettoient la même table, l'un des deux a tort.",
+   "en": "If two reports clean the same table, one of them is wrong."
+  }
+ },
+ {
+  "id": "GR-XPB-031",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Créer une page de contrôle Excel contre Power BI",
+   "en": "Create an Excel vs Power BI control page"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Afficher en permanence les écarts entre source et rapport.",
+   "en": "Permanently display gaps between source and report."
+  },
+  "variables": [
+   "REFERENCE_TOTALS",
+   "CONTROL_POINTS"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis cinq totaux de {{REFERENCE_TOTALS}} qui couvrent l'essentiel.",
+    "Charge-les par un circuit différent du modèle.",
+    "Écris les mesures d'écart et de statut.",
+    "Définis qui est prévenu."
+   ],
+   "en": [
+    "Choose five totals from {{REFERENCE_TOTALS}} covering the essentials.",
+    "Load them through a path different from the model.",
+    "Write gap and status measures.",
+    "Define who is notified."
+   ]
+  },
+  "output": {
+   "fr": "Structure, mesures, maquette, règle d'alerte.",
+   "en": "Structure, measures, mock-up, alert rule."
+  },
+  "example": {
+   "fr": "`Status = IF(ABS([Gap]) <= 1, \"OK\", \"À vérifier\")` : cinq lignes, un seul coup d'œil.",
+   "en": "`Status = IF(ABS([Gap]) <= 1, \"OK\", \"Check\")`: five rows, one glance."
+  },
+  "validation": {
+   "fr": "Modifiez un total de référence : la page réagit.",
+   "en": "Change a reference total: the page reacts."
+  },
+  "mistakes": {
+   "fr": [
+    "Contrôler le modèle avec ses propres données.",
+    "Cacher la page aux utilisateurs."
+   ],
+   "en": [
+    "Checking the model with its own data.",
+    "Hiding the page from users."
+   ]
+  },
+  "tip": {
+   "fr": "Montrez cette page aux utilisateurs. La confiance vient de ce que l'on accepte de montrer.",
+   "en": "Show this page to users. Trust comes from what you are willing to show."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-032",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Repérer les règles cachées d'un classeur",
+   "en": "Uncover a workbook's hidden rules"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Découvrir les corrections manuelles et exceptions avant de migrer.",
+   "en": "Discover manual corrections and exceptions before migrating."
+  },
+  "variables": [
+   "EXCEL_FORMULAS",
+   "WORKBOOK_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche constantes, lignes traitées à part, commentaires et couleurs porteuses de sens.",
+    "Formule chaque découverte en règle métier possible.",
+    "Prépare la question pour le propriétaire.",
+    "Classe : à reprendre, à corriger, à oublier."
+   ],
+   "en": [
+    "Look for constants, specially treated rows, comments and meaningful colours.",
+    "Phrase each discovery as a possible business rule.",
+    "Prepare the question for the owner.",
+    "Sort: keep, fix, forget."
+   ]
+  },
+  "output": {
+   "fr": "Tableau cellule, constat, règle supposée, question.",
+   "en": "Table of cell, finding, assumed rule, question."
+  },
+  "example": {
+   "fr": "`=SOMME(D2:D40)-1250` : que représente 1 250 ? Une provision de 2022 jamais retirée ?",
+   "en": "`=SUM(D2:D40)-1250`: what does 1,250 stand for? A 2022 provision never removed?"
+  },
+  "validation": {
+   "fr": "Le propriétaire confirme ou rejette chaque règle.",
+   "en": "The owner confirms or rejects each rule."
+  },
+  "mistakes": {
+   "fr": [
+    "Migrer les constantes sans demander.",
+    "Supprimer une exception encore active."
+   ],
+   "en": [
+    "Migrating constants without asking.",
+    "Removing an exception that is still active."
+   ]
+  },
+  "tip": {
+   "fr": "Les cellules jaunes racontent l'histoire de l'entreprise. Demandez ce que veut dire le jaune.",
+   "en": "Yellow cells tell the company's story. Ask what yellow means."
+  }
+ },
+ {
+  "id": "GR-XPB-033",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Tester l'actualisation d'un fichier Excel en ligne",
+   "en": "Test the refresh of an online Excel file"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Garantir que le rapport se met à jour quand le fichier SharePoint change.",
+   "en": "Make sure the report updates when the SharePoint file changes."
+  },
+  "variables": [
+   "FOLDER_SOURCE",
+   "ERROR_MESSAGE"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie le connecteur utilisé : fichier local, Web ou dossier SharePoint.",
+    "Donne la requête M adaptée au service.",
+    "Règle identifiants et niveau de confidentialité.",
+    "Liste cinq causes d'échec avec leur symptôme."
+   ],
+   "en": [
+    "Check the connector used: local file, Web or SharePoint folder.",
+    "Give the M query suited to the service.",
+    "Set credentials and privacy level.",
+    "List five failure causes with symptoms."
+   ]
+  },
+  "output": {
+   "fr": "Code M, réglages, tableau symptôme, cause, action.",
+   "en": "M code, settings, table of symptom, cause, action."
+  },
+  "example": {
+   "fr": "`SharePoint.Files(\"https://contoso.sharepoint.com/sites/Finance\", [ApiVersion = 15])`, puis filtrer sur le nom du fichier.",
+   "en": "`SharePoint.Files(\"https://contoso.sharepoint.com/sites/Finance\", [ApiVersion = 15])`, then filter on the file name."
+  },
+  "validation": {
+   "fr": "Modifiez une cellule, actualisez dans le service, vérifiez la page.",
+   "en": "Change a cell, refresh in the service, check the page."
+  },
+  "mistakes": {
+   "fr": [
+    "Connecter un chemin C:\\ synchronisé par OneDrive.",
+    "Laisser le fichier extrait par un utilisateur."
+   ],
+   "en": [
+    "Connecting to a C:\\ path synchronised by OneDrive.",
+    "Leaving the file checked out by a user."
+   ]
+  },
+  "tip": {
+   "fr": "Un chemin « C:\\Users » dans une requête publiée est une panne programmée.",
+   "en": "A \"C:\\Users\" path in a published query is a scheduled failure."
+  }
+ },
+ {
+  "id": "GR-XPB-034",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Rapprocher un modèle avec la comptabilité",
+   "en": "Reconcile a model with accounting"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Expliquer l'écart entre le chiffre du rapport et celui du grand livre.",
+   "en": "Explain the gap between the report's figure and the ledger's."
+  },
+  "variables": [
+   "POWERBI_RESULTS",
+   "LEDGER_LINES"
+  ],
+  "steps": {
+   "fr": [
+    "Définis les deux périmètres et leurs différences normales : date, avoirs, provisions.",
+    "Construis le tableau de passage.",
+    "Isole ce qui reste sans explication.",
+    "Indique qui doit corriger."
+   ],
+   "en": [
+    "Define both scopes and their normal differences: date, credit notes, accruals.",
+    "Build the bridge table.",
+    "Isolate what remains unexplained.",
+    "Say who must correct it."
+   ]
+  },
+  "output": {
+   "fr": "Tableau de passage, reste, actions.",
+   "en": "Bridge table, remainder, actions."
+  },
+  "example": {
+   "fr": "Rapport 1 240 ; avoirs non repris -35 ; ventes facturées en janvier -20 ; comptabilité 1 185. Reste : 0.",
+   "en": "Report 1,240; credit notes missing -35; sales invoiced in January -20; ledger 1,185. Remainder: 0."
+  },
+  "validation": {
+   "fr": "Le reste est nul ou daté, chiffré et attribué.",
+   "en": "The remainder is zero, or dated, sized and assigned."
+  },
+  "mistakes": {
+   "fr": [
+    "Parler d'« écart de périmètre » sans le chiffrer.",
+    "Refaire le travail chaque mois à la main."
+   ],
+   "en": [
+    "Mentioning a \"scope difference\" without sizing it.",
+    "Redoing the work by hand every month."
+   ]
+  },
+  "tip": {
+   "fr": "Mettez le tableau de passage dans le rapport. La question ne reviendra plus.",
+   "en": "Put the bridge table in the report. The question will not come back."
+  },
+  "datasets": [
+   "Finance.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-035",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Versionner les fichiers et les règles",
+   "en": "Version files and rules"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Savoir quelle version de données et de règles a produit un chiffre.",
+   "en": "Know which version of data and rules produced a figure."
+  },
+  "variables": [
+   "REPORT_INVENTORY",
+   "CURRENT_PRACTICES"
+  ],
+  "steps": {
+   "fr": [
+    "Relève les confusions de version possibles.",
+    "Propose nommage, journal des changements et date de données.",
+    "Écris comment afficher la version dans Excel et Power BI.",
+    "Prévois le gel d'un chiffre publié."
+   ],
+   "en": [
+    "List possible version mix-ups.",
+    "Suggest naming, change log and data date.",
+    "Write how to show the version in Excel and Power BI.",
+    "Plan how to freeze a published figure."
+   ]
+  },
+  "output": {
+   "fr": "Règles, journal type, exemple d'affichage.",
+   "en": "Rules, sample log, display example."
+  },
+  "example": {
+   "fr": "« Données du 05/01/2026, règles v2.3 » au pied de chaque page.",
+   "en": "\"Data as of 2026-01-05, rules v2.3\" at the foot of each page."
+  },
+  "validation": {
+   "fr": "Retrouvez en cinq minutes le chiffre présenté il y a trois mois.",
+   "en": "Find within five minutes the figure presented three months ago."
+  },
+  "mistakes": {
+   "fr": [
+    "« final_v3_OK_bon.xlsx ».",
+    "Recalculer le passé sans le dire."
+   ],
+   "en": [
+    "\"final_v3_OK_good.xlsx\".",
+    "Recalculating the past without saying so."
+   ]
+  },
+  "tip": {
+   "fr": "Gelez une copie des chiffres du comité. Vous en aurez besoin le jour du désaccord.",
+   "en": "Freeze a copy of the board's figures. You will need it on the day of disagreement."
+  }
+ },
+ {
+  "id": "GR-XPB-036",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Générer un jeu de test commun Excel et Power BI",
+   "en": "Generate a shared Excel and Power BI test set"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Créer peu de lignes qui couvrent beaucoup de cas pour tester les deux outils.",
+   "en": "Create few rows covering many cases to test both tools."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "BUSINESS_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les cas normaux et limites de {{BUSINESS_RULES}}.",
+    "Écris vingt lignes fictives qui les couvrent.",
+    "Calcule les résultats attendus à la main.",
+    "Prépare les vérifications dans les deux outils."
+   ],
+   "en": [
+    "List normal and edge cases of {{BUSINESS_RULES}}.",
+    "Write twenty fictitious rows covering them.",
+    "Compute expected results by hand.",
+    "Prepare checks in both tools."
+   ]
+  },
+  "output": {
+   "fr": "Tableau de lignes, couverture, résultats attendus.",
+   "en": "Row table, coverage, expected results."
+  },
+  "example": {
+   "fr": "Lignes : vente normale, retour, montant nul, client inconnu, 29 février, doublon.",
+   "en": "Rows: normal sale, return, zero amount, unknown customer, 29 February, duplicate."
+  },
+  "validation": {
+   "fr": "Chaque règle est couverte par au moins une ligne.",
+   "en": "Each rule is covered by at least one row."
+  },
+  "mistakes": {
+   "fr": [
+    "Tester avec 100 000 lignes que personne ne peut vérifier.",
+    "Utiliser de vraies données clients."
+   ],
+   "en": [
+    "Testing with 100,000 rows nobody can check.",
+    "Using real customer data."
+   ]
+  },
+  "tip": {
+   "fr": "Vingt lignes choisies trouvent plus d'erreurs qu'un million de lignes ordinaires.",
+   "en": "Twenty chosen rows find more errors than a million ordinary ones."
+  }
+ },
+ {
+  "id": "GR-XPB-037",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Harmoniser les formats entre Excel et Power BI",
+   "en": "Align formats between Excel and Power BI"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Éviter les écarts dus aux dates, décimales, arrondis et libellés.",
+   "en": "Avoid gaps caused by dates, decimals, rounding and labels."
+  },
+  "variables": [
+   "SAMPLE_ROWS",
+   "SOURCE_LOCALE"
+  ],
+  "steps": {
+   "fr": [
+    "Relève formats de date, nombre, pourcentage et code.",
+    "Fixe le type exact dans Power Query, avec {{SOURCE_LOCALE}}.",
+    "Choisis où arrondir.",
+    "Écris la liste des formats d'affichage."
+   ],
+   "en": [
+    "List date, number, percentage and code formats.",
+    "Set the exact type in Power Query using {{SOURCE_LOCALE}}.",
+    "Choose where to round.",
+    "Write the display format list."
+   ]
+  },
+  "output": {
+   "fr": "Tableau champ, type, culture, format affiché, arrondi.",
+   "en": "Table of field, type, culture, display format, rounding."
+  },
+  "example": {
+   "fr": "« 01234 » chargé en nombre devient 1234 : la relation échoue. Type texte obligatoire.",
+   "en": "\"01234\" loaded as a number becomes 1234: the relationship fails. Text type required."
+  },
+  "validation": {
+   "fr": "Comparez dix valeurs brutes des deux côtés.",
+   "en": "Compare ten raw values on both sides."
+  },
+  "mistakes": {
+   "fr": [
+    "Arrondir dans Power Query puis additionner.",
+    "Laisser la détection automatique décider des codes."
+   ],
+   "en": [
+    "Rounding in Power Query then summing.",
+    "Letting automatic detection decide on codes."
+   ]
+  },
+  "tip": {
+   "fr": "Un code qui ne se calcule pas est un texte, même s'il ne contient que des chiffres.",
+   "en": "A code you never calculate with is text, even if it contains only digits."
+  }
+ },
+ {
+  "id": "GR-XPB-038",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Consolider des budgets saisis dans Excel vers un modèle",
+   "en": "Consolidate Excel budgets into a model"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Gérer plusieurs contributeurs, versions et validations de budget.",
+   "en": "Handle several budget contributors, versions and approvals."
+  },
+  "variables": [
+   "BUDGET_DATA",
+   "USER_PROFILES",
+   "CLOSING_DATE"
+  ],
+  "steps": {
+   "fr": [
+    "Conçois le modèle de saisie avec listes fermées et contrôles.",
+    "Définis états : brouillon, soumis, validé.",
+    "Charge seulement les versions validées.",
+    "Construis le tableau de suivi avant {{CLOSING_DATE}}."
+   ],
+   "en": [
+    "Design the input template with closed lists and checks.",
+    "Define states: draft, submitted, approved.",
+    "Load approved versions only.",
+    "Build the tracking board before {{CLOSING_DATE}}."
+   ]
+  },
+  "output": {
+   "fr": "Modèle, règles d'état, requête, tableau de suivi.",
+   "en": "Template, state rules, query, tracking board."
+  },
+  "example": {
+   "fr": "6 services : 4 validés, 1 soumis, 1 brouillon. Total affiché « partiel, 4 sur 6 ».",
+   "en": "6 departments: 4 approved, 1 submitted, 1 draft. Total shown as \"partial, 4 of 6\"."
+  },
+  "validation": {
+   "fr": "Un brouillon modifié n'apparaît pas dans le total.",
+   "en": "An edited draft does not appear in the total."
+  },
+  "mistakes": {
+   "fr": [
+    "Afficher un total partiel sans le dire.",
+    "Laisser les services ajouter des comptes."
+   ],
+   "en": [
+    "Showing a partial total without saying so.",
+    "Letting departments add accounts."
+   ]
+  },
+  "tip": {
+   "fr": "Le mot « partiel » à côté du total évite une décision prise trop tôt.",
+   "en": "The word \"partial\" next to the total prevents a decision made too early."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-039",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Migrer un tableau de bord RH d'Excel vers Power BI",
+   "en": "Migrate an HR dashboard from Excel to Power BI"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Transférer des indicateurs sociaux en protégeant les personnes.",
+   "en": "Move HR indicators while protecting individuals."
+  },
+  "variables": [
+   "KPI_DEFINITION",
+   "TABLE_STRUCTURE",
+   "ACCESS_RULES"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie la définition de chaque indicateur : effectif, absentéisme, départs.",
+    "Remplace noms par identifiants et retire les colonnes inutiles.",
+    "Applique {{ACCESS_RULES}} et un seuil d'effectif minimal.",
+    "Compare trois mois aux anciens résultats."
+   ],
+   "en": [
+    "Check each indicator's definition: headcount, absence, leavers.",
+    "Replace names with ids and remove useless columns.",
+    "Apply {{ACCESS_RULES}} and a minimum group size.",
+    "Compare three months with old results."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'affiche aucun résultat pour un groupe de moins de cinq personnes."
+   ],
+   "en": [
+    "Display no result for a group of fewer than five people."
+   ]
+  },
+  "output": {
+   "fr": "Dictionnaire, modèle, règles d'accès, contrôle.",
+   "en": "Dictionary, model, access rules, check."
+  },
+  "example": {
+   "fr": "Service de trois personnes : l'absentéisme révèle qui est malade. Affichage « effectif insuffisant ».",
+   "en": "Team of three: absence rate reveals who is ill. Display \"group too small\"."
+  },
+  "validation": {
+   "fr": "Un utilisateur Lecteur ne peut retrouver aucune personne.",
+   "en": "A Viewer cannot identify anyone."
+  },
+  "mistakes": {
+   "fr": [
+    "Migrer dates de naissance et motifs médicaux.",
+    "Protéger la page mais pas l'export."
+   ],
+   "en": [
+    "Migrating birth dates and medical reasons.",
+    "Protecting the page but not the export."
+   ]
+  },
+  "tip": {
+   "fr": "La meilleure protection est la colonne que l'on n'a pas importée.",
+   "en": "The best protection is the column you did not import."
+  },
+  "datasets": [
+   "HR_Analytics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-040",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "Contrôle et fiabilité",
+   "en": "Control and reliability"
+  },
+  "title": {
+   "fr": "Migrer un suivi de stock vers Power BI",
+   "en": "Migrate a stock tracker to Power BI"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Passer d'une feuille de stock à un modèle de mouvements fiable.",
+   "en": "Move from a stock sheet to a reliable movement model."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "OPENING_STOCK"
+  ],
+  "steps": {
+   "fr": [
+    "Distingue photos de stock et mouvements.",
+    "Reconstruis le stock à date depuis {{OPENING_STOCK}}.",
+    "Traite unités et corrections d'inventaire.",
+    "Compare à trois photos connues."
+   ],
+   "en": [
+    "Separate stock snapshots from movements.",
+    "Rebuild stock at date from {{OPENING_STOCK}}.",
+    "Handle units and count adjustments.",
+    "Compare with three known snapshots."
+   ]
+  },
+  "output": {
+   "fr": "Modèle, mesures, anomalies, contrôle à trois dates.",
+   "en": "Model, measures, anomalies, three-date check."
+  },
+  "example": {
+   "fr": "I063 passe à -37 le 18/12 : le modèle révèle ce que la feuille avait mis à zéro.",
+   "en": "I063 drops to -37 on 18 December: the model reveals what the sheet had set to zero."
+  },
+  "validation": {
+   "fr": "Stock calculé = stock compté sur dix articles.",
+   "en": "Computed stock = counted stock on ten items."
+  },
+  "mistakes": {
+   "fr": [
+    "Migrer la colonne « stock actuel » seule.",
+    "Corriger un négatif par un ajustement sans cause."
+   ],
+   "en": [
+    "Migrating the \"current stock\" column alone.",
+    "Fixing a negative with an unexplained adjustment."
+   ]
+  },
+  "tip": {
+   "fr": "Les photos disent combien, les mouvements disent pourquoi. Gardez les deux.",
+   "en": "Snapshots say how much, movements say why. Keep both."
+  },
+  "datasets": [
+   "Inventory.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-041",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Faire préparer une migration par une IA sans lui donner vos données",
+   "en": "Prepare a migration with AI without sharing your data"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Obtenir l'aide de l'IA à partir de la structure seulement.",
+   "en": "Get AI help from structure alone."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "EXCEL_FORMULAS"
+  ],
+  "steps": {
+   "fr": [
+    "Décris ce qui est nécessaire : en-têtes, types, formules, volumes.",
+    "Génère un échantillon fictif de même forme.",
+    "Pose les questions de migration sur cet échantillon.",
+    "Liste ce qu'il faudra vérifier sur les vraies données, en interne."
+   ],
+   "en": [
+    "Describe what is needed: headers, types, formulas, volumes.",
+    "Generate a fictitious sample of the same shape.",
+    "Ask migration questions on that sample.",
+    "List what must be checked on real data internally."
+   ]
+  },
+  "output": {
+   "fr": "Fiche de structure, échantillon fictif, questions, vérifications internes.",
+   "en": "Structure sheet, fictitious sample, questions, internal checks."
+  },
+  "example": {
+   "fr": "`customer_name` remplacé par « Customer 001 » ; montants tirés au hasard dans la même plage.",
+   "en": "`customer_name` replaced by \"Customer 001\"; amounts drawn at random in the same range."
+  },
+  "validation": {
+   "fr": "Aucun nom, montant réel ou commentaire libre dans le message envoyé.",
+   "en": "No name, real amount or free comment in the message sent."
+  },
+  "mistakes": {
+   "fr": [
+    "Coller « juste dix lignes » réelles.",
+    "Laisser un nom de client dans une formule."
+   ],
+   "en": [
+    "Pasting \"just ten\" real rows.",
+    "Leaving a customer name inside a formula."
+   ]
+  },
+  "tip": {
+   "fr": "La structure suffit dans la plupart des cas. Les données n'apportent souvent que du risque.",
+   "en": "Structure is enough in most cases. Data often adds nothing but risk."
+  }
+ },
+ {
+  "id": "GR-XPB-042",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Répartir le travail entre Copilot Excel et Copilot Power BI",
+   "en": "Split work between Copilot in Excel and in Power BI"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-excel",
+   "copilot-powerbi"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Utiliser chaque assistant là où il agit réellement.",
+   "en": "Use each assistant where it actually works."
+  },
+  "variables": [
+   "BUSINESS_QUESTIONS",
+   "LICENSING_CONTEXT"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie licences et conditions avec {{LICENSING_CONTEXT}}.",
+    "Associe chaque question à l'outil adapté.",
+    "Écris la demande exacte pour chacun.",
+    "Ajoute un contrôle croisé entre les deux réponses."
+   ],
+   "en": [
+    "Check licences and conditions with {{LICENSING_CONTEXT}}.",
+    "Match each question with the right tool.",
+    "Write the exact request for each.",
+    "Add a cross-check between both answers."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Copilot dans Power BI demande une capacité payante ; propose une solution si elle manque."
+   ],
+   "en": [
+    "Copilot in Power BI requires paid capacity; suggest a fallback if it is missing."
+   ]
+  },
+  "output": {
+   "fr": "Tableau question, outil, demande, contrôle.",
+   "en": "Table of question, tool, request, check."
+  },
+  "example": {
+   "fr": "Nettoyer une liste : Excel. Résumer une page publiée : Power BI. Total différent entre les deux : chercher le filtre.",
+   "en": "Clean a list: Excel. Summarise a published page: Power BI. Different totals: look for the filter."
+  },
+  "validation": {
+   "fr": "Les deux outils donnent le même total sur une question simple.",
+   "en": "Both tools give the same total on a simple question."
+  },
+  "mistakes": {
+   "fr": [
+    "Demander une analyse sur un modèle sans descriptions.",
+    "Supposer que la licence Excel couvre Power BI."
+   ],
+   "en": [
+    "Asking for analysis on a model without descriptions.",
+    "Assuming the Excel licence covers Power BI."
+   ]
+  },
+  "tip": {
+   "fr": "Posez une question dont vous connaissez la réponse. C'est le meilleur test d'entrée.",
+   "en": "Ask a question whose answer you know. It is the best entry test."
+  }
+ },
+ {
+  "id": "GR-XPB-043",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Faire relire une migration par une seconde IA",
+   "en": "Have a second AI review a migration"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Croiser deux analyses indépendantes pour repérer les oublis.",
+   "en": "Cross two independent analyses to spot omissions."
+  },
+  "variables": [
+   "EXCEL_FORMULAS",
+   "MEASURE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Demande au modèle d'agir en relecteur sans voir l'avis du premier.",
+    "Compare règles d'Excel et mesures, une par une.",
+    "Classe les désaccords : erreur certaine, à tester, style.",
+    "Écris le test qui tranche."
+   ],
+   "en": [
+    "Ask the model to act as a reviewer without seeing the first opinion.",
+    "Compare Excel rules and measures one by one.",
+    "Sort disagreements: certain error, to test, style.",
+    "Write the deciding test."
+   ]
+  },
+  "output": {
+   "fr": "Tableau règle, avis, désaccord, test.",
+   "en": "Table of rule, opinion, disagreement, test."
+  },
+  "example": {
+   "fr": "Le relecteur note que la mesure ignore les avoirs. Test : un mois avec un avoir de 500.",
+   "en": "The reviewer notes that the measure ignores credit notes. Test: a month with a 500 credit note."
+  },
+  "validation": {
+   "fr": "Chaque désaccord est tranché par un chiffre, pas par un vote.",
+   "en": "Each disagreement is settled by a figure, not a vote."
+  },
+  "mistakes": {
+   "fr": [
+    "Montrer la première réponse au relecteur.",
+    "Croire que deux IA d'accord ont raison."
+   ],
+   "en": [
+    "Showing the first answer to the reviewer.",
+    "Believing that two agreeing AIs are right."
+   ]
+  },
+  "tip": {
+   "fr": "Deux IA peuvent se tromper pareil. La donnée, elle, ne vote pas.",
+   "en": "Two AIs can make the same mistake. Data does not vote."
+  }
+ },
+ {
+  "id": "GR-XPB-044",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Automatiser la collecte de fichiers Excel",
+   "en": "Automate the collection of Excel files"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Recevoir les fichiers des contributeurs au bon endroit, contrôlés et à temps.",
+   "en": "Receive contributors' files in the right place, checked and on time."
+  },
+  "variables": [
+   "EXPECTED_FILES",
+   "CLOSING_DATE",
+   "FILE_VARIATIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Décris le circuit de dépôt et la règle de nommage.",
+    "Définis les contrôles automatiques à l'arrivée.",
+    "Écris les messages : reçu, refusé avec raison, relance.",
+    "Prévois l'exception d'un contributeur absent."
+   ],
+   "en": [
+    "Describe the drop-off path and naming rule.",
+    "Define automatic checks on arrival.",
+    "Write messages: received, rejected with reason, reminder.",
+    "Plan the exception of an absent contributor."
+   ]
+  },
+  "output": {
+   "fr": "Schéma, contrôles, trois messages, calendrier.",
+   "en": "Diagram, checks, three messages, calendar."
+  },
+  "example": {
+   "fr": "« Fichier refusé : la colonne Montant contient 3 textes, lignes 14, 27 et 90. »",
+   "en": "\"File rejected: the Amount column contains 3 text values, rows 14, 27 and 90.\""
+  },
+  "validation": {
+   "fr": "Déposez un fichier faux : le message est exact et utile.",
+   "en": "Drop a wrong file: the message is accurate and useful."
+  },
+  "mistakes": {
+   "fr": [
+    "Refuser sans expliquer.",
+    "Relancer ceux qui ont déjà envoyé."
+   ],
+   "en": [
+    "Rejecting without explaining.",
+    "Reminding those who already sent."
+   ]
+  },
+  "tip": {
+   "fr": "Un message de refus qui cite la ligne divise les échanges par deux.",
+   "en": "A rejection message quoting the row halves the exchanges."
+  }
+ },
+ {
+  "id": "GR-XPB-045",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Écrire le commentaire commun d'un rapport et d'un classeur",
+   "en": "Write one comment for a report and a workbook"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Garder un même message entre la présentation Power BI et l'annexe Excel.",
+   "en": "Keep the same message across the Power BI presentation and the Excel appendix."
+  },
+  "variables": [
+   "KPI_VALUES",
+   "KNOWN_EVENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que les chiffres sont identiques dans les deux supports.",
+    "Rédige une phrase clé, trois constats, une limite.",
+    "Adapte la longueur à chaque support.",
+    "Signale toute différence d'arrondi."
+   ],
+   "en": [
+    "Check that figures match in both media.",
+    "Write one key sentence, three findings, one limit.",
+    "Adapt the length to each medium.",
+    "Flag any rounding difference."
+   ]
+  },
+  "output": {
+   "fr": "Version courte, version longue, table de concordance des chiffres.",
+   "en": "Short version, long version, figure concordance table."
+  },
+  "example": {
+   "fr": "Rapport : « 3,21 M ». Annexe : « 3 208 524 ». Même source, arrondi annoncé.",
+   "en": "Report: \"3.21M\". Appendix: \"3,208,524\". Same source, rounding stated."
+  },
+  "validation": {
+   "fr": "Chaque chiffre du texte se retrouve dans les deux supports.",
+   "en": "Every figure in the text appears in both media."
+  },
+  "mistakes": {
+   "fr": [
+    "Deux auteurs, deux messages.",
+    "Mettre à jour un seul des deux."
+   ],
+   "en": [
+    "Two authors, two messages.",
+    "Updating only one of them."
+   ]
+  },
+  "tip": {
+   "fr": "Rédigez le commentaire une fois, à la source, puis affichez-le aux deux endroits.",
+   "en": "Write the comment once, at the source, then display it in both places."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-046",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Estimer un gain de temps sans l'exagérer",
+   "en": "Estimate time saved without exaggerating"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Comparer objectivement l'ancien et le nouveau processus de reporting.",
+   "en": "Objectively compare the old and the new reporting process."
+  },
+  "variables": [
+   "TIME_SPENT",
+   "CURRENT_PRACTICES"
+  ],
+  "steps": {
+   "fr": [
+    "Mesure les durées avant et après sur les mêmes tâches.",
+    "Ajoute entretien, corrections et formation.",
+    "Sépare temps gagné et temps déplacé vers d'autres.",
+    "Formule un résultat prudent."
+   ],
+   "en": [
+    "Measure times before and after on the same tasks.",
+    "Add upkeep, corrections and training.",
+    "Separate time saved from time shifted to others.",
+    "Word a careful result."
+   ]
+  },
+  "output": {
+   "fr": "Tableau avant, après, déplacé ; phrase de conclusion ; limites.",
+   "en": "Table of before, after, shifted; concluding sentence; limits."
+  },
+  "example": {
+   "fr": "14 h avant, 5 h après, dont 2 h déplacées vers l'informatique : gain net de 7 h, pas 9 h.",
+   "en": "14 h before, 5 h after, with 2 h shifted to IT: net gain of 7 h, not 9 h."
+  },
+  "validation": {
+   "fr": "Trois mois consécutifs mesurés.",
+   "en": "Three consecutive months measured."
+  },
+  "mistakes": {
+   "fr": [
+    "Comparer le pire mois d'avant au meilleur d'après.",
+    "Annoncer un pourcentage sans durée."
+   ],
+   "en": [
+    "Comparing the worst month before with the best after.",
+    "Announcing a percentage without a duration."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez à l'équipe si elle confirme le chiffre. Sinon, ne le publiez pas.",
+   "en": "Ask the team whether they confirm the figure. If not, do not publish it."
+  }
+ },
+ {
+  "id": "GR-XPB-047",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Créer un guide de passage pour un rapport migré",
+   "en": "Create a switch guide for a migrated report"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Montrer aux utilisateurs où retrouver chaque information.",
+   "en": "Show users where to find each piece of information."
+  },
+  "variables": [
+   "REPORT_LAYOUT",
+   "PAGE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Associe chaque onglet de l'ancien fichier à une page du rapport.",
+    "Explique ce qui a changé et pourquoi.",
+    "Montre trois gestes utiles : filtrer, voir le détail, exporter.",
+    "Donne le contact et la date d'arrêt de l'ancien fichier."
+   ],
+   "en": [
+    "Match each tab of the old file with a report page.",
+    "Explain what changed and why.",
+    "Show three useful actions: filter, see detail, export.",
+    "Give the contact and the old file's end date."
+   ]
+  },
+  "output": {
+   "fr": "Guide d'une page, tableau « avant, maintenant ».",
+   "en": "One-page guide, \"before, now\" table."
+  },
+  "example": {
+   "fr": "Onglet « Ventes Nord » : page « Ventes », segment Région sur North.",
+   "en": "Tab \"Sales North\": page \"Sales\", Region slicer on North."
+  },
+  "validation": {
+   "fr": "Un utilisateur retrouve cinq informations en cinq minutes.",
+   "en": "A user finds five items in five minutes."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire dix pages de captures.",
+    "Oublier ce qui a disparu."
+   ],
+   "en": [
+    "Writing ten pages of screenshots.",
+    "Forgetting what has disappeared."
+   ]
+  },
+  "tip": {
+   "fr": "Mettez le lien du nouveau rapport en première ligne de l'ancien fichier.",
+   "en": "Put the new report's link on the first line of the old file."
+  }
+ },
+ {
+  "id": "GR-XPB-048",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Rendre une solution résistante au départ de son auteur",
+   "en": "Make a solution survive its author's departure"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Repérer les dépendances à une personne et les supprimer.",
+   "en": "Find dependencies on one person and remove them."
+  },
+  "variables": [
+   "REPORT_INVENTORY",
+   "REFRESH_SETTINGS",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche comptes personnels, chemins locaux, connaissances orales.",
+    "Évalue l'effet d'une absence d'un mois.",
+    "Propose double propriétaire, compte de service, documentation.",
+    "Organise un exercice d'absence."
+   ],
+   "en": [
+    "Look for personal accounts, local paths and unwritten knowledge.",
+    "Assess the effect of a one-month absence.",
+    "Suggest dual ownership, service account, documentation.",
+    "Organise an absence drill."
+   ]
+  },
+  "output": {
+   "fr": "Tableau dépendance, effet, solution, échéance ; scénario d'exercice.",
+   "en": "Table of dependency, effect, solution, due date; drill scenario."
+  },
+  "example": {
+   "fr": "Actualisation liée au compte de Paul : le rapport s'arrête quand son mot de passe expire.",
+   "en": "Refresh tied to Paul's account: the report stops when his password expires."
+  },
+  "validation": {
+   "fr": "L'exercice d'une semaine sans l'auteur réussit.",
+   "en": "A one-week drill without the author succeeds."
+  },
+  "mistakes": {
+   "fr": [
+    "Documenter la veille du départ.",
+    "Partager un mot de passe personnel."
+   ],
+   "en": [
+    "Documenting the day before departure.",
+    "Sharing a personal password."
+   ]
+  },
+  "tip": {
+   "fr": "Partez en vacances sans téléphone. C'est l'audit le plus honnête.",
+   "en": "Go on holiday without your phone. It is the most honest audit."
+  }
+ },
+ {
+  "id": "GR-XPB-049",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Bâtir un catalogue d'indicateurs commun",
+   "en": "Build a shared KPI catalogue"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Écrire une seule définition par indicateur pour Excel et Power BI.",
+   "en": "Write a single definition per KPI for Excel and Power BI."
+  },
+  "variables": [
+   "KPI_LIST",
+   "DEPARTMENT_NEEDS"
+  ],
+  "steps": {
+   "fr": [
+    "Relève les définitions concurrentes de {{KPI_LIST}}.",
+    "Rédige pour chacune : sens, formule, périmètre, propriétaire.",
+    "Fournis formule Excel et mesure DAX équivalentes.",
+    "Prépare la séance d'arbitrage."
+   ],
+   "en": [
+    "List competing definitions of {{KPI_LIST}}.",
+    "For each write: meaning, formula, scope, owner.",
+    "Provide equivalent Excel formula and DAX measure.",
+    "Prepare the decision session."
+   ]
+  },
+  "output": {
+   "fr": "Fiche par indicateur, tableau des conflits, ordre du jour.",
+   "en": "One sheet per KPI, conflict table, agenda."
+  },
+  "example": {
+   "fr": "Taux à l'heure : livré au plus tard le jour promis. Excel : `=MOYENNE([a_l_heure])`. DAX : `AVERAGE(Shipments[on_time])`.",
+   "en": "On-time rate: delivered by the promised day. Excel: `=AVERAGE([on_time])`. DAX: `AVERAGE(Shipments[on_time])`."
+  },
+  "validation": {
+   "fr": "Deux personnes calculent l'indicateur séparément et trouvent la même valeur.",
+   "en": "Two people compute the KPI separately and find the same value."
+  },
+  "mistakes": {
+   "fr": [
+    "Lister 80 indicateurs.",
+    "Valider par e-mail sans séance."
+   ],
+   "en": [
+    "Listing 80 KPIs.",
+    "Approving by e-mail without a session."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par les cinq indicateurs qui provoquent des disputes.",
+   "en": "Start with the five KPIs that cause arguments."
+  },
+  "datasets": [
+   "Logistics.xlsx"
+  ]
+ },
+ {
+  "id": "GR-XPB-050",
+  "category": "26-Excel-PowerBI-Integration",
+  "collection": "excel-powerbi",
+  "topic": {
+   "fr": "IA et automatisation",
+   "en": "AI and automation"
+  },
+  "title": {
+   "fr": "Concevoir la feuille de route d'une équipe data issue d'Excel",
+   "en": "Design a roadmap for an Excel-born data team"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst",
+   "controller",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Faire évoluer une équipe de tableurs vers une plateforme, à son rythme.",
+   "en": "Move a spreadsheet team to a platform at its own pace."
+  },
+  "variables": [
+   "TEAM_SKILLS",
+   "WORKBOOK_INVENTORY",
+   "LICENSING_CONTEXT"
+  ],
+  "steps": {
+   "fr": [
+    "Décris la situation actuelle sans jugement.",
+    "Définis trois paliers avec une preuve de passage.",
+    "Associe compétences, outils et rapport pilote à chaque palier.",
+    "Signale ce qu'il faut refuser au début."
+   ],
+   "en": [
+    "Describe the current situation without judgement.",
+    "Define three stages with proof of passage.",
+    "Match skills, tools and a pilot report to each stage.",
+    "Flag what to refuse at the start."
+   ]
+  },
+  "output": {
+   "fr": "Feuille de route en trois paliers, preuves, budget de temps, refus.",
+   "en": "Three-stage roadmap, proofs, time budget, refusals."
+  },
+  "example": {
+   "fr": "Palier 1, trois mois : tableaux nommés et Power Query sur deux reportings. Preuve : zéro copier-coller.",
+   "en": "Stage 1, three months: named tables and Power Query on two reports. Proof: no copy-paste."
+  },
+  "validation": {
+   "fr": "Le palier suivant ne démarre qu'avec la preuve du précédent.",
+   "en": "The next stage starts only with proof of the previous one."
+  },
+  "mistakes": {
+   "fr": [
+    "Commencer par l'achat d'une plateforme.",
+    "Former sans projet réel."
+   ],
+   "en": [
+    "Starting by buying a platform.",
+    "Training without a real project."
+   ]
+  },
+  "tip": {
+   "fr": "Le premier succès doit faire gagner du temps à celui qui doute le plus.",
+   "en": "The first success should save time for the most doubtful person."
+  }
+ }
+]

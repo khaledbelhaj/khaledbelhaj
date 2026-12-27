@@ -1,0 +1,2253 @@
+[
+ {
+  "id": "GR-PBI-001",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Concevoir un modèle en étoile à partir de tables brutes",
+   "en": "Design a star schema from raw tables"
+  },
+  "level": 2,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Passer d'une liste de tables à un modèle clair : faits, dimensions, grain et relations.",
+   "en": "Move from a list of tables to a clear model: facts, dimensions, grain and relationships."
+  },
+  "variables": [
+   "SOURCE_TABLES",
+   "BUSINESS_QUESTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Déduis de {{BUSINESS_QUESTIONS}} les faits à mesurer et leurs axes.",
+    "Définis le grain de chaque fait en une phrase.",
+    "Répartis {{SOURCE_TABLES}} entre faits, dimensions et tables à écarter.",
+    "Dessine le modèle en Mermaid et vérifie que chaque question trouve sa réponse."
+   ],
+   "en": [
+    "Derive the facts to measure and their axes from {{BUSINESS_QUESTIONS}}.",
+    "Define the grain of each fact in one sentence.",
+    "Sort {{SOURCE_TABLES}} into facts, dimensions and tables to drop.",
+    "Draw the model in Mermaid and check that every question can be answered."
+   ]
+  },
+  "output": {
+   "fr": "Tableau du grain, diagramme, relations, questions sans réponse.",
+   "en": "Grain table, diagram, relationships, unanswered questions."
+  },
+  "example": {
+   "fr": "Sales : une ligne = un produit d'une commande. Dimensions : Date, Customer, Product. Question sans réponse : le stock, faute de source.",
+   "en": "Sales: one row = one product in one order. Dimensions: Date, Customer, Product. Unanswered question: stock, for lack of a source."
+  },
+  "validation": {
+   "fr": "Répondez à trois questions métier avec le modèle, sans créer de table.",
+   "en": "Answer three business questions with the model without creating a table."
+  },
+  "mistakes": {
+   "fr": [
+    "Une grande table plate « pour aller vite ».",
+    "Mélanger deux grains dans un même fait."
+   ],
+   "en": [
+    "One big flat table \"to go fast\".",
+    "Mixing two grains in one fact."
+   ]
+  },
+  "tip": {
+   "fr": "Si vous ne savez pas dire ce qu'est une ligne, ne reliez rien encore.",
+   "en": "If you cannot say what one row is, do not connect anything yet."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PBI-002",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Auditer les relations d'un modèle",
+   "en": "Audit a model's relationships"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Trouver les relations fausses, inutiles ou dangereuses, classées par gravité.",
+   "en": "Find wrong, useless or dangerous relationships, ranked by severity."
+  },
+  "variables": [
+   "RELATIONSHIP_LIST",
+   "MODEL_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Contrôle dans {{RELATIONSHIP_LIST}} la cardinalité, le sens du filtre et l'état actif.",
+    "Repère les clés de types différents et les relations sur texte long.",
+    "Explique l'effet concret de chaque défaut sur un chiffre.",
+    "Propose la correction et son test."
+   ],
+   "en": [
+    "Check cardinality, filter direction and active state in {{RELATIONSHIP_LIST}}.",
+    "Spot keys of different types and relationships on long text.",
+    "Explain the concrete effect of each defect on a figure.",
+    "Give the fix and its test."
+   ]
+  },
+  "output": {
+   "fr": "Tableau relation, défaut, effet, gravité, correction, test.",
+   "en": "Table of relationship, defect, effect, severity, fix, test."
+  },
+  "example": {
+   "fr": "Customer (1) à Sales (*) en bidirectionnel : un segment produit réduit la liste des clients. Voulu ? Sinon, repasser en sens unique.",
+   "en": "Customer (1) to Sales (*) set to both: a product slicer shrinks the customer list. Intended? If not, go back to single."
+  },
+  "validation": {
+   "fr": "Le total général ne doit pas bouger après correction, sauf défaut expliqué.",
+   "en": "The grand total must not move after the fix, unless a defect explains it."
+  },
+  "mistakes": {
+   "fr": [
+    "Mettre tout en bidirectionnel pour « que ça marche ».",
+    "Corriger dix relations à la fois."
+   ],
+   "en": [
+    "Setting everything to both directions \"so that it works\".",
+    "Fixing ten relationships at once."
+   ]
+  },
+  "tip": {
+   "fr": "Corrigez une relation, notez trois totaux, passez à la suivante.",
+   "en": "Fix one relationship, note three totals, move to the next."
+  }
+ },
+ {
+  "id": "GR-PBI-003",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Réduire les cardinalités coûteuses",
+   "en": "Reduce expensive cardinalities"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Identifier les colonnes qui alourdissent le modèle et décider de leur sort.",
+   "en": "Identify the columns that weigh the model down and decide their fate."
+  },
+  "variables": [
+   "COLUMN_STATS",
+   "BUSINESS_QUESTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les colonnes de {{COLUMN_STATS}} par poids et nombre de valeurs distinctes.",
+    "Pour chacune, demande si {{BUSINESS_QUESTIONS}} en a besoin.",
+    "Propose supprimer, arrondir, séparer date et heure, ou déplacer.",
+    "Indique ce que l'utilisateur perdrait."
+   ],
+   "en": [
+    "Rank the columns in {{COLUMN_STATS}} by size and distinct values.",
+    "For each, ask whether {{BUSINESS_QUESTIONS}} needs it.",
+    "Suggest remove, round, split date and time, or move.",
+    "State what the user would lose."
+   ]
+  },
+  "output": {
+   "fr": "Tableau colonne, poids, décision, perte pour l'utilisateur.",
+   "en": "Table of column, size, decision, loss for the user."
+  },
+  "example": {
+   "fr": "Horodatage à la seconde : séparé en date et heure arrondie, il passe de millions de valeurs à quelques milliers.",
+   "en": "Timestamp to the second: split into date and rounded time, it drops from millions of values to a few thousand."
+  },
+  "validation": {
+   "fr": "Mesurez la taille avec VertiPaq Analyzer avant et après.",
+   "en": "Measure the size with VertiPaq Analyzer before and after."
+  },
+  "mistakes": {
+   "fr": [
+    "Supprimer une colonne utilisée par la sécurité.",
+    "Annoncer un gain avant de le mesurer."
+   ],
+   "en": [
+    "Removing a column used by security.",
+    "Announcing a gain before measuring it."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par la colonne d'identifiant technique que personne n'affiche.",
+   "en": "Start with the technical id column that nobody displays."
+  }
+ },
+ {
+  "id": "GR-PBI-004",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Résoudre une relation ambiguë",
+   "en": "Resolve an ambiguous relationship"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Supprimer les chemins multiples qui rendent un résultat imprévisible.",
+   "en": "Remove the multiple paths that make a result unpredictable."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "RELATIONSHIP_LIST",
+   "ERROR_MESSAGE"
+  ],
+  "steps": {
+   "fr": [
+    "Liste tous les chemins de filtre entre les tables concernées par {{ERROR_MESSAGE}}.",
+    "Montre lequel est utilisé et pourquoi l'autre pose problème.",
+    "Compare trois solutions : désactiver, dupliquer la dimension, revoir le modèle.",
+    "Recommande la moins coûteuse à maintenir."
+   ],
+   "en": [
+    "List every filter path between the tables involved in {{ERROR_MESSAGE}}.",
+    "Show which one is used and why the other is a problem.",
+    "Compare three options: deactivate, duplicate the dimension, redesign.",
+    "Recommend the cheapest to maintain."
+   ]
+  },
+  "output": {
+   "fr": "Schéma des chemins, tableau de comparaison, recommandation.",
+   "en": "Path diagram, comparison table, recommendation."
+  },
+  "example": {
+   "fr": "Region filtre Sales par Customer et par Store. Dupliquer en « Customer Region » et « Store Region » lève le doute.",
+   "en": "Region filters Sales through Customer and through Store. Duplicating it as \"Customer Region\" and \"Store Region\" removes the doubt."
+  },
+  "validation": {
+   "fr": "Filtrez une région et comparez avec un calcul Excel sur chaque chemin.",
+   "en": "Filter one region and compare with an Excel calculation for each path."
+  },
+  "mistakes": {
+   "fr": [
+    "Désactiver une relation au hasard.",
+    "Garder un seul nom « Région » pour deux notions."
+   ],
+   "en": [
+    "Deactivating a relationship at random.",
+    "Keeping one name \"Region\" for two concepts."
+   ]
+  },
+  "tip": {
+   "fr": "Une ambiguïté technique vient presque toujours d'un mot ambigu. Renommez d'abord.",
+   "en": "A technical ambiguity almost always comes from an ambiguous word. Rename first."
+  }
+ },
+ {
+  "id": "GR-PBI-005",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Gérer l'historique d'une dimension (SCD)",
+   "en": "Manage dimension history (SCD)"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Choisir entre écraser et historiser un attribut, puis le mettre en œuvre.",
+   "en": "Choose between overwriting and keeping history for an attribute, then implement it."
+  },
+  "variables": [
+   "DIMENSION_DESCRIPTION",
+   "CHANGE_EXAMPLES",
+   "BUSINESS_QUESTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Pour chaque attribut de {{DIMENSION_DESCRIPTION}}, propose type 1 ou type 2 selon {{BUSINESS_QUESTIONS}}.",
+    "Montre sur {{CHANGE_EXAMPLES}} le chiffre obtenu avec chaque choix.",
+    "Définis clé de substitution, dates de validité et ligne courante.",
+    "Décris la recherche de la bonne version au chargement."
+   ],
+   "en": [
+    "For each attribute in {{DIMENSION_DESCRIPTION}}, suggest type 1 or type 2 based on {{BUSINESS_QUESTIONS}}.",
+    "Show the resulting figure for each option using {{CHANGE_EXAMPLES}}.",
+    "Define surrogate key, validity dates and current row flag.",
+    "Describe how to look up the right version at load time."
+   ]
+  },
+  "output": {
+   "fr": "Tableau attribut, type, raison, effet ; structure de table ; exemple chargé.",
+   "en": "Table of attribute, type, reason, effect; table structure; loaded example."
+  },
+  "example": {
+   "fr": "Un client passe du Nord au Sud en juin. Type 1 : tout son historique bascule au Sud. Type 2 : le Nord garde ses ventes de janvier à mai.",
+   "en": "A customer moves from North to South in June. Type 1: all history moves to South. Type 2: North keeps January to May sales."
+  },
+  "validation": {
+   "fr": "Le total général est identique dans les deux cas ; seule la répartition change.",
+   "en": "The grand total is the same in both cases; only the split changes."
+  },
+  "mistakes": {
+   "fr": [
+    "Historiser tous les attributs « au cas où ».",
+    "Relier les faits par la clé métier après un type 2."
+   ],
+   "en": [
+    "Keeping history on every attribute \"just in case\".",
+    "Joining facts on the business key after a type 2."
+   ]
+  },
+  "tip": {
+   "fr": "Posez la question au directeur régional dont le chiffre va changer, pas au service informatique.",
+   "en": "Ask the regional director whose figure will change, not the IT department."
+  }
+ },
+ {
+  "id": "GR-PBI-006",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Relier deux tables de faits sans fausser les totaux",
+   "en": "Connect two fact tables without distorting totals"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Comparer des faits de grains différents, comme ventes et budget.",
+   "en": "Compare facts at different grains, such as sales and budget."
+  },
+  "variables": [
+   "FACT_A",
+   "FACT_B",
+   "SHARED_DIMENSIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Énonce le grain de {{FACT_A}} et de {{FACT_B}}.",
+    "Vérifie que {{SHARED_DIMENSIONS}} sont conformes et suffisantes.",
+    "Explique pourquoi il ne faut pas relier les faits entre eux.",
+    "Écris les mesures et masque la comparaison sous le grain commun."
+   ],
+   "en": [
+    "State the grain of {{FACT_A}} and {{FACT_B}}.",
+    "Check that {{SHARED_DIMENSIONS}} are conformed and sufficient.",
+    "Explain why the facts should not be linked to each other.",
+    "Write the measures and hide the comparison below the shared grain."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des grains, schéma, mesures, règle d'affichage.",
+   "en": "Grain table, diagram, measures, display rule."
+  },
+  "example": {
+   "fr": "Budget au mois et par catégorie, ventes au jour et par produit. Comparaison possible au mois et à la catégorie seulement.",
+   "en": "Budget by month and category, sales by day and product. Comparison is possible by month and category only."
+  },
+  "validation": {
+   "fr": "Total de chaque fait inchangé avant et après la mise en relation.",
+   "en": "Each fact keeps the same total before and after linking."
+  },
+  "mistakes": {
+   "fr": [
+    "Répartir le budget par jour sans le dire.",
+    "Créer une relation plusieurs à plusieurs directe entre les faits."
+   ],
+   "en": [
+    "Spreading the budget by day without saying so.",
+    "Creating a direct many-to-many relationship between facts."
+   ]
+  },
+  "tip": {
+   "fr": "Sous le grain commun, affichez du vide. Un faux chiffre précis fait plus de dégâts qu'une case blanche.",
+   "en": "Below the shared grain, show blank. A precise false figure does more damage than an empty cell."
+  }
+ },
+ {
+  "id": "GR-PBI-007",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Créer des dimensions communes à plusieurs rapports",
+   "en": "Create dimensions shared across reports"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Définir une dimension client, produit ou date unique, acceptée par tous les services.",
+   "en": "Define one customer, product or date dimension that every department accepts."
+  },
+  "variables": [
+   "SOURCE_TABLES",
+   "DEPARTMENT_NEEDS"
+  ],
+  "steps": {
+   "fr": [
+    "Compare les définitions utilisées dans {{SOURCE_TABLES}}.",
+    "Relève les écarts d'attribut, de code et de périmètre face à {{DEPARTMENT_NEEDS}}.",
+    "Propose la version commune et les attributs locaux acceptés.",
+    "Désigne un propriétaire et une règle de changement."
+   ],
+   "en": [
+    "Compare the definitions used in {{SOURCE_TABLES}}.",
+    "List gaps in attributes, codes and scope against {{DEPARTMENT_NEEDS}}.",
+    "Propose the shared version and the accepted local attributes.",
+    "Name an owner and a change rule."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des écarts, structure cible, règles de gouvernance.",
+   "en": "Gap table, target structure, governance rules."
+  },
+  "example": {
+   "fr": "Finance compte 412 clients facturés, le CRM 530 comptes. La dimension garde les deux avec un statut, et chaque indicateur dit lequel il utilise.",
+   "en": "Finance counts 412 invoiced customers, the CRM 530 accounts. The dimension keeps both with a status, and each KPI says which it uses."
+  },
+  "validation": {
+   "fr": "Le nombre de membres par statut est validé par chaque service.",
+   "en": "The number of members per status is approved by each department."
+  },
+  "mistakes": {
+   "fr": [
+    "Imposer la version du système le plus ancien.",
+    "Oublier la ligne « Inconnu »."
+   ],
+   "en": [
+    "Imposing the version of the oldest system.",
+    "Forgetting the \"Unknown\" row."
+   ]
+  },
+  "tip": {
+   "fr": "Le désaccord porte rarement sur la donnée. Il porte sur le mot « client ».",
+   "en": "The disagreement is rarely about data. It is about the word \"customer\"."
+  }
+ },
+ {
+  "id": "GR-PBI-008",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Mettre en place une table de pont",
+   "en": "Set up a bridge table"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Gérer une relation plusieurs à plusieurs sans double compte invisible.",
+   "en": "Handle a many-to-many relationship without invisible double counting."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "MANY_TO_MANY_CASE"
+  ],
+  "steps": {
+   "fr": [
+    "Décris {{MANY_TO_MANY_CASE}} avec un exemple de trois lignes.",
+    "Conçois la table de pont, avec ou sans pondération.",
+    "Écris les relations et la mesure adaptée.",
+    "Explique pourquoi le détail peut dépasser le total et comment le dire au lecteur."
+   ],
+   "en": [
+    "Describe {{MANY_TO_MANY_CASE}} with a three-row example.",
+    "Design the bridge table, with or without weighting.",
+    "Write the relationships and the matching measure.",
+    "Explain why details can exceed the total and how to tell the reader."
+   ]
+  },
+  "output": {
+   "fr": "Structure du pont, relations, mesure, note pour le lecteur.",
+   "en": "Bridge structure, relationships, measure, reader's note."
+  },
+  "example": {
+   "fr": "Compte joint de 100 pour deux clients : chaque client voit 100, le total reste 100. Avec pondération 50/50, chacun voit 50.",
+   "en": "Joint account of 100 for two customers: each sees 100, the total stays 100. With 50/50 weighting each sees 50."
+  },
+  "validation": {
+   "fr": "Total non pondéré égal au total de la table de faits.",
+   "en": "Unweighted total equals the fact table total."
+  },
+  "mistakes": {
+   "fr": [
+    "Pondérer sans accord du métier.",
+    "Laisser un double filtrage ouvert sur tout le modèle."
+   ],
+   "en": [
+    "Weighting without business agreement.",
+    "Leaving bidirectional filtering open across the model."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez sous le visuel : « un dossier peut apparaître chez plusieurs responsables ». Une phrase, zéro réunion.",
+   "en": "Write under the visual: \"one case may appear under several owners\". One sentence, zero meetings."
+  }
+ },
+ {
+  "id": "GR-PBI-009",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Décider d'un modèle composite",
+   "en": "Decide on a composite model"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Choisir entre Import, DirectQuery, Dual et Direct Lake selon les besoins réels.",
+   "en": "Choose between Import, DirectQuery, Dual and Direct Lake based on real needs."
+  },
+  "variables": [
+   "SOURCE_TABLES",
+   "DATA_VOLUME",
+   "FRESHNESS_NEED",
+   "LICENSING_CONTEXT"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis {{FRESHNESS_NEED}} en délai chiffré et en décision concernée.",
+    "Propose un mode par table selon {{DATA_VOLUME}}.",
+    "Signale limites, coûts et dépendances à {{LICENSING_CONTEXT}}.",
+    "Définis l'essai qui valide le choix."
+   ],
+   "en": [
+    "Turn {{FRESHNESS_NEED}} into a numeric delay and the decision it serves.",
+    "Suggest a mode per table given {{DATA_VOLUME}}.",
+    "Flag limits, costs and dependencies on {{LICENSING_CONTEXT}}.",
+    "Define the trial that validates the choice."
+   ]
+  },
+  "output": {
+   "fr": "Tableau table, mode, raison, limite ; plan d'essai.",
+   "en": "Table of table, mode, reason, limit; trial plan."
+  },
+  "example": {
+   "fr": "« Temps réel » demandé, mais la réunion est hebdomadaire. Import avec huit actualisations par jour suffit.",
+   "en": "\"Real time\" is requested, but the meeting is weekly. Import with eight refreshes a day is enough."
+  },
+  "validation": {
+   "fr": "Mesurez trois pages avec dix utilisateurs simulés avant de décider.",
+   "en": "Measure three pages with ten simulated users before deciding."
+  },
+  "mistakes": {
+   "fr": [
+    "Choisir DirectQuery pour éviter de réduire le modèle.",
+    "Ignorer la charge ajoutée à la base source."
+   ],
+   "en": [
+    "Choosing DirectQuery to avoid slimming the model.",
+    "Ignoring the extra load on the source database."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez : « que ferez-vous différemment si le chiffre a une heure ? ». La réponse choisit le mode.",
+   "en": "Ask: \"what will you do differently if the figure is one hour old?\". The answer picks the mode."
+  }
+ },
+ {
+  "id": "GR-PBI-010",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Documenter automatiquement un modèle sémantique",
+   "en": "Document a semantic model"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Produire un dictionnaire lisible par le métier à partir des métadonnées.",
+   "en": "Produce a business-readable dictionary from metadata."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "MEASURE_LIST",
+   "TARGET_AUDIENCE"
+  ],
+  "steps": {
+   "fr": [
+    "Classe tables et colonnes visibles de {{MODEL_SCHEMA}}.",
+    "Décris chaque mesure de {{MEASURE_LIST}} : sens, formule en mots, exclusions, source.",
+    "Marque « à confirmer » toute définition déduite du seul nom.",
+    "Adapte le vocabulaire à {{TARGET_AUDIENCE}}."
+   ],
+   "en": [
+    "Sort the visible tables and columns in {{MODEL_SCHEMA}}.",
+    "Describe each measure in {{MEASURE_LIST}}: meaning, formula in words, exclusions, source.",
+    "Mark \"to confirm\" any definition inferred from the name alone.",
+    "Adapt the wording to {{TARGET_AUDIENCE}}."
+   ]
+  },
+  "output": {
+   "fr": "Dictionnaire en trois parties : tables, colonnes, mesures ; liste à confirmer.",
+   "en": "Dictionary in three parts: tables, columns, measures; list to confirm."
+  },
+  "example": {
+   "fr": "Net Sales : ventes facturées hors taxe, avoirs déduits, commandes non livrées exclues. Statut : à confirmer pour les avoirs.",
+   "en": "Net Sales: invoiced sales excluding tax, credit notes deducted, undelivered orders excluded. Status: credit notes to confirm."
+  },
+  "validation": {
+   "fr": "Un utilisateur explique une mesure avec le seul dictionnaire.",
+   "en": "A user explains one measure using the dictionary alone."
+  },
+  "mistakes": {
+   "fr": [
+    "Recopier la formule DAX comme définition.",
+    "Publier sans date de version."
+   ],
+   "en": [
+    "Copying the DAX formula as the definition.",
+    "Publishing without a version date."
+   ]
+  },
+  "tip": {
+   "fr": "La colonne « ne comprend pas » règle la moitié des disputes de chiffres.",
+   "en": "The \"does not include\" column settles many arguments about figures."
+  }
+ },
+ {
+  "id": "GR-PBI-011",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Rendre un modèle compréhensible par Copilot",
+   "en": "Make a model understandable to Copilot"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Préparer noms, descriptions et synonymes pour que l'IA interroge le bon champ.",
+   "en": "Prepare names, descriptions and synonyms so that AI queries the right field."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "MEASURE_LIST",
+   "USER_QUESTIONS"
+  ],
+  "steps": {
+   "fr": [
+    "Repère dans {{MODEL_SCHEMA}} les noms techniques, abréviations et champs ambigus.",
+    "Pour chaque question de {{USER_QUESTIONS}}, dis quel champ devrait répondre.",
+    "Propose noms, descriptions, synonymes et champs à masquer.",
+    "Construis dix questions de test avec la réponse attendue."
+   ],
+   "en": [
+    "Spot technical names, abbreviations and ambiguous fields in {{MODEL_SCHEMA}}.",
+    "For each item in {{USER_QUESTIONS}}, say which field should answer.",
+    "Suggest names, descriptions, synonyms and fields to hide.",
+    "Build ten test questions with the expected answer."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Rappelle que Copilot dans Power BI exige une capacité Fabric payante ou Premium et un réglage d'administration."
+   ],
+   "en": [
+    "Recall that Copilot in Power BI needs paid Fabric or Premium capacity and an admin setting."
+   ]
+  },
+  "output": {
+   "fr": "Tableau champ, problème, proposition ; grille de dix tests.",
+   "en": "Table of field, problem, proposal; ten-test grid."
+  },
+  "example": {
+   "fr": "« Quel est notre chiffre ? » : trois mesures candidates. Garder Net Sales visible et décrire les deux autres comme comptables.",
+   "en": "\"What is our turnover?\": three candidate measures. Keep Net Sales visible and describe the other two as accounting ones."
+  },
+  "validation": {
+   "fr": "Posez les dix questions et notez les bonnes réponses, avant et après.",
+   "en": "Ask the ten questions and count right answers before and after."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser visibles les clés techniques.",
+    "Tester avec les mots du modèle et non ceux des utilisateurs."
+   ],
+   "en": [
+    "Leaving technical keys visible.",
+    "Testing with the model's words instead of the users'."
+   ]
+  },
+  "tip": {
+   "fr": "Un modèle clair pour un débutant l'est aussi pour l'IA. L'effort sert deux fois.",
+   "en": "A model that is clear to a beginner is clear to AI. The effort pays twice."
+  }
+ },
+ {
+  "id": "GR-PBI-012",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Modéliser une hiérarchie irrégulière",
+   "en": "Model a ragged hierarchy"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Afficher un organigramme ou un plan de comptes à profondeur variable.",
+   "en": "Display an organisation chart or chart of accounts with varying depth."
+  },
+  "variables": [
+   "HIERARCHY_ROWS",
+   "MAX_DEPTH"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie dans {{HIERARCHY_ROWS}} les racines, boucles et parents absents.",
+    "Crée chemin et niveaux jusqu'à {{MAX_DEPTH}} avec les fonctions PATH.",
+    "Écris la mesure qui masque les niveaux répétés.",
+    "Explique comment gérer les montants portés par un parent."
+   ],
+   "en": [
+    "Check roots, loops and missing parents in {{HIERARCHY_ROWS}}.",
+    "Create path and levels up to {{MAX_DEPTH}} with the PATH functions.",
+    "Write the measure that hides repeated levels.",
+    "Explain how to handle amounts carried by a parent."
+   ]
+  },
+  "output": {
+   "fr": "Colonnes calculées, mesure d'affichage, rapport d'anomalies.",
+   "en": "Calculated columns, display measure, anomaly report."
+  },
+  "example": {
+   "fr": "`Level2 = PATHITEM(PATH(Accounts[id], Accounts[parent_id]), 2, INTEGER)` renvoie vide pour une racine.",
+   "en": "`Level2 = PATHITEM(PATH(Accounts[id], Accounts[parent_id]), 2, INTEGER)` returns blank for a root."
+  },
+  "validation": {
+   "fr": "La somme du niveau 1 égale le total de la table de faits.",
+   "en": "The sum of level 1 equals the fact table total."
+  },
+  "mistakes": {
+   "fr": [
+    "Répéter le nom du parent sur les niveaux vides sans le masquer.",
+    "Ignorer une boucle A, B, A."
+   ],
+   "en": [
+    "Repeating the parent name on empty levels without hiding it.",
+    "Ignoring an A, B, A loop."
+   ]
+  },
+  "tip": {
+   "fr": "Cherchez les parents absents en premier : c'est la cause habituelle des montants qui disparaissent.",
+   "en": "Look for missing parents first: they are the usual cause of vanishing amounts."
+  }
+ },
+ {
+  "id": "GR-PBI-013",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Traiter les clés orphelines et la ligne vide",
+   "en": "Handle orphan keys and the blank row"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Comprendre d'où vient la ligne « (Vide) » et la supprimer à la source.",
+   "en": "Understand where the \"(Blank)\" row comes from and remove it at the source."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "ORPHAN_KEYS"
+  ],
+  "steps": {
+   "fr": [
+    "Explique pourquoi une ligne vide apparaît dans la dimension.",
+    "Classe {{ORPHAN_KEYS}} : code nouveau, erreur de saisie, format différent, suppression.",
+    "Propose correction source, ligne « Inconnu » ou exclusion.",
+    "Donne la mesure de suivi à afficher en contrôle."
+   ],
+   "en": [
+    "Explain why a blank row appears in the dimension.",
+    "Sort {{ORPHAN_KEYS}}: new code, typing error, different format, deletion.",
+    "Suggest source fix, \"Unknown\" row or exclusion.",
+    "Give the monitoring measure for a control page."
+   ]
+  },
+  "output": {
+   "fr": "Tableau clé, cause, montant, décision ; mesure de contrôle.",
+   "en": "Table of key, cause, amount, decision; control measure."
+  },
+  "example": {
+   "fr": "« P-011 » et « P011 » : 21 commandes sans produit. Cause : un tiret ajouté par l'export.",
+   "en": "\"P-011\" and \"P011\": 21 orders without a product. Cause: a hyphen added by the export."
+  },
+  "validation": {
+   "fr": "Après correction, la mesure de contrôle affiche zéro.",
+   "en": "After the fix, the control measure shows zero."
+  },
+  "mistakes": {
+   "fr": [
+    "Filtrer « (Vide) » dans le visuel : le total devient faux.",
+    "Supprimer les ventes orphelines."
+   ],
+   "en": [
+    "Filtering out \"(Blank)\" in the visual: the total becomes wrong.",
+    "Deleting orphan sales."
+   ]
+  },
+  "tip": {
+   "fr": "Chiffrez les orphelins en montant, pas en lignes. La priorité devient évidente.",
+   "en": "Size orphans by amount, not by row count. The priority becomes obvious."
+  }
+ },
+ {
+  "id": "GR-PBI-014",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Modélisation",
+   "en": "Modelling"
+  },
+  "title": {
+   "fr": "Fusionner plusieurs fichiers PBIX en un modèle partagé",
+   "en": "Merge several PBIX files into one shared model"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Remplacer des modèles copiés par un modèle sémantique unique et des rapports connectés.",
+   "en": "Replace copied models with one semantic model and connected reports."
+  },
+  "variables": [
+   "REPORT_INVENTORY",
+   "MEASURE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Compare les modèles de {{REPORT_INVENTORY}} : sources, tables, mesures.",
+    "Repère dans {{MEASURE_LIST}} les mesures de même nom à formule différente.",
+    "Définis le modèle cible et ce qui reste local.",
+    "Écris le plan de bascule rapport par rapport avec retour arrière."
+   ],
+   "en": [
+    "Compare the models in {{REPORT_INVENTORY}}: sources, tables, measures.",
+    "Find measures in {{MEASURE_LIST}} with the same name and a different formula.",
+    "Define the target model and what stays local.",
+    "Write the report-by-report switch plan with rollback."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des conflits, modèle cible, plan de bascule.",
+   "en": "Conflict table, target model, switch plan."
+  },
+  "example": {
+   "fr": "« Marge » existe en trois versions, avec et sans transport. Décision à prendre par la finance avant toute fusion.",
+   "en": "\"Margin\" exists in three versions, with and without freight. Finance must decide before any merge."
+  },
+  "validation": {
+   "fr": "Chaque rapport migré affiche les mêmes totaux que l'ancien, ou un écart expliqué.",
+   "en": "Each migrated report shows the same totals as the old one, or an explained gap."
+  },
+  "mistakes": {
+   "fr": [
+    "Tout basculer le même jour.",
+    "Fusionner les modèles avant d'accorder les définitions."
+   ],
+   "en": [
+    "Switching everything on the same day.",
+    "Merging models before agreeing on definitions."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par le rapport le plus consulté, pas par le plus simple.",
+   "en": "Start with the most viewed report, not the simplest."
+  }
+ },
+ {
+  "id": "GR-PBI-015",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Réaliser l'audit complet d'un modèle Power BI",
+   "en": "Run a full audit of a Power BI model"
+  },
+  "level": 3,
+  "minutes": 12,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Obtenir un diagnostic hiérarchisé d'un modèle existant, avec un plan d'action réaliste.",
+   "en": "Get a ranked diagnosis of an existing model with a realistic action plan."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "MEASURE_LIST",
+   "COLUMN_STATS",
+   "KNOWN_ISSUES"
+  ],
+  "steps": {
+   "fr": [
+    "Évalue cinq axes : exactitude, modèle, DAX, performance, maintenance.",
+    "Appuie chaque constat sur un élément de {{MODEL_SCHEMA}}, {{MEASURE_LIST}} ou {{COLUMN_STATS}}.",
+    "Relie les constats à {{KNOWN_ISSUES}}.",
+    "Classe les actions par effet et effort, avec un test pour chacune."
+   ],
+   "en": [
+    "Assess five areas: accuracy, model, DAX, performance, maintenance.",
+    "Base each finding on an element of {{MODEL_SCHEMA}}, {{MEASURE_LIST}} or {{COLUMN_STATS}}.",
+    "Link findings to {{KNOWN_ISSUES}}.",
+    "Rank actions by impact and effort, with a test for each."
+   ]
+  },
+  "output": {
+   "fr": "Synthèse de dix lignes, tableau des constats avec preuve, plan en trois lots.",
+   "en": "Ten-line summary, findings table with evidence, plan in three batches."
+  },
+  "example": {
+   "fr": "Constat : 14 mesures divisent avec « / ». Preuve : liste. Effet : erreurs à budget nul. Action : DIVIDE. Effort : 1 h.",
+   "en": "Finding: 14 measures divide with \"/\". Evidence: list. Effect: errors on zero budget. Action: DIVIDE. Effort: 1 h."
+  },
+  "validation": {
+   "fr": "Reproduisez vous-même deux constats pris au hasard.",
+   "en": "Reproduce two randomly chosen findings yourself."
+  },
+  "mistakes": {
+   "fr": [
+    "Rendre 60 constats sans priorité.",
+    "Critiquer le style avant l'exactitude."
+   ],
+   "en": [
+    "Delivering 60 findings without priorities.",
+    "Criticising style before accuracy."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez le rapport d'audit par ce qui fonctionne. Le propriétaire lira la suite.",
+   "en": "Open the audit with what works. The owner will read the rest."
+  }
+ },
+ {
+  "id": "GR-PBI-016",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Auditer une bibliothèque de mesures DAX",
+   "en": "Audit a DAX measure library"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Repérer mesures fausses, fragiles, dupliquées ou inutilisées.",
+   "en": "Spot wrong, fragile, duplicated or unused measures."
+  },
+  "variables": [
+   "MEASURE_LIST",
+   "USAGE_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Cherche dans {{MEASURE_LIST}} divisions non protégées, FILTER sur table entière, dates codées en dur, variables inutiles.",
+    "Regroupe les mesures équivalentes.",
+    "Croise avec {{USAGE_LIST}} pour repérer celles qui ne servent plus.",
+    "Donne l'ordre des corrections."
+   ],
+   "en": [
+    "Search {{MEASURE_LIST}} for unprotected divisions, FILTER on whole tables, hard-coded dates and useless variables.",
+    "Group equivalent measures.",
+    "Cross-check with {{USAGE_LIST}} to find those no longer used.",
+    "Give the order of fixes."
+   ]
+  },
+  "output": {
+   "fr": "Tableau mesure, problème, risque, correction, priorité.",
+   "en": "Table of measure, problem, risk, fix, priority."
+  },
+  "example": {
+   "fr": "`YEAR(Sales[order_date]) = 2024` codé en dur dans 9 mesures : elles cesseront d'être justes au 1er janvier.",
+   "en": "`YEAR(Sales[order_date]) = 2024` hard-coded in 9 measures: they stop being right on 1 January."
+  },
+  "validation": {
+   "fr": "Chaque mesure corrigée garde sa valeur sur un mois clos.",
+   "en": "Each fixed measure keeps its value on a closed month."
+  },
+  "mistakes": {
+   "fr": [
+    "Supprimer une mesure masquée qui sert à trois autres.",
+    "Juger une mesure à sa longueur."
+   ],
+   "en": [
+    "Deleting a hidden measure that three others depend on.",
+    "Judging a measure by its length."
+   ]
+  },
+  "tip": {
+   "fr": "Cherchez d'abord les dates en dur. Elles tombent en panne toutes seules, sans prévenir.",
+   "en": "Look for hard-coded dates first. They break by themselves, without warning."
+  }
+ },
+ {
+  "id": "GR-PBI-017",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Réduire la taille d'un modèle",
+   "en": "Shrink a model"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Alléger un modèle sans retirer d'information utile.",
+   "en": "Make a model lighter without removing useful information."
+  },
+  "variables": [
+   "COLUMN_STATS",
+   "REPORT_INVENTORY",
+   "SIZE_TARGET"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les dix colonnes les plus lourdes de {{COLUMN_STATS}}.",
+    "Vérifie leur usage dans {{REPORT_INVENTORY}}.",
+    "Propose des actions : retirer, réduire l'historique, agréger, désactiver les dates automatiques.",
+    "Estime ce qui suffit pour atteindre {{SIZE_TARGET}}."
+   ],
+   "en": [
+    "Rank the ten heaviest columns in {{COLUMN_STATS}}.",
+    "Check their use in {{REPORT_INVENTORY}}.",
+    "Suggest actions: remove, cut history, aggregate, turn off auto date tables.",
+    "Estimate what is enough to reach {{SIZE_TARGET}}."
+   ]
+  },
+  "output": {
+   "fr": "Tableau action, colonne, part du modèle, perte, ordre.",
+   "en": "Table of action, column, share of model, loss, order."
+  },
+  "example": {
+   "fr": "Trois colonnes de commentaire pèsent 38 % du modèle et n'apparaissent dans aucun visuel.",
+   "en": "Three comment columns take 38% of the model and appear in no visual."
+  },
+  "validation": {
+   "fr": "Rouvrez chaque page après l'opération : aucun champ manquant.",
+   "en": "Reopen every page afterwards: no missing field."
+  },
+  "mistakes": {
+   "fr": [
+    "Couper l'historique sans l'accord des utilisateurs.",
+    "Confondre taille du fichier et mémoire utilisée."
+   ],
+   "en": [
+    "Cutting history without user consent.",
+    "Mixing up file size and memory use."
+   ]
+  },
+  "tip": {
+   "fr": "Désactivez les dates automatiques avant tout : un clic, et parfois des dizaines de tables cachées en moins.",
+   "en": "Turn off auto date/time first: one click, sometimes dozens of hidden tables gone."
+  }
+ },
+ {
+  "id": "GR-PBI-018",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Optimiser un rapport DirectQuery",
+   "en": "Optimise a DirectQuery report"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Rendre un rapport DirectQuery utilisable en réduisant le nombre et le coût des requêtes.",
+   "en": "Make a DirectQuery report usable by cutting the number and cost of queries."
+  },
+  "variables": [
+   "VISUAL_LIST",
+   "SOURCE_TYPE",
+   "SERVER_TIMINGS"
+  ],
+  "steps": {
+   "fr": [
+    "Compte les requêtes déclenchées par chaque page de {{VISUAL_LIST}}.",
+    "Repère dans {{SERVER_TIMINGS}} celles que la base exécute lentement.",
+    "Propose des actions côté rapport, modèle puis base {{SOURCE_TYPE}}.",
+    "Indique ce qui justifierait de passer en Import."
+   ],
+   "en": [
+    "Count the queries fired by each page of {{VISUAL_LIST}}.",
+    "Find in {{SERVER_TIMINGS}} those the database runs slowly.",
+    "Suggest actions on the report, the model, then the {{SOURCE_TYPE}} database.",
+    "State what would justify moving to Import."
+   ]
+  },
+  "output": {
+   "fr": "Plan en trois niveaux, ordre d'exécution, critère d'arrêt.",
+   "en": "Three-level plan, order of execution, stop criterion."
+  },
+  "example": {
+   "fr": "Page à 16 visuels, 16 requêtes par clic. Passer à 6 visuels et activer le bouton « Appliquer » sur les segments.",
+   "en": "Page with 16 visuals, 16 queries per click. Go down to 6 visuals and enable the \"Apply\" button on slicers."
+  },
+  "validation": {
+   "fr": "Chronométrez la même action avant et après, à la même heure.",
+   "en": "Time the same action before and after, at the same time of day."
+  },
+  "mistakes": {
+   "fr": [
+    "Ajouter des index sans l'administrateur de la base.",
+    "Tester seul à 19 h."
+   ],
+   "en": [
+    "Adding indexes without the database administrator.",
+    "Testing alone at 7 pm."
+   ]
+  },
+  "tip": {
+   "fr": "Avant d'accuser la base, retirez la moitié des visuels.",
+   "en": "Before blaming the database, remove half the visuals."
+  }
+ },
+ {
+  "id": "GR-PBI-019",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Interpréter un export de l'Analyseur de performances",
+   "en": "Interpret a Performance Analyzer export"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Savoir où part le temps d'une page : requête DAX, affichage ou attente.",
+   "en": "Know where a page's time goes: DAX query, display or waiting."
+  },
+  "variables": [
+   "PERFORMANCE_EXPORT",
+   "VISUAL_LIST"
+  ],
+  "steps": {
+   "fr": [
+    "Classe les visuels de {{PERFORMANCE_EXPORT}} par durée totale.",
+    "Sépare requête DAX, affichage du visuel et « autre ».",
+    "Explique ce que signifie un temps « autre » élevé.",
+    "Associe chaque visuel lent de {{VISUAL_LIST}} à une action."
+   ],
+   "en": [
+    "Rank visuals in {{PERFORMANCE_EXPORT}} by total time.",
+    "Separate DAX query, visual display and \"other\".",
+    "Explain what a high \"other\" time means.",
+    "Match each slow visual in {{VISUAL_LIST}} with an action."
+   ]
+  },
+  "output": {
+   "fr": "Tableau visuel, trois temps, cause probable, action.",
+   "en": "Table of visual, three timings, likely cause, action."
+  },
+  "example": {
+   "fr": "Matrice : DAX 4 200 ms, affichage 300 ms : travailler la mesure. Carte : DAX 40 ms, « autre » 3 900 ms : elle attend les autres visuels.",
+   "en": "Matrix: DAX 4,200 ms, display 300 ms: work on the measure. Map: DAX 40 ms, \"other\" 3,900 ms: it is waiting for other visuals."
+  },
+  "validation": {
+   "fr": "Refaites la mesure sur une page vide puis une nouvelle fois, cache vidé.",
+   "en": "Measure again from a blank page with a cleared cache."
+  },
+  "mistakes": {
+   "fr": [
+    "Optimiser le DAX d'un visuel qui attend seulement son tour.",
+    "Comparer un premier et un second chargement."
+   ],
+   "en": [
+    "Optimising the DAX of a visual that is only waiting its turn.",
+    "Comparing a first load with a second one."
+   ]
+  },
+  "tip": {
+   "fr": "Le temps « autre » ne se corrige pas en DAX, mais en retirant des visuels.",
+   "en": "\"Other\" time is not fixed in DAX but by removing visuals."
+  }
+ },
+ {
+  "id": "GR-PBI-020",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Diagnostiquer un échec d'actualisation",
+   "en": "Diagnose a refresh failure"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Trouver la cause d'une actualisation échouée et éviter qu'elle se reproduise.",
+   "en": "Find why a refresh failed and stop it happening again."
+  },
+  "variables": [
+   "ERROR_MESSAGE",
+   "REFRESH_HISTORY",
+   "SOURCE_TYPE"
+  ],
+  "steps": {
+   "fr": [
+    "Classe {{ERROR_MESSAGE}} : identifiants, passerelle, source, données, mémoire, délai.",
+    "Cherche dans {{REFRESH_HISTORY}} ce qui a changé avant le premier échec.",
+    "Donne les vérifications dans l'ordre, de la plus rapide à la plus longue.",
+    "Propose l'alerte et la prévention."
+   ],
+   "en": [
+    "Classify {{ERROR_MESSAGE}}: credentials, gateway, source, data, memory, timeout.",
+    "Look in {{REFRESH_HISTORY}} for what changed before the first failure.",
+    "Give checks in order, from quickest to longest.",
+    "Suggest the alert and the prevention."
+   ]
+  },
+  "output": {
+   "fr": "Arbre de vérification, cause probable et preuve, prévention.",
+   "en": "Check tree, likely cause with evidence, prevention."
+  },
+  "example": {
+   "fr": "Échec chaque premier lundi à 6 h : la base est en maintenance. Décaler l'horaire suffit.",
+   "en": "Fails every first Monday at 6 am: the database is under maintenance. Moving the schedule is enough."
+  },
+  "validation": {
+   "fr": "Trois actualisations réussies d'affilée, dont une au créneau habituel.",
+   "en": "Three successful refreshes in a row, one of them in the usual slot."
+  },
+  "mistakes": {
+   "fr": [
+    "Relancer sans lire le message complet.",
+    "Utiliser le compte personnel d'un collègue comme identifiant."
+   ],
+   "en": [
+    "Retrying without reading the full message.",
+    "Using a colleague's personal account as the credential."
+   ]
+  },
+  "tip": {
+   "fr": "La première question n'est pas « quelle erreur ? » mais « qu'est-ce qui a changé hier ? ».",
+   "en": "The first question is not \"which error?\" but \"what changed yesterday?\"."
+  }
+ },
+ {
+  "id": "GR-PBI-021",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Concevoir et tester la sécurité au niveau des lignes",
+   "en": "Design and test row-level security"
+  },
+  "level": 3,
+  "minutes": 11,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Garantir que chacun voit ses données et rien d'autre, avec une preuve.",
+   "en": "Guarantee that people see their data and nothing else, with proof."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "ACCESS_RULES",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Traduis {{ACCESS_RULES}} en rôles, dynamiques quand c'est possible.",
+    "Écris les filtres DAX et la table d'autorisations.",
+    "Construis la matrice de test à partir de {{USER_PROFILES}}, avec un utilisateur sans droit.",
+    "Liste les contournements possibles : export, rôle dans l'espace de travail, total visible."
+   ],
+   "en": [
+    "Turn {{ACCESS_RULES}} into roles, dynamic where possible.",
+    "Write the DAX filters and the permissions table.",
+    "Build the test matrix from {{USER_PROFILES}}, including a user without rights.",
+    "List possible bypasses: export, workspace role, visible total."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Rappelle que la RLS ne s'applique qu'aux utilisateurs en rôle Lecteur dans l'espace de travail."
+   ],
+   "en": [
+    "Recall that RLS only applies to users with the Viewer role in the workspace."
+   ]
+  },
+  "output": {
+   "fr": "Rôles, table, matrice utilisateur, attendu, obtenu ; risques restants.",
+   "en": "Roles, table, matrix of user, expected, actual; remaining risks."
+  },
+  "example": {
+   "fr": "Filtre : `Permissions[email] = USERPRINCIPALNAME()`. Utilisateur sans ligne : aucune donnée, et non toutes.",
+   "en": "Filter: `Permissions[email] = USERPRINCIPALNAME()`. A user without a row sees nothing, not everything."
+  },
+  "validation": {
+   "fr": "Testez avec un vrai compte Lecteur, pas seulement « Afficher comme ».",
+   "en": "Test with a real Viewer account, not only \"View as\"."
+  },
+  "mistakes": {
+   "fr": [
+    "Donner le rôle Membre à des lecteurs.",
+    "Oublier les anciennes affectations après un départ."
+   ],
+   "en": [
+    "Giving readers the Member role.",
+    "Forgetting old assignments after someone leaves."
+   ]
+  },
+  "tip": {
+   "fr": "Testez d'abord l'utilisateur qui ne doit rien voir. C'est lui qui révèle les fuites.",
+   "en": "Test the user who should see nothing first. That one reveals leaks."
+  }
+ },
+ {
+  "id": "GR-PBI-022",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Masquer des colonnes sensibles avec l'OLS",
+   "en": "Hide sensitive columns with OLS"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Protéger salaires ou marges tout en gardant un seul modèle.",
+   "en": "Protect salaries or margins while keeping a single model."
+  },
+  "variables": [
+   "MODEL_SCHEMA",
+   "SENSITIVE_FIELDS",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Liste les objets à protéger d'après {{SENSITIVE_FIELDS}} et leurs dépendances.",
+    "Dis quelles mesures cesseront de fonctionner pour les rôles restreints.",
+    "Compare OLS, modèle séparé et agrégation.",
+    "Écris le plan de test pour {{USER_PROFILES}}."
+   ],
+   "en": [
+    "List objects to protect from {{SENSITIVE_FIELDS}} and their dependencies.",
+    "Say which measures will stop working for restricted roles.",
+    "Compare OLS, a separate model and aggregation.",
+    "Write the test plan for {{USER_PROFILES}}."
+   ]
+  },
+  "output": {
+   "fr": "Tableau objet, rôle, effet sur les visuels, alternative ; plan de test.",
+   "en": "Table of object, role, effect on visuals, alternative; test plan."
+  },
+  "example": {
+   "fr": "La colonne salaire est masquée. Toute mesure qui la lit renvoie une erreur aux rôles restreints : prévoir une page dédiée.",
+   "en": "The salary column is hidden. Any measure reading it returns an error for restricted roles: plan a dedicated page."
+  },
+  "validation": {
+   "fr": "Ouvrez chaque page avec chaque rôle : aucune erreur visible.",
+   "en": "Open every page with every role: no visible error."
+  },
+  "mistakes": {
+   "fr": [
+    "Masquer un champ dans la vue rapport et croire qu'il est protégé.",
+    "Laisser une moyenne révéler un salaire dans un groupe d'une personne."
+   ],
+   "en": [
+    "Hiding a field in report view and thinking it is protected.",
+    "Letting an average reveal a salary in a group of one."
+   ]
+  },
+  "tip": {
+   "fr": "Masqué ne veut pas dire protégé. L'œil barré est une commodité, pas une sécurité.",
+   "en": "Hidden does not mean protected. The crossed-out eye is a convenience, not security."
+  }
+ },
+ {
+  "id": "GR-PBI-023",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Établir une gouvernance Power BI proportionnée",
+   "en": "Set up proportionate Power BI governance"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Définir des règles simples d'espaces de travail, de rôles et de certification.",
+   "en": "Define simple rules for workspaces, roles and certification."
+  },
+  "variables": [
+   "ORGANIZATION_CONTEXT",
+   "REPORT_INVENTORY",
+   "CURRENT_PRACTICES"
+  ],
+  "steps": {
+   "fr": [
+    "Classe {{REPORT_INVENTORY}} par criticité : personnel, équipe, entreprise.",
+    "Compare {{CURRENT_PRACTICES}} au niveau de contrôle utile pour chaque classe.",
+    "Propose règles de nommage, propriétaire, revue et archivage.",
+    "Limite le règlement à une page."
+   ],
+   "en": [
+    "Sort {{REPORT_INVENTORY}} by criticality: personal, team, enterprise.",
+    "Compare {{CURRENT_PRACTICES}} with the control level each class needs.",
+    "Suggest naming, ownership, review and archiving rules.",
+    "Keep the policy to one page."
+   ]
+  },
+  "output": {
+   "fr": "Règlement d'une page, tableau des rôles, plan de 90 jours.",
+   "en": "One-page policy, role table, 90-day plan."
+  },
+  "example": {
+   "fr": "Rapport personnel : aucune formalité. Rapport du comité : propriétaire nommé, double contrôle, certification.",
+   "en": "Personal report: no formality. Board report: named owner, double check, certification."
+  },
+  "validation": {
+   "fr": "Un nouvel arrivant applique les règles sans aide.",
+   "en": "A newcomer applies the rules without help."
+  },
+  "mistakes": {
+   "fr": [
+    "Imposer le même processus à tous les rapports.",
+    "Créer des règles que personne ne contrôle."
+   ],
+   "en": [
+    "Imposing the same process on every report.",
+    "Creating rules that nobody checks."
+   ]
+  },
+  "tip": {
+   "fr": "Une gouvernance qui bloque crée des fichiers Excel cachés. Contrôlez peu, mais au bon endroit.",
+   "en": "Governance that blocks creates hidden spreadsheets. Control little, but in the right place."
+  }
+ },
+ {
+  "id": "GR-PBI-024",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Rédiger la documentation technique d'un rapport",
+   "en": "Write a report's technical documentation"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Permettre à un autre développeur de reprendre le rapport sans son auteur.",
+   "en": "Let another developer take over the report without its author."
+  },
+  "variables": [
+   "REPORT_DESCRIPTION",
+   "MODEL_SCHEMA",
+   "REFRESH_SETTINGS"
+  ],
+  "steps": {
+   "fr": [
+    "Rédige : objectif, sources, transformations, modèle, mesures clés, sécurité, actualisation.",
+    "Ajoute les décisions importantes et leur raison.",
+    "Liste incidents connus et contournements.",
+    "Termine par la procédure de reprise en dix étapes."
+   ],
+   "en": [
+    "Write: purpose, sources, transformations, model, key measures, security, refresh.",
+    "Add the main decisions and their reasons.",
+    "List known incidents and workarounds.",
+    "End with the ten-step takeover procedure."
+   ]
+  },
+  "output": {
+   "fr": "Document structuré, sections courtes, champs manquants signalés.",
+   "en": "Structured document, short sections, missing fields flagged."
+  },
+  "example": {
+   "fr": "Décision : stock au dernier jour disponible, car l'entrepôt ne saisit pas le dimanche.",
+   "en": "Decision: stock at the last available day, because the warehouse does not post on Sundays."
+  },
+  "validation": {
+   "fr": "Un collègue relance l'actualisation avec ce seul document.",
+   "en": "A colleague runs the refresh with this document alone."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire les mots de passe dans le document.",
+    "Décrire l'évident et taire les exceptions."
+   ],
+   "en": [
+    "Writing passwords in the document.",
+    "Describing the obvious and hiding the exceptions."
+   ]
+  },
+  "tip": {
+   "fr": "Documentez les « pourquoi ». Le « comment » se lit déjà dans le fichier.",
+   "en": "Document the \"why\". The \"how\" can already be read in the file."
+  }
+ },
+ {
+  "id": "GR-PBI-025",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Vérifier un rapport avant la mise en production",
+   "en": "Check a report before go-live"
+  },
+  "level": 2,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Décider « publier » ou « corriger » à partir de contrôles factuels.",
+   "en": "Decide \"publish\" or \"fix\" from factual checks."
+  },
+  "variables": [
+   "REPORT_DESCRIPTION",
+   "REFERENCE_TOTALS",
+   "USER_PROFILES"
+  ],
+  "steps": {
+   "fr": [
+    "Construis la liste de contrôle : chiffres, filtres, sécurité, performance, lisibilité, actualisation.",
+    "Donne pour chacun le test et le seuil d'acceptation.",
+    "Prépare le rapprochement avec {{REFERENCE_TOTALS}}.",
+    "Formule la décision et ses réserves."
+   ],
+   "en": [
+    "Build the checklist: figures, filters, security, performance, readability, refresh.",
+    "Give the test and acceptance threshold for each.",
+    "Prepare the reconciliation with {{REFERENCE_TOTALS}}.",
+    "Word the decision and its reservations."
+   ]
+  },
+  "output": {
+   "fr": "Grille contrôle, test, seuil, résultat, responsable ; décision signée.",
+   "en": "Grid of check, test, threshold, result, owner; signed decision."
+  },
+  "example": {
+   "fr": "CA 2025 rapport 3 208 524, comptabilité 3 208 524, écart 0 : accepté. Temps d'ouverture 9 s, seuil 5 s : réserve.",
+   "en": "2025 revenue report 3,208,524, accounting 3,208,524, gap 0: accepted. Opening time 9 s, threshold 5 s: reservation."
+  },
+  "validation": {
+   "fr": "Le contrôle est fait par une personne qui n'a pas construit le rapport.",
+   "en": "The check is done by someone who did not build the report."
+  },
+  "mistakes": {
+   "fr": [
+    "Tester avec son compte administrateur.",
+    "Accepter un écart « presque nul » sans l'expliquer."
+   ],
+   "en": [
+    "Testing with an administrator account.",
+    "Accepting an \"almost zero\" gap without explaining it."
+   ]
+  },
+  "tip": {
+   "fr": "Un écart de 0,3 % inexpliqué est plus inquiétant qu'un écart de 5 % expliqué.",
+   "en": "An unexplained 0.3% gap is more worrying than an explained 5% one."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PBI-026",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Comparer deux versions d'un modèle",
+   "en": "Compare two versions of a model"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Relire les changements entre deux versions TMDL avant de les accepter.",
+   "en": "Review the changes between two TMDL versions before accepting them."
+  },
+  "variables": [
+   "TMDL_DIFF",
+   "CHANGE_REQUEST"
+  ],
+  "steps": {
+   "fr": [
+    "Résume {{TMDL_DIFF}} par objet : ajouté, modifié, supprimé.",
+    "Vérifie que chaque changement correspond à {{CHANGE_REQUEST}}.",
+    "Signale les effets de bord sur relations, sécurité et format.",
+    "Donne les tests à lancer avant fusion."
+   ],
+   "en": [
+    "Summarise {{TMDL_DIFF}} by object: added, changed, removed.",
+    "Check that each change matches {{CHANGE_REQUEST}}.",
+    "Flag side effects on relationships, security and format.",
+    "Give the tests to run before merging."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des changements, écarts à la demande, tests, avis.",
+   "en": "Change table, gaps against the request, tests, opinion."
+  },
+  "example": {
+   "fr": "Demandé : une mesure. Trouvé : une mesure et une relation passée en bidirectionnel. À justifier ou annuler.",
+   "en": "Requested: one measure. Found: one measure and a relationship switched to both directions. Justify or revert."
+  },
+  "validation": {
+   "fr": "Les totaux de référence sont identiques sur les deux versions.",
+   "en": "Reference totals are identical in both versions."
+  },
+  "mistakes": {
+   "fr": [
+    "Accepter parce que « ça s'ouvre ».",
+    "Ignorer les changements de formatage massifs qui cachent le reste."
+   ],
+   "en": [
+    "Accepting because \"it opens\".",
+    "Ignoring massive formatting changes that hide the rest."
+   ]
+  },
+  "tip": {
+   "fr": "Un changement, un commit. C'est la condition pour pouvoir revenir en arrière.",
+   "en": "One change, one commit. That is what makes rollback possible."
+  }
+ },
+ {
+  "id": "GR-PBI-027",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Expliquer un écart entre deux rapports",
+   "en": "Explain a gap between two reports"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Trouver pourquoi deux rapports donnent deux chiffres pour le même indicateur.",
+   "en": "Find why two reports give two figures for the same KPI."
+  },
+  "variables": [
+   "FIGURE_A",
+   "FIGURE_B",
+   "REPORT_DESCRIPTION"
+  ],
+  "steps": {
+   "fr": [
+    "Aligne {{FIGURE_A}} et {{FIGURE_B}} : période, périmètre, devise, statut, date utilisée.",
+    "Classe les causes possibles par probabilité.",
+    "Propose le découpage qui isole l'écart en trois étapes.",
+    "Rédige l'explication pour un non-technicien."
+   ],
+   "en": [
+    "Align {{FIGURE_A}} and {{FIGURE_B}}: period, scope, currency, status, date used.",
+    "Rank possible causes by likelihood.",
+    "Suggest the split that isolates the gap in three steps.",
+    "Write the explanation for a non-technical reader."
+   ]
+  },
+  "output": {
+   "fr": "Tableau de comparaison, méthode d'isolement, message final.",
+   "en": "Comparison table, isolation method, final message."
+  },
+  "example": {
+   "fr": "Écart de 23 016 : 12 commandes comptées deux fois dans le premier rapport.",
+   "en": "Gap of 23,016: 12 orders counted twice in the first report."
+  },
+  "validation": {
+   "fr": "La somme des causes trouvées explique 100 % de l'écart.",
+   "en": "The causes found add up to 100% of the gap."
+  },
+  "mistakes": {
+   "fr": [
+    "Corriger le rapport qui « a l'air faux ».",
+    "S'arrêter à une cause qui explique 80 %."
+   ],
+   "en": [
+    "Fixing the report that \"looks wrong\".",
+    "Stopping at a cause that explains 80%."
+   ]
+  },
+  "tip": {
+   "fr": "Découpez par mois. Si l'écart tient dans un seul, vous avez presque fini.",
+   "en": "Split by month. If the gap sits in just one, you are almost done."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-PBI-028",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Planifier la migration vers PBIP et Git",
+   "en": "Plan the move to PBIP and Git"
+  },
+  "level": 3,
+  "minutes": 10,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Passer d'un fichier PBIX partagé à un projet versionné et relisible.",
+   "en": "Move from a shared PBIX file to a versioned, reviewable project."
+  },
+  "variables": [
+   "REPORT_INVENTORY",
+   "TEAM_SKILLS"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis dans {{REPORT_INVENTORY}} un rapport pilote à risque faible.",
+    "Décris la structure PBIP, les fichiers à ignorer et la règle de branche.",
+    "Adapte l'accompagnement à {{TEAM_SKILLS}}.",
+    "Fixe le critère qui autorise la suite."
+   ],
+   "en": [
+    "Pick a low-risk pilot from {{REPORT_INVENTORY}}.",
+    "Describe the PBIP structure, files to ignore and the branch rule.",
+    "Adapt the support to {{TEAM_SKILLS}}.",
+    "Set the criterion that allows the next step."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Vérifie dans la documentation Microsoft l'état actuel de PBIP, TMDL et PBIR."
+   ],
+   "en": [
+    "Check the current status of PBIP, TMDL and PBIR in Microsoft documentation."
+   ]
+  },
+  "output": {
+   "fr": "Plan de quatre semaines, fichier d'exclusion, guide d'une page.",
+   "en": "Four-week plan, ignore file, one-page guide."
+  },
+  "example": {
+   "fr": "`.gitignore` : `**/.pbi/localSettings.json` et `**/.pbi/cache.abf`, pour ne pas publier de données locales.",
+   "en": "`.gitignore`: `**/.pbi/localSettings.json` and `**/.pbi/cache.abf`, so that no local data is published."
+  },
+  "validation": {
+   "fr": "Un second poste ouvre le projet et l'actualise.",
+   "en": "A second computer opens the project and refreshes it."
+  },
+  "mistakes": {
+   "fr": [
+    "Enseigner Git le jour de la bascule.",
+    "Versionner le cache de données."
+   ],
+   "en": [
+    "Teaching Git on switch day.",
+    "Versioning the data cache."
+   ]
+  },
+  "tip": {
+   "fr": "Montrez d'abord un retour arrière réussi. C'est ce qui convainc, pas les branches.",
+   "en": "Show a successful rollback first. That convinces people, not branches."
+  }
+ },
+ {
+  "id": "GR-PBI-029",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Préparer un ticket de support Power BI utile",
+   "en": "Prepare a useful Power BI support ticket"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Décrire un problème de façon qu'il soit résolu au premier échange.",
+   "en": "Describe a problem so that it is solved in the first exchange."
+  },
+  "variables": [
+   "PROBLEM_DESCRIPTION",
+   "ENVIRONMENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Transforme {{PROBLEM_DESCRIPTION}} en : attendu, observé, étapes, fréquence.",
+    "Complète avec {{ENVIRONMENTS}} : version, licence, navigateur, espace.",
+    "Propose l'exemple minimal qui reproduit le problème.",
+    "Retire toute donnée confidentielle."
+   ],
+   "en": [
+    "Turn {{PROBLEM_DESCRIPTION}} into: expected, observed, steps, frequency.",
+    "Complete with {{ENVIRONMENTS}}: version, licence, browser, workspace.",
+    "Suggest the minimal example that reproduces the problem.",
+    "Remove any confidential data."
+   ]
+  },
+  "output": {
+   "fr": "Ticket prêt à envoyer, liste des pièces, informations manquantes.",
+   "en": "Ready-to-send ticket, attachment list, missing information."
+  },
+  "example": {
+   "fr": "Attendu : filtre 2025 appliqué. Observé : toutes les années. Étapes : ouvrir par le signet « Direction ». Fréquence : toujours.",
+   "en": "Expected: 2025 filter applied. Observed: all years. Steps: open through the \"Board\" bookmark. Frequency: always."
+  },
+  "validation": {
+   "fr": "Un collègue reproduit le problème avec le seul ticket.",
+   "en": "A colleague reproduces the problem from the ticket alone."
+  },
+  "mistakes": {
+   "fr": [
+    "Écrire « ça ne marche pas ».",
+    "Joindre un fichier avec des données clients."
+   ],
+   "en": [
+    "Writing \"it does not work\".",
+    "Attaching a file with customer data."
+   ]
+  },
+  "tip": {
+   "fr": "En construisant l'exemple minimal, on trouve souvent la cause soi-même.",
+   "en": "Building the minimal example often reveals the cause."
+  }
+ },
+ {
+  "id": "GR-PBI-030",
+  "category": "03-Power-BI",
+  "collection": "power-bi",
+  "topic": {
+   "fr": "Audit et performance",
+   "en": "Audit and performance"
+  },
+  "title": {
+   "fr": "Mesurer l'usage réel des rapports",
+   "en": "Measure real report usage"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "consultant-pbi",
+   "manager"
+  ],
+  "objective": {
+   "fr": "Décider quels rapports garder, améliorer ou retirer, à partir des consultations.",
+   "en": "Decide which reports to keep, improve or retire from viewing data."
+  },
+  "variables": [
+   "USAGE_LIST",
+   "REPORT_INVENTORY"
+  ],
+  "steps": {
+   "fr": [
+    "Croise {{USAGE_LIST}} et {{REPORT_INVENTORY}} pour repérer rapports sans lecteur et doublons.",
+    "Distingue faible usage normal (rapport annuel) et abandon.",
+    "Propose garder, fusionner, améliorer ou archiver.",
+    "Rédige le message aux propriétaires."
+   ],
+   "en": [
+    "Cross {{USAGE_LIST}} with {{REPORT_INVENTORY}} to spot unread and duplicate reports.",
+    "Separate normal low use (annual report) from abandonment.",
+    "Suggest keep, merge, improve or archive.",
+    "Write the message to owners."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Analyse l'usage des rapports, pas le comportement individuel des personnes."
+   ],
+   "en": [
+    "Analyse report usage, not the individual behaviour of people."
+   ]
+  },
+  "output": {
+   "fr": "Tableau rapport, lecteurs, décision, raison ; message type.",
+   "en": "Table of report, readers, decision, reason; template message."
+  },
+  "example": {
+   "fr": "42 rapports : 9 couvrent l'essentiel des consultations, 15 n'ont aucun lecteur depuis 90 jours.",
+   "en": "42 reports: 9 take most of the views, 15 have had no reader for 90 days."
+  },
+  "validation": {
+   "fr": "Le propriétaire confirme avant tout archivage.",
+   "en": "The owner confirms before anything is archived."
+  },
+  "mistakes": {
+   "fr": [
+    "Supprimer sans délai de retour.",
+    "Juger la valeur au nombre de clics."
+   ],
+   "en": [
+    "Deleting without a grace period.",
+    "Judging value by the number of clicks."
+   ]
+  },
+  "tip": {
+   "fr": "Archivez pendant 30 jours, puis supprimez. Si personne n'appelle, vous avez votre réponse.",
+   "en": "Archive for 30 days, then delete. If nobody calls, you have your answer."
+  }
+ }
+]

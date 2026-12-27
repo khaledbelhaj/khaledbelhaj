@@ -1,0 +1,1124 @@
+[
+ {
+  "id": "GR-SQL-001",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Traduire une question métier en requête SQL",
+   "en": "Turn a business question into a SQL query"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Obtenir une requête exacte pour un dialecte donné, avec sa logique expliquée.",
+   "en": "Get an accurate query for a given dialect, with its logic explained."
+  },
+  "variables": [
+   "BUSINESS_REQUEST",
+   "TABLE_STRUCTURE",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule la question avec grain, filtres et période.",
+    "Écris la requête en {{SQL_DIALECT}} avec des étapes nommées.",
+    "Explique chaque jointure et son effet sur le nombre de lignes.",
+    "Fournis une requête de contrôle."
+   ],
+   "en": [
+    "Restate the question with grain, filters and period.",
+    "Write the query in {{SQL_DIALECT}} with named steps.",
+    "Explain each join and its effect on row count.",
+    "Provide a control query."
+   ]
+  },
+  "output": {
+   "fr": "Reformulation, requête commentée, contrôle, hypothèses.",
+   "en": "Restatement, commented query, check, assumptions."
+  },
+  "example": {
+   "fr": "`SELECT c.region, SUM(s.net_amount) AS sales FROM sales s JOIN customers c ON c.customer_id = s.customer_id GROUP BY c.region ORDER BY sales DESC;`",
+   "en": "`SELECT c.region, SUM(s.net_amount) AS sales FROM sales s JOIN customers c ON c.customer_id = s.customer_id GROUP BY c.region ORDER BY sales DESC;`"
+  },
+  "validation": {
+   "fr": "Le total des régions égale la somme de la table sans jointure.",
+   "en": "The regional total equals the table sum without the join."
+  },
+  "mistakes": {
+   "fr": [
+    "Ne pas préciser le dialecte.",
+    "Filtrer dans WHERE une table jointe à gauche."
+   ],
+   "en": [
+    "Not stating the dialect.",
+    "Filtering a left-joined table in WHERE."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez toujours la requête de contrôle en même temps que la requête.",
+   "en": "Always ask for the control query along with the query."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-002",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Dédoublonner une table avec une règle claire",
+   "en": "Deduplicate a table with a clear rule"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Garder une seule ligne par clé, selon une priorité expliquée.",
+   "en": "Keep a single row per key using an explained priority."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "JOIN_KEYS",
+   "KEEP_RULE",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Compte d'abord les doublons par {{JOIN_KEYS}}.",
+    "Vérifie s'ils sont strictement identiques.",
+    "Écris la sélection avec ROW_NUMBER selon {{KEEP_RULE}}.",
+    "Montre les lignes écartées avant toute suppression."
+   ],
+   "en": [
+    "Count duplicates by {{JOIN_KEYS}} first.",
+    "Check whether they are strictly identical.",
+    "Write the selection with ROW_NUMBER following {{KEEP_RULE}}.",
+    "Show discarded rows before any deletion."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Fournis des SELECT ; aucun DELETE sans demande explicite."
+   ],
+   "en": [
+    "Provide SELECT statements; no DELETE without an explicit request."
+   ]
+  },
+  "output": {
+   "fr": "Trois requêtes : comptage, sélection, lignes écartées.",
+   "en": "Three queries: count, selection, discarded rows."
+  },
+  "example": {
+   "fr": "`WITH r AS (SELECT s.*, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY order_date) AS rn FROM sales s) SELECT COUNT(*) AS kept FROM r WHERE rn = 1;` donne 2 988 sur 3 000.",
+   "en": "`WITH r AS (SELECT s.*, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY order_date) AS rn FROM sales s) SELECT COUNT(*) AS kept FROM r WHERE rn = 1;` returns 2,988 out of 3,000."
+  },
+  "validation": {
+   "fr": "Lignes gardées + écartées = lignes initiales.",
+   "en": "Kept + discarded rows = initial rows."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser DISTINCT pour masquer une jointure fautive.",
+    "Oublier un critère de tri stable."
+   ],
+   "en": [
+    "Using DISTINCT to hide a faulty join.",
+    "Forgetting a stable sort criterion."
+   ]
+  },
+  "tip": {
+   "fr": "DISTINCT qui « règle le problème » cache presque toujours une mauvaise jointure.",
+   "en": "A DISTINCT that \"fixes the problem\" almost always hides a bad join."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-003",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Calculer cumuls et rangs avec les fonctions de fenêtre",
+   "en": "Compute running totals and ranks with window functions"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Produire cumul, part et rang sans sous-requêtes répétées.",
+   "en": "Produce running total, share and rank without repeated subqueries."
+  },
+  "variables": [
+   "BUSINESS_REQUEST",
+   "TABLE_STRUCTURE",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Choisis PARTITION BY et ORDER BY en les justifiant.",
+    "Écris cumul, part du total et rang.",
+    "Précise le cadre ROWS plutôt que RANGE et pourquoi.",
+    "Traite les ex æquo."
+   ],
+   "en": [
+    "Choose PARTITION BY and ORDER BY with reasons.",
+    "Write running total, share of total and rank.",
+    "Specify a ROWS frame rather than RANGE and explain why.",
+    "Handle ties."
+   ]
+  },
+  "output": {
+   "fr": "Requête, explication du cadre, résultat attendu sur cinq lignes.",
+   "en": "Query, frame explanation, expected result on five rows."
+  },
+  "example": {
+   "fr": "`SUM(amount) OVER (PARTITION BY region ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`",
+   "en": "`SUM(amount) OVER (PARTITION BY region ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`"
+  },
+  "validation": {
+   "fr": "Le dernier cumul de chaque groupe égale son total.",
+   "en": "The last running total of each group equals its total."
+  },
+  "mistakes": {
+   "fr": [
+    "Oublier le cadre : le mode RANGE par défaut additionne les ex æquo.",
+    "Filtrer un rang dans WHERE."
+   ],
+   "en": [
+    "Forgetting the frame: default RANGE adds ties together.",
+    "Filtering a rank in WHERE."
+   ]
+  },
+  "tip": {
+   "fr": "Lisez OVER comme « en regardant ces lignes, dans cet ordre ».",
+   "en": "Read OVER as \"looking at these rows, in this order\"."
+  }
+ },
+ {
+  "id": "GR-SQL-004",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Comparer deux périodes dans une même requête",
+   "en": "Compare two periods in a single query"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Afficher période, référence, écart et évolution, mois manquants compris.",
+   "en": "Show period, reference, gap and change, missing months included."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "PERIOD_CURRENT",
+   "PERIOD_REFERENCE",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Construis le calendrier des mois à afficher.",
+    "Agrège avant de comparer.",
+    "Calcule écart et évolution sans division par zéro.",
+    "Compare LAG et auto-jointure quand un mois manque."
+   ],
+   "en": [
+    "Build the calendar of months to show.",
+    "Aggregate before comparing.",
+    "Compute gap and change without dividing by zero.",
+    "Compare LAG and self-join when a month is missing."
+   ]
+  },
+  "output": {
+   "fr": "Requête, explication, cas du mois manquant.",
+   "en": "Query, explanation, missing-month case."
+  },
+  "example": {
+   "fr": "Septembre absent : LAG compare octobre à août. L'auto-jointure sur le mois renvoie NULL, ce qui est honnête.",
+   "en": "September missing: LAG compares October with August. A self-join on the month returns NULL, which is honest."
+  },
+  "validation": {
+   "fr": "Supprimez un mois du test et regardez la ligne suivante.",
+   "en": "Remove a month from the test and look at the next row."
+  },
+  "mistakes": {
+   "fr": [
+    "Utiliser LAG sur une série trouée.",
+    "Écrire MONTH(date) dans le filtre et perdre l'index."
+   ],
+   "en": [
+    "Using LAG on a series with gaps.",
+    "Writing MONTH(date) in the filter and losing the index."
+   ]
+  },
+  "tip": {
+   "fr": "Un calendrier dans la base vaut dix astuces de dates.",
+   "en": "A calendar table is worth ten date tricks."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-005",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Optimiser une requête à partir de son plan",
+   "en": "Optimise a query from its plan"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Réduire le temps d'une requête en s'appuyant sur le plan d'exécution.",
+   "en": "Reduce a query's time based on its execution plan."
+  },
+  "variables": [
+   "SQL_QUERY",
+   "EXECUTION_PLAN",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Repère l'opération la plus coûteuse d'{{EXECUTION_PLAN}}.",
+    "Compare lignes estimées et réelles.",
+    "Propose réécriture, puis index, puis statistiques, dans cet ordre.",
+    "Indique l'effet des index sur les écritures."
+   ],
+   "en": [
+    "Find the most expensive operation in {{EXECUTION_PLAN}}.",
+    "Compare estimated and actual rows.",
+    "Suggest rewrite, then index, then statistics, in that order.",
+    "State the effect of indexes on writes."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Sans plan d'exécution, donne des hypothèses et demande-le."
+   ],
+   "en": [
+    "Without an execution plan, give hypotheses and ask for it."
+   ]
+  },
+  "output": {
+   "fr": "Diagnostic, requête réécrite, index proposés, protocole de mesure.",
+   "en": "Diagnosis, rewritten query, suggested indexes, measuring protocol."
+  },
+  "example": {
+   "fr": "`WHERE YEAR(order_date) = 2025` devient `WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'` : l'index peut servir.",
+   "en": "`WHERE YEAR(order_date) = 2025` becomes `WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'`: the index can be used."
+  },
+  "validation": {
+   "fr": "Même résultat, même nombre de lignes, temps médian de cinq essais.",
+   "en": "Same result, same row count, median time of five runs."
+  },
+  "mistakes": {
+   "fr": [
+    "Ajouter un index par requête lente.",
+    "Tester sur une base presque vide."
+   ],
+   "en": [
+    "Adding one index per slow query.",
+    "Testing on a nearly empty database."
+   ]
+  },
+  "tip": {
+   "fr": "Un écart de 1 à 1 000 entre lignes estimées et réelles désigne le coupable.",
+   "en": "A 1 to 1,000 gap between estimated and actual rows points to the culprit."
+  }
+ },
+ {
+  "id": "GR-SQL-006",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Expliquer une requête SQL complexe",
+   "en": "Explain a complex SQL query"
+  },
+  "level": 1,
+  "minutes": 5,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Comprendre une requête existante et repérer ses pièges.",
+   "en": "Understand an existing query and spot its traps."
+  },
+  "variables": [
+   "SQL_QUERY",
+   "TABLE_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Résume le résultat en une phrase : « une ligne = ... ».",
+    "Explique dans l'ordre logique d'exécution.",
+    "Suis le nombre de lignes à chaque jointure.",
+    "Signale NULL, doublons et filtres trompeurs."
+   ],
+   "en": [
+    "Summarise the result in one sentence: \"one row = ...\".",
+    "Explain in logical execution order.",
+    "Follow the row count at each join.",
+    "Flag NULLs, duplicates and misleading filters."
+   ]
+  },
+  "output": {
+   "fr": "Phrase, étapes, schéma des jointures, pièges.",
+   "en": "Sentence, steps, join diagram, traps."
+  },
+  "example": {
+   "fr": "`NOT IN (SELECT supplier_id FROM offers)` ne renvoie rien si une valeur est NULL. Préférer NOT EXISTS.",
+   "en": "`NOT IN (SELECT supplier_id FROM offers)` returns nothing if one value is NULL. Prefer NOT EXISTS."
+  },
+  "validation": {
+   "fr": "Exécutez chaque étape nommée séparément.",
+   "en": "Run each named step separately."
+  },
+  "mistakes": {
+   "fr": [
+    "Lire la requête de haut en bas.",
+    "Ignorer les valeurs NULL."
+   ],
+   "en": [
+    "Reading the query top to bottom.",
+    "Ignoring NULL values."
+   ]
+  },
+  "tip": {
+   "fr": "Commencez par FROM. SELECT est la dernière chose que le moteur fait, ou presque.",
+   "en": "Start with FROM. SELECT is almost the last thing the engine does."
+  }
+ },
+ {
+  "id": "GR-SQL-007",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Écrire des tests de qualité de données en SQL",
+   "en": "Write SQL data quality tests"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Construire une série de tests qui signalent les défauts d'une table.",
+   "en": "Build a set of tests that flag a table's defects."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "BUSINESS_RULES",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Écris un test par règle : unicité, complétude, plage, référence, cohérence.",
+    "Uniformise la sortie : test, lignes en échec, statut.",
+    "Réunis-les avec UNION ALL.",
+    "Ajoute la requête qui affiche les lignes fautives."
+   ],
+   "en": [
+    "Write one test per rule: uniqueness, completeness, range, reference, consistency.",
+    "Standardise the output: test, failing rows, status.",
+    "Combine them with UNION ALL.",
+    "Add the query showing faulty rows."
+   ]
+  },
+  "output": {
+   "fr": "Script unique, tableau des règles, lecture du résultat.",
+   "en": "Single script, rule table, result reading."
+  },
+  "example": {
+   "fr": "`SELECT 'closed before opened' AS test, COUNT(*) AS failing FROM tickets WHERE closed_at < opened_at;` renvoie 3.",
+   "en": "`SELECT 'closed before opened' AS test, COUNT(*) AS failing FROM tickets WHERE closed_at < opened_at;` returns 3."
+  },
+  "validation": {
+   "fr": "Chaque test échoue sur une donnée fausse introduite exprès.",
+   "en": "Each test fails on a wrong value introduced on purpose."
+  },
+  "mistakes": {
+   "fr": [
+    "Tester uniquement les clés.",
+    "Laisser un test échouer pendant des mois."
+   ],
+   "en": [
+    "Testing keys only.",
+    "Letting a test fail for months."
+   ]
+  },
+  "tip": {
+   "fr": "Un test toujours rouge que personne ne regarde abîme tous les autres.",
+   "en": "A test that is always red and ignored damages all the others."
+  },
+  "datasets": [
+   "Customer_Service.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-008",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Convertir une requête d'un dialecte à un autre",
+   "en": "Convert a query from one dialect to another"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Migrer une requête sans changer son résultat.",
+   "en": "Migrate a query without changing its result."
+  },
+  "variables": [
+   "SQL_QUERY",
+   "SQL_DIALECT",
+   "TARGET_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Liste fonctions, types et syntaxes propres à {{SQL_DIALECT}}.",
+    "Écris la version {{TARGET_DIALECT}}.",
+    "Signale les différences de comportement : casse, division entière, NULL dans les tris.",
+    "Propose trois requêtes de comparaison."
+   ],
+   "en": [
+    "List functions, types and syntax specific to {{SQL_DIALECT}}.",
+    "Write the {{TARGET_DIALECT}} version.",
+    "Flag behaviour differences: case, integer division, NULL ordering.",
+    "Suggest three comparison queries."
+   ]
+  },
+  "output": {
+   "fr": "Requête convertie, table des changements, tests.",
+   "en": "Converted query, change table, tests."
+  },
+  "example": {
+   "fr": "SQL Server `TOP 10` devient `LIMIT 10` en PostgreSQL ; `5/2` vaut 2 dans les deux, mais 2,5 dans MySQL.",
+   "en": "SQL Server `TOP 10` becomes `LIMIT 10` in PostgreSQL; `5/2` is 2 in both but 2.5 in MySQL."
+  },
+  "validation": {
+   "fr": "Résultats identiques sur le même extrait, triés pareil.",
+   "en": "Identical results on the same extract, sorted alike."
+  },
+  "mistakes": {
+   "fr": [
+    "Convertir la syntaxe et oublier la collation.",
+    "Tester sans valeurs NULL."
+   ],
+   "en": [
+    "Converting syntax and forgetting collation.",
+    "Testing without NULL values."
+   ]
+  },
+  "tip": {
+   "fr": "Les différences qui font mal ne provoquent pas d'erreur. Elles changent le résultat.",
+   "en": "The differences that hurt do not raise errors. They change the result."
+  }
+ },
+ {
+  "id": "GR-SQL-009",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Construire une vue de reporting pour Power BI",
+   "en": "Build a reporting view for Power BI"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Fournir à Power BI une source propre, stable et documentée.",
+   "en": "Give Power BI a clean, stable and documented source."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "BUSINESS_QUESTIONS",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Fixe le grain et les colonnes réellement utiles.",
+    "Écris les vues de faits et de dimensions.",
+    "Nomme clairement, type et évite SELECT *.",
+    "Prévois droits de lecture et règle de changement."
+   ],
+   "en": [
+    "Set the grain and the columns really needed.",
+    "Write fact and dimension views.",
+    "Name clearly, type and avoid SELECT *.",
+    "Plan read rights and a change rule."
+   ]
+  },
+  "output": {
+   "fr": "Scripts des vues, dictionnaire, droits, contrôle.",
+   "en": "View scripts, dictionary, rights, check."
+  },
+  "example": {
+   "fr": "`CREATE VIEW v_fact_sales AS SELECT order_id, order_date, customer_id, product_id, quantity, net_amount, cost_amount FROM sales;`",
+   "en": "`CREATE VIEW v_fact_sales AS SELECT order_id, order_date, customer_id, product_id, quantity, net_amount, cost_amount FROM sales;`"
+  },
+  "validation": {
+   "fr": "Nombre de lignes de la vue = grain annoncé.",
+   "en": "View row count = stated grain."
+  },
+  "mistakes": {
+   "fr": [
+    "Empiler des vues sur des vues.",
+    "Mettre un ORDER BY dans la vue."
+   ],
+   "en": [
+    "Stacking views on views.",
+    "Putting an ORDER BY in the view."
+   ]
+  },
+  "tip": {
+   "fr": "La vue est un contrat. Ajoutez des colonnes, n'en renommez jamais sans prévenir.",
+   "en": "A view is a contract. Add columns, never rename one without warning."
+  },
+  "datasets": [
+   "Sales.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-010",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Trouver les enregistrements manquants entre deux tables",
+   "en": "Find missing records between two tables"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Lister les écarts entre deux systèmes censés contenir les mêmes données.",
+   "en": "List the gaps between two systems meant to hold the same data."
+  },
+  "variables": [
+   "LIST_A",
+   "LIST_B",
+   "JOIN_KEYS",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Normalise {{JOIN_KEYS}} avant de comparer.",
+    "Écris : absent de B, absent de A, valeurs différentes.",
+    "Chiffre chaque catégorie en lignes et montant.",
+    "Propose les causes à vérifier."
+   ],
+   "en": [
+    "Normalise {{JOIN_KEYS}} before comparing.",
+    "Write: missing in B, missing in A, different values.",
+    "Size each category in rows and amount.",
+    "Suggest causes to check."
+   ]
+  },
+  "output": {
+   "fr": "Requête FULL JOIN ou équivalent, synthèse, causes.",
+   "en": "FULL JOIN query or equivalent, summary, causes."
+  },
+  "example": {
+   "fr": "`SELECT l.reference, l.amount FROM ledger l WHERE NOT EXISTS (SELECT 1 FROM bank b WHERE b.description LIKE CONCAT('%', l.reference));` trouve les 4 écritures pas encore en banque et les 3 regroupées en une remise.",
+   "en": "`SELECT l.reference, l.amount FROM ledger l WHERE NOT EXISTS (SELECT 1 FROM bank b WHERE b.description LIKE CONCAT('%', l.reference));` finds the 4 entries not yet at the bank and the 3 grouped into one deposit."
+  },
+  "validation": {
+   "fr": "Communs + absents = total de chaque côté.",
+   "en": "Common + missing = total on each side."
+  },
+  "mistakes": {
+   "fr": [
+    "Comparer des montants décimaux sans tolérance.",
+    "Oublier les doublons d'un côté."
+   ],
+   "en": [
+    "Comparing decimal amounts without tolerance.",
+    "Forgetting duplicates on one side."
+   ]
+  },
+  "tip": {
+   "fr": "Chiffrez en montant : 3 lignes manquantes peuvent peser plus que 300.",
+   "en": "Size by amount: 3 missing rows can weigh more than 300."
+  },
+  "datasets": [
+   "Bank_Reconciliation.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-011",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Parcourir une hiérarchie avec une requête récursive",
+   "en": "Walk a hierarchy with a recursive query"
+  },
+  "level": 3,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Dérouler un organigramme, une nomenclature ou un plan de comptes.",
+   "en": "Unroll an organisation chart, a bill of materials or a chart of accounts."
+  },
+  "variables": [
+   "HIERARCHY_ROWS",
+   "SQL_DIALECT",
+   "MAX_DEPTH"
+  ],
+  "steps": {
+   "fr": [
+    "Identifie racine, lien parent et profondeur.",
+    "Écris la requête récursive avec chemin et niveau.",
+    "Ajoute un arrêt à {{MAX_DEPTH}} et la détection de boucle.",
+    "Agrège les valeurs des enfants sur les parents."
+   ],
+   "en": [
+    "Identify root, parent link and depth.",
+    "Write the recursive query with path and level.",
+    "Add a stop at {{MAX_DEPTH}} and loop detection.",
+    "Aggregate child values onto parents."
+   ]
+  },
+  "output": {
+   "fr": "Requête, exemple de sortie, cas de boucle.",
+   "en": "Query, sample output, loop case."
+  },
+  "example": {
+   "fr": "`WITH RECURSIVE t AS (SELECT id, parent_id, 1 AS lvl FROM org WHERE parent_id IS NULL UNION ALL SELECT o.id, o.parent_id, t.lvl + 1 FROM org o JOIN t ON o.parent_id = t.id WHERE t.lvl < 10) SELECT * FROM t;`",
+   "en": "`WITH RECURSIVE t AS (SELECT id, parent_id, 1 AS lvl FROM org WHERE parent_id IS NULL UNION ALL SELECT o.id, o.parent_id, t.lvl + 1 FROM org o JOIN t ON o.parent_id = t.id WHERE t.lvl < 10) SELECT * FROM t;`"
+  },
+  "validation": {
+   "fr": "Nombre de lignes = nombre d'éléments reliés à une racine.",
+   "en": "Row count = number of items linked to a root."
+  },
+  "mistakes": {
+   "fr": [
+    "Oublier les éléments sans racine.",
+    "Écrire RECURSIVE dans SQL Server, qui ne l'accepte pas."
+   ],
+   "en": [
+    "Forgetting items without a root.",
+    "Writing RECURSIVE in SQL Server, which rejects it."
+   ]
+  },
+  "tip": {
+   "fr": "Comptez les éléments jamais atteints : ce sont eux, les vraies anomalies.",
+   "en": "Count items never reached: those are the real anomalies."
+  }
+ },
+ {
+  "id": "GR-SQL-012",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Sécuriser une requête de modification",
+   "en": "Make an update query safe"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Préparer un UPDATE ou un DELETE contrôlé et réversible.",
+   "en": "Prepare a controlled, reversible UPDATE or DELETE."
+  },
+  "variables": [
+   "CHANGE_REQUEST",
+   "TABLE_STRUCTURE",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Écris d'abord le SELECT qui montre les lignes visées et leur nombre.",
+    "Prépare la sauvegarde des valeurs actuelles.",
+    "Écris la modification dans une transaction avec contrôle du nombre.",
+    "Fournis le script de retour arrière."
+   ],
+   "en": [
+    "Write the SELECT showing targeted rows and their count first.",
+    "Prepare a backup of current values.",
+    "Write the change in a transaction with a count check.",
+    "Provide the rollback script."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'exécute rien : ce script est à relire par l'administrateur de la base."
+   ],
+   "en": [
+    "Do not run anything: this script must be reviewed by the database administrator."
+   ]
+  },
+  "output": {
+   "fr": "Quatre blocs : aperçu, sauvegarde, modification, retour arrière.",
+   "en": "Four blocks: preview, backup, change, rollback."
+  },
+  "example": {
+   "fr": "Attendu : 8 lignes « Mktg ». Si le nombre diffère, ROLLBACK.",
+   "en": "Expected: 8 \"Mktg\" rows. If the count differs, ROLLBACK."
+  },
+  "validation": {
+   "fr": "Le retour arrière a été essayé sur une copie.",
+   "en": "The rollback has been tried on a copy."
+  },
+  "mistakes": {
+   "fr": [
+    "Lancer l'UPDATE sans WHERE.",
+    "Tester en production."
+   ],
+   "en": [
+    "Running UPDATE without WHERE.",
+    "Testing in production."
+   ]
+  },
+  "tip": {
+   "fr": "Écrivez le nombre de lignes attendu avant de lancer. S'il ne tombe pas juste, arrêtez tout.",
+   "en": "Write the expected row count before running. If it does not match, stop everything."
+  },
+  "datasets": [
+   "Budget_vs_Actual.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-013",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Analyser un entonnoir ou une séquence d'événements",
+   "en": "Analyse a funnel or an event sequence"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Mesurer combien d'éléments passent d'une étape à la suivante et en combien de temps.",
+   "en": "Measure how many items move from one step to the next and how fast."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "PROCESS_STEPS",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Définis l'événement qui marque chaque étape de {{PROCESS_STEPS}}.",
+    "Choisis ordre strict ou souple et justifie.",
+    "Écris la requête : volume, taux de passage, délai médian.",
+    "Exclus les parcours encore en cours."
+   ],
+   "en": [
+    "Define the event marking each of {{PROCESS_STEPS}}.",
+    "Choose strict or loose order and justify.",
+    "Write the query: volume, pass rate, median delay.",
+    "Exclude journeys still in progress."
+   ]
+  },
+  "output": {
+   "fr": "Requête, tableau par étape, lecture, limites.",
+   "en": "Query, table by step, reading, limits."
+  },
+  "example": {
+   "fr": "Commande 500, livraison 468, facture 455 : 13 livraisons sans facture, donc du chiffre d'affaires oublié.",
+   "en": "Order 500, delivery 468, invoice 455: 13 deliveries without invoice, so missed revenue."
+  },
+  "validation": {
+   "fr": "Suivez cinq éléments à la main du début à la fin.",
+   "en": "Follow five items by hand from start to finish."
+  },
+  "mistakes": {
+   "fr": [
+    "Compter deux fois un élément revenu en arrière.",
+    "Conclure sur les commandes d'hier."
+   ],
+   "en": [
+    "Counting twice an item that went back.",
+    "Concluding on yesterday's orders."
+   ]
+  },
+  "tip": {
+   "fr": "Regardez d'abord les étapes sautées. Elles coûtent plus que les étapes lentes.",
+   "en": "Look at skipped steps first. They cost more than slow ones."
+  },
+  "datasets": [
+   "Procurement.xlsx"
+  ]
+ },
+ {
+  "id": "GR-SQL-014",
+  "category": "07-SQL",
+  "collection": "sql",
+  "topic": {
+   "fr": "Requêtes analytiques",
+   "en": "Analytical queries"
+  },
+  "title": {
+   "fr": "Générer un jeu de données SQL de test",
+   "en": "Generate a SQL test dataset"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "data-analyst",
+   "data-scientist",
+   "developer",
+   "consultant-pbi"
+  ],
+  "objective": {
+   "fr": "Créer des tables fictives cohérentes pour essayer des requêtes.",
+   "en": "Create consistent fictitious tables to try queries."
+  },
+  "variables": [
+   "TABLE_STRUCTURE",
+   "DATA_VOLUME",
+   "SQL_DIALECT"
+  ],
+  "steps": {
+   "fr": [
+    "Écris les CREATE TABLE avec clés et contraintes.",
+    "Génère des valeurs plausibles, avec saisonnalité.",
+    "Plante quatre anomalies et liste-les à part.",
+    "Fixe la graine aléatoire."
+   ],
+   "en": [
+    "Write CREATE TABLE with keys and constraints.",
+    "Generate plausible values with seasonality.",
+    "Plant four anomalies and list them separately.",
+    "Fix the random seed."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Aucun nom, e-mail ou numéro réel ; utilise le domaine example.com."
+   ],
+   "en": [
+    "No real name, e-mail or number; use the example.com domain."
+   ]
+  },
+  "output": {
+   "fr": "Script de création, script d'insertion, corrigé des anomalies.",
+   "en": "Creation script, insert script, anomaly answer key."
+  },
+  "example": {
+   "fr": "Anomalies : une commande sans client, un prix négatif, une date future, un doublon.",
+   "en": "Anomalies: an order without a customer, a negative price, a future date, a duplicate."
+  },
+  "validation": {
+   "fr": "Deux exécutions donnent exactement les mêmes données.",
+   "en": "Two runs give exactly the same data."
+  },
+  "mistakes": {
+   "fr": [
+    "Répartir les ventes au hasard parfait : rien à analyser.",
+    "Copier la production en « anonymisant » les noms seulement."
+   ],
+   "en": [
+    "Spreading sales perfectly at random: nothing to analyse.",
+    "Copying production and \"anonymising\" names only."
+   ]
+  },
+  "tip": {
+   "fr": "Racontez une petite histoire dans les données : une région qui décroche, un produit qui explose.",
+   "en": "Tell a small story in the data: one region falling, one product taking off."
+  }
+ }
+]

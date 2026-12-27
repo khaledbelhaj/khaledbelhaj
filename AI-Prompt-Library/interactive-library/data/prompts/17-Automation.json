@@ -1,0 +1,932 @@
+[
+ {
+  "id": "GR-AUT-001",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Écrire une macro VBA sûre et commentée",
+   "en": "Write a safe, commented VBA macro"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Automatiser une tâche Excel avec une macro qui prévient, contrôle et s'arrête proprement.",
+   "en": "Automate an Excel task with a macro that warns, checks and stops cleanly."
+  },
+  "variables": [
+   "MANUAL_STEPS",
+   "TABLE_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Reformule {{MANUAL_STEPS}} en étapes et confirme ce qui sera modifié.",
+    "Écris la macro avec Option Explicit, sans Select ni Activate.",
+    "Ajoute gestion d'erreur et rétablissement des réglages.",
+    "Donne le test sur une copie."
+   ],
+   "en": [
+    "Restate {{MANUAL_STEPS}} as steps and confirm what will change.",
+    "Write the macro with Option Explicit, without Select or Activate.",
+    "Add error handling and settings restoration.",
+    "Give the test on a copy."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Ne supprime ni n'envoie rien sans demande de confirmation dans la macro."
+   ],
+   "en": [
+    "Never delete or send anything without a confirmation prompt in the macro."
+   ]
+  },
+  "output": {
+   "fr": "Résumé, code commenté, installation, tests, annulation.",
+   "en": "Summary, commented code, installation, tests, rollback."
+  },
+  "example": {
+   "fr": "`If MsgBox(\"Archiver \" & n & \" lignes ?\", vbYesNo) <> vbYes Then Exit Sub` avant toute écriture.",
+   "en": "`If MsgBox(\"Archive \" & n & \" rows?\", vbYesNo) <> vbYes Then Exit Sub` before any write."
+  },
+  "validation": {
+   "fr": "Exécutez en pas à pas (F8) sur trois lignes.",
+   "en": "Run step by step (F8) on three rows."
+  },
+  "mistakes": {
+   "fr": [
+    "Exécuter sur l'original : une macro ne s'annule pas avec Ctrl+Z.",
+    "Copier un code non compris."
+   ],
+   "en": [
+    "Running on the original: a macro cannot be undone with Ctrl+Z.",
+    "Copying code you do not understand."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez toujours le bouton « annuler » : une copie datée avant exécution.",
+   "en": "Always ask for the \"undo\" button: a dated copy before running."
+  }
+ },
+ {
+  "id": "GR-AUT-002",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Déboguer une macro VBA",
+   "en": "Debug a VBA macro"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Trouver la cause d'une erreur VBA et la corriger sans tout réécrire.",
+   "en": "Find the cause of a VBA error and fix it without rewriting everything."
+  },
+  "variables": [
+   "VBA_CODE",
+   "ERROR_MESSAGE"
+  ],
+  "steps": {
+   "fr": [
+    "Explique {{ERROR_MESSAGE}} et la ligne concernée.",
+    "Cherche dans {{VBA_CODE}} variables non déclarées, références de feuille implicites, plages vides.",
+    "Donne la correction minimale.",
+    "Montre où placer un point d'arrêt et quoi observer."
+   ],
+   "en": [
+    "Explain {{ERROR_MESSAGE}} and the line concerned.",
+    "Search {{VBA_CODE}} for undeclared variables, implicit sheet references and empty ranges.",
+    "Give the minimal fix.",
+    "Show where to set a breakpoint and what to watch."
+   ]
+  },
+  "output": {
+   "fr": "Cause, ligne corrigée, vérification, améliorations facultatives.",
+   "en": "Cause, corrected line, check, optional improvements."
+  },
+  "example": {
+   "fr": "Erreur 9 : `Worksheets(\"Janvier\")` n'existe plus, la feuille s'appelle « Janvier  » avec une espace.",
+   "en": "Error 9: `Worksheets(\"January\")` no longer exists, the sheet is named \"January \" with a space."
+  },
+  "validation": {
+   "fr": "Relancez depuis un autre classeur actif : la macro doit viser le bon fichier.",
+   "en": "Run again with another workbook active: the macro must target the right file."
+  },
+  "mistakes": {
+   "fr": [
+    "Ajouter On Error Resume Next partout.",
+    "Corriger trois choses à la fois."
+   ],
+   "en": [
+    "Adding On Error Resume Next everywhere.",
+    "Fixing three things at once."
+   ]
+  },
+  "tip": {
+   "fr": "`ThisWorkbook` au lieu d'`ActiveWorkbook` : un mot, et la moitié des accidents disparaît.",
+   "en": "`ThisWorkbook` instead of `ActiveWorkbook`: one word, and many accidents disappear."
+  }
+ },
+ {
+  "id": "GR-AUT-003",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Moderniser une macro lente",
+   "en": "Modernise a slow macro"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Accélérer une macro en traitant les données en mémoire.",
+   "en": "Speed up a macro by processing data in memory."
+  },
+  "variables": [
+   "VBA_CODE",
+   "DATA_VOLUME"
+  ],
+  "steps": {
+   "fr": [
+    "Repère les lectures et écritures cellule par cellule.",
+    "Réécris avec un tableau Variant et une seule écriture.",
+    "Désactive puis rétablis calcul, affichage et événements.",
+    "Propose Power Query si la tâche est une transformation."
+   ],
+   "en": [
+    "Spot cell-by-cell reads and writes.",
+    "Rewrite with a Variant array and a single write.",
+    "Turn off then restore calculation, screen and events.",
+    "Suggest Power Query if the task is a transformation."
+   ]
+  },
+  "output": {
+   "fr": "Diagnostic, nouveau code, mesure du temps, alternative.",
+   "en": "Diagnosis, new code, time measurement, alternative."
+  },
+  "example": {
+   "fr": "`v = ws.Range(\"A2:F50001\").Value` lit 300 000 valeurs en un seul accès.",
+   "en": "`v = ws.Range(\"A2:F50001\").Value` reads 300,000 values in a single access."
+  },
+  "validation": {
+   "fr": "Comparez les deux sorties avec une somme et un nombre de lignes.",
+   "en": "Compare both outputs with a sum and a row count."
+  },
+  "mistakes": {
+   "fr": [
+    "Quitter sur erreur en laissant le calcul en manuel.",
+    "Optimiser une macro lancée une fois par an."
+   ],
+   "en": [
+    "Exiting on error with calculation left on manual.",
+    "Optimising a macro run once a year."
+   ]
+  },
+  "tip": {
+   "fr": "Mesurez avec Timer avant et après. L'impression de vitesse ne compte pas.",
+   "en": "Measure with Timer before and after. The feeling of speed does not count."
+  }
+ },
+ {
+  "id": "GR-AUT-004",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Écrire un Office Script pour Excel sur le web",
+   "en": "Write an Office Script for Excel on the web"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "copilot-excel"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Automatiser une tâche dans Excel sur le web, prête à être lancée par Power Automate.",
+   "en": "Automate a task in Excel on the web, ready to be run by Power Automate."
+  },
+  "variables": [
+   "MANUAL_STEPS",
+   "TABLE_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Vérifie que la tâche est possible en Office Scripts.",
+    "Écris la fonction main avec types explicites.",
+    "Contrôle l'existence du tableau et des colonnes.",
+    "Renvoie un résultat utilisable par un flux."
+   ],
+   "en": [
+    "Check that the task is possible in Office Scripts.",
+    "Write the main function with explicit types.",
+    "Check that the table and columns exist.",
+    "Return a result that a flow can use."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Rappelle que la disponibilité dépend de la licence Microsoft 365 et de l'administrateur."
+   ],
+   "en": [
+    "Recall that availability depends on the Microsoft 365 licence and the administrator."
+   ]
+  },
+  "output": {
+   "fr": "Script commenté, exemple de sortie, test, limites.",
+   "en": "Commented script, sample output, test, limits."
+  },
+  "example": {
+   "fr": "`function main(workbook: ExcelScript.Workbook): number { const t = workbook.getTable(\"Orders\"); if (!t) throw new Error(\"Table Orders missing\"); return t.getRowCount(); }`",
+   "en": "`function main(workbook: ExcelScript.Workbook): number { const t = workbook.getTable(\"Orders\"); if (!t) throw new Error(\"Table Orders missing\"); return t.getRowCount(); }`"
+  },
+  "validation": {
+   "fr": "Lancez-le sur un classeur sans le tableau : l'erreur doit être claire.",
+   "en": "Run it on a workbook without the table: the error must be clear."
+  },
+  "mistakes": {
+   "fr": [
+    "Lire les cellules une à une dans une boucle.",
+    "Dépendre de la feuille active."
+   ],
+   "en": [
+    "Reading cells one by one in a loop.",
+    "Depending on the active sheet."
+   ]
+  },
+  "tip": {
+   "fr": "Renvoyez toujours un nombre de lignes traitées. Le flux saura si quelque chose cloche.",
+   "en": "Always return the number of processed rows. The flow will know if something is off."
+  }
+ },
+ {
+  "id": "GR-AUT-005",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Choisir entre VBA, Power Query, Office Scripts et Power Automate",
+   "en": "Choose between VBA, Power Query, Office Scripts and Power Automate"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Retenir l'outil le plus simple à maintenir pour une tâche donnée.",
+   "en": "Pick the tool that is simplest to maintain for a given task."
+  },
+  "variables": [
+   "MANUAL_STEPS",
+   "TEAM_SKILLS",
+   "ENVIRONMENTS"
+  ],
+  "steps": {
+   "fr": [
+    "Décompose {{MANUAL_STEPS}} : transformer, mettre en forme, envoyer, déclencher.",
+    "Compare les quatre outils sur chaque étape.",
+    "Tiens compte de {{TEAM_SKILLS}} et {{ENVIRONMENTS}}.",
+    "Recommande une combinaison et ce qui ferait changer d'avis."
+   ],
+   "en": [
+    "Break {{MANUAL_STEPS}} down: transform, format, send, trigger.",
+    "Compare the four tools on each step.",
+    "Consider {{TEAM_SKILLS}} and {{ENVIRONMENTS}}.",
+    "Recommend a combination and what would change the advice."
+   ]
+  },
+  "output": {
+   "fr": "Tableau étape × outil, recommandation, risques.",
+   "en": "Step × tool table, recommendation, risks."
+  },
+  "example": {
+   "fr": "Consolider : Power Query. Mettre en forme sur le web : Office Script. Envoyer chaque lundi : Power Automate.",
+   "en": "Consolidate: Power Query. Format on the web: Office Script. Send every Monday: Power Automate."
+  },
+  "validation": {
+   "fr": "La personne qui maintiendra l'outil sait le lire.",
+   "en": "The person who will maintain the tool can read it."
+  },
+  "mistakes": {
+   "fr": [
+    "Tout faire en VBA par habitude.",
+    "Choisir un outil que l'administrateur bloque."
+   ],
+   "en": [
+    "Doing everything in VBA out of habit.",
+    "Choosing a tool the administrator blocks."
+   ]
+  },
+  "tip": {
+   "fr": "La bonne question : qui réparera cela dans un an, quand vous serez en congé ?",
+   "en": "The right question: who will fix this in a year when you are on holiday?"
+  }
+ },
+ {
+  "id": "GR-AUT-006",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Convertir une macro en Office Script",
+   "en": "Convert a macro into an Office Script"
+  },
+  "level": 3,
+  "minutes": 9,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Faire passer une macro du poste au web, en signalant ce qui ne passe pas.",
+   "en": "Move a macro from desktop to web, flagging what cannot move."
+  },
+  "variables": [
+   "VBA_CODE"
+  ],
+  "steps": {
+   "fr": [
+    "Décris ce que fait {{VBA_CODE}}, bloc par bloc.",
+    "Marque chaque bloc : transposable, à adapter, impossible.",
+    "Écris l'Office Script des blocs possibles.",
+    "Propose une solution pour les autres."
+   ],
+   "en": [
+    "Describe what {{VBA_CODE}} does, block by block.",
+    "Mark each block: portable, to adapt, impossible.",
+    "Write the Office Script for possible blocks.",
+    "Suggest a solution for the others."
+   ]
+  },
+  "output": {
+   "fr": "Tableau de portage, script, solutions de remplacement.",
+   "en": "Porting table, script, replacements."
+  },
+  "example": {
+   "fr": "Boîte de dialogue InputBox : impossible. Remplacer par un paramètre de la fonction main.",
+   "en": "InputBox dialog: impossible. Replace it with a parameter of the main function."
+  },
+  "validation": {
+   "fr": "Même entrée, même sortie pour les deux versions.",
+   "en": "Same input, same output for both versions."
+  },
+  "mistakes": {
+   "fr": [
+    "Traduire ligne à ligne.",
+    "Oublier les événements de classeur, qui n'existent pas."
+   ],
+   "en": [
+    "Translating line by line.",
+    "Forgetting workbook events, which do not exist."
+   ]
+  },
+  "tip": {
+   "fr": "Profitez-en pour supprimer. Une macro de dix ans contient toujours un bloc inutile.",
+   "en": "Use the chance to delete. A ten-year-old macro always contains a useless block."
+  }
+ },
+ {
+  "id": "GR-AUT-007",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Automatiser la génération de rapports par client",
+   "en": "Automate report generation per customer"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Produire un fichier par client à partir d'un modèle, sans mélange de données.",
+   "en": "Produce one file per customer from a template without mixing data."
+  },
+  "variables": [
+   "REPORT_LAYOUT",
+   "TABLE_STRUCTURE"
+  ],
+  "steps": {
+   "fr": [
+    "Définis le modèle et la clé de découpage.",
+    "Écris la macro qui filtre, copie, nomme et enregistre.",
+    "Ajoute un contrôle qui prouve qu'un fichier ne contient qu'un client.",
+    "Produis un journal des fichiers créés."
+   ],
+   "en": [
+    "Define the template and split key.",
+    "Write the macro that filters, copies, names and saves.",
+    "Add a check proving that a file contains a single customer.",
+    "Produce a log of created files."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Le contrôle « un seul client par fichier » est obligatoire avant tout envoi."
+   ],
+   "en": [
+    "The \"one customer per file\" check is mandatory before sending."
+   ]
+  },
+  "output": {
+   "fr": "Code, règle de nommage, contrôle, journal.",
+   "en": "Code, naming rule, check, log."
+  },
+  "example": {
+   "fr": "Journal : C007, 14 lignes, 21 480, « C007_2025-12.xlsx », contrôle OK.",
+   "en": "Log: C007, 14 rows, 21,480, \"C007_2025-12.xlsx\", check OK."
+  },
+  "validation": {
+   "fr": "Somme des fichiers = total de la source.",
+   "en": "Sum of files = source total."
+  },
+  "mistakes": {
+   "fr": [
+    "Laisser un segment ou un cache de tableau croisé contenant tous les clients.",
+    "Écraser les fichiers du mois précédent."
+   ],
+   "en": [
+    "Leaving a slicer or PivotTable cache containing every customer.",
+    "Overwriting last month's files."
+   ]
+  },
+  "tip": {
+   "fr": "Un tableau croisé copié emporte toute la base avec lui. Collez les valeurs.",
+   "en": "A copied PivotTable carries the whole dataset with it. Paste values."
+  }
+ },
+ {
+  "id": "GR-AUT-008",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "VBA et Office Scripts",
+   "en": "VBA and Office Scripts"
+  },
+  "title": {
+   "fr": "Documenter et sécuriser des macros existantes",
+   "en": "Document and secure existing macros"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "m365",
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Recenser les macros d'un classeur, leur rôle et leurs dangers.",
+   "en": "List a workbook's macros, their role and their dangers."
+  },
+  "variables": [
+   "VBA_CODE"
+  ],
+  "steps": {
+   "fr": [
+    "Dresse l'inventaire des procédures de {{VBA_CODE}}.",
+    "Signale suppression de fichiers, appels Shell, mots de passe en clair, accès réseau.",
+    "Classe par risque.",
+    "Rédige l'en-tête de commentaire de chaque procédure."
+   ],
+   "en": [
+    "List the procedures in {{VBA_CODE}}.",
+    "Flag file deletion, Shell calls, plain-text passwords and network access.",
+    "Rank by risk.",
+    "Write the comment header for each procedure."
+   ]
+  },
+  "output": {
+   "fr": "Inventaire, alertes, en-têtes de commentaire, actions.",
+   "en": "Inventory, alerts, comment headers, actions."
+  },
+  "example": {
+   "fr": "`Kill \"C:\\Export\\*.*\"` : supprime tout le dossier sans confirmation. Risque élevé.",
+   "en": "`Kill \"C:\\Export\\*.*\"`: deletes the whole folder without confirmation. High risk."
+  },
+  "validation": {
+   "fr": "Cherchez vous-même Kill, Shell, CreateObject et Password.",
+   "en": "Search for Kill, Shell, CreateObject and Password yourself."
+  },
+  "mistakes": {
+   "fr": [
+    "Activer les macros d'un fichier inconnu pour les lire.",
+    "Coller un code contenant un mot de passe dans une IA."
+   ],
+   "en": [
+    "Enabling macros in an unknown file to read them.",
+    "Pasting code containing a password into an AI."
+   ]
+  },
+  "tip": {
+   "fr": "Remplacez les mots de passe par « *** » avant de demander l'analyse.",
+   "en": "Replace passwords with \"***\" before asking for the analysis."
+  }
+ },
+ {
+  "id": "GR-AUT-009",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "Processus de reporting",
+   "en": "Reporting processes"
+  },
+  "title": {
+   "fr": "Cartographier un processus de reporting à automatiser",
+   "en": "Map a reporting process to automate"
+  },
+  "level": 2,
+  "minutes": 8,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "digital",
+   "m365"
+  ],
+  "objective": {
+   "fr": "Décider quoi automatiser, simplifier ou supprimer dans un reporting récurrent.",
+   "en": "Decide what to automate, simplify or drop in a recurring report."
+  },
+  "variables": [
+   "MANUAL_STEPS",
+   "TIME_SPENT"
+  ],
+  "steps": {
+   "fr": [
+    "Décris chaque étape : entrée, action, sortie, durée tirée de {{TIME_SPENT}}.",
+    "Marque attentes, ressaisies et contrôles.",
+    "Propose supprimer, simplifier, automatiser, garder humain.",
+    "Classe les gains et commence par le plus sûr."
+   ],
+   "en": [
+    "Describe each step: input, action, output, time from {{TIME_SPENT}}.",
+    "Mark waiting, re-typing and checks.",
+    "Suggest drop, simplify, automate, keep human.",
+    "Rank gains and start with the safest."
+   ]
+  },
+  "output": {
+   "fr": "Diagramme Mermaid, tableau étape, durée, décision ; premier lot.",
+   "en": "Mermaid diagram, table of step, time, decision; first batch."
+  },
+  "example": {
+   "fr": "14 h par mois : 5 h de consolidation à automatiser, 3 h de mise en page à supprimer, 2 h d'analyse à garder.",
+   "en": "14 h a month: 5 h of consolidation to automate, 3 h of layout to drop, 2 h of analysis to keep."
+  },
+  "validation": {
+   "fr": "Observez une exécution réelle, chronomètre en main.",
+   "en": "Watch one real run with a stopwatch."
+  },
+  "mistakes": {
+   "fr": [
+    "Automatiser une étape que personne n'utilise.",
+    "Se fier au processus écrit."
+   ],
+   "en": [
+    "Automating a step nobody uses.",
+    "Trusting the written process."
+   ]
+  },
+  "tip": {
+   "fr": "Demandez qui lit le rapport avant de demander comment l'accélérer.",
+   "en": "Ask who reads the report before asking how to speed it up."
+  }
+ },
+ {
+  "id": "GR-AUT-010",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "Processus de reporting",
+   "en": "Reporting processes"
+  },
+  "title": {
+   "fr": "Écrire un script Python pour traiter des fichiers",
+   "en": "Write a Python script to process files"
+  },
+  "level": 2,
+  "minutes": 7,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot"
+  ],
+  "roles": [
+   "developer",
+   "data-analyst"
+  ],
+  "objective": {
+   "fr": "Obtenir un script court et sûr qui traite un lot de fichiers.",
+   "en": "Get a short, safe script that processes a batch of files."
+  },
+  "variables": [
+   "FOLDER_SOURCE",
+   "TARGET_SCHEMA"
+  ],
+  "steps": {
+   "fr": [
+    "Précise entrées, sorties et cas d'erreur.",
+    "Écris le script : lecture, contrôle, transformation vers {{TARGET_SCHEMA}}, journal.",
+    "Ajoute un mode essai qui n'écrit rien.",
+    "Donne la commande et un jeu de test minuscule."
+   ],
+   "en": [
+    "State inputs, outputs and error cases.",
+    "Write the script: read, check, transform to {{TARGET_SCHEMA}}, log.",
+    "Add a dry-run mode that writes nothing.",
+    "Give the command and a tiny test set."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "Écris toujours dans un nouveau dossier, jamais par-dessus la source."
+   ],
+   "en": [
+    "Always write to a new folder, never over the source."
+   ]
+  },
+  "output": {
+   "fr": "Script, commande, exemple de journal, test.",
+   "en": "Script, command, sample log, test."
+  },
+  "example": {
+   "fr": "`python consolidate.py --input ./2025 --output ./out --dry-run` affiche « 12 fichiers, 11 valides, 1 rejeté ».",
+   "en": "`python consolidate.py --input ./2025 --output ./out --dry-run` prints \"12 files, 11 valid, 1 rejected\"."
+  },
+  "validation": {
+   "fr": "Nombre de lignes lues = lignes écrites + lignes rejetées.",
+   "en": "Rows read = rows written + rows rejected."
+  },
+  "mistakes": {
+   "fr": [
+    "Installer des bibliothèques sans vérifier leur nom.",
+    "Lancer sans mode essai."
+   ],
+   "en": [
+    "Installing libraries without checking their names.",
+    "Running without a dry run."
+   ]
+  },
+  "tip": {
+   "fr": "Une IA peut inventer un nom de bibliothèque. Vérifiez-le sur PyPI avant d'installer.",
+   "en": "An AI can invent a library name. Check it on PyPI before installing."
+  }
+ },
+ {
+  "id": "GR-AUT-011",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "Processus de reporting",
+   "en": "Reporting processes"
+  },
+  "title": {
+   "fr": "Planifier une clôture mensuelle automatisée",
+   "en": "Plan an automated monthly close"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "m365",
+   "manager",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Organiser tâches, dépendances et contrôles d'une clôture partiellement automatisée.",
+   "en": "Organise tasks, dependencies and checks for a partly automated close."
+  },
+  "variables": [
+   "TASK_LIST",
+   "CLOSING_DATE"
+  ],
+  "steps": {
+   "fr": [
+    "Ordonne {{TASK_LIST}} en jours ouvrés depuis {{CLOSING_DATE}}.",
+    "Repère le chemin critique.",
+    "Indique pour chaque tâche : manuelle, assistée, automatique, avec son contrôle.",
+    "Prévois le scénario où l'automatisation échoue."
+   ],
+   "en": [
+    "Order {{TASK_LIST}} in working days from {{CLOSING_DATE}}.",
+    "Find the critical path.",
+    "For each task say: manual, assisted, automatic, with its check.",
+    "Plan the scenario where automation fails."
+   ]
+  },
+  "output": {
+   "fr": "Calendrier J+1 à J+n, responsables, contrôles, plan de secours.",
+   "en": "Calendar D+1 to D+n, owners, checks, fallback plan."
+  },
+  "example": {
+   "fr": "J+2, 9 h : import bancaire automatique. Contrôle : solde. Secours : import manuel avant 11 h.",
+   "en": "D+2, 9 am: automatic bank import. Check: balance. Fallback: manual import before 11 am."
+  },
+  "validation": {
+   "fr": "Le plan de secours a été joué une fois.",
+   "en": "The fallback plan has been rehearsed once."
+  },
+  "mistakes": {
+   "fr": [
+    "Automatiser sans personne pour surveiller.",
+    "Oublier les jours fériés."
+   ],
+   "en": [
+    "Automating with nobody watching.",
+    "Forgetting public holidays."
+   ]
+  },
+  "tip": {
+   "fr": "Chaque automatisation a besoin d'un nom et d'une heure limite.",
+   "en": "Every automation needs a name and a deadline."
+  }
+ },
+ {
+  "id": "GR-AUT-012",
+  "category": "17-Automation",
+  "collection": "excel",
+  "topic": {
+   "fr": "Processus de reporting",
+   "en": "Reporting processes"
+  },
+  "title": {
+   "fr": "Calculer le gain réel d'une automatisation",
+   "en": "Compute the real gain of an automation"
+  },
+  "level": 2,
+  "minutes": 6,
+  "tools": [
+   "chatgpt",
+   "claude",
+   "gemini",
+   "copilot",
+   "m365-copilot"
+  ],
+  "roles": [
+   "manager",
+   "digital",
+   "controller"
+  ],
+  "objective": {
+   "fr": "Décider si une automatisation vaut son coût, entretien compris.",
+   "en": "Decide whether an automation is worth its cost, upkeep included."
+  },
+  "variables": [
+   "TIME_SPENT",
+   "AUTOMATION_COST"
+  ],
+  "steps": {
+   "fr": [
+    "Calcule le temps annuel actuel, corrections comprises.",
+    "Ajoute conception, formation et entretien depuis {{AUTOMATION_COST}}.",
+    "Donne le délai de retour en trois hypothèses.",
+    "Cite les gains non chiffrables sans les transformer en argent."
+   ],
+   "en": [
+    "Compute current yearly time, corrections included.",
+    "Add design, training and upkeep from {{AUTOMATION_COST}}.",
+    "Give payback time under three assumptions.",
+    "List non-measurable gains without turning them into money."
+   ]
+  },
+  "rules": {
+   "fr": [
+    "N'annonce aucun gain comme acquis : ce sont des hypothèses."
+   ],
+   "en": [
+    "Do not present any gain as certain: these are assumptions."
+   ]
+  },
+  "output": {
+   "fr": "Tableau des coûts et temps, retour en trois cas, recommandation.",
+   "en": "Cost and time table, payback in three cases, recommendation."
+  },
+  "example": {
+   "fr": "60 h par an gagnées, 45 h de conception, 10 h d'entretien : retour en 11 mois, pas en 9.",
+   "en": "60 h saved a year, 45 h of design, 10 h of upkeep: payback in 11 months, not 9."
+  },
+  "validation": {
+   "fr": "Remesurez trois mois après la mise en service.",
+   "en": "Measure again three months after go-live."
+  },
+  "mistakes": {
+   "fr": [
+    "Oublier l'entretien.",
+    "Compter comme économie un temps qui n'est pas réaffecté."
+   ],
+   "en": [
+    "Forgetting upkeep.",
+    "Counting as savings time that is not reassigned."
+   ]
+  },
+  "tip": {
+   "fr": "Comptez aussi les erreurs évitées, avec un exemple réel de l'an passé.",
+   "en": "Count avoided errors too, with a real example from last year."
+  }
+ }
+]
